@@ -1,3 +1,4 @@
+/** Home page placeholder. */
 const Page = () => {
   return <div>This is Page</div>;
 };

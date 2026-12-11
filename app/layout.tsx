@@ -16,16 +16,19 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "ToolRoom",
   description:
-    "Free, open-source browser tools. Every tool runs locally in your browser, so your data never leaves your device.",
+    "Free browser tools. Every tool runs locally in your browser, so your data never leaves your device.",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+/** Root layout that wraps every page with fonts and global styles. */
+const RootLayout = ({ children }: LayoutProps<"/">) => {
   return (
     <html
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="flex min-h-full flex-col">{children}</body>
     </html>
   );
-}
+};
+
+export default RootLayout;
