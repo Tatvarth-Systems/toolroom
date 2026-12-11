@@ -19,7 +19,8 @@ export const metadata: Metadata = {
     "Free, open-source browser tools. Every tool runs locally in your browser, so your data never leaves your device.",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+/** Root layout that wraps every page with fonts and global styles. */
+const RootLayout = ({ children }: LayoutProps<"/">) => {
   return (
     <html
       lang="en"
@@ -28,4 +29,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
   );
-}
+};
+
+export default RootLayout;
