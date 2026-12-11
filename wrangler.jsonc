@@ -1,0 +1,53 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "toolroom",
+  "account_id": "0a518ceecc23cefeae6fff975cdd37c5",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-08",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  // Off so the *.workers.dev hostname stops serving a crawlable duplicate of
+  // the custom domain declared below.
+  "workers_dev": false,
+  "routes": [
+    {
+      "pattern": "tools.tatvarthsystems.com",
+      "custom_domain": true,
+      "enabled": true,
+      "previews_enabled": false,
+    },
+  ],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS",
+  },
+  "services": [
+    {
+      // Self-reference service binding, the service name must match the worker name
+      // see https://opennext.js.org/cloudflare/caching
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "toolroom",
+    },
+  ],
+  "images": {
+    // Enable image optimization, see https://opennext.js.org/cloudflare/howtos/image
+    "binding": "IMAGES",
+  },
+  "r2_buckets": [
+    {
+      // ISR/data cache persistence, see https://opennext.js.org/cloudflare/caching
+      "binding": "NEXT_INC_CACHE_R2_BUCKET",
+      "bucket_name": "toolroom-cache",
+    },
+  ],
+  "observability": {
+    "enabled": true,
+    "logs": {
+      "enabled": true,
+      "invocation_logs": true,
+    },
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 0.01,
+    },
+  },
+}
