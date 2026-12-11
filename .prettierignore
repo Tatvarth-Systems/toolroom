@@ -1,0 +1,19 @@
+# dependencies
+node_modules
+
+# next.js
+.next
+out
+
+# production
+build
+
+# testing
+coverage
+
+# generated
+pnpm-lock.yaml
+next-env.d.ts
+
+# static assets
+public
