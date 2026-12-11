@@ -16,7 +16,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "ToolRoom",
   description:
-    "Free, open-source browser tools. Every tool runs locally in your browser, so your data never leaves your device.",
+    "Free browser tools. Every tool runs locally in your browser, so your data never leaves your device.",
 };
 
 /** Root layout that wraps every page with fonts and global styles. */
