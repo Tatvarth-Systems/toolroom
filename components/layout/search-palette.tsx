@@ -8,20 +8,45 @@ import {
   type KeyboardEvent,
 } from "react";
 import { useRouter } from "next/navigation";
-import { CornerDownLeft, Search } from "lucide-react";
+import {
+  CornerDownLeft,
+  FolderTree,
+  Hourglass,
+  Search,
+  Users,
+  type LucideIcon,
+} from "lucide-react";
 
-import type { SearchEntry } from "@/catalog";
-import { toneClasses } from "@/catalog/tones";
+import type { SearchEntry, SearchKind } from "@/catalog";
+import { toneDotClasses } from "@/catalog/tones";
 import { Kbd } from "@/components/ui/kbd";
+import { MailLink } from "@/components/ui/mail-link";
 import { onOpenSearch } from "@/lib/open-search";
 import { searchTools } from "@/lib/search";
 import { useSearchIndex } from "@/lib/search-index";
 import { useShortcutLabel } from "@/lib/shortcut-label";
-import { contactMailto } from "@/lib/site-config";
 import { useRecents } from "@/lib/storage";
 import { cn } from "@/lib/utils";
 
-const MAX_RESULTS = 8;
+/** Result sections, in the order they are listed, and the kinds of entry each one holds. */
+const SECTIONS: readonly {
+  label: string;
+  kinds: readonly SearchKind[];
+  limit: number;
+}[] = [
+  { label: "Tools", kinds: ["tool"], limit: 8 },
+  { label: "Categories", kinds: ["category", "group"], limit: 4 },
+  { label: "Roles", kinds: ["role"], limit: 3 },
+  { label: "Coming soon", kinds: ["planned"], limit: 4 },
+];
+
+/** Icons for non-tool results; tools show their category dot instead. */
+const KIND_ICONS: Partial<Record<SearchKind, LucideIcon>> = {
+  category: FolderTree,
+  group: FolderTree,
+  role: Users,
+  planned: Hourglass,
+};
 
 type Group = { label?: string; entries: SearchEntry[] };
 
@@ -31,7 +56,7 @@ const isTypingTarget = (target: EventTarget | null): boolean =>
   (target.isContentEditable ||
     ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName));
 
-/** Builds the result groups: recent + popular tools for an empty query, ranked matches otherwise. */
+/** Builds the result groups: recent + popular tools for an empty query, ranked matches by kind otherwise. */
 const buildGroups = (
   entries: SearchEntry[] | null,
   query: string,
@@ -39,15 +64,23 @@ const buildGroups = (
 ): Group[] => {
   if (!entries) return [];
   if (query.trim()) {
-    return [{ entries: searchTools(entries, query, MAX_RESULTS) }];
+    return SECTIONS.map(({ label, kinds, limit }) => ({
+      label,
+      entries: searchTools(
+        entries.filter((entry) => kinds.includes(entry.kind)),
+        query,
+        limit,
+      ),
+    })).filter((group) => group.entries.length > 0);
   }
+  const toolEntries = entries.filter((entry) => entry.kind === "tool");
   const recent = recentSlugs
-    .map((slug) => entries.find((entry) => entry.slug === slug))
+    .map((slug) => toolEntries.find((entry) => entry.slug === slug))
     .filter((entry): entry is SearchEntry => Boolean(entry))
     .slice(0, 4);
-  const popular = entries
+  const popular = toolEntries
     .filter((entry) => !recent.includes(entry))
-    .slice(0, MAX_RESULTS - recent.length);
+    .slice(0, 8 - recent.length);
   return [
     { label: "Recently used", entries: recent },
     { label: "Popular tools", entries: popular },
@@ -79,10 +112,10 @@ export const SearchPalette = () => {
     if (!dialogRef.current?.open) dialogRef.current?.showModal();
   };
 
-  /** Closes the dialog and navigates to the chosen tool. */
+  /** Closes the dialog and navigates to the chosen result. */
   const go = (entry: SearchEntry) => {
     dialogRef.current?.close();
-    router.push(`/tools/${entry.slug}`);
+    router.push(entry.href);
   };
 
   useEffect(() => {
@@ -107,7 +140,7 @@ export const SearchPalette = () => {
   useEffect(() => {
     if (activeEntry) {
       document
-        .getElementById(`search-option-${activeEntry.slug}`)
+        .getElementById(`search-option-${activeEntry.id}`)
         ?.scrollIntoView({ block: "nearest" });
     }
   }, [activeEntry]);
@@ -130,12 +163,14 @@ export const SearchPalette = () => {
       <button
         type="button"
         onClick={show}
-        aria-label="Search tools"
-        className="flex size-9 cursor-pointer items-center justify-center gap-2 rounded-lg text-muted transition-colors hover:bg-surface-muted hover:text-foreground md:h-9 md:w-56 md:justify-start md:border md:border-border md:bg-surface md:px-3 md:text-sm"
+        className="flex size-9 cursor-pointer items-center justify-center gap-2 rounded-md text-muted transition-colors hover:bg-surface-muted hover:text-foreground md:h-9 md:w-full md:max-w-md md:justify-start md:border md:border-border md:bg-surface md:px-3 md:text-sm md:shadow-xs md:hover:border-border-strong md:hover:bg-surface"
       >
         <Search className="size-4 shrink-0" aria-hidden="true" />
-        <span className="hidden md:inline">Search tools…</span>
-        <Kbd className="ml-auto hidden md:inline-flex">{shortcut}</Kbd>
+        {/* The visible text is the accessible name; below md it is visually hidden behind the icon. */}
+        <span className="sr-only md:not-sr-only">Search tools…</span>
+        <Kbd className="ml-auto hidden md:inline-flex" aria-hidden="true">
+          {shortcut}
+        </Kbd>
       </button>
 
       <dialog
@@ -149,9 +184,9 @@ export const SearchPalette = () => {
           // A click on the dialog element itself is a click on the backdrop.
           if (event.target === event.currentTarget) event.currentTarget.close();
         }}
-        className="mx-auto mt-[12vh] max-h-[70vh] w-[min(36rem,calc(100%-2rem))] overflow-hidden rounded-xl border border-border bg-surface p-0 text-foreground shadow-2xl backdrop:bg-black/50 backdrop:backdrop-blur-sm"
+        className="mx-auto mt-[10vh] max-h-[75vh] w-[min(38rem,calc(100%-2rem))] overflow-hidden rounded-xl border border-border bg-surface p-0 text-foreground shadow-2xl backdrop:bg-black/50 backdrop:backdrop-blur-[2px]"
       >
-        <div className="flex max-h-[70vh] flex-col">
+        <div className="flex max-h-[75vh] flex-col">
           <div className="flex items-center gap-3 border-b border-border px-4">
             <Search className="size-4 shrink-0 text-muted" aria-hidden="true" />
             <input
@@ -162,13 +197,13 @@ export const SearchPalette = () => {
                 setActive(0);
               }}
               onKeyDown={onInputKeyDown}
-              placeholder="Search tools, e.g. “word count” or “json”"
+              placeholder="Search tools, categories and roles…"
               aria-label="Search tools"
               role="combobox"
               aria-expanded={results.length > 0}
               aria-controls="search-results"
               aria-activedescendant={
-                activeEntry && `search-option-${activeEntry.slug}`
+                activeEntry && `search-option-${activeEntry.id}`
               }
               autoComplete="off"
               spellCheck={false}
@@ -191,12 +226,12 @@ export const SearchPalette = () => {
             {entries && results.length === 0 && (
               <div className="space-y-1 px-3 py-6 text-center text-sm text-muted">
                 <p>No tools match “{query.trim()}” yet.</p>
-                <a
-                  href={contactMailto(`Tool request: ${query.trim()}`)}
+                <MailLink
+                  subject={`Tool request: ${query.trim()}`}
                   className="font-medium text-accent underline-offset-4 hover:underline"
                 >
                   Request this tool
-                </a>
+                </MailLink>
               </div>
             )}
             {groups.map((group) => (
@@ -206,16 +241,17 @@ export const SearchPalette = () => {
                 aria-label={group.label ?? "Results"}
               >
                 {group.label && (
-                  <p className="px-3 pt-2 pb-1 text-xs font-medium text-muted">
+                  <p className="px-3 pt-3 pb-1 text-[11px] font-medium tracking-wider text-muted uppercase">
                     {group.label}
                   </p>
                 )}
                 {group.entries.map((entry) => {
                   const selected = entry === activeEntry;
+                  const KindIcon = KIND_ICONS[entry.kind];
                   return (
                     <div
-                      key={entry.slug}
-                      id={`search-option-${entry.slug}`}
+                      key={entry.id}
+                      id={`search-option-${entry.id}`}
                       role="option"
                       aria-selected={selected}
                       tabIndex={-1}
@@ -223,24 +259,36 @@ export const SearchPalette = () => {
                       onKeyDown={(event) => event.key === "Enter" && go(entry)}
                       onMouseMove={() => setActive(results.indexOf(entry))}
                       className={cn(
-                        "flex cursor-pointer items-center gap-3 rounded-lg px-3 py-2.5",
+                        "flex cursor-pointer items-center gap-3 rounded-md px-3 py-2",
                         selected && "bg-surface-muted",
                       )}
                     >
+                      <span className="flex size-5 shrink-0 items-center justify-center text-muted">
+                        {KindIcon ? (
+                          <KindIcon className="size-4" aria-hidden="true" />
+                        ) : (
+                          <span
+                            aria-hidden="true"
+                            className={cn(
+                              "size-2 rounded-full",
+                              toneDotClasses[entry.tone],
+                            )}
+                          />
+                        )}
+                      </span>
                       <div className="min-w-0 flex-1">
-                        <p className="text-sm font-medium">{entry.name}</p>
+                        <p className="truncate text-sm font-medium">
+                          {entry.name}
+                        </p>
                         <p className="truncate text-xs text-muted">
                           {entry.tagline}
                         </p>
                       </div>
-                      <span
-                        className={cn(
-                          "shrink-0 rounded-full px-2 py-0.5 text-[11px] font-medium",
-                          toneClasses[entry.tone],
-                        )}
-                      >
-                        {entry.categoryName}
-                      </span>
+                      {entry.kind === "tool" && (
+                        <span className="hidden shrink-0 text-xs text-muted sm:inline">
+                          {entry.categoryName}
+                        </span>
+                      )}
                       {selected && (
                         <CornerDownLeft
                           className="size-4 shrink-0 text-muted"

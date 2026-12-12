@@ -11,6 +11,7 @@ export const meta = defineTool({
   tagline:
     "Beautify, validate and minify JSON with errors pinpointed to the line.",
   category: "developer",
+  group: "formatters",
   audiences: ["developers"],
   keywords: [
     "json formatter",

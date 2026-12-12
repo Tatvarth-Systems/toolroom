@@ -17,9 +17,10 @@ import {
 import type { Category } from "./types";
 
 /**
- * Every category ToolRoom plans to cover, in display order. A category only
- * appears in navigation, listings and the sitemap once it has a public tool,
- * so planned ones can live here early. Slugs are URLs: never rename one.
+ * Every category ToolRoom covers, in display order, each split into groups.
+ * Every category and group has a page from day one: live tools are listed,
+ * planned ones (catalog/planned.ts) show as "Coming soon".
+ * Category and group slugs are URLs: never rename one.
  */
 export const categories = [
   {
@@ -35,6 +36,82 @@ export const categories = [
     ],
     icon: Type,
     tone: "amber",
+    faq: [
+      {
+        question: "Is the text I paste into these tools uploaded anywhere?",
+        answer:
+          "No. Text tools do their work inside your browser tab, so drafts, client documents and personal notes are never sent to a server. Closing the tab discards whatever you entered.",
+      },
+      {
+        question: "Do the text tools handle languages other than English?",
+        answer:
+          "Yes. They are built on your browser's Unicode support, so accented letters, emoji and scripts such as Devanagari, Chinese and Arabic are treated as the characters you see rather than as raw bytes.",
+      },
+      {
+        question: "How much text can I paste?",
+        answer:
+          "ToolRoom sets no limit of its own. The work happens on your device, so the practical limit is its memory: very large pastes may feel slower on older phones, but everyday documents are handled instantly.",
+      },
+    ],
+    groups: [
+      {
+        slug: "counters",
+        name: "Counters",
+        title: "Word and character counters",
+        description:
+          "Free word, character, sentence and line counters with reading time. Check essays, posts and copy against limits, privately in your browser.",
+        intro: [
+          "Count words, characters, sentences, paragraphs and lines, and see how long a text takes to read. Useful for essays with word limits, meta descriptions, ad copy and anything else that has to fit.",
+        ],
+        faq: [
+          {
+            question: "What counts as a word?",
+            answer:
+              "A run of letters or numbers, found using your browser's language rules. Punctuation on its own is not a word, and contractions such as don't count once.",
+          },
+          {
+            question: "Do spaces count as characters?",
+            answer:
+              "Counters show both: characters with spaces, which is how most platforms and forms count, and characters without spaces.",
+          },
+          {
+            question: "How is reading time worked out?",
+            answer:
+              "From the word count, at an average silent reading speed of 238 words per minute. Speaking time uses a slower 140 words per minute.",
+          },
+        ],
+      },
+      {
+        slug: "case-and-cleanup",
+        name: "Case and cleanup",
+        title: "Case converters and text cleanup",
+        description:
+          "Change text to upper, lower, title or sentence case, remove extra spaces and line breaks, and tidy pasted text. Free and private in your browser.",
+        intro: [
+          "Fix letter case, strip double spaces, remove line breaks and clean up text pasted from PDFs, emails and spreadsheets so it is ready to use.",
+        ],
+      },
+      {
+        slug: "compare-and-sort",
+        name: "Compare and sort",
+        title: "Compare, sort and deduplicate text",
+        description:
+          "Compare two texts side by side, sort lines alphabetically and remove duplicate lines. Fast, free text utilities that run in your browser.",
+        intro: [
+          "See exactly what changed between two drafts, put lists in order and remove repeated lines. Handy for editing, data clean-up and reviewing revisions.",
+        ],
+      },
+      {
+        slug: "generators",
+        name: "Generators",
+        title: "Text generators",
+        description:
+          "Generate placeholder text, random words and slugs for designs, tests and drafts. Free text generators that work instantly in your browser.",
+        intro: [
+          "Create lorem ipsum, random words and URL slugs when you need filler content for a layout, sample data for a test or a clean URL for a page.",
+        ],
+      },
+    ],
   },
   {
     slug: "developer",
@@ -49,6 +126,93 @@ export const categories = [
     ],
     icon: CodeXml,
     tone: "indigo",
+    faq: [
+      {
+        question: "Is it safe to paste API responses, tokens or keys?",
+        answer:
+          "The tools run entirely in your browser and never send what you paste anywhere, so the data stays on your machine. You can confirm this in your browser's Network tab. As with any tool, follow your organisation's rules for handling secrets.",
+      },
+      {
+        question: "Do I need an account, an extension or an install?",
+        answer:
+          "No. Every developer tool opens in a normal browser tab on any operating system. There is nothing to install and no sign-up.",
+      },
+      {
+        question: "What happens when my input is invalid?",
+        answer:
+          "Tools validate input as they work and tell you what is wrong and where, such as the line and column of a JSON syntax error, instead of failing silently or guessing.",
+      },
+    ],
+    groups: [
+      {
+        slug: "formatters",
+        name: "Formatters and validators",
+        title: "Code formatters and validators",
+        description:
+          "Format, validate and minify JSON, XML, SQL, HTML and CSS. Free code formatters that run locally, so your data and code never leave your browser.",
+        intro: [
+          "Beautify unreadable payloads, validate syntax with errors pinned to the line, and minify code for production. Paste in API responses and config files without sending them to a server.",
+        ],
+        faq: [
+          {
+            question:
+              "What is the difference between formatting and minifying?",
+            answer:
+              "Formatting adds indentation and line breaks so code is easy to read. Minifying removes them so the file is as small as possible for production.",
+          },
+          {
+            question: "Does formatting change my data?",
+            answer:
+              "No. Formatting only changes whitespace. Values stay exactly as you pasted them; the only optional change is sorting object keys, which JSON treats as unordered.",
+          },
+          {
+            question: "Why does my JSON fail to validate?",
+            answer:
+              "Common causes are trailing commas, single quotes, unquoted keys and comments, which JavaScript allows but JSON does not. The formatter points to the line and column of the first error.",
+          },
+        ],
+      },
+      {
+        slug: "encoders",
+        name: "Encoders and decoders",
+        title: "Encoders and decoders",
+        description:
+          "Encode and decode Base64, URLs, HTML entities and JWTs. Free developer encoders that run in your browser, so tokens and secrets stay private.",
+        intro: [
+          "Convert data between encodings, inspect JSON Web Tokens and escape strings for URLs and HTML. Tokens you paste are decoded on your device and never transmitted.",
+        ],
+      },
+      {
+        slug: "generators",
+        name: "Generators",
+        title: "Developer generators",
+        description:
+          "Generate UUIDs, random strings, placeholder data and more for development and testing. Free generators using your browser's secure randomness.",
+        intro: [
+          "Create UUIDs, random strings and test data on demand. Values are generated by your browser's built-in cryptography and are not stored or sent anywhere.",
+        ],
+      },
+      {
+        slug: "testers",
+        name: "Testers and debuggers",
+        title: "Regex, cron and code testers",
+        description:
+          "Test regular expressions, read cron schedules and debug strings with instant feedback. Free developer testers that run locally in your browser.",
+        intro: [
+          "Try a regular expression against sample text, translate a cron expression into plain English and inspect tricky strings, all with results that update as you type.",
+        ],
+      },
+      {
+        slug: "web",
+        name: "Web and HTTP",
+        title: "Web and HTTP developer tools",
+        description:
+          "Parse URLs, inspect user agents, look up HTTP status codes and build query strings. Free web developer utilities that run in your browser.",
+        intro: [
+          "Break URLs into their parts, decode query strings, look up what an HTTP status code means and understand a user-agent string, without leaving the browser tab you are debugging in.",
+        ],
+      },
+    ],
   },
   {
     slug: "data",
@@ -56,13 +220,62 @@ export const categories = [
     name: "Data tools",
     shortName: "Data",
     description:
-      "Free data tools to convert, clean and inspect CSV, JSON, XML and YAML files directly in your browser. No uploads, no limits, no sign-up.",
+      "Free data tools to convert, clean and inspect CSV, JSON, XML and YAML files directly in your browser. No uploads and no sign-up.",
     intro: [
       "Convert between CSV, JSON, XML and YAML, preview spreadsheets, remove duplicate rows and reshape data for the next tool in your workflow.",
       "Files are read by your browser and never leave your device, so you can work with customer lists, exports and reports without privacy worries.",
     ],
     icon: Sheet,
     tone: "emerald",
+    faq: [
+      {
+        question: "Are my CSV, JSON or spreadsheet files uploaded?",
+        answer:
+          "No. Files you open are read by your browser and converted on your device. Nothing is sent to a server, which makes the tools suitable for customer lists, exports and other sensitive data.",
+      },
+      {
+        question: "Which formats do the data tools cover?",
+        answer:
+          "Converting between CSV, JSON, XML and YAML, cleaning up rows and columns, and viewing files as a readable table or tree. The groups on this page show which tools are live and which are coming soon.",
+      },
+      {
+        question: "How large a file can I work with?",
+        answer:
+          "There is no upload limit, because nothing is uploaded. The practical limit is your device's memory, so very large files are best handled on a laptop or desktop rather than a phone.",
+      },
+    ],
+    groups: [
+      {
+        slug: "converters",
+        name: "Format converters",
+        title: "CSV, JSON, XML and YAML converters",
+        description:
+          "Convert data between CSV, JSON, XML and YAML in your browser. Free data format converters with no uploads, so your files stay on your device.",
+        intro: [
+          "Move data between formats for imports, APIs and spreadsheets. Files are read locally by your browser, which makes these converters safe for exports that contain personal data.",
+        ],
+      },
+      {
+        slug: "cleanup",
+        name: "Cleanup",
+        title: "Data cleanup tools",
+        description:
+          "Remove duplicate rows, trim whitespace, split and merge columns in CSV data. Free data cleanup tools that run privately in your browser.",
+        intro: [
+          "Tidy messy exports before you import them elsewhere: remove duplicates, fix spacing and reshape columns without opening a spreadsheet program.",
+        ],
+      },
+      {
+        slug: "viewers",
+        name: "Viewers",
+        title: "CSV and JSON viewers",
+        description:
+          "Open and explore CSV and JSON files as readable tables and trees. Free data viewers that work in your browser without uploading your files.",
+        intro: [
+          "Inspect large CSV and JSON files as sortable tables or collapsible trees, so you can understand a dataset before you work with it.",
+        ],
+      },
+    ],
   },
   {
     slug: "image",
@@ -77,6 +290,65 @@ export const categories = [
     ],
     icon: ImageIcon,
     tone: "sky",
+    faq: [
+      {
+        question: "Are my photos uploaded when I resize or compress them?",
+        answer:
+          "No. Images are processed by your browser on your device, so personal photos, ID scans and client artwork never leave it.",
+      },
+      {
+        question: "Will the image tools reduce quality?",
+        answer:
+          "Cropping, rotating and saving as PNG keep every pixel. Compression and saving as JPG or WebP trade some quality for a smaller file, which is usually invisible at sensible settings.",
+      },
+      {
+        question: "Which image formats are supported?",
+        answer:
+          "The common web formats: JPG, PNG and WebP. Because images are decoded on your device, other formats work when your browser can open them.",
+      },
+    ],
+    groups: [
+      {
+        slug: "resize-and-crop",
+        name: "Resize and crop",
+        title: "Resize and crop images online",
+        description:
+          "Resize images to exact pixel sizes, crop to common aspect ratios and prepare photos for forms and websites. Free, private and in your browser.",
+        intro: [
+          "Get an image to the exact dimensions a form, website or platform asks for, or crop it to a standard ratio, without installing an editor.",
+        ],
+      },
+      {
+        slug: "compress",
+        name: "Compress",
+        title: "Compress images online",
+        description:
+          "Reduce JPEG, PNG and WebP file sizes while keeping quality you choose. Free image compression in your browser, with no uploads or watermarks.",
+        intro: [
+          "Shrink images for faster web pages, email attachments and upload limits. Compression happens on your device, so private photos are never sent anywhere.",
+        ],
+      },
+      {
+        slug: "convert",
+        name: "Convert",
+        title: "Image format converters",
+        description:
+          "Convert images between PNG, JPEG, WebP and more in your browser. Free image converters with no uploads, no sign-up and no watermarks.",
+        intro: [
+          "Change an image's format for compatibility, transparency or smaller files. Convert one image or a batch without sending them to a server.",
+        ],
+      },
+      {
+        slug: "edit",
+        name: "Edit",
+        title: "Simple image editing tools",
+        description:
+          "Rotate, flip, blur and add watermarks to images in your browser. Free, quick image edits without installing software or uploading photos.",
+        intro: [
+          "Make quick fixes such as rotating, flipping, blurring sensitive details or adding a watermark, right in the browser.",
+        ],
+      },
+    ],
   },
   {
     slug: "pdf",
@@ -91,6 +363,65 @@ export const categories = [
     ],
     icon: FileText,
     tone: "rose",
+    faq: [
+      {
+        question: "Are my PDF files uploaded to a server?",
+        answer:
+          "No. PDFs are opened and edited in your browser, so contracts, statements and other private documents never leave your device.",
+      },
+      {
+        question: "Do I need Adobe Acrobat or other software?",
+        answer:
+          "No. The PDF tools work in any modern browser on Windows, macOS, Linux, Android and iOS, with nothing to install.",
+      },
+      {
+        question: "What can I do with the PDF tools?",
+        answer:
+          "Merge, split and reorder pages, compress files, convert between PDFs and images, and add page numbers. The groups on this page show which tools are live and which are coming soon.",
+      },
+    ],
+    groups: [
+      {
+        slug: "organize",
+        name: "Merge and organise",
+        title: "Merge, split and organise PDFs",
+        description:
+          "Merge PDFs, split pages, reorder, rotate and delete pages in your browser. Free PDF organiser tools that never upload your documents.",
+        intro: [
+          "Combine documents into one file, pull out the pages you need and put them in the right order, all without your PDF leaving your device.",
+        ],
+      },
+      {
+        slug: "compress",
+        name: "Compress",
+        title: "Compress PDF files online",
+        description:
+          "Make PDF files smaller for email and upload limits. Free PDF compression that runs in your browser, so your documents stay private.",
+        intro: [
+          "Reduce PDF size to get under portal and email attachment limits. Documents are processed locally and are never uploaded.",
+        ],
+      },
+      {
+        slug: "convert",
+        name: "Convert",
+        title: "PDF converters",
+        description:
+          "Convert PDFs to images and images to PDF in your browser. Free PDF converters with no uploads, no sign-up and no watermarks.",
+        intro: [
+          "Turn scans and photos into a PDF, or export PDF pages as images, without sending your files to a conversion server.",
+        ],
+      },
+      {
+        slug: "edit",
+        name: "Edit",
+        title: "Edit PDF files online",
+        description:
+          "Add page numbers, watermarks and text to PDFs, or fill in forms, in your browser. Free PDF editing tools that keep documents on your device.",
+        intro: [
+          "Make small changes to a PDF, such as numbering pages or stamping a watermark, without paying for desktop software.",
+        ],
+      },
+    ],
   },
   {
     slug: "design",
@@ -105,6 +436,55 @@ export const categories = [
     ],
     icon: Palette,
     tone: "fuchsia",
+    faq: [
+      {
+        question: "What do the design tools give me?",
+        answer:
+          "Copy-ready values for stylesheets and design files: color codes in HEX, RGB and HSL, contrast ratios, gradients, shadows and type scales.",
+      },
+      {
+        question: "Is my client work kept private?",
+        answer:
+          "Yes. Colors, images and values you enter are processed in your browser and never uploaded, so unreleased brand work stays confidential.",
+      },
+      {
+        question: "Do I need a design app or a plugin?",
+        answer:
+          "No. Everything runs in a browser tab, so you can use the tools next to your design app or code editor without installing anything.",
+      },
+    ],
+    groups: [
+      {
+        slug: "color",
+        name: "Color",
+        title: "Color pickers, converters and palettes",
+        description:
+          "Convert HEX, RGB and HSL, build color palettes and check contrast for accessibility. Free color tools with copy-ready values for designers.",
+        intro: [
+          "Pick colors, convert between formats, generate harmonious palettes and make sure text meets WCAG contrast guidelines.",
+        ],
+      },
+      {
+        slug: "css",
+        name: "CSS generators",
+        title: "CSS generators",
+        description:
+          "Generate CSS for gradients, shadows, borders and layouts with a live preview. Free CSS generators that give you copy-ready code.",
+        intro: [
+          "Design gradients, box shadows and rounded corners visually, then copy the CSS straight into your stylesheet.",
+        ],
+      },
+      {
+        slug: "typography",
+        name: "Typography",
+        title: "Typography tools",
+        description:
+          "Build type scales, convert px to rem and preview font pairings. Free typography tools for designers and front-end developers.",
+        intro: [
+          "Set up consistent type scales, convert units for responsive CSS and try font combinations before committing to them.",
+        ],
+      },
+    ],
   },
   {
     slug: "calculators",
@@ -112,13 +492,72 @@ export const categories = [
     name: "Calculators",
     shortName: "Calculators",
     description:
-      "Free online calculators for percentages, loans, EMIs, GST, age, BMI and everyday math. Clear results with the working shown, right in your browser.",
+      "Free online calculators for percentages, loans, EMIs, age, BMI and everyday math. Clear results with the working shown, right in your browser.",
     intro: [
-      "Percentages, EMIs, GST, compound interest, age, BMI and more. These calculators show how the answer is worked out, not just the final number.",
+      "Percentages, EMIs, compound interest, age, BMI and more. These calculators show how the answer is worked out, not just the final number.",
       "All calculations happen in your browser, so the figures you enter, from salaries to loan amounts, stay private.",
     ],
     icon: Calculator,
     tone: "orange",
+    faq: [
+      {
+        question: "How accurate are the calculators?",
+        answer:
+          "Calculators use standard published formulas, and each calculator's page explains the one it uses. Financial and health results are estimates to help you plan, not professional advice.",
+      },
+      {
+        question: "Are the numbers I enter saved or sent anywhere?",
+        answer:
+          "No. Calculations happen in your browser, so salaries, loan amounts and health details are never sent to a server or stored by us.",
+      },
+      {
+        question: "Can I use the calculators on my phone?",
+        answer:
+          "Yes. Every calculator works in a mobile browser, with layouts sized for touch and nothing to install.",
+      },
+    ],
+    groups: [
+      {
+        slug: "math",
+        name: "Math",
+        title: "Math calculators",
+        description:
+          "Percentage, fraction, ratio and average calculators with the working shown. Free math calculators that run instantly in your browser.",
+        intro: [
+          "Work out percentages, fractions, ratios and averages, with each step shown so you can check the method as well as the answer.",
+        ],
+      },
+      {
+        slug: "finance",
+        name: "Finance",
+        title: "Loan, EMI and interest calculators",
+        description:
+          "Calculate EMIs, loan repayments, compound interest and SIP returns with clear breakdowns. Free finance calculators that keep your figures private.",
+        intro: [
+          "Plan loans and savings with repayment schedules and growth breakdowns. The numbers you enter stay in your browser.",
+        ],
+      },
+      {
+        slug: "health",
+        name: "Health",
+        title: "Health and fitness calculators",
+        description:
+          "BMI, BMR, calorie and water intake calculators with plain-language results. Free health calculators that run privately in your browser.",
+        intro: [
+          "Get quick estimates for body mass index, daily calories and more. These are general estimates, not medical advice.",
+        ],
+      },
+      {
+        slug: "everyday",
+        name: "Everyday",
+        title: "Everyday calculators",
+        description:
+          "Age, tip, discount and split-the-bill calculators for daily life. Free, fast calculators that work on any device in your browser.",
+        intro: [
+          "The small sums that come up every day, from splitting a bill to working out a sale price, answered in seconds.",
+        ],
+      },
+    ],
   },
   {
     slug: "converters",
@@ -126,13 +565,62 @@ export const categories = [
     name: "Unit converters",
     shortName: "Converters",
     description:
-      "Free unit converters for length, weight, temperature, area, speed, data size and more. Fast, accurate conversions that work offline in your browser.",
+      "Free unit converters for length, weight, temperature, area, speed, data size and more. Fast, accurate conversions in your browser.",
     intro: [
       "Convert length, weight, temperature, area, volume, speed and data sizes between metric and imperial units with precise results.",
-      "The converters run in your browser and keep working even if your connection drops, which is useful in workshops, kitchens and classrooms.",
+      "Conversions are worked out in your browser as you type, with no waiting on a server, which is handy in workshops, kitchens and classrooms.",
     ],
     icon: ArrowLeftRight,
     tone: "teal",
+    faq: [
+      {
+        question: "Which units can I convert?",
+        answer:
+          "Everyday units such as length, weight and temperature, science and engineering units such as pressure and energy, and digital units such as data sizes and number bases. The groups on this page show what is live and what is coming soon.",
+      },
+      {
+        question: "How precise are the conversions?",
+        answer:
+          "Conversions use the internationally agreed definitions, such as one inch being exactly 2.54 centimetres, so results match what you would get from a reference table.",
+      },
+      {
+        question: "Do the converters need an internet connection?",
+        answer:
+          "The page has to load first, but the conversion itself is done on your device, with no round trip to a server.",
+      },
+    ],
+    groups: [
+      {
+        slug: "everyday",
+        name: "Everyday units",
+        title: "Length, weight and temperature converters",
+        description:
+          "Convert length, weight, volume, area and temperature between metric and imperial units. Free, precise unit converters in your browser.",
+        intro: [
+          "Switch between centimetres and inches, kilograms and pounds, Celsius and Fahrenheit, and other everyday units.",
+        ],
+      },
+      {
+        slug: "science",
+        name: "Science and engineering",
+        title: "Science and engineering unit converters",
+        description:
+          "Convert pressure, energy, power, force and speed units with precise results. Free engineering unit converters that run in your browser.",
+        intro: [
+          "Precise conversions for the units used in physics, engineering and the trades, with results you can copy.",
+        ],
+      },
+      {
+        slug: "digital",
+        name: "Digital",
+        title: "Data size and number base converters",
+        description:
+          "Convert bytes, KB, MB, GB and bits, and switch numbers between binary, decimal and hex. Free digital unit converters in your browser.",
+        intro: [
+          "Translate file sizes and bandwidth units correctly, including the difference between KB and KiB, and convert numbers between bases.",
+        ],
+      },
+    ],
   },
   {
     slug: "time",
@@ -147,6 +635,65 @@ export const categories = [
     ],
     icon: Clock,
     tone: "lime",
+    faq: [
+      {
+        question: "Which time zone do the tools use?",
+        answer:
+          "By default, the one your device is set to. Time zone tools use the time zone database built into your browser, which includes daylight saving rules.",
+      },
+      {
+        question: "Are my dates and times sent to a server?",
+        answer:
+          "No. Every calculation runs in your browser, using your device's clock and time zone settings.",
+      },
+      {
+        question: "What is a Unix timestamp?",
+        answer:
+          "The number of seconds since 00:00:00 UTC on 1 January 1970. Many systems and APIs store time this way, and the timestamp tools convert it to and from readable dates.",
+      },
+    ],
+    groups: [
+      {
+        slug: "dates",
+        name: "Date calculators",
+        title: "Date calculators",
+        description:
+          "Count the days between dates, add or subtract days and find working days. Free date calculators that give instant results in your browser.",
+        intro: [
+          "Plan deadlines, notice periods and schedules by counting days, weeks and working days between any two dates.",
+        ],
+      },
+      {
+        slug: "time-zones",
+        name: "Time zones",
+        title: "Time zone converters",
+        description:
+          "Convert times between time zones and plan meetings across cities. Free time zone tools that use your device's clock and run in your browser.",
+        intro: [
+          "Find the right time for a call across continents, and see what time it is anywhere, with daylight saving handled for you.",
+        ],
+      },
+      {
+        slug: "timestamps",
+        name: "Timestamps",
+        title: "Unix timestamp and date format tools",
+        description:
+          "Convert Unix timestamps to readable dates and back, and format dates in ISO 8601 and other formats. Free developer-friendly time tools.",
+        intro: [
+          "Turn epoch seconds and milliseconds into human-readable dates, and produce correctly formatted date strings for code and data.",
+        ],
+      },
+      {
+        slug: "timers",
+        name: "Timers",
+        title: "Online timers and countdowns",
+        description:
+          "Countdown timers, stopwatches and Pomodoro timers that run in your browser tab. Free, simple and with no sign-up.",
+        intro: [
+          "Keep time for focus sessions, classes and presentations with simple timers that work in any browser.",
+        ],
+      },
+    ],
   },
   {
     slug: "security",
@@ -161,6 +708,55 @@ export const categories = [
     ],
     icon: ShieldCheck,
     tone: "violet",
+    faq: [
+      {
+        question: "Does ToolRoom see the passwords or files I use?",
+        answer:
+          "No. Nothing you enter or open is sent to a server, logged or stored. You can check this in your browser's Network tab while you use a tool.",
+      },
+      {
+        question: "How are passwords and hashes generated?",
+        answer:
+          "With the cryptography built into your browser, the Web Crypto API, which provides secure randomness and standard hash functions. Everything happens on your device.",
+      },
+      {
+        question: "What is the difference between hashing and encryption?",
+        answer:
+          "Hashing turns data into a fixed-length fingerprint that cannot be reversed, which is useful for checking files. Encryption scrambles data so that it can be read again with the right key.",
+      },
+    ],
+    groups: [
+      {
+        slug: "passwords",
+        name: "Passwords",
+        title: "Password generators and checkers",
+        description:
+          "Generate strong passwords and passphrases and check password strength. Free password tools that run locally and never send what you type.",
+        intro: [
+          "Create random passwords and memorable passphrases with your browser's secure random generator, and see how long a password would take to crack.",
+        ],
+      },
+      {
+        slug: "hashing",
+        name: "Hashes and checksums",
+        title: "Hash generators and checksum tools",
+        description:
+          "Generate SHA-256, SHA-1 and other hashes for text and files, and verify checksums. Free hashing tools that run privately in your browser.",
+        intro: [
+          "Hash text and files to verify downloads or compare data. Files are hashed on your device and are never uploaded.",
+        ],
+      },
+      {
+        slug: "encryption",
+        name: "Encryption",
+        title: "Encryption and privacy tools",
+        description:
+          "Encrypt and decrypt text with a password, and strip hidden metadata from files. Free privacy tools that do all their work in your browser.",
+        intro: [
+          "Protect text with strong encryption and remove metadata that can reveal more than you intended, without trusting a server with the original.",
+        ],
+      },
+    ],
   },
   {
     slug: "business",
@@ -175,6 +771,55 @@ export const categories = [
     ],
     icon: Briefcase,
     tone: "stone",
+    faq: [
+      {
+        question: "Are my invoices and business figures uploaded?",
+        answer:
+          "No. Invoices, quotes and pricing figures are created in your browser and never sent to a server. You download the result directly.",
+      },
+      {
+        question: "Can I rely on the GST calculations for filing?",
+        answer:
+          "The tax tools apply the standard GST rates to help you check amounts quickly. They are not a substitute for an accountant or the official GST portal when you file.",
+      },
+      {
+        question: "Do I need an account to create invoices?",
+        answer:
+          "No. There is no sign-up. Because nothing is stored on our side, keep a copy of anything you download.",
+      },
+    ],
+    groups: [
+      {
+        slug: "invoicing",
+        name: "Invoices and documents",
+        title: "Invoice and quotation generators",
+        description:
+          "Create clean invoices, quotations and receipts and download them as PDF. Free invoicing tools for freelancers that keep client data private.",
+        intro: [
+          "Produce professional-looking invoices and quotes without an accounting subscription. Client details stay in your browser.",
+        ],
+      },
+      {
+        slug: "tax",
+        name: "Tax",
+        title: "GST and tax calculators",
+        description:
+          "Calculate GST inclusive and exclusive amounts, TDS and other tax figures with the working shown. Free business tax calculators in your browser.",
+        intro: [
+          "Add or remove GST from a price, split CGST and SGST, and check tax figures before they go on an invoice.",
+        ],
+      },
+      {
+        slug: "pricing",
+        name: "Pricing and margins",
+        title: "Pricing, margin and markup calculators",
+        description:
+          "Work out profit margins, markups, break-even points and discounts. Free pricing calculators for small businesses and freelancers.",
+        intro: [
+          "Set prices with confidence by seeing margin, markup and break-even side by side.",
+        ],
+      },
+    ],
   },
   {
     slug: "social",
@@ -189,6 +834,55 @@ export const categories = [
     ],
     icon: Megaphone,
     tone: "rose",
+    faq: [
+      {
+        question: "Do the social media tools post to my accounts?",
+        answer:
+          "No. They never connect to your social accounts. They help you prepare posts, links and images, which you then publish yourself.",
+      },
+      {
+        question: "What is a UTM link?",
+        answer:
+          "An ordinary link with extra tags, such as utm_source and utm_campaign, that tell analytics tools where a visit came from. A UTM builder adds the tags for you.",
+      },
+      {
+        question: "Is my content uploaded?",
+        answer:
+          "No. Drafts, links and images stay in your browser while you work on them.",
+      },
+    ],
+    groups: [
+      {
+        slug: "writing",
+        name: "Post writing",
+        title: "Social media post writing tools",
+        description:
+          "Check character limits for every platform, add line breaks and format posts before publishing. Free social writing helpers in your browser.",
+        intro: [
+          "Draft posts that fit each platform's limits and formatting rules, and see exactly how much room you have left.",
+        ],
+      },
+      {
+        slug: "links",
+        name: "Links and tracking",
+        title: "UTM builders and link tools",
+        description:
+          "Build UTM tracking links, clean messy URLs and generate QR codes for campaigns. Free marketing link tools that run in your browser.",
+        intro: [
+          "Tag campaign links consistently so analytics stay clean, and turn links into QR codes for print and events.",
+        ],
+      },
+      {
+        slug: "previews",
+        name: "Previews and sizes",
+        title: "Social image sizes and link previews",
+        description:
+          "Check the right image sizes for each platform and preview how links will look when shared. Free social media preview tools.",
+        intro: [
+          "Get image dimensions right for every platform and check a page's share preview before you post it.",
+        ],
+      },
+    ],
   },
   {
     slug: "media",
@@ -203,7 +897,54 @@ export const categories = [
     ],
     icon: Clapperboard,
     tone: "sky",
+    faq: [
+      {
+        question: "Are my audio and video files uploaded?",
+        answer:
+          "No. Files are processed in your browser on your device, so recordings and footage stay private.",
+      },
+      {
+        question: "Why can media tools be slower than online converters?",
+        answer:
+          "The work happens on your device rather than on a powerful server, so long or high-resolution files take longer on older phones. In exchange, nothing is uploaded and there is no queue.",
+      },
+      {
+        question: "Which audio and video formats are supported?",
+        answer:
+          "Common formats such as MP3, WAV and MP4 work in every modern browser. Other formats depend on what your browser can decode.",
+      },
+    ],
+    groups: [
+      {
+        slug: "audio",
+        name: "Audio",
+        title: "Audio tools",
+        description:
+          "Trim, convert and inspect audio files in your browser. Free audio tools with no uploads, so recordings stay on your device.",
+        intro: [
+          "Cut clips, change formats and check audio details without installing an editor or uploading your recordings.",
+        ],
+      },
+      {
+        slug: "video",
+        name: "Video",
+        title: "Video tools",
+        description:
+          "Trim videos, extract frames and convert clips to GIF in your browser. Free video tools with no uploads and no watermarks.",
+        intro: [
+          "Make quick video edits and grab stills from footage, processed on your own device rather than a server.",
+        ],
+      },
+    ],
   },
 ] as const satisfies readonly Category[];
 
-export type CategorySlug = (typeof categories)[number]["slug"];
+type CategoryEntry = (typeof categories)[number];
+
+export type CategorySlug = CategoryEntry["slug"];
+
+/** The group slugs that belong to a category, e.g. GroupSlug<"text"> is "counters" | "case-and-cleanup" | … */
+export type GroupSlug<C extends CategorySlug = CategorySlug> = Extract<
+  CategoryEntry,
+  { slug: C }
+>["groups"][number]["slug"];

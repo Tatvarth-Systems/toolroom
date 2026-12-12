@@ -1,18 +1,14 @@
-import {
-  ArrowUpRight,
-  Briefcase,
-  Bug,
-  Lightbulb,
-  type LucideIcon,
-} from "lucide-react";
+import { Briefcase, Bug, Lightbulb, type LucideIcon } from "lucide-react";
 
 import { Breadcrumbs } from "@/components/tool/breadcrumbs";
 import { buttonVariants } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Container } from "@/components/ui/container";
+import { ExternalLink } from "@/components/ui/external-link";
+import { MailLink } from "@/components/ui/mail-link";
 import { PageHeader } from "@/components/ui/page-header";
 import { pageMetadata } from "@/lib/seo";
-import { companyLink, contactMailto, siteConfig } from "@/lib/site-config";
+import { companyLink, siteConfig } from "@/lib/site-config";
 
 export const metadata = pageMetadata({
   title: "Contact",
@@ -25,33 +21,37 @@ type Channel = {
   icon: LucideIcon;
   title: string;
   body: string;
-  href: string;
+  link: { kind: "mail"; subject: string } | { kind: "external"; href: string };
   cta: string;
-  external?: boolean;
 };
+
+const ctaClass = buttonVariants({
+  variant: "secondary",
+  size: "sm",
+  className: "mt-auto self-start",
+});
 
 const channels: Channel[] = [
   {
     icon: Lightbulb,
     title: "Request a tool",
     body: "Tell us what you were trying to do and what would have helped. Requests shape what we build next.",
-    href: contactMailto("Tool request"),
+    link: { kind: "mail", subject: "Tool request" },
     cta: "Suggest a tool",
   },
   {
     icon: Bug,
     title: "Report a problem",
     body: "Something broken or giving a wrong result? Include the tool name, your browser and, if you can, an example input.",
-    href: contactMailto("Problem report"),
+    link: { kind: "mail", subject: "Problem report" },
     cta: "Report a problem",
   },
   {
     icon: Briefcase,
     title: "Work with Tatvarth Systems",
     body: "Need software built around your own workflow? The team behind ToolRoom builds custom software for businesses.",
-    href: companyLink("contact"),
+    link: { kind: "external", href: companyLink("contact") },
     cta: `Visit ${siteConfig.companyName}`,
-    external: true,
   },
 ];
 
@@ -70,12 +70,7 @@ const ContactPage = () => (
         lead={
           <>
             The quickest way to reach the team is email at{" "}
-            <a
-              href={`mailto:${siteConfig.contactEmail}`}
-              className="font-medium text-accent underline-offset-4 hover:underline"
-            >
-              {siteConfig.contactEmail}
-            </a>
+            <MailLink className="font-medium text-accent underline-offset-4 hover:underline" />
             .
           </>
         }
@@ -83,25 +78,23 @@ const ContactPage = () => (
     </div>
 
     <ul className="grid gap-4 md:grid-cols-3">
-      {channels.map(({ icon: Icon, title, body, href, cta, external }) => (
+      {channels.map(({ icon: Icon, title, body, link, cta }) => (
         <li key={title}>
           <Card className="flex h-full flex-col gap-4 p-6">
             <Icon className="size-6 text-accent-bright" aria-hidden="true" />
             <div className="space-y-2">
-              <h2 className="text-lg font-bold">{title}</h2>
+              <h2 className="text-base font-semibold">{title}</h2>
               <p className="text-sm leading-relaxed text-muted">{body}</p>
             </div>
-            <a
-              href={href}
-              className={buttonVariants({
-                variant: "secondary",
-                size: "sm",
-                className: "mt-auto self-start",
-              })}
-            >
-              {cta}
-              {external && <ArrowUpRight aria-hidden="true" />}
-            </a>
+            {link.kind === "external" ? (
+              <ExternalLink href={link.href} showIcon className={ctaClass}>
+                {cta}
+              </ExternalLink>
+            ) : (
+              <MailLink subject={link.subject} className={ctaClass}>
+                {cta}
+              </MailLink>
+            )}
           </Card>
         </li>
       ))}

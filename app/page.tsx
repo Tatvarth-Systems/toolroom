@@ -1,97 +1,111 @@
 import Link from "next/link";
-import { ArrowRight, Gift, ShieldCheck, Zap } from "lucide-react";
+import { ArrowRight, Gift, MonitorSmartphone, ShieldCheck } from "lucide-react";
 
 import {
   getActiveAudiences,
-  getActiveCategories,
   getAllTools,
+  getCategoryOverview,
   getFeaturedTools,
+  getNewestTools,
+  getPlannedTools,
+  getStartHereTools,
 } from "@/catalog";
-import { AudienceLinks } from "@/components/catalog/audience-links";
-import { CategoryCard } from "@/components/catalog/category-card";
+import type { FaqItem } from "@/catalog/types";
+import { CategoryIndex } from "@/components/catalog/category-index";
 import { ToolGrid } from "@/components/catalog/tool-grid";
+import { RoleTabs } from "@/components/home/role-tabs";
 import { YourTools } from "@/components/home/your-tools";
 import { SearchTrigger } from "@/components/layout/search-trigger";
 import { JsonLd } from "@/components/seo/json-ld";
+import { Faq } from "@/components/tool/faq";
 import { Container } from "@/components/ui/container";
-import { jsonLdGraph, organizationJsonLd, websiteJsonLd } from "@/lib/seo";
+import { SectionHeading } from "@/components/ui/section-heading";
+import {
+  faqJsonLd,
+  jsonLdGraph,
+  organizationJsonLd,
+  websiteJsonLd,
+} from "@/lib/seo";
+import { siteConfig } from "@/lib/site-config";
+import { pluralize } from "@/lib/utils";
 
 const promises = [
   {
     icon: ShieldCheck,
-    title: "Private by design",
-    body: "Tools run on your device. Your text, files and data are never uploaded, stored or seen by anyone else.",
+    title: "Runs on your device",
+    body: "Your text and files are processed in your browser, not uploaded.",
   },
   {
     icon: Gift,
-    title: "Free, no strings",
-    body: "No sign-up, no trial, no daily limits and no watermarks. Open a tool and use it.",
+    title: "Free to use",
+    body: "No account, trial or sign-up. Open a tool and use it.",
   },
   {
-    icon: Zap,
-    title: "Instant and offline-ready",
-    body: "Nothing waits on a server, so results appear as you type, and tools keep working if your connection drops.",
+    icon: MonitorSmartphone,
+    title: "Works anywhere",
+    body: "Any modern browser on a laptop, tablet or phone. Nothing to install.",
   },
 ] as const;
 
-/** Renders a section heading with an optional "see all" link. */
-const SectionHeading = ({
-  id,
-  title,
-  href,
-  linkLabel,
-}: {
-  id: string;
-  title: string;
-  href?: string;
-  linkLabel?: string;
-}) => (
-  <div className="flex items-baseline justify-between gap-4">
-    <h2 id={id} className="text-2xl font-bold sm:text-3xl">
-      {title}
-    </h2>
-    {href && (
-      <Link
-        href={href}
-        className="inline-flex shrink-0 items-center gap-1 text-sm font-medium text-muted hover:text-accent"
-      >
-        {linkLabel}
-        <ArrowRight className="size-4" aria-hidden="true" />
-      </Link>
-    )}
-  </div>
-);
+const homeFaq: readonly FaqItem[] = [
+  {
+    question: "Is ToolRoom really free?",
+    answer:
+      "Yes. Every tool on ToolRoom is free to use for personal or commercial work. There is no account to create, no trial and no sign-up.",
+  },
+  {
+    question: "Are my files and text uploaded anywhere?",
+    answer:
+      "No. Tools do their work in your browser, so what you type, paste or open stays on your device and is never sent to our servers. If a tool ever needs a server for part of its job, its page will say so clearly.",
+  },
+  {
+    question: "How can I check that nothing is uploaded?",
+    answer:
+      "Open your browser's developer tools, switch to the Network tab and use any tool. You will see the page's own files load, but nothing you enter is sent anywhere.",
+  },
+  {
+    question: "Do I need to install anything?",
+    answer:
+      "No. ToolRoom works in any modern browser on Windows, macOS, Linux, Android and iOS. Open the page and the tool is ready.",
+  },
+  {
+    question: "Who makes ToolRoom?",
+    answer: `ToolRoom is built and maintained by ${siteConfig.legalName}, a software engineering company. New tools are added to the catalog regularly, and requests help decide what comes next.`,
+  },
+];
 
-/** Home page: search-first hero, the visitor's own tools, featured tools, categories and roles. */
+/** Home page: search-first intro, popular tools, category index, tools by role, privacy explainer and FAQ. */
 const HomePage = () => {
   const toolCount = getAllTools().length;
+  const plannedCount = getPlannedTools().length;
+  const categoryCount = getCategoryOverview().length;
   const featured = getFeaturedTools(6);
-  const categories = getActiveCategories();
-  const audiences = getActiveAudiences();
+  const newest = getNewestTools(6);
+  const roles = getActiveAudiences();
 
   return (
-    <div className="space-y-20 pb-8">
-      <JsonLd data={jsonLdGraph([websiteJsonLd(), organizationJsonLd()])} />
+    <div className="space-y-16 pb-8 sm:space-y-20">
+      <JsonLd
+        data={jsonLdGraph([
+          websiteJsonLd(),
+          organizationJsonLd(),
+          faqJsonLd(homeFaq),
+        ])}
+      />
 
-      <section className="relative overflow-hidden border-b border-border">
-        {/* Faint workshop grid, faded toward the edges. */}
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-[linear-gradient(to_right,var(--border)_1px,transparent_1px),linear-gradient(to_bottom,var(--border)_1px,transparent_1px)] [mask-image:radial-gradient(ellipse_at_top,black_30%,transparent_75%)] bg-[size:40px_40px] opacity-60"
-        />
-        <Container className="relative space-y-8 py-16 sm:py-24">
-          <p className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1 text-xs font-medium text-muted">
-            <ShieldCheck className="size-3.5 text-success" aria-hidden="true" />
-            {toolCount} free tools · Nothing leaves your device
-          </p>
-          <div className="max-w-3xl space-y-5">
-            <h1 className="text-4xl font-bold sm:text-6xl">
-              Free tools that run{" "}
-              <span className="text-accent">in your browser.</span>
+      <section className="border-b border-border">
+        <Container className="space-y-8 py-12 sm:py-16">
+          <div className="max-w-3xl space-y-4">
+            <p className="font-mono text-xs text-muted">
+              {pluralize(toolCount, "tool")} live · {plannedCount} on the way ·{" "}
+              {categoryCount} categories
+            </p>
+            <h1 className="text-4xl font-semibold sm:text-5xl">
+              Free, private tools that run in your browser
             </h1>
             <p className="max-w-2xl text-lg leading-relaxed text-muted">
-              Handy everyday tools for text, code and more. No sign-ups, no
-              uploads and no limits, because every tool works right here on your
+              Everyday utilities for text, code, data, files and numbers.
+              Nothing you enter is uploaded: every tool does its work on your
               device.
             </p>
           </div>
@@ -112,15 +126,30 @@ const HomePage = () => {
               ))}
             </p>
           </div>
+          <ul className="grid gap-4 border-t border-border pt-6 sm:grid-cols-3">
+            {promises.map(({ icon: Icon, title, body }) => (
+              <li key={title} className="flex gap-3">
+                <Icon
+                  className="mt-0.5 size-5 shrink-0 text-accent"
+                  aria-hidden="true"
+                />
+                <div className="space-y-0.5">
+                  <p className="text-sm font-medium">{title}</p>
+                  <p className="text-sm text-muted">{body}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
         </Container>
       </section>
 
-      <YourTools />
+      {/* The sidebar shows saved and recent tools from lg up; below that they live here. */}
+      <YourTools className="lg:hidden" />
 
-      <section aria-labelledby="featured">
-        <Container className="space-y-6">
+      <section aria-labelledby="popular">
+        <Container className="space-y-5">
           <SectionHeading
-            id="featured"
+            id="popular"
             title="Popular tools"
             href="/tools"
             linkLabel="All tools"
@@ -130,50 +159,110 @@ const HomePage = () => {
       </section>
 
       <section aria-labelledby="categories">
-        <Container className="space-y-6">
+        <Container className="space-y-5">
           <SectionHeading
             id="categories"
             title="Browse by category"
+            description="Every category is split into groups of tools that do related jobs."
             href="/categories"
             linkLabel="All categories"
           />
-          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {categories.map((category) => (
-              <li key={category.slug}>
-                <CategoryCard category={category} />
-              </li>
-            ))}
-          </ul>
+          <CategoryIndex showDescriptions={false} />
         </Container>
       </section>
 
-      <section aria-labelledby="roles">
-        <Container className="space-y-6">
-          <SectionHeading id="roles" title="Find tools for your work" />
-          <AudienceLinks audiences={audiences} />
-        </Container>
-      </section>
+      {roles.length > 0 && (
+        <section aria-labelledby="roles">
+          <Container className="space-y-5">
+            <SectionHeading
+              id="roles"
+              title="Tools for your work"
+              description="Pick what you do to see the tools that help most."
+              href="/for"
+              linkLabel="All roles"
+            />
+            <RoleTabs
+              tabs={roles.map((role) => ({
+                slug: role.slug,
+                label: role.name,
+                panel: (
+                  <div className="space-y-4">
+                    <ToolGrid tools={getStartHereTools(role.slug)} />
+                    <Link
+                      href={`/for/${role.slug}`}
+                      className="inline-flex items-center gap-1 text-sm font-medium text-muted transition-colors hover:text-accent"
+                    >
+                      {role.title}
+                      <ArrowRight className="size-4" aria-hidden="true" />
+                    </Link>
+                  </div>
+                ),
+              }))}
+            />
+          </Container>
+        </section>
+      )}
 
-      <section aria-labelledby="why">
-        <Container className="space-y-6">
-          <h2 id="why" className="text-2xl font-bold sm:text-3xl">
-            Why ToolRoom
-          </h2>
-          <ul className="grid gap-4 md:grid-cols-3">
-            {promises.map(({ icon: Icon, title, body }) => (
-              <li
-                key={title}
-                className="space-y-3 rounded-card border border-border bg-surface p-6"
+      {/* Until the catalog outgrows the featured list, "recently added" would only repeat it. */}
+      {toolCount > featured.length && (
+        <section aria-labelledby="newest">
+          <Container className="space-y-5">
+            <SectionHeading id="newest" title="Recently added" />
+            <ToolGrid tools={newest} />
+          </Container>
+        </section>
+      )}
+
+      <section aria-labelledby="privacy">
+        <Container>
+          <div className="grid gap-8 rounded-card border border-border bg-surface p-6 sm:p-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-12">
+            <div className="space-y-3">
+              <h2 id="privacy" className="text-xl font-semibold sm:text-2xl">
+                Your data stays on your device
+              </h2>
+              <p className="leading-relaxed text-muted">
+                Most online tools upload what you give them to a server and send
+                back the result. ToolRoom tools do the work inside your browser
+                instead, so contracts, client data, API keys and personal photos
+                never leave your device, and there is nothing of yours on our
+                side to leak.
+              </p>
+              <Link
+                href="/about"
+                className="inline-flex items-center gap-1 text-sm font-medium text-accent underline-offset-4 hover:underline"
               >
-                <Icon
-                  className="size-6 text-accent-bright"
-                  aria-hidden="true"
-                />
-                <h3 className="text-lg font-bold">{title}</h3>
-                <p className="text-sm leading-relaxed text-muted">{body}</p>
-              </li>
-            ))}
-          </ul>
+                How ToolRoom works
+                <ArrowRight className="size-4" aria-hidden="true" />
+              </Link>
+            </div>
+            <div className="space-y-3">
+              <h3 className="text-base font-semibold tracking-tight">
+                Check it yourself
+              </h3>
+              <ol className="space-y-2 text-sm text-muted">
+                {[
+                  "Open your browser's developer tools and select the Network tab.",
+                  "Use any tool: type, paste or open a file.",
+                  "Watch the requests: the page's own files load, but nothing you enter is sent.",
+                ].map((step, index) => (
+                  <li key={step} className="flex gap-3">
+                    <span className="flex size-5 shrink-0 items-center justify-center rounded border border-border bg-surface-muted font-mono text-[11px] text-foreground">
+                      {index + 1}
+                    </span>
+                    {step}
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      <section aria-label="Frequently asked questions">
+        <Container>
+          <div className="max-w-3xl">
+            <Faq items={homeFaq} />
+          </div>
         </Container>
       </section>
     </div>

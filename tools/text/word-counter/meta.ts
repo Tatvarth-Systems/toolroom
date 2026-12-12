@@ -11,6 +11,7 @@ export const meta = defineTool({
   tagline:
     "Count words, characters and sentences as you type, with reading time.",
   category: "text",
+  group: "counters",
   audiences: ["writers", "students", "educators", "marketers"],
   keywords: [
     "word counter",

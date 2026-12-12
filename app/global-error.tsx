@@ -37,7 +37,7 @@ const GlobalError = ({ error, retry }: GlobalErrorProps) => {
     <html lang="en" className="h-full antialiased" suppressHydrationWarning>
       <body className="flex min-h-full flex-col items-center justify-center gap-4 p-6 text-center">
         <title>{`Something went wrong | ${siteConfig.name}`}</title>
-        <h1 className="text-3xl font-bold">Something went wrong</h1>
+        <h1 className="text-3xl font-semibold">Something went wrong</h1>
         <p className="max-w-sm text-muted">
           {siteConfig.name} failed to load. Please try again.
         </p>

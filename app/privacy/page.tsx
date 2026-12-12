@@ -1,5 +1,7 @@
+import { getAllTools, toolProcessing } from "@/catalog";
 import { Breadcrumbs } from "@/components/tool/breadcrumbs";
 import { Container } from "@/components/ui/container";
+import { MailLink } from "@/components/ui/mail-link";
 import { PageHeader } from "@/components/ui/page-header";
 import { Prose } from "@/components/ui/prose";
 import { pageMetadata } from "@/lib/seo";
@@ -15,6 +17,10 @@ export const metadata = pageMetadata({
     "How ToolRoom handles your data: tools run in your browser, nothing you enter is uploaded, and there are no accounts, ads or tracking cookies.",
   path: "/privacy",
 });
+
+const serverTools = getAllTools().filter(
+  (tool) => toolProcessing(tool) === "server",
+);
 
 /** Privacy policy written in plain language. */
 const PrivacyPage = () => (
@@ -38,6 +44,14 @@ const PrivacyPage = () => (
         files you open are processed on your device and are never uploaded to
         our servers or anyone else’s. We cannot see, store or recover them.
         Closing the page discards them.
+      </p>
+      <p>
+        If we ever add a tool that needs a server for part of its job, its page
+        will say so clearly, with a “Uses a server” label in place of “Runs in
+        your browser”, and explain what is sent and why before you use it.
+        {serverTools.length === 0
+          ? " No tool on ToolRoom does this today."
+          : ` Today that applies to: ${serverTools.map((tool) => tool.name).join(", ")}.`}
       </p>
 
       <h2>What is stored in your browser</h2>
@@ -82,11 +96,8 @@ const PrivacyPage = () => (
       <h2>Changes and questions</h2>
       <p>
         If this policy changes, we will update this page and the date above.
-        Questions about privacy can be sent to{" "}
-        <a href={`mailto:${siteConfig.contactEmail}`}>
-          {siteConfig.contactEmail}
-        </a>
-        . ToolRoom is operated by {siteConfig.legalName}.
+        Questions about privacy can be sent to <MailLink />. ToolRoom is
+        operated by {siteConfig.legalName}.
       </p>
     </Prose>
   </Container>

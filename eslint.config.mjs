@@ -6,6 +6,27 @@ import { defineConfig, globalIgnores } from "eslint/config";
 const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
+  {
+    // Links go through <Link> (internal), <ExternalLink> (new tab, rel=noopener) or
+    // <MailLink>, so "external links open in a new tab" is enforced, not remembered.
+    files: ["**/*.tsx"],
+    rules: {
+      "no-restricted-syntax": [
+        "error",
+        {
+          selector: "JSXOpeningElement[name.name='a']",
+          message:
+            "Use <Link> for internal pages, <ExternalLink> for other sites or <MailLink> for email, not a raw <a>.",
+        },
+        {
+          selector:
+            "JSXOpeningElement[name.name='Link'] > JSXAttribute[name.name='href'] > Literal[value=/^(https?:)?\\/\\//]",
+          message:
+            "External URLs need <ExternalLink> so they open in a new tab.",
+        },
+      ],
+    },
+  },
   // Turns off ESLint rules that conflict with Prettier; keep after the configs it overrides.
   eslintConfigPrettier,
   // Override default ignores of eslint-config-next.

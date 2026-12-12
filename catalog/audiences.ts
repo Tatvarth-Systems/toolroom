@@ -1,5 +1,7 @@
 import {
+  ChartColumn,
   GraduationCap,
+  Landmark,
   Megaphone,
   PenLine,
   PenTool,
@@ -23,10 +25,28 @@ export const audiences = [
     description:
       "Free, private browser tools for developers: format JSON, encode data, test regex, generate IDs and more without pasting code into random servers.",
     intro: [
-      "The everyday utilities you would otherwise search for mid-task: formatters, encoders, generators and converters that open instantly and work offline.",
+      "The everyday utilities you would otherwise search for mid-task: formatters, encoders, generators and converters that open instantly, with nothing to install.",
       "Every tool runs locally, so API responses, tokens and production data you paste in never leave your machine.",
     ],
     icon: Terminal,
+    faq: [
+      {
+        question: "Why use a browser tool instead of a command-line utility?",
+        answer:
+          "For quick one-off jobs, a tab is faster than remembering flags or installing a package, and it works on any machine, including locked-down work laptops. Because the tools run locally, your data stays on your machine just as it would with a local script.",
+      },
+      {
+        question: "Is it safe to paste production data?",
+        answer:
+          "Nothing you paste leaves your browser, and you can verify that in the Network tab. Still follow your team's policy on handling secrets and personal data.",
+      },
+      {
+        question: "Can I suggest a developer tool?",
+        answer:
+          "Yes. Use Request a tool to email us what you need. Requests help decide what gets built next.",
+      },
+    ],
+    featured: ["json-formatter"],
   },
   {
     slug: "designers",
@@ -39,18 +59,53 @@ export const audiences = [
       "Images and assets are processed in your browser, so client work stays confidential.",
     ],
     icon: PenTool,
+    faq: [
+      {
+        question: "Will the values work in my design app and CSS?",
+        answer:
+          "Yes. Tools output standard formats such as HEX, RGB, HSL and plain CSS that paste straight into a design file or stylesheet.",
+      },
+      {
+        question: "Is client work kept confidential?",
+        answer:
+          "Yes. Images and colors are processed in your browser and never uploaded.",
+      },
+      {
+        question: "Do I need to install a plugin?",
+        answer:
+          "No. The tools run in a browser tab next to whatever you design in, with nothing to install.",
+      },
+    ],
   },
   {
     slug: "students",
     name: "Students",
     title: "Free tools for students",
     description:
-      "Free online tools for students: word counters, calculators, unit converters, PDF helpers and more. No sign-up, no ads in your way, works on any device.",
+      "Free online tools for students: word counters, calculators, unit converters, PDF helpers and more. No sign-up needed, and they work on any device.",
     intro: [
       "Check essay word counts, convert units, merge assignment PDFs and work through calculations with the steps shown.",
       "Everything works in the browser on a laptop or phone, with no account to create and nothing to install.",
     ],
     icon: GraduationCap,
+    faq: [
+      {
+        question: "Are the tools really free for students?",
+        answer:
+          "Yes. Every tool is free to use, with no account, trial or sign-up.",
+      },
+      {
+        question: "Can I use them on a phone or a school computer?",
+        answer:
+          "Yes. They work in any modern browser, including on Chromebooks and phones, with nothing to install.",
+      },
+      {
+        question: "Is my assignment uploaded anywhere?",
+        answer:
+          "No. Essays, notes and files stay in your browser while you work on them, and nothing is stored once you close the tab.",
+      },
+    ],
+    featured: ["word-counter"],
   },
   {
     slug: "educators",
@@ -63,6 +118,24 @@ export const audiences = [
       "Student work you paste in is processed on your device and never uploaded.",
     ],
     icon: Presentation,
+    faq: [
+      {
+        question: "Can I recommend ToolRoom to my students?",
+        answer:
+          "Yes. There is no sign-up, so students don't have to create accounts or share personal details to use a tool.",
+      },
+      {
+        question: "Do the tools work on school devices?",
+        answer:
+          "Yes. They run in any modern browser, including on Chromebooks, and need no installation, which helps where installing software is restricted.",
+      },
+      {
+        question: "Is student work uploaded?",
+        answer:
+          "No. Essays, marks and other student data stay in the browser on the device being used.",
+      },
+    ],
+    featured: ["word-counter"],
   },
   {
     slug: "writers",
@@ -75,6 +148,24 @@ export const audiences = [
       "Your drafts are never uploaded, which makes these tools safe for unpublished manuscripts and client copy.",
     ],
     icon: PenLine,
+    faq: [
+      {
+        question: "How are words counted?",
+        answer:
+          "The word counter uses your browser's language rules rather than splitting on spaces, so punctuation on its own isn't a word and contractions count once. Its page explains the details.",
+      },
+      {
+        question: "Are unpublished drafts safe?",
+        answer:
+          "Yes. Your text is processed in your browser and never uploaded, so manuscripts and client copy stay private.",
+      },
+      {
+        question: "Can I check text against a character limit?",
+        answer:
+          "Yes. The counter shows characters with and without spaces as you type, which covers how most platforms and forms count.",
+      },
+    ],
+    featured: ["word-counter"],
   },
   {
     slug: "marketers",
@@ -87,6 +178,24 @@ export const audiences = [
       "Campaign plans and customer data stay in your browser rather than on a third-party server.",
     ],
     icon: Megaphone,
+    faq: [
+      {
+        question: "Can I check copy against platform limits?",
+        answer:
+          "Yes. The counter shows words and characters as you type, so you can fit headlines, meta descriptions and posts to their limits.",
+      },
+      {
+        question: "Do the tools connect to my ad or social accounts?",
+        answer:
+          "No. They never connect to any account. You prepare copy, links and images here, then publish them yourself.",
+      },
+      {
+        question: "Is unreleased campaign copy uploaded?",
+        answer:
+          "No. Everything you enter is processed in your browser, so launch plans and client copy stay private.",
+      },
+    ],
+    featured: ["word-counter"],
   },
   {
     slug: "small-business",
@@ -99,6 +208,81 @@ export const audiences = [
       "Prices, customer details and financial figures are processed in your browser and never stored by us.",
     ],
     icon: Store,
+    faq: [
+      {
+        question: "Can I use the tools for my business?",
+        answer:
+          "Yes. Every tool is free to use for personal and commercial work, with no account needed.",
+      },
+      {
+        question: "Is customer and financial data uploaded?",
+        answer:
+          "No. Invoices, prices and customer details are processed in your browser and never sent to a server.",
+      },
+      {
+        question: "Do these tools replace accounting software?",
+        answer:
+          "No. They are for quick jobs such as checking GST, working out margins or making a one-off invoice. Keep your records in your usual software, and talk to an accountant for tax filing.",
+      },
+    ],
+  },
+  {
+    slug: "data-analysts",
+    name: "Data analysts",
+    title: "Free tools for data analysts",
+    description:
+      "Free browser tools for data analysts: convert CSV and JSON, clean exports, inspect files and run quick calculations without uploading data.",
+    intro: [
+      "Convert between data formats, remove duplicates, inspect large files and do quick sums before the real analysis starts.",
+      "Datasets are read by your browser and stay on your device, which matters when they contain customer or financial records.",
+    ],
+    icon: ChartColumn,
+    faq: [
+      {
+        question: "Are my datasets uploaded?",
+        answer:
+          "No. Files are read and processed in your browser, so customer data and exports never leave your device.",
+      },
+      {
+        question: "Will the output work with Excel and Google Sheets?",
+        answer:
+          "Yes. The converters produce standard CSV and JSON, which open in spreadsheets and most analysis tools.",
+      },
+      {
+        question: "How large a file can I work with?",
+        answer:
+          "There is no upload limit, because nothing is uploaded. The practical limit is your device's memory, so very large files are best handled on a laptop or desktop.",
+      },
+    ],
+  },
+  {
+    slug: "finance",
+    name: "Accountants and finance",
+    title: "Free tools for accountants and finance teams",
+    description:
+      "Free finance tools: GST, EMI, interest and margin calculators, invoice helpers and PDF utilities. Figures stay private in your browser.",
+    intro: [
+      "Check tax figures, loan schedules, margins and interest with the working shown, and prepare documents without another subscription.",
+      "The numbers you enter are processed in your browser and are never sent to a server.",
+    ],
+    icon: Landmark,
+    faq: [
+      {
+        question: "Are the figures I enter uploaded?",
+        answer:
+          "No. Amounts, rates and other figures are calculated in your browser and never sent to a server.",
+      },
+      {
+        question: "Are the results financial advice?",
+        answer:
+          "No. Calculators use standard formulas to give you quick estimates for planning and checking. Talk to a qualified professional before making financial decisions.",
+      },
+      {
+        question: "Which formulas do the calculators use?",
+        answer:
+          "Each calculator's page explains its formula and assumptions, so you can check the working yourself.",
+      },
+    ],
   },
 ] as const satisfies readonly Audience[];
 

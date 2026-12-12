@@ -8,7 +8,11 @@ export const siteConfig = {
   description:
     "Free browser tools. Every tool runs locally in your browser, so your data never leaves your device.",
   locale: "en_IN",
-  contactEmail: "hello@tatvarthsystems.com",
+  contactEmail: "contact@tatvarthsystems.com",
+  /** Company profiles, used as schema.org `sameAs`. */
+  social: {
+    linkedin: "https://www.linkedin.com/company/tatvarth-systems/",
+  },
   keywords: [
     "browser tools",
     "free online tools",
@@ -16,17 +20,15 @@ export const siteConfig = {
     "client-side tools",
     "Tatvarth Systems",
   ],
-  /** Primary links shown in the header and mobile menu. */
-  mainNav: [
-    { title: "All tools", href: "/tools" },
-    { title: "Categories", href: "/categories" },
-    { title: "About", href: "/about" },
-  ],
-  /** Site links shown in the footer, next to the category list. */
-  footerNav: [
+  /** Directory links at the top of the sidebar. */
+  browseNav: [
+    { title: "Home", href: "/" },
     { title: "All tools", href: "/tools" },
     { title: "Categories", href: "/categories" },
     { title: "Tools by role", href: "/for" },
+  ],
+  /** Pages about ToolRoom itself, in the sidebar and footer. */
+  siteNav: [
     { title: "About", href: "/about" },
     { title: "Contact", href: "/contact" },
   ],
@@ -36,8 +38,8 @@ export const siteConfig = {
   ],
   /** Matches `--background` in `app/globals.css` for each color scheme. */
   themeColor: {
-    light: "#faf8f5",
-    dark: "#151311",
+    light: "#fafafa",
+    dark: "#09090b",
   },
 } as const;
 

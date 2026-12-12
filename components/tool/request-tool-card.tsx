@@ -1,8 +1,10 @@
-import { ArrowUpRight, Lightbulb } from "lucide-react";
+import { Lightbulb } from "lucide-react";
 
 import { buttonVariants } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { companyLink, contactMailto, siteConfig } from "@/lib/site-config";
+import { ExternalLink } from "@/components/ui/external-link";
+import { MailLink } from "@/components/ui/mail-link";
+import { companyLink, siteConfig } from "@/lib/site-config";
 
 /** Invites visitors to request a missing tool, with a quiet pointer to Tatvarth's custom work. */
 export const RequestToolCard = ({ placement }: { placement: string }) => (
@@ -17,21 +19,21 @@ export const RequestToolCard = ({ placement }: { placement: string }) => (
       Tell us what would save you time. New tools are added regularly, and
       requests help decide what gets built next.
     </p>
-    <a
-      href={contactMailto("Tool request")}
+    <MailLink
+      subject="Tool request"
       className={buttonVariants({ variant: "secondary", size: "sm" })}
     >
       Request a tool
-    </a>
+    </MailLink>
     <p className="border-t border-border pt-3 text-xs leading-relaxed text-muted">
       Need something built around your own workflow?{" "}
-      <a
+      <ExternalLink
         href={companyLink(placement)}
-        className="inline-flex items-center gap-0.5 font-medium text-foreground underline-offset-4 hover:underline"
+        showIcon
+        className="font-medium text-foreground underline-offset-4 hover:underline"
       >
         {siteConfig.companyName} builds custom software
-        <ArrowUpRight className="size-3" aria-hidden="true" />
-      </a>
+      </ExternalLink>
     </p>
   </Card>
 );

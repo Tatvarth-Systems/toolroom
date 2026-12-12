@@ -1,7 +1,13 @@
 import type { Metadata } from "next";
 
 import { getCategory } from "@/catalog";
-import type { FaqItem, ToolMeta } from "@/catalog/types";
+import type {
+  Audience,
+  Category,
+  CategoryGroup,
+  FaqItem,
+  ToolMeta,
+} from "@/catalog/types";
 import { siteConfig } from "@/lib/site-config";
 
 export type JsonLdObject = Record<string, unknown>;
@@ -63,12 +69,57 @@ export const toolMetadata = (tool: ToolMeta): Metadata =>
     image: `/tools/${tool.slug}/opengraph-image`,
   });
 
+/** Builds a category page's metadata from its catalog entry. */
+export const categoryMetadata = (category: Category): Metadata =>
+  pageMetadata({
+    title: category.title,
+    description: category.description,
+    path: `/categories/${category.slug}`,
+    image: `/categories/${category.slug}/opengraph-image`,
+  });
+
+/** Builds a group page's metadata from its catalog entry. */
+export const groupMetadata = (
+  category: Category,
+  group: CategoryGroup,
+): Metadata =>
+  pageMetadata({
+    title: group.title,
+    description: group.description,
+    path: `/categories/${category.slug}/${group.slug}`,
+    image: `/categories/${category.slug}/${group.slug}/opengraph-image`,
+  });
+
+/** Builds a role page's metadata from its catalog entry. */
+export const audienceMetadata = (audience: Audience): Metadata =>
+  pageMetadata({
+    title: audience.title,
+    description: audience.description,
+    path: `/for/${audience.slug}`,
+    image: `/for/${audience.slug}/opengraph-image`,
+  });
+
+/** Returns the schema.org @id of a collection page, so tools can point at the group they belong to. */
+export const collectionId = (path: string): string =>
+  `${absoluteUrl(path)}#collection`;
+
 /** Returns the Organization node for Tatvarth Systems, referenced as publisher everywhere. */
 export const organizationJsonLd = (): JsonLdObject => ({
   "@type": "Organization",
   "@id": `${siteConfig.companyUrl}/#organization`,
   name: siteConfig.legalName,
+  alternateName: siteConfig.companyName,
   url: siteConfig.companyUrl,
+  // Google wants a raster logo of at least 112px; app/apple-icon.tsx renders a 180px PNG.
+  logo: absoluteUrl("/apple-icon"),
+  email: siteConfig.contactEmail,
+  sameAs: Object.values(siteConfig.social),
+  contactPoint: {
+    "@type": "ContactPoint",
+    contactType: "customer support",
+    email: siteConfig.contactEmail,
+    availableLanguage: ["English"],
+  },
 });
 
 /** Returns the WebSite node for ToolRoom, used on the home page. */
@@ -95,6 +146,7 @@ export const collectionJsonLd = ({
   tools: readonly ToolMeta[];
 }): JsonLdObject => ({
   "@type": "CollectionPage",
+  "@id": collectionId(path),
   name,
   description,
   url: absoluteUrl(path),
@@ -154,6 +206,9 @@ export const toolJsonLd = (tool: ToolMeta): JsonLdObject => ({
   keywords: tool.keywords.join(", "),
   datePublished: tool.addedAt,
   dateModified: tool.updatedAt,
+  isPartOf: {
+    "@id": collectionId(`/categories/${tool.category}/${tool.group}`),
+  },
   publisher: { "@id": `${siteConfig.companyUrl}/#organization` },
 });
 

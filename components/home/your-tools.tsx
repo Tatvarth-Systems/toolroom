@@ -3,7 +3,7 @@
 import Link from "next/link";
 
 import type { SearchEntry } from "@/catalog";
-import { toneClasses } from "@/catalog/tones";
+import { toneDotClasses } from "@/catalog/tones";
 import { Container } from "@/components/ui/container";
 import { useSearchIndex } from "@/lib/search-index";
 import { useFavorites, useRecents } from "@/lib/storage";
@@ -27,10 +27,13 @@ const ToolRow = ({
           <li key={entry.slug}>
             <Link
               href={`/tools/${entry.slug}`}
-              className="inline-flex items-center gap-2 rounded-full border border-border bg-surface py-1.5 pr-3.5 pl-2 text-sm font-medium transition-colors hover:border-border-strong"
+              className="inline-flex items-center gap-2 rounded-md border border-border bg-surface px-3 py-1.5 text-sm font-medium shadow-xs transition-colors hover:border-border-strong"
             >
               <span
-                className={cn("size-5 rounded-full", toneClasses[entry.tone])}
+                className={cn(
+                  "size-2 rounded-full",
+                  toneDotClasses[entry.tone],
+                )}
                 aria-hidden="true"
               />
               {entry.name}
@@ -42,7 +45,7 @@ const ToolRow = ({
   );
 
 /** Shows returning visitors their saved and recently used tools; renders nothing on a first visit. */
-export const YourTools = () => {
+export const YourTools = ({ className }: { className?: string }) => {
   const favorites = useFavorites();
   const recents = useRecents();
   const hasHistory = favorites.length + recents.length > 0;
@@ -50,7 +53,11 @@ export const YourTools = () => {
 
   if (!hasHistory || !entries) return null;
 
-  const bySlug = new Map(entries.map((entry) => [entry.slug, entry]));
+  const bySlug = new Map(
+    entries
+      .filter((entry) => entry.kind === "tool")
+      .map((entry) => [entry.slug, entry]),
+  );
   /** Maps slugs to known entries, dropping tools that no longer exist. */
   const resolve = (slugs: readonly string[]) =>
     slugs
@@ -64,9 +71,9 @@ export const YourTools = () => {
   if (saved.length + recent.length === 0) return null;
 
   return (
-    <section aria-labelledby="your-tools">
+    <section aria-labelledby="your-tools" className={className}>
       <Container>
-        <div className="space-y-4 rounded-card border border-border bg-surface-muted/50 p-5">
+        <div className="space-y-4 rounded-card border border-border bg-surface p-4">
           <h2 id="your-tools" className="sr-only">
             Your tools
           </h2>

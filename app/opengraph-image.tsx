@@ -10,7 +10,7 @@ const Image = () =>
   renderOgImage({
     title: "Free tools that run in your browser.",
     subtitle:
-      "No sign-ups, no uploads, no limits. Your data never leaves your device.",
+      "Free to use, no sign-up and no uploads. Your data stays on your device.",
   });
 
 export default Image;

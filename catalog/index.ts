@@ -2,19 +2,35 @@ import { audiences } from "./audiences";
 import { categories } from "./categories";
 import { contentLoaders } from "./generated/content";
 import { toolMetas } from "./generated/metas";
+import { plannedTools } from "./planned";
 import type {
   Audience,
   AudienceSlug,
   Category,
+  CategoryGroup,
   CategorySlug,
+  PlannedTool,
   Tone,
   ToolContent,
   ToolMeta,
+  ToolProcessing,
 } from "./types";
 
-export type { Audience, Category, ToolContent, ToolMeta };
+export type {
+  Audience,
+  Category,
+  CategoryGroup,
+  PlannedTool,
+  ToolContent,
+  ToolMeta,
+};
+
+export { slugify } from "./planned";
 
 export type WithToolCount<T> = T & { toolCount: number };
+
+/** A category or group with its live tool count and the number of tools still planned. */
+export type WithCounts<T> = T & { toolCount: number; plannedCount: number };
 
 /** How long a tool keeps its "New" badge after `addedAt`. */
 const NEW_TOOL_DAYS = 30;
@@ -43,8 +59,20 @@ const groupTools = (keysOf: (tool: ToolMeta) => readonly string[]) => {
   return groups;
 };
 
+/** Returns the map key for a group, which is only unique within its category. */
+const groupKey = (category: string, group: string): string =>
+  `${category}/${group}`;
+
 const toolsByCategory = groupTools((tool) => [tool.category]);
+const toolsByGroup = groupTools((tool) => [
+  groupKey(tool.category, tool.group),
+]);
 const toolsByAudience = groupTools((tool) => tool.audiences);
+
+/** Planned tools that haven't shipped yet; a live tool with the same slug replaces its planned entry. */
+const upcoming: readonly PlannedTool[] = plannedTools
+  .filter((planned) => !toolsBySlug.has(planned.slug))
+  .sort((a, b) => a.name.localeCompare(b.name));
 
 /** Returns every public tool, sorted by name. */
 export const getAllTools = (): readonly ToolMeta[] => tools;
@@ -61,14 +89,93 @@ export const getCategory = (slug: string): Category | undefined =>
 export const getToolsByCategory = (slug: CategorySlug | string) =>
   toolsByCategory.get(slug) ?? [];
 
-/** Returns categories that have at least one public tool, in display order, with their tool counts. */
-export const getActiveCategories = (): WithToolCount<Category>[] =>
-  categories
-    .map((category) => ({
-      ...category,
-      toolCount: getToolsByCategory(category.slug).length,
-    }))
-    .filter((category) => category.toolCount > 0);
+/** Returns every category in display order, with live and planned tool counts. */
+export const getCategoryOverview = (): WithCounts<Category>[] =>
+  categories.map((category) => ({
+    ...category,
+    toolCount: getToolsByCategory(category.slug).length,
+    plannedCount: getPlannedTools(category.slug).length,
+  }));
+
+/** Returns a group within a category, or undefined. */
+export const getGroup = (
+  categorySlug: string,
+  groupSlug: string,
+): CategoryGroup | undefined =>
+  getCategory(categorySlug)?.groups.find((group) => group.slug === groupSlug);
+
+/** Returns the public tools in a group, sorted by name. */
+export const getToolsByGroup = (categorySlug: string, groupSlug: string) =>
+  toolsByGroup.get(groupKey(categorySlug, groupSlug)) ?? [];
+
+/** Returns a category's groups in display order, with live and planned tool counts. */
+export const getGroupsWithCounts = (
+  categorySlug: string,
+): WithCounts<CategoryGroup>[] =>
+  (getCategory(categorySlug)?.groups ?? []).map((group) => ({
+    ...group,
+    toolCount: getToolsByGroup(categorySlug, group.slug).length,
+    plannedCount: getPlannedTools(categorySlug, group.slug).length,
+  }));
+
+/** Returns every category and group pair, for static params and the sitemap. */
+export const getAllGroups = (): {
+  category: Category;
+  group: CategoryGroup;
+}[] =>
+  categories.flatMap((category) =>
+    category.groups.map((group) => ({ category, group })),
+  );
+
+/** Returns planned (not yet built) tools, optionally narrowed to one category or group, sorted by name. */
+export const getPlannedTools = (
+  categorySlug?: string,
+  groupSlug?: string,
+): readonly PlannedTool[] =>
+  upcoming.filter(
+    (planned) =>
+      (!categorySlug || planned.category === categorySlug) &&
+      (!groupSlug || planned.group === groupSlug),
+  );
+
+/** A group as the sidebar shows it: plain data, safe to pass to client components. */
+export type NavGroup = {
+  slug: string;
+  name: string;
+  href: string;
+  toolCount: number;
+  plannedCount: number;
+};
+
+/** A category as the sidebar shows it, with its groups; the icon is added by the server component. */
+export type NavCategory = NavGroup & {
+  shortName: string;
+  tone: Tone;
+  groups: NavGroup[];
+};
+
+/** Returns the compact category → group tree the sidebar renders on every page. */
+export const getNavTree = (): NavCategory[] =>
+  getCategoryOverview().map((category) => ({
+    slug: category.slug,
+    name: category.name,
+    shortName: category.shortName,
+    href: `/categories/${category.slug}`,
+    tone: category.tone,
+    toolCount: category.toolCount,
+    plannedCount: category.plannedCount,
+    groups: getGroupsWithCounts(category.slug).map((group) => ({
+      slug: group.slug,
+      name: group.name,
+      href: `/categories/${category.slug}/${group.slug}`,
+      toolCount: group.toolCount,
+      plannedCount: group.plannedCount,
+    })),
+  }));
+
+/** Returns where a tool does its work, defaulting to the browser. */
+export const toolProcessing = (tool: ToolMeta): ToolProcessing =>
+  tool.processing ?? "browser";
 
 /** Returns an audience by slug, whether or not it has tools yet. */
 export const getAudience = (slug: string): Audience | undefined =>
@@ -87,7 +194,7 @@ export const getActiveAudiences = (): WithToolCount<Audience>[] =>
     }))
     .filter((audience) => audience.toolCount > 0);
 
-/** Returns tools to suggest next to a tool: hand-picked first, then same category, then shared audiences. */
+/** Returns tools to suggest next to a tool: hand-picked first, then same group, same category, then shared audiences. */
 export const getRelatedTools = (slug: string, limit = 4): ToolMeta[] => {
   const tool = getTool(slug);
   if (!tool) return [];
@@ -104,9 +211,21 @@ export const getRelatedTools = (slug: string, limit = 4): ToolMeta[] => {
   };
 
   add((tool.related ?? []).map(getTool));
+  add(getToolsByGroup(tool.category, tool.group));
   add(getToolsByCategory(tool.category));
   add(tool.audiences.flatMap(getToolsByAudience));
   return [...picked.values()];
+};
+
+/** Returns a role's "start here" tools: hand-picked ones first, topped up with the role's other tools. */
+export const getStartHereTools = (slug: string, limit = 6): ToolMeta[] => {
+  const picked = (getAudience(slug)?.featured ?? [])
+    .map(getTool)
+    .filter((tool): tool is ToolMeta => Boolean(tool));
+  const rest = getToolsByAudience(slug).filter(
+    (tool) => !picked.includes(tool),
+  );
+  return [...picked, ...rest].slice(0, limit);
 };
 
 /** Returns the most recently added public tools. */
@@ -133,9 +252,17 @@ export const getToolContent = async (
   return load ? (await load()).content : undefined;
 };
 
-/** The slice of a tool the client-side search needs; served as /search-index.json. */
+/** What a search result points at. */
+export type SearchKind = "tool" | "category" | "group" | "role" | "planned";
+
+/** The slice of a page the client-side search needs; served as /search-index.json. */
 export type SearchEntry = {
+  kind: SearchKind;
+  /** Unique within the index: the tool slug for tools, `<kind>:<slug>` otherwise. */
+  id: string;
+  /** The tool slug for tools (matches favorites and recents), the page slug otherwise. */
   slug: string;
+  href: string;
   name: string;
   tagline: string;
   category: string;
@@ -145,21 +272,88 @@ export type SearchEntry = {
   featured: boolean;
 };
 
-/** Builds the search index for every public tool, featured tools first. */
-export const getSearchIndex = (): SearchEntry[] =>
-  getFeaturedTools(tools.length).map((tool) => {
-    const category = getCategory(tool.category);
+/** Builds the search entry for one tool. */
+const toolEntry = (tool: ToolMeta): SearchEntry => {
+  const category = getCategory(tool.category);
+  return {
+    kind: "tool",
+    id: tool.slug,
+    slug: tool.slug,
+    href: `/tools/${tool.slug}`,
+    name: tool.name,
+    tagline: tool.tagline,
+    category: tool.category,
+    categoryName: category?.shortName ?? tool.category,
+    tone: category?.tone ?? "stone",
+    keywords: tool.keywords,
+    featured: Boolean(tool.featured),
+  };
+};
+
+/** Returns search entries for every public tool, featured tools first. */
+export const getToolSearchEntries = (): SearchEntry[] =>
+  getFeaturedTools(tools.length).map(toolEntry);
+
+/** Builds the full search index: tools, categories, groups, roles, then planned tools. */
+export const getSearchIndex = (): SearchEntry[] => [
+  ...getToolSearchEntries(),
+  ...getCategoryOverview().map((category): SearchEntry => ({
+    kind: "category",
+    id: `category:${category.slug}`,
+    slug: category.slug,
+    href: `/categories/${category.slug}`,
+    name: category.name,
+    tagline: category.description,
+    category: category.slug,
+    categoryName: "Category",
+    tone: category.tone,
+    keywords: category.groups.map((group) => group.name),
+    featured: false,
+  })),
+  ...getAllGroups().map(({ category, group }): SearchEntry => ({
+    kind: "group",
+    id: `group:${category.slug}/${group.slug}`,
+    slug: group.slug,
+    href: `/categories/${category.slug}/${group.slug}`,
+    name: group.title,
+    tagline: group.description,
+    category: category.slug,
+    categoryName: category.shortName,
+    tone: category.tone,
+    keywords: [group.name],
+    featured: false,
+  })),
+  ...getActiveAudiences().map((audience): SearchEntry => ({
+    kind: "role",
+    id: `role:${audience.slug}`,
+    slug: audience.slug,
+    href: `/for/${audience.slug}`,
+    name: audience.title,
+    tagline: audience.description,
+    category: "",
+    categoryName: "Role",
+    tone: "stone",
+    keywords: [audience.name],
+    featured: false,
+  })),
+  ...getPlannedTools().map((planned): SearchEntry => {
+    const category = getCategory(planned.category);
+    const group = getGroup(planned.category, planned.group);
     return {
-      slug: tool.slug,
-      name: tool.name,
-      tagline: tool.tagline,
-      category: tool.category,
-      categoryName: category?.shortName ?? tool.category,
+      kind: "planned",
+      id: `planned:${planned.slug}`,
+      slug: planned.slug,
+      href: `/categories/${planned.category}/${planned.group}`,
+      name: planned.name,
+      tagline: `Coming soon to ${group?.name ?? category?.shortName ?? "ToolRoom"}`,
+      category: planned.category,
+      categoryName: category?.shortName ?? planned.category,
       tone: category?.tone ?? "stone",
-      keywords: tool.keywords,
-      featured: Boolean(tool.featured),
+      keywords: [],
+      featured: false,
     };
-  });
+  }),
+];
 
 /** Returns the latest `updatedAt` among the given tools, for sitemap lastmod. */
 export const latestUpdate = (list: readonly ToolMeta[]): string | undefined =>

@@ -3,18 +3,17 @@ import type { ComponentProps } from "react";
 import { cn } from "@/lib/utils";
 
 const variants = {
-  primary:
-    "bg-accent text-accent-foreground hover:bg-accent-hover shadow-sm shadow-accent/20",
+  primary: "bg-accent text-accent-foreground hover:bg-accent-hover shadow-xs",
   secondary:
-    "bg-surface text-foreground border border-border hover:border-border-strong hover:bg-surface-muted",
+    "bg-surface text-foreground border border-border shadow-xs hover:border-border-strong hover:bg-surface-muted",
   ghost: "text-muted hover:text-foreground hover:bg-surface-muted",
 } as const;
 
 const sizes = {
-  sm: "h-8 gap-1.5 rounded-lg px-3 text-sm",
-  md: "h-10 gap-2 rounded-lg px-4 text-sm",
-  lg: "h-12 gap-2 rounded-xl px-6 text-base",
-  icon: "size-9 rounded-lg",
+  sm: "h-8 gap-1.5 rounded-md px-3 text-sm",
+  md: "h-9 gap-2 rounded-md px-4 text-sm",
+  lg: "h-11 gap-2 rounded-lg px-5 text-[0.9375rem]",
+  icon: "size-9 rounded-md",
 } as const;
 
 export type ButtonVariant = keyof typeof variants;

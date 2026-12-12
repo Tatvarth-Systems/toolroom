@@ -14,7 +14,7 @@ pnpm dev       # http://localhost:3000
 | Command                                       | What it does                                                               |
 | --------------------------------------------- | -------------------------------------------------------------------------- |
 | `pnpm dev`                                    | Start the dev server (draft tools are visible here only).                  |
-| `pnpm new-tool <category> <slug> "Name"`      | Scaffold a new tool. See [docs/adding-a-tool.md](./docs/adding-a-tool.md). |
+| `pnpm new-tool <category> <group> <slug>`     | Scaffold a new tool. See [docs/adding-a-tool.md](./docs/adding-a-tool.md). |
 | `pnpm gen:catalog`                            | Regenerate the tool registry after adding or removing a tool folder.       |
 | `pnpm test`                                   | Unit tests plus catalog integrity and content checks.                      |
 | `pnpm lint` / `pnpm typecheck` / `pnpm build` | The same checks CI runs.                                                   |
@@ -24,19 +24,20 @@ pnpm dev       # http://localhost:3000
 ## How it is organised
 
 ```
-app/                  Routes: home, /tools, /tools/[slug], /categories, /for, static pages,
+app/                  Routes: home, /tools, /tools/[slug], /categories, /categories/[category],
+                      /categories/[category]/[group], /for, /for/[audience], static pages,
                       sitemap, robots, manifest, share images and /search-index.json
 tools/<category>/<slug>/
   meta.ts             Catalog entry (name, SEO, category, audiences, keywords…)
   content.ts          SEO copy for the tool page (how-to, article, FAQ)
   tool.tsx            The interactive UI, code-split per tool
   logic.ts(+ .test)   Pure, tested logic
-catalog/              Categories, audiences, types, getters and integrity tests
+catalog/              Categories and groups, roles, planned tools, types, getters and integrity tests
   generated/          Registry built from tools/ by scripts/generate-catalog.mts (gitignored)
 components/
   ui/                 Design-system primitives (Button, Card, Textarea…)
-  layout/             Header, footer, search palette, theme toggle
-  catalog/            Tool and category cards, grids, directory
+  layout/             App shell: header, sidebar (drawer on mobile), footer, search palette
+  catalog/            Tool cards and rows, category index, group sections, directory
   tool/               Tool page sections (header, how-to, article, FAQ…)
 lib/                  Site config, SEO and JSON-LD helpers, search, storage, theme
 scripts/              Catalog generator and new-tool scaffolder
@@ -55,6 +56,6 @@ Key ideas:
 
 Copyright (c) 2026 Tatvarth Systems LLP. All rights reserved. See [LICENSE](./LICENSE) for details.
 
-Fonts in `assets/fonts/` (Bricolage Grotesque and Inter, used for share images) are licensed under the SIL Open Font License 1.1; see the license files alongside them.
+Fonts in `assets/fonts/` (Inter, used for share images) are licensed under the SIL Open Font License 1.1; see the license file alongside them.
 
 For licensing questions, contact [legal@tatvarthsystems.com](mailto:legal@tatvarthsystems.com).
