@@ -3,38 +3,33 @@ import Link from "next/link";
 import { siteConfig } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
 
-/** Renders the ToolRoom mark: a toolbox drawn on an accent tile. */
+/** The four tiles of the mark, as [x, y]; the second one is the accent tile. */
+export const MARK_TILES = [
+  [8, 8],
+  [17, 8],
+  [8, 17],
+  [17, 17],
+] as const;
+
+/** Renders the ToolRoom mark: a 2×2 grid of tool tiles, one lit in the accent color. */
 export const LogoMark = ({ className }: { className?: string }) => (
   <svg
     viewBox="0 0 32 32"
     aria-hidden="true"
-    className={cn("size-8 shrink-0", className)}
+    className={cn("size-7 shrink-0", className)}
   >
-    <rect width="32" height="32" rx="8" className="fill-accent" />
-    <path
-      d="M12 11V9.5A1.5 1.5 0 0 1 13.5 8h5A1.5 1.5 0 0 1 20 9.5V11"
-      className="stroke-accent-foreground"
-      strokeWidth="2"
-      fill="none"
-      strokeLinecap="round"
-    />
-    <rect
-      x="7"
-      y="11"
-      width="18"
-      height="13"
-      rx="2.5"
-      className="stroke-accent-foreground"
-      strokeWidth="2"
-      fill="none"
-    />
-    <path
-      d="M7 16.5h18M14 16.5v2h4v-2"
-      className="stroke-accent-foreground"
-      strokeWidth="2"
-      fill="none"
-      strokeLinejoin="round"
-    />
+    <rect width="32" height="32" rx="8" className="fill-foreground" />
+    {MARK_TILES.map(([x, y], index) => (
+      <rect
+        key={`${x}-${y}`}
+        x={x}
+        y={y}
+        width="7"
+        height="7"
+        rx="1.75"
+        className={index === 1 ? "fill-accent" : "fill-background"}
+      />
+    ))}
   </svg>
 );
 
@@ -42,12 +37,12 @@ export const LogoMark = ({ className }: { className?: string }) => (
 export const Logo = ({ className }: { className?: string }) => (
   <Link
     href="/"
-    className={cn("flex items-center gap-2.5 rounded-lg", className)}
+    className={cn("flex items-center gap-2.5 rounded-md", className)}
     aria-label={`${siteConfig.name} home`}
   >
     <LogoMark />
-    <span className="font-display text-lg font-bold tracking-tight">
-      Tool<span className="text-accent">Room</span>
+    <span className="text-[0.9375rem] font-semibold tracking-tight">
+      {siteConfig.name}
     </span>
   </Link>
 );

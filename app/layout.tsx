@@ -1,8 +1,14 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, Inter, JetBrains_Mono } from "next/font/google";
+import { Inter, JetBrains_Mono } from "next/font/google";
 
+import {
+  InertWhileDrawerOpen,
+  ShellProvider,
+} from "@/components/layout/shell-provider";
+import { Sidebar } from "@/components/layout/sidebar";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
+import { SkipLink } from "@/components/ui/skip-link";
 import { siteConfig } from "@/lib/site-config";
 import { themeScript } from "@/lib/theme";
 
@@ -10,11 +16,6 @@ import "./globals.css";
 
 const inter = Inter({
   variable: "--font-inter",
-  subsets: ["latin"],
-});
-
-const bricolage = Bricolage_Grotesque({
-  variable: "--font-bricolage",
   subsets: ["latin"],
 });
 
@@ -79,24 +80,36 @@ export const metadata: Metadata = {
   },
 };
 
-/** Root layout that wraps every page with fonts, theme, header, footer and global styles. */
+/** Root layout: fonts, theme and the app shell (header, sidebar, content column, footer) around every page. */
 const RootLayout = ({ children }: LayoutProps<"/">) => {
   return (
     // The theme script adds `.dark` before hydration, so <html>'s class differs from the server's.
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${inter.variable} ${bricolage.variable} ${jetbrainsMono.variable} h-full antialiased`}
+      className={`${inter.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className="flex min-h-full flex-col">
-        <SiteHeader />
-        <main id="main" className="flex flex-1 flex-col">
-          {children}
-        </main>
-        <SiteFooter />
+        <ShellProvider>
+          <SkipLink />
+          <InertWhileDrawerOpen>
+            <SiteHeader />
+          </InertWhileDrawerOpen>
+          <div className="mx-auto flex w-full max-w-[90rem] flex-1">
+            <Sidebar />
+            <InertWhileDrawerOpen>
+              <div className="flex min-w-0 flex-1 flex-col">
+                <main id="main" className="flex flex-1 flex-col">
+                  {children}
+                </main>
+                <SiteFooter />
+              </div>
+            </InertWhileDrawerOpen>
+          </div>
+        </ShellProvider>
       </body>
     </html>
   );

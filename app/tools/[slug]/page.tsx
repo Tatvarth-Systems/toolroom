@@ -8,6 +8,7 @@ import {
   getTool,
   getToolContent,
 } from "@/catalog";
+import { ActiveNav } from "@/components/layout/active-nav";
 import { JsonLd } from "@/components/seo/json-ld";
 import { Breadcrumbs } from "@/components/tool/breadcrumbs";
 import { Faq } from "@/components/tool/faq";
@@ -82,6 +83,7 @@ const ToolPage = async ({ params }: PageProps<"/tools/[slug]">) => {
         ])}
       />
       <RecordVisit slug={tool.slug} />
+      <ActiveNav category={tool.category} group={tool.group} />
 
       <Breadcrumbs crumbs={crumbs} />
       <ToolHeader tool={tool} />

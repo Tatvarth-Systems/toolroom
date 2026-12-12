@@ -3,7 +3,7 @@
 import Link from "next/link";
 
 import type { SearchEntry } from "@/catalog";
-import { toneClasses } from "@/catalog/tones";
+import { toneDotClasses } from "@/catalog/tones";
 import { Container } from "@/components/ui/container";
 import { useSearchIndex } from "@/lib/search-index";
 import { useFavorites, useRecents } from "@/lib/storage";
@@ -27,10 +27,13 @@ const ToolRow = ({
           <li key={entry.slug}>
             <Link
               href={`/tools/${entry.slug}`}
-              className="inline-flex items-center gap-2 rounded-full border border-border bg-surface py-1.5 pr-3.5 pl-2 text-sm font-medium transition-colors hover:border-border-strong"
+              className="inline-flex items-center gap-2 rounded-md border border-border bg-surface px-3 py-1.5 text-sm font-medium shadow-xs transition-colors hover:border-border-strong"
             >
               <span
-                className={cn("size-5 rounded-full", toneClasses[entry.tone])}
+                className={cn(
+                  "size-2 rounded-full",
+                  toneDotClasses[entry.tone],
+                )}
                 aria-hidden="true"
               />
               {entry.name}

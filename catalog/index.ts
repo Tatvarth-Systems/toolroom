@@ -145,6 +145,41 @@ export const getPlannedTools = (
       (!groupSlug || planned.group === groupSlug),
   );
 
+/** A group as the sidebar shows it: plain data, safe to pass to client components. */
+export type NavGroup = {
+  slug: string;
+  name: string;
+  href: string;
+  toolCount: number;
+  plannedCount: number;
+};
+
+/** A category as the sidebar shows it, with its groups; the icon is added by the server component. */
+export type NavCategory = NavGroup & {
+  shortName: string;
+  tone: Tone;
+  groups: NavGroup[];
+};
+
+/** Returns the compact category → group tree the sidebar renders on every page. */
+export const getNavTree = (): NavCategory[] =>
+  getCategoryOverview().map((category) => ({
+    slug: category.slug,
+    name: category.name,
+    shortName: category.shortName,
+    href: `/categories/${category.slug}`,
+    tone: category.tone,
+    toolCount: category.toolCount,
+    plannedCount: category.plannedCount,
+    groups: getGroupsWithCounts(category.slug).map((group) => ({
+      slug: group.slug,
+      name: group.name,
+      href: `/categories/${category.slug}/${group.slug}`,
+      toolCount: group.toolCount,
+      plannedCount: group.plannedCount,
+    })),
+  }));
+
 /** Returns where a tool does its work, defaulting to the browser. */
 export const toolProcessing = (tool: ToolMeta): ToolProcessing =>
   tool.processing ?? "browser";

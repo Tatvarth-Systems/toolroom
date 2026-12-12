@@ -4,53 +4,54 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /*
- * "Workshop warm" palette. Components use the semantic tokens below
- * (bg-background, text-muted, border-border, bg-accent…) so dark mode
- * swaps the variables instead of needing `dark:` on every element.
+ * "Neutral pro" palette: zinc neutrals with one blue accent. Components use
+ * the semantic tokens below (bg-background, text-muted, border-border,
+ * bg-accent…) so dark mode swaps the variables instead of needing `dark:` on
+ * every element, and the accent can be rebranded by changing it here only.
  * Text/background pairs are checked against WCAG AA (4.5:1).
  */
 :root {
-  --background: #faf8f5;
+  --background: #fafafa;
   --surface: #ffffff;
-  --surface-muted: #f3efe9;
-  --border: #e7e2da;
-  --border-strong: #d4cdc2;
-  --foreground: #1c1917;
-  --muted: #6b645c;
-  --accent: #c2410c;
-  --accent-hover: #a7380a;
+  --surface-muted: #f4f4f5;
+  --border: #e4e4e7;
+  --border-strong: #d4d4d8;
+  --foreground: #18181b;
+  --muted: #52525b;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
   --accent-foreground: #ffffff;
-  --accent-soft: #fdeee4;
-  --accent-bright: #e8590c;
-  --ring: #e8590c;
+  --accent-soft: #eff6ff;
+  --accent-bright: #2563eb;
+  --ring: #2563eb;
   --success: #15803d;
-  --success-soft: #e7f5ec;
+  --success-soft: #ecfdf3;
   --warning: #a16207;
-  --warning-soft: #fbf3dc;
+  --warning-soft: #fefce8;
   --danger: #b91c1c;
-  --danger-soft: #fce9e9;
+  --danger-soft: #fef2f2;
 }
 
 .dark {
-  --background: #151311;
-  --surface: #1f1c19;
-  --surface-muted: #282420;
-  --border: #2e2a26;
-  --border-strong: #423c36;
-  --foreground: #f5f2ee;
-  --muted: #a39b91;
-  --accent: #ff7a3d;
-  --accent-hover: #ff9361;
-  --accent-foreground: #151311;
-  --accent-soft: #3a2418;
-  --accent-bright: #ff7a3d;
-  --ring: #ff7a3d;
+  --background: #09090b;
+  --surface: #111113;
+  --surface-muted: #1c1c1f;
+  --border: #27272a;
+  --border-strong: #3f3f46;
+  --foreground: #fafafa;
+  --muted: #a1a1aa;
+  --accent: #60a5fa;
+  --accent-hover: #93c5fd;
+  --accent-foreground: #09090b;
+  --accent-soft: #172036;
+  --accent-bright: #60a5fa;
+  --ring: #60a5fa;
   --success: #4ade80;
-  --success-soft: #16291c;
+  --success-soft: #0c2215;
   --warning: #facc15;
-  --warning-soft: #2e2810;
+  --warning-soft: #261f05;
   --danger: #f87171;
-  --danger-soft: #331a1a;
+  --danger-soft: #2a1214;
 }
 
 @theme inline {
@@ -75,13 +76,11 @@
   --color-danger-soft: var(--danger-soft);
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-display:
-    var(--font-bricolage), var(--font-inter), ui-sans-serif, system-ui,
-    sans-serif;
+  --font-display: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-mono:
     var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --radius-card: 0.75rem;
+  --radius-card: 0.625rem;
 }
 
 @layer base {
@@ -97,6 +96,9 @@
     background: var(--background);
     color: var(--foreground);
     font-family: var(--font-sans);
+    font-feature-settings:
+      "cv11" 1,
+      "ss01" 1;
   }
 
   h1,
@@ -104,8 +106,13 @@
   h3,
   h4 {
     font-family: var(--font-display);
-    letter-spacing: -0.015em;
+    font-weight: 600;
+    letter-spacing: -0.02em;
     text-wrap: balance;
+  }
+
+  h1 {
+    letter-spacing: -0.03em;
   }
 
   p {

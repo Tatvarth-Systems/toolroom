@@ -55,6 +55,6 @@ Key ideas:
 
 Copyright (c) 2026 Tatvarth Systems LLP. All rights reserved. See [LICENSE](./LICENSE) for details.
 
-Fonts in `assets/fonts/` (Bricolage Grotesque and Inter, used for share images) are licensed under the SIL Open Font License 1.1; see the license files alongside them.
+Fonts in `assets/fonts/` (Inter, used for share images) are licensed under the SIL Open Font License 1.1; see the license file alongside them.
 
 For licensing questions, contact [legal@tatvarthsystems.com](mailto:legal@tatvarthsystems.com).

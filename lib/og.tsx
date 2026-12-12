@@ -2,53 +2,41 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
 
+import { MARK_TILES } from "@/components/layout/logo";
 import { siteConfig } from "@/lib/site-config";
 
 export const ogSize = { width: 1200, height: 630 };
 
 const fontsDir = join(process.cwd(), "assets", "fonts");
 const fonts = Promise.all([
-  readFile(join(fontsDir, "BricolageGrotesque-Bold.woff")),
+  readFile(join(fontsDir, "Inter-SemiBold.woff")),
   readFile(join(fontsDir, "Inter-Medium.woff")),
 ]);
 
 const colors = {
-  background: "#151311",
-  grid: "#24201c",
-  foreground: "#f5f2ee",
-  muted: "#a39b91",
-  accent: "#ff7a3d",
-  border: "#2e2a26",
+  background: "#09090b",
+  foreground: "#fafafa",
+  muted: "#a1a1aa",
+  accent: "#60a5fa",
+  tile: "#3b82f6",
+  border: "#27272a",
 };
 
-/** Renders the ToolRoom mark (toolbox on an accent tile) for share images. */
+/** Renders the ToolRoom mark (2×2 tiles, one in the accent color) for share images. */
 const Mark = ({ size }: { size: number }) => (
   <svg width={size} height={size} viewBox="0 0 32 32">
-    <rect width="32" height="32" rx="8" fill="#e8590c" />
-    <path
-      d="M12 11V9.5A1.5 1.5 0 0 1 13.5 8h5A1.5 1.5 0 0 1 20 9.5V11"
-      stroke="#fff"
-      strokeWidth="2"
-      fill="none"
-      strokeLinecap="round"
-    />
-    <rect
-      x="7"
-      y="11"
-      width="18"
-      height="13"
-      rx="2.5"
-      stroke="#fff"
-      strokeWidth="2"
-      fill="none"
-    />
-    <path
-      d="M7 16.5h18M14 16.5v2h4v-2"
-      stroke="#fff"
-      strokeWidth="2"
-      fill="none"
-      strokeLinejoin="round"
-    />
+    <rect width="32" height="32" rx="8" fill={colors.foreground} />
+    {MARK_TILES.map(([x, y], index) => (
+      <rect
+        key={`${x}-${y}`}
+        x={x}
+        y={y}
+        width="7"
+        height="7"
+        rx="1.75"
+        fill={index === 1 ? colors.tile : colors.background}
+      />
+    ))}
   </svg>
 );
 
@@ -62,7 +50,7 @@ export const renderOgImage = async ({
   title: string;
   subtitle: string;
 }): Promise<ImageResponse> => {
-  const [bricolage, inter] = await fonts;
+  const [semibold, medium] = await fonts;
 
   return new ImageResponse(
     <div
@@ -76,15 +64,20 @@ export const renderOgImage = async ({
         color: colors.foreground,
         fontFamily: "Inter",
         backgroundColor: colors.background,
-        backgroundImage: `linear-gradient(to right, ${colors.grid} 1px, transparent 1px), linear-gradient(to bottom, ${colors.grid} 1px, transparent 1px)`,
-        backgroundSize: "48px 48px",
+        backgroundImage: `radial-gradient(circle at 85% 0%, #172036 0%, ${colors.background} 55%)`,
       }}
     >
       <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
         <Mark size={64} />
-        <div style={{ display: "flex", fontFamily: "Bricolage", fontSize: 44 }}>
-          <span>Tool</span>
-          <span style={{ color: colors.accent }}>Room</span>
+        <div
+          style={{
+            display: "flex",
+            fontWeight: 600,
+            fontSize: 40,
+            letterSpacing: "-0.02em",
+          }}
+        >
+          {siteConfig.name}
         </div>
       </div>
 
@@ -97,10 +90,10 @@ export const renderOgImage = async ({
         <div
           style={{
             display: "flex",
-            fontFamily: "Bricolage",
-            fontSize: title.length > 28 ? 76 : 96,
+            fontWeight: 600,
+            fontSize: title.length > 28 ? 72 : 88,
             lineHeight: 1.05,
-            letterSpacing: "-0.02em",
+            letterSpacing: "-0.035em",
           }}
         >
           {title}
@@ -146,8 +139,8 @@ export const renderOgImage = async ({
     {
       ...ogSize,
       fonts: [
-        { name: "Bricolage", data: bricolage, weight: 700, style: "normal" },
-        { name: "Inter", data: inter, weight: 500, style: "normal" },
+        { name: "Inter", data: semibold, weight: 600, style: "normal" },
+        { name: "Inter", data: medium, weight: 500, style: "normal" },
       ],
     },
   );
