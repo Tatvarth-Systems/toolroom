@@ -60,6 +60,46 @@ export const organizationJsonLd = (): JsonLdObject => ({
   url: siteConfig.companyUrl,
 });
 
+/** Returns the WebSite node for ToolRoom, used on the home page. */
+export const websiteJsonLd = (): JsonLdObject => ({
+  "@type": "WebSite",
+  "@id": `${siteConfig.url}/#website`,
+  name: siteConfig.name,
+  url: siteConfig.url,
+  description: siteConfig.description,
+  inLanguage: "en",
+  publisher: { "@id": `${siteConfig.companyUrl}/#organization` },
+});
+
+/** Returns a CollectionPage node listing tools, for category, audience and directory pages. */
+export const collectionJsonLd = ({
+  name,
+  description,
+  path,
+  tools,
+}: {
+  name: string;
+  description: string;
+  path: string;
+  tools: readonly ToolMeta[];
+}): JsonLdObject => ({
+  "@type": "CollectionPage",
+  name,
+  description,
+  url: absoluteUrl(path),
+  isPartOf: { "@id": `${siteConfig.url}/#website` },
+  mainEntity: {
+    "@type": "ItemList",
+    numberOfItems: tools.length,
+    itemListElement: tools.map((tool, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      url: absoluteUrl(`/tools/${tool.slug}`),
+      name: tool.name,
+    })),
+  },
+});
+
 /** Returns a BreadcrumbList node for the given trail (home first). */
 export const breadcrumbJsonLd = (crumbs: readonly Crumb[]): JsonLdObject => ({
   "@type": "BreadcrumbList",

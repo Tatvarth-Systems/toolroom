@@ -19,13 +19,18 @@ export const siteConfig = {
   /** Primary links shown in the header and mobile menu. */
   mainNav: [
     { title: "All tools", href: "/tools" },
+    { title: "Categories", href: "/categories" },
     { title: "About", href: "/about" },
   ],
-  /** Secondary links shown in the footer. */
+  /** Site links shown in the footer, next to the category list. */
   footerNav: [
     { title: "All tools", href: "/tools" },
+    { title: "Categories", href: "/categories" },
+    { title: "Tools by role", href: "/for" },
     { title: "About", href: "/about" },
     { title: "Contact", href: "/contact" },
+  ],
+  legalNav: [
     { title: "Privacy", href: "/privacy" },
     { title: "Terms", href: "/terms" },
   ],

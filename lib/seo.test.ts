@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import {
   absoluteUrl,
   breadcrumbJsonLd,
+  collectionJsonLd,
   faqJsonLd,
   jsonLdGraph,
   pageMetadata,
@@ -88,5 +89,26 @@ describe("serializeJsonLd", () => {
     expect(jsonLdGraph([undefined, { "@type": "Thing" }])["@graph"]).toEqual([
       { "@type": "Thing" },
     ]);
+  });
+});
+
+describe("collectionJsonLd", () => {
+  it("lists tools as numbered ItemList entries", () => {
+    const node = collectionJsonLd({
+      name: "Text tools",
+      description: "d",
+      path: "/categories/text",
+      tools: [
+        { slug: "a", name: "A" },
+        { slug: "b", name: "B" },
+      ] as never,
+    });
+    expect(node.mainEntity).toMatchObject({
+      numberOfItems: 2,
+      itemListElement: [
+        { position: 1, url: `${siteConfig.url}/tools/a`, name: "A" },
+        { position: 2, url: `${siteConfig.url}/tools/b`, name: "B" },
+      ],
+    });
   });
 });

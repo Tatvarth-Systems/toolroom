@@ -24,6 +24,7 @@ import type { Category } from "./types";
 export const categories = [
   {
     slug: "text",
+    title: "Free text tools",
     name: "Text tools",
     shortName: "Text",
     description:
@@ -37,6 +38,7 @@ export const categories = [
   },
   {
     slug: "developer",
+    title: "Free developer tools",
     name: "Developer tools",
     shortName: "Developer",
     description:
@@ -50,6 +52,7 @@ export const categories = [
   },
   {
     slug: "data",
+    title: "Free data tools",
     name: "Data tools",
     shortName: "Data",
     description:
@@ -63,6 +66,7 @@ export const categories = [
   },
   {
     slug: "image",
+    title: "Free image tools",
     name: "Image tools",
     shortName: "Image",
     description:
@@ -76,6 +80,7 @@ export const categories = [
   },
   {
     slug: "pdf",
+    title: "Free PDF tools",
     name: "PDF tools",
     shortName: "PDF",
     description:
@@ -89,6 +94,7 @@ export const categories = [
   },
   {
     slug: "design",
+    title: "Free design tools",
     name: "Design tools",
     shortName: "Design",
     description:
@@ -102,6 +108,7 @@ export const categories = [
   },
   {
     slug: "calculators",
+    title: "Free online calculators",
     name: "Calculators",
     shortName: "Calculators",
     description:
@@ -115,6 +122,7 @@ export const categories = [
   },
   {
     slug: "converters",
+    title: "Free unit converters",
     name: "Unit converters",
     shortName: "Converters",
     description:
@@ -128,6 +136,7 @@ export const categories = [
   },
   {
     slug: "time",
+    title: "Free date and time tools",
     name: "Date and time tools",
     shortName: "Date & time",
     description:
@@ -141,6 +150,7 @@ export const categories = [
   },
   {
     slug: "security",
+    title: "Free security and privacy tools",
     name: "Security and privacy tools",
     shortName: "Security",
     description:
@@ -154,6 +164,7 @@ export const categories = [
   },
   {
     slug: "business",
+    title: "Free business tools",
     name: "Business tools",
     shortName: "Business",
     description:
@@ -167,6 +178,7 @@ export const categories = [
   },
   {
     slug: "social",
+    title: "Free social media tools",
     name: "Social media tools",
     shortName: "Social",
     description:
@@ -180,6 +192,7 @@ export const categories = [
   },
   {
     slug: "media",
+    title: "Free audio and video tools",
     name: "Audio and video tools",
     shortName: "Media",
     description:

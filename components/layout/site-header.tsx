@@ -1,13 +1,10 @@
-import Link from "next/link";
-import { Search } from "lucide-react";
-
-import { buttonVariants } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { siteConfig } from "@/lib/site-config";
 
 import { Logo } from "./logo";
 import { MobileNav } from "./mobile-nav";
 import { NavLinks } from "./nav-links";
+import { SearchPalette } from "./search-palette";
 import { ThemeToggle } from "./theme-toggle";
 
 /** Renders the sticky site header with logo, navigation, search and theme toggle. */
@@ -23,14 +20,7 @@ export const SiteHeader = () => (
       <Logo />
       <NavLinks items={siteConfig.mainNav} />
       <div className="ml-auto flex items-center gap-1">
-        {/* Swapped for the ⌘K search palette once the catalog exists. */}
-        <Link
-          href="/tools"
-          className={buttonVariants({ variant: "ghost", size: "icon" })}
-          aria-label="Search tools"
-        >
-          <Search />
-        </Link>
+        <SearchPalette />
         <ThemeToggle />
         <MobileNav items={siteConfig.mainNav} />
       </div>

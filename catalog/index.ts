@@ -7,6 +7,7 @@ import type {
   AudienceSlug,
   Category,
   CategorySlug,
+  Tone,
   ToolContent,
   ToolMeta,
 } from "./types";
@@ -131,3 +132,39 @@ export const getToolContent = async (
   const load = getTool(slug) && contentLoaders[slug];
   return load ? (await load()).content : undefined;
 };
+
+/** The slice of a tool the client-side search needs; served as /search-index.json. */
+export type SearchEntry = {
+  slug: string;
+  name: string;
+  tagline: string;
+  category: string;
+  categoryName: string;
+  tone: Tone;
+  keywords: readonly string[];
+  featured: boolean;
+};
+
+/** Builds the search index for every public tool, featured tools first. */
+export const getSearchIndex = (): SearchEntry[] =>
+  getFeaturedTools(tools.length).map((tool) => {
+    const category = getCategory(tool.category);
+    return {
+      slug: tool.slug,
+      name: tool.name,
+      tagline: tool.tagline,
+      category: tool.category,
+      categoryName: category?.shortName ?? tool.category,
+      tone: category?.tone ?? "stone",
+      keywords: tool.keywords,
+      featured: Boolean(tool.featured),
+    };
+  });
+
+/** Returns the latest `updatedAt` among the given tools, for sitemap lastmod. */
+export const latestUpdate = (list: readonly ToolMeta[]): string | undefined =>
+  list.reduce<string | undefined>(
+    (latest, tool) =>
+      !latest || tool.updatedAt > latest ? tool.updatedAt : latest,
+    undefined,
+  );

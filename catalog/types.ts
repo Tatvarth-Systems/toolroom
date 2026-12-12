@@ -12,8 +12,10 @@ export type FaqItem = { question: string; answer: string };
 /** A "what it does" grouping, e.g. Text or Image. Drives /categories/<slug>. */
 export type Category = {
   slug: string;
-  /** Page heading and nav label, e.g. "Text tools". */
+  /** Nav label and card heading, e.g. "Text tools". */
   name: string;
+  /** Page H1 and <title>, e.g. "Free text tools". */
+  title: string;
   /** Compact label for chips and breadcrumbs, e.g. "Text". */
   shortName: string;
   /** Meta description and card blurb, about 120–160 characters. */
