@@ -1,13 +1,30 @@
 import type { LucideIcon } from "lucide-react";
 
 import type { AudienceSlug } from "./audiences";
-import type { CategorySlug } from "./categories";
+import type { CategorySlug, GroupSlug } from "./categories";
 import type { Tone } from "./tones";
 
-export type { AudienceSlug, CategorySlug, Tone };
+export type { AudienceSlug, CategorySlug, GroupSlug, Tone };
 
 /** A question and plain-text answer; rendered on the page and emitted as FAQPage JSON-LD. */
 export type FaqItem = { question: string; answer: string };
+
+/**
+ * A sub-group inside a category, e.g. Developer → Encoders and decoders.
+ * Drives /categories/<category>/<group>, which is indexed, so the SEO copy is required.
+ */
+export type CategoryGroup = {
+  slug: string;
+  /** Sidebar label and section heading, e.g. "Encoders and decoders". */
+  name: string;
+  /** Page H1 and <title>, e.g. "Free online encoders and decoders". Under 50 characters. */
+  title: string;
+  /** Meta description and section blurb, 50–160 characters. */
+  description: string;
+  /** SEO intro paragraphs shown at the top of the group page. */
+  intro: readonly string[];
+  faq?: readonly FaqItem[];
+};
 
 /** A "what it does" grouping, e.g. Text or Image. Drives /categories/<slug>. */
 export type Category = {
@@ -24,6 +41,8 @@ export type Category = {
   intro: readonly string[];
   icon: LucideIcon;
   tone: Tone;
+  /** Sub-groups in display order. Every tool belongs to exactly one. Slugs are URLs: never rename one. */
+  groups: readonly CategoryGroup[];
   faq?: readonly FaqItem[];
 };
 
@@ -39,6 +58,9 @@ export type Audience = {
   /** SEO intro paragraphs shown at the top of the audience page. */
   intro: readonly string[];
   icon: LucideIcon;
+  /** Hand-picked "start here" tool slugs, shown first on the role page and home page. */
+  featured?: readonly string[];
+  faq?: readonly FaqItem[];
 };
 
 /**
@@ -48,6 +70,13 @@ export type Audience = {
  * - "stable": public.
  */
 export type ToolStatus = "draft" | "beta" | "stable";
+
+/**
+ * Where a tool does its work:
+ * - "browser": entirely on the visitor's device; nothing they enter is sent anywhere.
+ * - "server": needs a server for part of the job; the tool page says so plainly.
+ */
+export type ToolProcessing = "browser" | "server";
 
 /** Everything the catalog knows about a tool without loading its UI or long-form copy. */
 export type ToolMeta = {
@@ -63,6 +92,8 @@ export type ToolMeta = {
   tagline: string;
   /** Must equal the tool's parent folder name. */
   category: CategorySlug;
+  /** One of the category's group slugs. */
+  group: string;
   audiences: readonly AudienceSlug[];
   /** Search terms and synonyms users might type ("character count", "letter counter"). */
   keywords: readonly string[];
@@ -74,8 +105,19 @@ export type ToolMeta = {
   /** ISO date (YYYY-MM-DD) of the last meaningful change; feeds sitemap `lastmod`. */
   updatedAt: string;
   status: ToolStatus;
+  /** Where the tool runs; defaults to "browser". */
+  processing?: ToolProcessing;
   /** Pins the tool to the home page's featured list. */
   featured?: boolean;
+};
+
+/** A tool that is planned but not built yet; listed as "Coming soon" without a page of its own. */
+export type PlannedTool = {
+  /** The slug the tool will use once built; a live tool with the same slug replaces this entry. */
+  slug: string;
+  name: string;
+  category: CategorySlug;
+  group: string;
 };
 
 /** Long-form SEO copy for a tool page, kept apart from the meta so listings stay light. */
@@ -89,8 +131,10 @@ export type ToolContent = {
   faq: readonly FaqItem[];
 };
 
-/** Identity helper that type-checks a tool's meta.ts export. */
-export const defineTool = (meta: ToolMeta): ToolMeta => meta;
+/** Identity helper that type-checks a tool's meta.ts export, including that its group belongs to its category. */
+export const defineTool = <C extends CategorySlug>(
+  meta: ToolMeta & { category: C; group: GroupSlug<C> },
+): ToolMeta => meta;
 
 /** Identity helper that type-checks a tool's content.ts export. */
 export const defineContent = (content: ToolContent): ToolContent => content;

@@ -6,10 +6,12 @@ import { Breadcrumbs } from "@/components/tool/breadcrumbs";
 import { buttonVariants } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Container } from "@/components/ui/container";
+import { ExternalLink } from "@/components/ui/external-link";
+import { MailLink } from "@/components/ui/mail-link";
 import { PageHeader } from "@/components/ui/page-header";
 import { Prose } from "@/components/ui/prose";
 import { pageMetadata } from "@/lib/seo";
-import { companyLink, contactMailto, siteConfig } from "@/lib/site-config";
+import { companyLink, siteConfig } from "@/lib/site-config";
 
 export const metadata = pageMetadata({
   title: "About ToolRoom",
@@ -88,14 +90,16 @@ const AboutPage = () => (
       <h2>Who builds ToolRoom</h2>
       <p>
         ToolRoom is built and maintained by{" "}
-        <a href={companyLink("about")}>{siteConfig.legalName}</a>, a software
-        company that designs and builds custom software for businesses. ToolRoom
-        is where we share small, useful tools with everyone, for free. New tools
-        are added regularly.
+        <ExternalLink href={companyLink("about")}>
+          {siteConfig.legalName}
+        </ExternalLink>
+        , a software company that designs and builds custom software for
+        businesses. ToolRoom is where we share small, useful tools with
+        everyone, for free. New tools are added regularly.
       </p>
       <p>
         If one of your daily tasks deserves a tool,{" "}
-        <a href={contactMailto("Tool request")}>tell us about it</a>. And if
+        <MailLink subject="Tool request">tell us about it</MailLink>. And if
         your business needs something bigger, built around how you work, we
         would be glad to hear about that too.
       </p>
@@ -105,13 +109,13 @@ const AboutPage = () => (
       <Link href="/tools" className={buttonVariants({ size: "lg" })}>
         Browse all tools
       </Link>
-      <a
+      <ExternalLink
         href={companyLink("about-cta")}
         className={buttonVariants({ variant: "secondary", size: "lg" })}
       >
         Visit {siteConfig.companyName}
         <ArrowUpRight aria-hidden="true" />
-      </a>
+      </ExternalLink>
     </div>
   </Container>
 );

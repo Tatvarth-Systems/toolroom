@@ -6,8 +6,8 @@ import { Search } from "lucide-react";
 
 import type { SearchEntry } from "@/catalog";
 import { Input } from "@/components/ui/input";
+import { MailLink } from "@/components/ui/mail-link";
 import { searchTools } from "@/lib/search";
-import { contactMailto } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
 
 type DirectoryCategory = { slug: string; name: string; toolCount: number };
@@ -117,12 +117,12 @@ export const ToolDirectory = ({
           </p>
           <p className="mt-1 text-sm text-muted">
             Try a different word, or{" "}
-            <a
-              href={contactMailto(`Tool request: ${deferredQuery.trim()}`)}
+            <MailLink
+              subject={`Tool request: ${deferredQuery.trim()}`}
               className="font-medium text-accent underline-offset-4 hover:underline"
             >
               request this tool
-            </a>
+            </MailLink>
             .
           </p>
         </div>

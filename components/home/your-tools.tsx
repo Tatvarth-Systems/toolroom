@@ -50,7 +50,11 @@ export const YourTools = () => {
 
   if (!hasHistory || !entries) return null;
 
-  const bySlug = new Map(entries.map((entry) => [entry.slug, entry]));
+  const bySlug = new Map(
+    entries
+      .filter((entry) => entry.kind === "tool")
+      .map((entry) => [entry.slug, entry]),
+  );
   /** Maps slugs to known entries, dropping tools that no longer exist. */
   const resolve = (slugs: readonly string[]) =>
     slugs

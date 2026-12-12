@@ -1,5 +1,6 @@
 import { Breadcrumbs } from "@/components/tool/breadcrumbs";
 import { Container } from "@/components/ui/container";
+import { MailLink } from "@/components/ui/mail-link";
 import { PageHeader } from "@/components/ui/page-header";
 import { Prose } from "@/components/ui/prose";
 import { pageMetadata } from "@/lib/seo";
@@ -82,11 +83,8 @@ const PrivacyPage = () => (
       <h2>Changes and questions</h2>
       <p>
         If this policy changes, we will update this page and the date above.
-        Questions about privacy can be sent to{" "}
-        <a href={`mailto:${siteConfig.contactEmail}`}>
-          {siteConfig.contactEmail}
-        </a>
-        . ToolRoom is operated by {siteConfig.legalName}.
+        Questions about privacy can be sent to <MailLink />. ToolRoom is
+        operated by {siteConfig.legalName}.
       </p>
     </Prose>
   </Container>

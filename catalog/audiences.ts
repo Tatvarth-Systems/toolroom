@@ -1,5 +1,7 @@
 import {
+  ChartColumn,
   GraduationCap,
+  Landmark,
   Megaphone,
   PenLine,
   PenTool,
@@ -27,6 +29,7 @@ export const audiences = [
       "Every tool runs locally, so API responses, tokens and production data you paste in never leave your machine.",
     ],
     icon: Terminal,
+    featured: ["json-formatter"],
   },
   {
     slug: "designers",
@@ -45,12 +48,13 @@ export const audiences = [
     name: "Students",
     title: "Free tools for students",
     description:
-      "Free online tools for students: word counters, calculators, unit converters, PDF helpers and more. No sign-up, no ads in your way, works on any device.",
+      "Free online tools for students: word counters, calculators, unit converters, PDF helpers and more. No sign-up needed, and they work on any device.",
     intro: [
       "Check essay word counts, convert units, merge assignment PDFs and work through calculations with the steps shown.",
       "Everything works in the browser on a laptop or phone, with no account to create and nothing to install.",
     ],
     icon: GraduationCap,
+    featured: ["word-counter"],
   },
   {
     slug: "educators",
@@ -63,6 +67,7 @@ export const audiences = [
       "Student work you paste in is processed on your device and never uploaded.",
     ],
     icon: Presentation,
+    featured: ["word-counter"],
   },
   {
     slug: "writers",
@@ -75,6 +80,7 @@ export const audiences = [
       "Your drafts are never uploaded, which makes these tools safe for unpublished manuscripts and client copy.",
     ],
     icon: PenLine,
+    featured: ["word-counter"],
   },
   {
     slug: "marketers",
@@ -87,6 +93,7 @@ export const audiences = [
       "Campaign plans and customer data stay in your browser rather than on a third-party server.",
     ],
     icon: Megaphone,
+    featured: ["word-counter"],
   },
   {
     slug: "small-business",
@@ -99,6 +106,30 @@ export const audiences = [
       "Prices, customer details and financial figures are processed in your browser and never stored by us.",
     ],
     icon: Store,
+  },
+  {
+    slug: "data-analysts",
+    name: "Data analysts",
+    title: "Free tools for data analysts",
+    description:
+      "Free browser tools for data analysts: convert CSV and JSON, clean exports, inspect files and run quick calculations without uploading data.",
+    intro: [
+      "Convert between data formats, remove duplicates, inspect large files and do quick sums before the real analysis starts.",
+      "Datasets are read by your browser and stay on your device, which matters when they contain customer or financial records.",
+    ],
+    icon: ChartColumn,
+  },
+  {
+    slug: "finance",
+    name: "Accountants and finance",
+    title: "Free tools for accountants and finance teams",
+    description:
+      "Free finance tools: GST, EMI, interest and margin calculators, invoice helpers and PDF utilities. Figures stay private in your browser.",
+    intro: [
+      "Check tax figures, loan schedules, margins and interest with the working shown, and prepare documents without another subscription.",
+      "The numbers you enter are processed in your browser and are never sent to a server.",
+    ],
+    icon: Landmark,
   },
 ] as const satisfies readonly Audience[];
 

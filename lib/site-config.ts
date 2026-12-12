@@ -8,7 +8,11 @@ export const siteConfig = {
   description:
     "Free browser tools. Every tool runs locally in your browser, so your data never leaves your device.",
   locale: "en_IN",
-  contactEmail: "hello@tatvarthsystems.com",
+  contactEmail: "contact@tatvarthsystems.com",
+  /** Company profiles, used as schema.org `sameAs`. */
+  social: {
+    linkedin: "https://www.linkedin.com/company/tatvarth-systems/",
+  },
   keywords: [
     "browser tools",
     "free online tools",

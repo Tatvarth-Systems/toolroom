@@ -1,8 +1,8 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
 
 import { getActiveCategories } from "@/catalog";
 import { Container } from "@/components/ui/container";
+import { ExternalLink } from "@/components/ui/external-link";
 import { companyLink, siteConfig, type NavItem } from "@/lib/site-config";
 
 import { Logo } from "./logo";
@@ -56,17 +56,18 @@ export const SiteFooter = () => {
         <Container className="flex flex-col gap-2 py-6 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
           <p>
             Built and maintained by{" "}
-            <a
+            <ExternalLink
               href={companyLink("footer")}
-              className="inline-flex items-center gap-0.5 font-medium text-foreground underline-offset-4 hover:underline"
+              showIcon
+              className="font-medium text-foreground underline-offset-4 hover:underline"
             >
               {siteConfig.companyName}
-              <ArrowUpRight className="size-3" aria-hidden="true" />
-            </a>
+            </ExternalLink>
             . We build custom software for growing businesses.
           </p>
           <p>
-            © {new Date().getFullYear()} {siteConfig.legalName}
+            © {new Date().getFullYear()} {siteConfig.legalName}. All rights
+            reserved.
           </p>
         </Container>
       </div>

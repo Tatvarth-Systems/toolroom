@@ -13,7 +13,7 @@
     "gen:catalog": "node scripts/generate-catalog.mts",
     "postinstall": "node scripts/generate-catalog.mts",
     "lint": "pnpm gen:catalog && eslint",
-    "new-tool": "node scripts/new-tool.mts",
+    "new-tool": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/new-tool.mts",
     "prepare": "husky",
     "preview": "pnpm gen:catalog && pnpm cf-typegen && opennextjs-cloudflare build && opennextjs-cloudflare preview",
     "start": "next start",

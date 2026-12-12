@@ -1,5 +1,6 @@
 import { Breadcrumbs } from "@/components/tool/breadcrumbs";
 import { Container } from "@/components/ui/container";
+import { MailLink } from "@/components/ui/mail-link";
 import { PageHeader } from "@/components/ui/page-header";
 import { Prose } from "@/components/ui/prose";
 import { pageMetadata } from "@/lib/seo";
@@ -63,11 +64,7 @@ const TermsPage = () => (
 
       <h2>Contact</h2>
       <p>
-        Questions about these terms can be sent to{" "}
-        <a href={`mailto:${siteConfig.contactEmail}`}>
-          {siteConfig.contactEmail}
-        </a>
-        .
+        Questions about these terms can be sent to <MailLink />.
       </p>
     </Prose>
   </Container>

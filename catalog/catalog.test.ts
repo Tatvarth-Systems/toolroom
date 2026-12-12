@@ -1,12 +1,21 @@
 import { describe, expect, it } from "vitest";
 
 import { audiences } from "./audiences";
-import { categories } from "./categories";
+import { categories as categoryEntries } from "./categories";
 import { contentLoaders } from "./generated/content";
 import { toolMetas, toolSources } from "./generated/metas";
-import { getAllTools, getRelatedTools } from "./index";
+import {
+  getAllTools,
+  getPlannedTools,
+  getRelatedTools,
+  getSearchIndex,
+  getToolsByGroup,
+} from "./index";
+import { plannedTools } from "./planned";
 import type { Audience, Category, ToolContent, ToolMeta } from "./types";
 
+// Widened from the `as const` literals so checks like `length === 0` type-check.
+const categories: readonly Category[] = categoryEntries;
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -14,6 +23,15 @@ const categorySlugs = new Set<string>(categories.map((c) => c.slug));
 const audienceSlugs = new Set<string>(audiences.map((a) => a.slug));
 const allSlugs = new Set(toolMetas.map((t) => t.slug));
 const published = toolMetas.filter((t) => t.status !== "draft");
+const publishedSlugs = new Set(published.map((t) => t.slug));
+const SITE_SUFFIX = " | ToolRoom";
+const MAX_TITLE = 60;
+
+/** Returns whether a group slug exists in the given category. */
+const hasGroup = (category: string, group: string): boolean =>
+  categories.some(
+    (c) => c.slug === category && c.groups.some((g) => g.slug === group),
+  );
 
 /** Counts whitespace-separated words across strings. */
 const countWords = (texts: readonly string[]): number =>
@@ -56,6 +74,81 @@ describe("categories and audiences", () => {
   });
 });
 
+describe("category groups", () => {
+  it("have unique kebab-case slugs within each category", () => {
+    const errors = problems(categories, (category) => {
+      const slugs = category.groups.map((g) => g.slug);
+      return [
+        category.groups.length === 0 && `${category.slug}: has no groups`,
+        new Set(slugs).size !== slugs.length &&
+          `${category.slug}: duplicate group slugs`,
+        ...slugs.map(
+          (slug) =>
+            !SLUG.test(slug) && `${category.slug}/${slug}: not kebab-case`,
+        ),
+      ];
+    });
+    expect(errors).toEqual([]);
+  });
+
+  it("have complete SEO copy, since every group page is indexed", () => {
+    const groups = categories.flatMap((category) =>
+      category.groups.map((group) => ({
+        ...group,
+        path: `${category.slug}/${group.slug}`,
+      })),
+    );
+    const errors = problems(groups, (group) => [
+      `${group.title}${SITE_SUFFIX}`.length > MAX_TITLE &&
+        `${group.path}: title is too long with the site suffix (max ${MAX_TITLE - SITE_SUFFIX.length} chars)`,
+      (group.description.length < 50 || group.description.length > 160) &&
+        `${group.path}: description is ${group.description.length} chars (want 50–160)`,
+      group.intro.length === 0 && `${group.path}: intro is empty`,
+      "faq" in group &&
+        (group.faq as readonly unknown[]).length < 3 &&
+        `${group.path}: a group FAQ needs at least 3 questions`,
+    ]);
+    expect(errors).toEqual([]);
+  });
+
+  it("each list at least one live or planned tool, so no page is an empty shell", () => {
+    const errors = categories.flatMap((category) =>
+      category.groups
+        .filter(
+          (group) =>
+            getToolsByGroup(category.slug, group.slug).length +
+              getPlannedTools(category.slug, group.slug).length ===
+            0,
+        )
+        .map(
+          (group) => `${category.slug}/${group.slug}: no live or planned tools`,
+        ),
+    );
+    expect(errors).toEqual([]);
+  });
+});
+
+describe("planned tools", () => {
+  it("use unique kebab-case slugs", () => {
+    const slugs = plannedTools.map((p) => p.slug);
+    expect(new Set(slugs).size).toBe(slugs.length);
+    slugs.forEach((slug) => expect(slug).toMatch(SLUG));
+  });
+
+  it("belong to a known category and group", () => {
+    const errors = problems(plannedTools, (planned) => [
+      !hasGroup(planned.category, planned.group) &&
+        `${planned.slug}: unknown group "${planned.category}/${planned.group}"`,
+    ]);
+    expect(errors).toEqual([]);
+  });
+
+  it("drop out of Coming soon once a live tool ships with the same slug", () => {
+    const upcoming = getPlannedTools().map((p) => p.slug);
+    expect(upcoming.filter((slug) => publishedSlugs.has(slug))).toEqual([]);
+  });
+});
+
 describe("tool folders", () => {
   it("each have a meta whose slug and category match the folder", () => {
     const errors = problems(toolMetas, (tool) => {
@@ -88,6 +181,8 @@ describe("tool metas", () => {
     const errors = problems(toolMetas, (tool: ToolMeta) => [
       !categorySlugs.has(tool.category) &&
         `${tool.slug}: unknown category "${tool.category}"`,
+      !hasGroup(tool.category, tool.group) &&
+        `${tool.slug}: unknown group "${tool.group}" in ${tool.category}`,
       ...tool.audiences.map(
         (a) => !audienceSlugs.has(a) && `${tool.slug}: unknown audience "${a}"`,
       ),
@@ -162,6 +257,27 @@ describe("tool content", () => {
 describe("catalog getters", () => {
   it("never expose drafts outside next dev", () => {
     expect(getAllTools().every((tool) => tool.status !== "draft")).toBe(true);
+  });
+
+  it("only feature live tools on role pages", () => {
+    const errors = problems(audiences as readonly Audience[], (audience) =>
+      (audience.featured ?? []).map(
+        (slug) =>
+          !publishedSlugs.has(slug) &&
+          `${audience.slug}: featured tool "${slug}" isn't published`,
+      ),
+    );
+    expect(errors).toEqual([]);
+  });
+
+  it("build a search index with unique ids and in-site links", () => {
+    const index = getSearchIndex();
+    const ids = index.map((entry) => entry.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    expect(index.every((entry) => entry.href.startsWith("/"))).toBe(true);
+    expect(index.filter((e) => e.kind === "tool")).toHaveLength(
+      getAllTools().length,
+    );
   });
 
   it("never suggest a tool as related to itself", () => {

@@ -3,22 +3,38 @@
  * regenerates the registry. The tool starts as a draft: visible in `next dev`,
  * hidden everywhere else until its meta's status changes.
  *
- * Usage: pnpm new-tool <category> <slug> ["Tool Name"]
- * Example: pnpm new-tool text case-converter "Case Converter"
+ * Usage: pnpm new-tool <category> <group> <slug> ["Tool Name"]
+ * Example: pnpm new-tool text case-and-cleanup case-converter "Case Converter"
  */
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const USAGE = 'Usage: pnpm new-tool <category> <group> <slug> ["Tool Name"]';
+
+type Taxonomy = { slug: string; groups: readonly { slug: string }[] }[];
+type Planned = { slug: string; name: string }[];
+
+/** Loads the category taxonomy and planned tools straight from the catalog source. */
+const loadCatalog = async (): Promise<{
+  categories: Taxonomy;
+  plannedTools: Planned;
+}> => {
+  const load = (file: string) =>
+    import(pathToFileURL(join(root, "catalog", file)).href);
+  const [{ categories }, { plannedTools }] = await Promise.all([
+    load("categories.ts"),
+    load("planned.ts"),
+  ]);
+  return { categories, plannedTools };
+};
 
 /** Prints an error with usage help and exits. */
 const fail = (message: string): never => {
-  console.error(
-    `✗ ${message}\n\nUsage: pnpm new-tool <category> <slug> ["Tool Name"]`,
-  );
+  console.error(`✗ ${message}\n\n${USAGE}`);
   process.exit(1);
 };
 
@@ -45,6 +61,7 @@ const findExisting = (slug: string): string | undefined => {
 /** Returns the file templates for a new tool. */
 const templates = (
   category: string,
+  group: string,
   slug: string,
   name: string,
 ): Record<string, string> => {
@@ -61,6 +78,7 @@ export const meta = defineTool({
   description: "TODO: 50–160 character meta description that says what ${name} does and that it runs in the browser.",
   tagline: "TODO: one-line pitch for cards, up to 90 characters.",
   category: "${category}",
+  group: "${group}",
   audiences: [],
   keywords: [],
   icon: Wrench,
@@ -133,22 +151,34 @@ export default Tool;
 };
 
 /** Validates arguments, writes the tool folder and regenerates the catalog. */
-const main = () => {
-  const [category, slug, nameArg] = process.argv.slice(2);
-  if (!category || !slug) fail("Missing <category> or <slug>.");
-  if (!SLUG_PATTERN.test(category))
-    fail(`Category "${category}" must be kebab-case.`);
+const main = async () => {
+  const [category, group, slug, nameArg] = process.argv.slice(2);
+  if (!category || !group || !slug)
+    fail("Missing <category>, <group> or <slug>.");
   if (!SLUG_PATTERN.test(slug)) fail(`Slug "${slug}" must be kebab-case.`);
+
+  const { categories, plannedTools } = await loadCatalog();
+  const known = categories.find((c) => c.slug === category);
+  if (!known)
+    fail(
+      `Unknown category "${category}". Pick one of: ${categories.map((c) => c.slug).join(", ")}.`,
+    );
+  if (!known?.groups.some((g) => g.slug === group))
+    fail(
+      `Unknown group "${group}" in ${category}. Pick one of: ${known?.groups.map((g) => g.slug).join(", ")}, or add it to catalog/categories.ts.`,
+    );
 
   const existing = findExisting(slug);
   if (existing)
     fail(`A tool with slug "${slug}" already exists at ${existing}.`);
 
-  const name = nameArg?.trim() || titleCase(slug);
+  // A planned tool with this slug already has a name; it drops out of "Coming soon" once this ships.
+  const planned = plannedTools.find((p) => p.slug === slug);
+  const name = nameArg?.trim() || planned?.name || titleCase(slug);
   const dir = join(root, "tools", category, slug);
   mkdirSync(dir, { recursive: true });
   for (const [file, content] of Object.entries(
-    templates(category, slug, name),
+    templates(category, group, slug, name),
   )) {
     writeFileSync(join(dir, file), content);
   }
@@ -179,4 +209,4 @@ Next:
   See docs/adding-a-tool.md for the full checklist.`);
 };
 
-main();
+await main();

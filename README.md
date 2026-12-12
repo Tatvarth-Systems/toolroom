@@ -14,7 +14,7 @@ pnpm dev       # http://localhost:3000
 | Command                                       | What it does                                                               |
 | --------------------------------------------- | -------------------------------------------------------------------------- |
 | `pnpm dev`                                    | Start the dev server (draft tools are visible here only).                  |
-| `pnpm new-tool <category> <slug> "Name"`      | Scaffold a new tool. See [docs/adding-a-tool.md](./docs/adding-a-tool.md). |
+| `pnpm new-tool <category> <group> <slug>`     | Scaffold a new tool. See [docs/adding-a-tool.md](./docs/adding-a-tool.md). |
 | `pnpm gen:catalog`                            | Regenerate the tool registry after adding or removing a tool folder.       |
 | `pnpm test`                                   | Unit tests plus catalog integrity and content checks.                      |
 | `pnpm lint` / `pnpm typecheck` / `pnpm build` | The same checks CI runs.                                                   |
@@ -31,7 +31,7 @@ tools/<category>/<slug>/
   content.ts          SEO copy for the tool page (how-to, article, FAQ)
   tool.tsx            The interactive UI, code-split per tool
   logic.ts(+ .test)   Pure, tested logic
-catalog/              Categories, audiences, types, getters and integrity tests
+catalog/              Categories and groups, roles, planned tools, types, getters and integrity tests
   generated/          Registry built from tools/ by scripts/generate-catalog.mts (gitignored)
 components/
   ui/                 Design-system primitives (Button, Card, Textarea…)

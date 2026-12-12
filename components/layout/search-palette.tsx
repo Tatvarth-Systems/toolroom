@@ -13,11 +13,11 @@ import { CornerDownLeft, Search } from "lucide-react";
 import type { SearchEntry } from "@/catalog";
 import { toneClasses } from "@/catalog/tones";
 import { Kbd } from "@/components/ui/kbd";
+import { MailLink } from "@/components/ui/mail-link";
 import { onOpenSearch } from "@/lib/open-search";
 import { searchTools } from "@/lib/search";
 import { useSearchIndex } from "@/lib/search-index";
 import { useShortcutLabel } from "@/lib/shortcut-label";
-import { contactMailto } from "@/lib/site-config";
 import { useRecents } from "@/lib/storage";
 import { cn } from "@/lib/utils";
 
@@ -41,11 +41,12 @@ const buildGroups = (
   if (query.trim()) {
     return [{ entries: searchTools(entries, query, MAX_RESULTS) }];
   }
+  const toolEntries = entries.filter((entry) => entry.kind === "tool");
   const recent = recentSlugs
-    .map((slug) => entries.find((entry) => entry.slug === slug))
+    .map((slug) => toolEntries.find((entry) => entry.slug === slug))
     .filter((entry): entry is SearchEntry => Boolean(entry))
     .slice(0, 4);
-  const popular = entries
+  const popular = toolEntries
     .filter((entry) => !recent.includes(entry))
     .slice(0, MAX_RESULTS - recent.length);
   return [
@@ -79,10 +80,10 @@ export const SearchPalette = () => {
     if (!dialogRef.current?.open) dialogRef.current?.showModal();
   };
 
-  /** Closes the dialog and navigates to the chosen tool. */
+  /** Closes the dialog and navigates to the chosen result. */
   const go = (entry: SearchEntry) => {
     dialogRef.current?.close();
-    router.push(`/tools/${entry.slug}`);
+    router.push(entry.href);
   };
 
   useEffect(() => {
@@ -107,7 +108,7 @@ export const SearchPalette = () => {
   useEffect(() => {
     if (activeEntry) {
       document
-        .getElementById(`search-option-${activeEntry.slug}`)
+        .getElementById(`search-option-${activeEntry.id}`)
         ?.scrollIntoView({ block: "nearest" });
     }
   }, [activeEntry]);
@@ -162,13 +163,13 @@ export const SearchPalette = () => {
                 setActive(0);
               }}
               onKeyDown={onInputKeyDown}
-              placeholder="Search tools, e.g. “word count” or “json”"
+              placeholder="Search tools, categories and roles…"
               aria-label="Search tools"
               role="combobox"
               aria-expanded={results.length > 0}
               aria-controls="search-results"
               aria-activedescendant={
-                activeEntry && `search-option-${activeEntry.slug}`
+                activeEntry && `search-option-${activeEntry.id}`
               }
               autoComplete="off"
               spellCheck={false}
@@ -191,12 +192,12 @@ export const SearchPalette = () => {
             {entries && results.length === 0 && (
               <div className="space-y-1 px-3 py-6 text-center text-sm text-muted">
                 <p>No tools match “{query.trim()}” yet.</p>
-                <a
-                  href={contactMailto(`Tool request: ${query.trim()}`)}
+                <MailLink
+                  subject={`Tool request: ${query.trim()}`}
                   className="font-medium text-accent underline-offset-4 hover:underline"
                 >
                   Request this tool
-                </a>
+                </MailLink>
               </div>
             )}
             {groups.map((group) => (
@@ -214,8 +215,8 @@ export const SearchPalette = () => {
                   const selected = entry === activeEntry;
                   return (
                     <div
-                      key={entry.slug}
-                      id={`search-option-${entry.slug}`}
+                      key={entry.id}
+                      id={`search-option-${entry.id}`}
                       role="option"
                       aria-selected={selected}
                       tabIndex={-1}

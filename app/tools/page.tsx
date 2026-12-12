@@ -1,4 +1,8 @@
-import { getActiveCategories, getAllTools, getSearchIndex } from "@/catalog";
+import {
+  getActiveCategories,
+  getAllTools,
+  getToolSearchEntries,
+} from "@/catalog";
 import { ToolCard } from "@/components/catalog/tool-card";
 import { ToolDirectory } from "@/components/catalog/tool-directory";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -20,7 +24,9 @@ export const metadata = pageMetadata({ title, description, path: "/tools" });
 /** Directory of every public tool, grouped by category with instant filtering. */
 const ToolsPage = () => {
   const tools = getAllTools();
-  const entries = getSearchIndex().sort((a, b) => a.name.localeCompare(b.name));
+  const entries = getToolSearchEntries().sort((a, b) =>
+    a.name.localeCompare(b.name),
+  );
   const cards = Object.fromEntries(
     tools.map((tool) => [
       tool.slug,
