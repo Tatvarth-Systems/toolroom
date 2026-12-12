@@ -17,7 +17,7 @@ export const RelatedTools = ({
     <section aria-labelledby="related-tools" className="space-y-3">
       <h2
         id="related-tools"
-        className="text-[11px] font-medium tracking-wider text-muted uppercase"
+        className="font-display text-sm font-semibold tracking-normal text-foreground"
       >
         {tools.length > 0 ? "Related tools" : "Keep exploring"}
       </h2>
@@ -26,7 +26,7 @@ export const RelatedTools = ({
           <li key={tool.slug}>
             <Link
               href={`/tools/${tool.slug}`}
-              className="flex items-center gap-3 rounded-md p-2 transition-colors hover:bg-surface-muted"
+              className="-mx-2 flex items-center gap-3 rounded-md p-2 transition-colors hover:bg-surface-muted"
             >
               <IconChip
                 icon={tool.icon}
@@ -46,7 +46,7 @@ export const RelatedTools = ({
       {more && (
         <Link
           href={more.href}
-          className="inline-flex items-center gap-1 text-sm font-medium text-muted transition-colors hover:text-accent"
+          className="inline-flex items-center gap-1 text-sm font-medium text-accent underline-offset-4 hover:underline"
         >
           {more.label}
           <ArrowRight className="size-4" aria-hidden="true" />

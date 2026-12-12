@@ -1,23 +1,29 @@
 import Link from "next/link";
-import { ArrowRight, Gift, MonitorSmartphone, ShieldCheck } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 import {
   getActiveAudiences,
   getAllTools,
+  getCategory,
   getCategoryOverview,
   getFeaturedTools,
   getNewestTools,
   getPlannedTools,
   getStartHereTools,
+  getTool,
 } from "@/catalog";
+import { toneDotClasses } from "@/catalog/tones";
 import type { FaqItem } from "@/catalog/types";
 import { CategoryIndex } from "@/components/catalog/category-index";
 import { ToolGrid } from "@/components/catalog/tool-grid";
+import { HeroWorkbench } from "@/components/home/hero-workbench";
+import { PrivacyFlow } from "@/components/home/privacy-flow";
 import { RoleTabs } from "@/components/home/role-tabs";
 import { YourTools } from "@/components/home/your-tools";
 import { SearchTrigger } from "@/components/layout/search-trigger";
 import { JsonLd } from "@/components/seo/json-ld";
-import { Faq } from "@/components/tool/faq";
+import { FaqList } from "@/components/tool/faq";
+import { buttonVariants } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
 import {
@@ -27,25 +33,7 @@ import {
   websiteJsonLd,
 } from "@/lib/seo";
 import { siteConfig } from "@/lib/site-config";
-import { pluralize } from "@/lib/utils";
-
-const promises = [
-  {
-    icon: ShieldCheck,
-    title: "Runs on your device",
-    body: "Your text and files are processed in your browser, not uploaded.",
-  },
-  {
-    icon: Gift,
-    title: "Free to use",
-    body: "No account, trial or sign-up. Open a tool and use it.",
-  },
-  {
-    icon: MonitorSmartphone,
-    title: "Works anywhere",
-    body: "Any modern browser on a laptop, tablet or phone. Nothing to install.",
-  },
-] as const;
+import { cn } from "@/lib/utils";
 
 const homeFaq: readonly FaqItem[] = [
   {
@@ -74,14 +62,20 @@ const homeFaq: readonly FaqItem[] = [
   },
 ];
 
-/** Home page: search-first intro, popular tools, category index, tools by role, privacy explainer and FAQ. */
+/** Home page: split hero with a live tool, category board, popular tools, roles, how privacy works and FAQ. */
 const HomePage = () => {
   const toolCount = getAllTools().length;
   const plannedCount = getPlannedTools().length;
-  const categoryCount = getCategoryOverview().length;
+  const categories = getCategoryOverview();
   const featured = getFeaturedTools(6);
   const newest = getNewestTools(6);
   const roles = getActiveAudiences();
+  const demoTool = getTool("word-counter");
+  const stats = [
+    { value: toolCount, label: toolCount === 1 ? "tool live" : "tools live" },
+    { value: plannedCount, label: "on the way" },
+    { value: categories.length, label: "categories" },
+  ];
 
   return (
     <div className="space-y-16 pb-8 sm:space-y-20">
@@ -93,58 +87,90 @@ const HomePage = () => {
         ])}
       />
 
-      <section className="border-b border-border">
-        <Container className="space-y-8 py-12 sm:py-16">
-          <div className="max-w-3xl space-y-4">
-            <p className="font-mono text-xs text-muted">
-              {pluralize(toolCount, "tool")} live · {plannedCount} on the way ·{" "}
-              {categoryCount} categories
-            </p>
-            <h1 className="text-4xl font-semibold sm:text-5xl">
-              Free, private tools that run in your browser
-            </h1>
-            <p className="max-w-2xl text-lg leading-relaxed text-muted">
-              Everyday utilities for text, code, data, files and numbers.
-              Nothing you enter is uploaded: every tool does its work on your
-              device.
-            </p>
-          </div>
-          <div className="space-y-3">
-            <SearchTrigger toolCount={toolCount} />
-            <p className="text-sm text-muted">
-              Popular:{" "}
-              {featured.slice(0, 4).map((tool, index) => (
-                <span key={tool.slug}>
-                  {index > 0 && ", "}
-                  <Link
-                    href={`/tools/${tool.slug}`}
-                    className="font-medium text-foreground underline-offset-4 hover:text-accent hover:underline"
+      <section className="relative overflow-hidden border-b border-border">
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-pegboard [mask-image:radial-gradient(ellipse_80%_90%_at_85%_10%,black,transparent_75%)]"
+        />
+        <Container
+          className={cn(
+            "relative grid gap-12 py-12 sm:py-16",
+            demoTool &&
+              "xl:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] xl:items-center",
+          )}
+        >
+          <div className="space-y-8">
+            <div className="space-y-5">
+              <ul
+                className="flex flex-wrap gap-2"
+                aria-label="Catalog at a glance"
+              >
+                {stats.map((stat) => (
+                  <li
+                    key={stat.label}
+                    className="rounded-full border border-border-strong bg-surface px-2.5 py-0.5 text-xs text-muted"
                   >
+                    <span className="font-mono font-semibold text-foreground tabular-nums">
+                      {stat.value}
+                    </span>{" "}
+                    {stat.label}
+                  </li>
+                ))}
+              </ul>
+              <h1 className="text-4xl font-semibold sm:text-5xl">
+                Free, private tools that{" "}
+                <span className="text-accent">run in your browser</span>
+              </h1>
+              <p className="max-w-xl text-lg leading-relaxed text-muted">
+                Everyday utilities for text, code, data, files and numbers.
+                Nothing you enter is uploaded: every tool does its work on your
+                device.
+              </p>
+            </div>
+            <div className="space-y-3">
+              <SearchTrigger toolCount={toolCount} />
+              <div className="flex flex-wrap items-center gap-2 text-sm">
+                <span className="text-muted">Popular:</span>
+                {featured.slice(0, 4).map((tool) => (
+                  <Link
+                    key={tool.slug}
+                    href={`/tools/${tool.slug}`}
+                    className="inline-flex items-center gap-1.5 rounded-md border border-border bg-surface px-2.5 py-1 font-medium transition-colors hover:border-accent-bright hover:text-accent"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className={cn(
+                        "size-1.5 rounded-full",
+                        toneDotClasses[
+                          getCategory(tool.category)?.tone ?? "stone"
+                        ],
+                      )}
+                    />
                     {tool.name}
                   </Link>
-                </span>
-              ))}
-            </p>
+                ))}
+              </div>
+            </div>
           </div>
-          <ul className="grid gap-4 border-t border-border pt-6 sm:grid-cols-3">
-            {promises.map(({ icon: Icon, title, body }) => (
-              <li key={title} className="flex gap-3">
-                <Icon
-                  className="mt-0.5 size-5 shrink-0 text-accent"
-                  aria-hidden="true"
-                />
-                <div className="space-y-0.5">
-                  <p className="text-sm font-medium">{title}</p>
-                  <p className="text-sm text-muted">{body}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
+          {demoTool && <HeroWorkbench tool={demoTool} />}
         </Container>
       </section>
 
       {/* The sidebar shows saved and recent tools from lg up; below that they live here. */}
       <YourTools className="lg:hidden" />
+
+      <section aria-labelledby="categories">
+        <Container className="space-y-5">
+          <SectionHeading
+            id="categories"
+            title="Browse by category"
+            description="Every category is split into groups of tools that do related jobs. Open a category, or jump straight to a group."
+            href="/categories"
+            linkLabel="All categories"
+          />
+          <CategoryIndex showDescriptions={false} />
+        </Container>
+      </section>
 
       <section aria-labelledby="popular">
         <Container className="space-y-5">
@@ -158,18 +184,15 @@ const HomePage = () => {
         </Container>
       </section>
 
-      <section aria-labelledby="categories">
-        <Container className="space-y-5">
-          <SectionHeading
-            id="categories"
-            title="Browse by category"
-            description="Every category is split into groups of tools that do related jobs."
-            href="/categories"
-            linkLabel="All categories"
-          />
-          <CategoryIndex showDescriptions={false} />
-        </Container>
-      </section>
+      {/* Until the catalog outgrows the featured list, "recently added" would only repeat it. */}
+      {toolCount > featured.length && (
+        <section aria-labelledby="newest">
+          <Container className="space-y-5">
+            <SectionHeading id="newest" title="Recently added" />
+            <ToolGrid tools={newest} />
+          </Container>
+        </section>
+      )}
 
       {roles.length > 0 && (
         <section aria-labelledby="roles">
@@ -190,7 +213,7 @@ const HomePage = () => {
                     <ToolGrid tools={getStartHereTools(role.slug)} />
                     <Link
                       href={`/for/${role.slug}`}
-                      className="inline-flex items-center gap-1 text-sm font-medium text-muted transition-colors hover:text-accent"
+                      className="inline-flex items-center gap-1 text-sm font-medium text-accent underline-offset-4 hover:underline"
                     >
                       {role.title}
                       <ArrowRight className="size-4" aria-hidden="true" />
@@ -203,66 +226,28 @@ const HomePage = () => {
         </section>
       )}
 
-      {/* Until the catalog outgrows the featured list, "recently added" would only repeat it. */}
-      {toolCount > featured.length && (
-        <section aria-labelledby="newest">
-          <Container className="space-y-5">
-            <SectionHeading id="newest" title="Recently added" />
-            <ToolGrid tools={newest} />
-          </Container>
-        </section>
-      )}
+      <Container>
+        <PrivacyFlow />
+      </Container>
 
-      <section aria-labelledby="privacy">
-        <Container>
-          <div className="grid gap-8 rounded-card border border-border bg-surface p-6 sm:p-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-12">
-            <div className="space-y-3">
-              <h2 id="privacy" className="text-xl font-semibold sm:text-2xl">
-                Your data stays on your device
-              </h2>
-              <p className="leading-relaxed text-muted">
-                Most online tools upload what you give them to a server and send
-                back the result. ToolRoom tools do the work inside your browser
-                instead, so contracts, client data, API keys and personal photos
-                never leave your device, and there is nothing of yours on our
-                side to leak.
-              </p>
-              <Link
-                href="/about"
-                className="inline-flex items-center gap-1 text-sm font-medium text-accent underline-offset-4 hover:underline"
-              >
-                How ToolRoom works
-                <ArrowRight className="size-4" aria-hidden="true" />
-              </Link>
-            </div>
-            <div className="space-y-3">
-              <h3 className="text-base font-semibold tracking-tight">
-                Check it yourself
-              </h3>
-              <ol className="space-y-2 text-sm text-muted">
-                {[
-                  "Open your browser's developer tools and select the Network tab.",
-                  "Use any tool: type, paste or open a file.",
-                  "Watch the requests: the page's own files load, but nothing you enter is sent.",
-                ].map((step, index) => (
-                  <li key={step} className="flex gap-3">
-                    <span className="flex size-5 shrink-0 items-center justify-center rounded border border-border bg-surface-muted font-mono text-[11px] text-foreground">
-                      {index + 1}
-                    </span>
-                    {step}
-                  </li>
-                ))}
-              </ol>
-            </div>
+      <section aria-labelledby="faq">
+        <Container className="grid gap-6 lg:grid-cols-[minmax(0,18rem)_minmax(0,1fr)] lg:gap-12">
+          <div className="space-y-3 lg:sticky lg:top-24 lg:self-start">
+            <h2 id="faq" className="text-xl font-semibold sm:text-2xl">
+              Questions, answered
+            </h2>
+            <p className="text-sm leading-relaxed text-muted">
+              The short version: free, private and nothing to install. Still
+              wondering about something?
+            </p>
+            <Link
+              href="/contact"
+              className={buttonVariants({ variant: "secondary", size: "sm" })}
+            >
+              Contact us
+            </Link>
           </div>
-        </Container>
-      </section>
-
-      <section aria-label="Frequently asked questions">
-        <Container>
-          <div className="max-w-3xl">
-            <Faq items={homeFaq} />
-          </div>
+          <FaqList items={homeFaq} />
         </Container>
       </section>
     </div>

@@ -8,7 +8,7 @@ import { companyLink, siteConfig } from "@/lib/site-config";
 
 /** Invites visitors to request a missing tool, with a quiet pointer to Tatvarth's custom work. */
 export const RequestToolCard = ({ placement }: { placement: string }) => (
-  <Card className="space-y-3 p-5">
+  <Card className="space-y-3 border-dashed border-border-strong bg-accent-soft/40 p-5">
     <div className="flex items-center gap-2">
       <Lightbulb className="size-4 text-accent-bright" aria-hidden="true" />
       <h2 className="font-sans text-base font-semibold tracking-normal">

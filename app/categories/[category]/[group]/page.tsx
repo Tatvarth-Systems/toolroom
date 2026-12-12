@@ -144,10 +144,10 @@ const GroupPage = async ({
                   href={`${categoryPath}/${sibling.slug}`}
                   aria-current={current ? "page" : undefined}
                   className={cn(
-                    "inline-flex items-center gap-1.5 rounded-md border px-3 py-1.5 text-sm shadow-xs transition-colors",
+                    "inline-flex items-center gap-1.5 rounded-md border px-3 py-1.5 text-sm transition-colors",
                     current
-                      ? "border-accent bg-accent-soft text-accent"
-                      : "border-border bg-surface hover:border-border-strong",
+                      ? "border-accent-bright bg-accent-soft font-medium text-accent"
+                      : "border-border-strong bg-surface hover:border-accent-bright hover:text-accent",
                   )}
                 >
                   {sibling.name}
@@ -163,7 +163,7 @@ const GroupPage = async ({
         </ul>
         <Link
           href={categoryPath}
-          className="inline-flex items-center gap-1 pt-2 text-sm font-medium text-muted hover:text-accent"
+          className="inline-flex items-center gap-1 pt-2 text-sm font-medium text-accent underline-offset-4 hover:underline"
         >
           <ArrowLeft className="size-4" aria-hidden="true" />
           Back to {category.name}

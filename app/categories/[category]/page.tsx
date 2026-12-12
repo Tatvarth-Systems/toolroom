@@ -9,6 +9,7 @@ import {
   getPlannedTools,
   getToolsByCategory,
 } from "@/catalog";
+import { toneDotClasses } from "@/catalog/tones";
 import { CollectionHeader } from "@/components/catalog/collection-header";
 import { GroupSection } from "@/components/catalog/group-section";
 import { RequestCallout } from "@/components/catalog/request-callout";
@@ -89,10 +90,21 @@ const CategoryPage = async ({
                 <Link
                   href={`#${group.slug}`}
                   className={cn(
-                    "inline-flex items-center gap-1.5 rounded-md border border-border bg-surface px-2.5 py-1 text-sm shadow-xs transition-colors hover:border-border-strong",
-                    group.toolCount === 0 && "text-muted",
+                    "inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-sm transition-colors hover:border-accent-bright hover:text-accent",
+                    group.toolCount > 0
+                      ? "border-border-strong bg-surface font-medium text-foreground"
+                      : "border-border bg-surface-muted text-muted",
                   )}
                 >
+                  {group.toolCount > 0 && (
+                    <span
+                      aria-hidden="true"
+                      className={cn(
+                        "size-1.5 rounded-full",
+                        toneDotClasses[category.tone],
+                      )}
+                    />
+                  )}
                   {group.name}
                   {group.toolCount > 0 && (
                     <span className="font-mono text-xs text-muted">
@@ -141,8 +153,15 @@ const CategoryPage = async ({
             <li key={other.slug}>
               <Link
                 href={`/categories/${other.slug}`}
-                className="inline-flex rounded-md border border-border bg-surface px-3 py-1.5 text-sm shadow-xs transition-colors hover:border-border-strong"
+                className="inline-flex items-center gap-2 rounded-md border border-border-strong bg-surface px-3 py-1.5 text-sm transition-colors hover:border-accent-bright hover:text-accent"
               >
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    "size-1.5 rounded-full",
+                    toneDotClasses[other.tone],
+                  )}
+                />
                 {other.name}
               </Link>
             </li>

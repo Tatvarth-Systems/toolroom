@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 
 import {
   InertWhileDrawerOpen,
@@ -16,6 +16,11 @@ import "./globals.css";
 
 const inter = Inter({
   variable: "--font-inter",
+  subsets: ["latin"],
+});
+
+const spaceGrotesk = Space_Grotesk({
+  variable: "--font-space-grotesk",
   subsets: ["latin"],
 });
 
@@ -80,14 +85,14 @@ export const metadata: Metadata = {
   },
 };
 
-/** Root layout: fonts, theme and the app shell (header, sidebar, content column, footer) around every page. */
+/** Root layout: fonts, theme and the app shell (sidebar, then topbar, page and footer) around every page. */
 const RootLayout = ({ children }: LayoutProps<"/">) => {
   return (
     // The theme script adds `.dark` before hydration, so <html>'s class differs from the server's.
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${inter.variable} ${jetbrainsMono.variable} h-full antialiased`}
+      className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
@@ -95,13 +100,12 @@ const RootLayout = ({ children }: LayoutProps<"/">) => {
       <body className="flex min-h-full flex-col">
         <ShellProvider>
           <SkipLink />
-          <InertWhileDrawerOpen>
-            <SiteHeader />
-          </InertWhileDrawerOpen>
-          <div className="mx-auto flex w-full max-w-[90rem] flex-1">
+          {/* One frame: the sidebar on the left edge, the topbar, page and footer beside it. */}
+          <div className="flex flex-1">
             <Sidebar />
             <InertWhileDrawerOpen>
               <div className="flex min-w-0 flex-1 flex-col">
+                <SiteHeader />
                 <main id="main" className="flex flex-1 flex-col">
                   {children}
                 </main>

@@ -3,9 +3,10 @@ import type { ComponentProps } from "react";
 import { cn } from "@/lib/utils";
 
 const variants = {
-  primary: "bg-accent text-accent-foreground hover:bg-accent-hover shadow-xs",
+  primary:
+    "bg-accent text-accent-foreground shadow-[inset_0_-2px_0_rgb(0_0_0/0.18)] hover:bg-accent-hover active:translate-y-px active:shadow-none",
   secondary:
-    "bg-surface text-foreground border border-border shadow-xs hover:border-border-strong hover:bg-surface-muted",
+    "bg-surface text-foreground border border-border-strong shadow-[inset_0_-2px_0_var(--border)] hover:bg-surface-muted active:translate-y-px active:shadow-none",
   ghost: "text-muted hover:text-foreground hover:bg-surface-muted",
 } as const;
 
@@ -30,7 +31,7 @@ export const buttonVariants = ({
   className?: string;
 } = {}): string =>
   cn(
-    "inline-flex shrink-0 cursor-pointer items-center justify-center font-medium whitespace-nowrap transition-colors disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0",
+    "inline-flex shrink-0 cursor-pointer items-center justify-center font-medium whitespace-nowrap transition-[color,background-color,border-color,translate] disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0",
     variants[variant],
     sizes[size],
     className,

@@ -13,11 +13,19 @@ import { useShell } from "./shell-provider";
 const DESKTOP_QUERY = "(min-width: 64rem)";
 
 /**
- * The sidebar's container. From lg up it is a sticky column beside the content;
- * below lg the same element becomes an off-canvas drawer, so the navigation is
+ * The sidebar's container. From lg up it is a full-height sticky column at the
+ * left edge, with the logo on top, so it and the topbar form one frame; below
+ * lg the same element becomes an off-canvas drawer, so the navigation is
  * rendered once rather than duplicated for mobile.
  */
-export const SidebarFrame = ({ children }: { children: ReactNode }) => {
+export const SidebarFrame = ({
+  children,
+  footer,
+}: {
+  children: ReactNode;
+  /** Pinned below the scrolling navigation, always in view. */
+  footer?: ReactNode;
+}) => {
   const { drawerOpen, closeDrawer, dismissDrawer } = useShell();
   const closeRef = useRef<HTMLButtonElement>(null);
 
@@ -68,15 +76,16 @@ export const SidebarFrame = ({ children }: { children: ReactNode }) => {
         aria-modal={drawerOpen || undefined}
         onClick={onClick}
         className={cn(
-          "fixed inset-y-0 left-0 z-50 flex w-72 max-w-[85vw] flex-col border-r border-border bg-background duration-200 ease-out",
-          "lg:sticky lg:top-14 lg:z-auto lg:h-[calc(100dvh-3.5rem)] lg:w-64 lg:max-w-none lg:shrink-0 lg:translate-x-0 lg:transition-none",
+          "fixed inset-y-0 left-0 z-50 flex w-72 max-w-[85vw] flex-col border-r border-border bg-sidebar duration-200 ease-out",
+          "lg:sticky lg:top-0 lg:z-auto lg:h-dvh lg:w-64 lg:max-w-none lg:shrink-0 lg:translate-x-0 lg:self-start lg:transition-none",
           // Visibility flips instantly on open (so focus can move in) but waits for the slide-out on close.
           drawerOpen
             ? "visible translate-x-0 shadow-2xl transition-[translate]"
             : "transition-[translate,visibility] max-lg:invisible max-lg:-translate-x-full",
         )}
       >
-        <div className="flex h-14 shrink-0 items-center justify-between border-b border-border px-4 lg:hidden">
+        {/* Same height and bottom edge as the topbar, so the two read as one bar. */}
+        <div className="flex h-14 shrink-0 items-center justify-between border-b border-border px-5">
           <Logo />
           <Button
             ref={closeRef}
@@ -84,14 +93,17 @@ export const SidebarFrame = ({ children }: { children: ReactNode }) => {
             size="icon"
             onClick={closeDrawer}
             aria-label="Close navigation"
-            className="-mr-2"
+            className="-mr-2 lg:hidden"
           >
             <X />
           </Button>
         </div>
-        <div className="flex-1 overflow-y-auto overscroll-contain px-3 pt-4 pb-6 lg:pt-5">
+        <div className="flex-1 overflow-y-auto overscroll-contain px-3 pt-4 pb-6">
           {children}
         </div>
+        {footer && (
+          <div className="shrink-0 border-t border-border p-3">{footer}</div>
+        )}
       </aside>
     </>
   );

@@ -21,6 +21,7 @@ import { RequestToolCard } from "@/components/tool/request-tool-card";
 import { ToolArticle } from "@/components/tool/tool-article";
 import { ToolHeader } from "@/components/tool/tool-header";
 import { ToolRenderer } from "@/components/tool/tool-renderer";
+import { ToolWorkbench } from "@/components/tool/tool-workbench";
 import { UseCases } from "@/components/tool/use-cases";
 import { Container } from "@/components/ui/container";
 import {
@@ -92,25 +93,22 @@ const ToolPage = async ({ params }: PageProps<"/tools/[slug]">) => {
       <Breadcrumbs crumbs={crumbs} />
       <ToolHeader tool={tool} />
 
-      <section
-        aria-label={tool.name}
-        className="rounded-card border border-border bg-surface p-4 shadow-xs sm:p-6"
-      >
+      <ToolWorkbench tool={tool}>
         <ToolRenderer slug={tool.slug} />
-      </section>
+      </ToolWorkbench>
 
-      <div className="grid gap-12 pt-6 lg:grid-cols-[minmax(0,1fr)_16rem] xl:gap-16">
+      <div className="grid gap-12 pt-6 lg:grid-cols-[minmax(0,1fr)_17rem] xl:gap-14">
         <article className="max-w-3xl space-y-12">
           <HowTo toolName={tool.name} steps={content.howTo} />
           <ToolArticle sections={content.sections} />
           <UseCases items={content.useCases} />
           <Faq items={content.faq} />
-          <p className="text-sm text-muted">
+          <p className="border-t border-border pt-4 text-sm text-muted">
             Last updated{" "}
             <time dateTime={tool.updatedAt}>{formatDate(tool.updatedAt)}</time>
           </p>
         </article>
-        <aside className="space-y-8 self-start lg:sticky lg:top-20">
+        <aside className="space-y-8 self-start lg:sticky lg:top-20 lg:border-l lg:border-border lg:pl-8">
           <div className="hidden lg:block">
             <OnThisPage content={content} />
           </div>

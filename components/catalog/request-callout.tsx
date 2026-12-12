@@ -18,7 +18,7 @@ export const RequestCallout = ({
 }) => (
   <div
     className={cn(
-      "flex flex-col gap-4 rounded-card border border-border bg-surface p-5 sm:flex-row sm:items-center sm:justify-between",
+      "flex flex-col gap-4 rounded-card border border-dashed border-border-strong bg-accent-soft/40 p-5 sm:flex-row sm:items-center sm:justify-between",
       className,
     )}
   >

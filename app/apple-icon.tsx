@@ -1,11 +1,11 @@
 import { ImageResponse } from "next/og";
 
-import { MARK_TILES } from "@/components/layout/logo";
+import { MARK_ORANGE, toolboxShapes } from "@/components/layout/logo";
 
 export const size = { width: 180, height: 180 };
 export const contentType = "image/png";
 
-/** Home-screen icon for iOS: the tile mark on a full-bleed dark square. */
+/** Home-screen icon for iOS: the toolbox mark on a full-bleed safety-orange tile. */
 const AppleIcon = () =>
   new ImageResponse(
     <div
@@ -15,21 +15,11 @@ const AppleIcon = () =>
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
-        backgroundColor: "#18181b",
+        backgroundColor: MARK_ORANGE,
       }}
     >
-      <svg width="120" height="120" viewBox="6 6 20 20">
-        {MARK_TILES.map(([x, y], index) => (
-          <rect
-            key={`${x}-${y}`}
-            x={x}
-            y={y}
-            width="7"
-            height="7"
-            rx="1.75"
-            fill={index === 1 ? "#3b82f6" : "#fafafa"}
-          />
-        ))}
+      <svg width="132" height="132" viewBox="4 4 24 24">
+        {toolboxShapes("#ffffff")}
       </svg>
     </div>,
     size,

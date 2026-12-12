@@ -163,7 +163,7 @@ export const SearchPalette = () => {
       <button
         type="button"
         onClick={show}
-        className="flex size-9 cursor-pointer items-center justify-center gap-2 rounded-md text-muted transition-colors hover:bg-surface-muted hover:text-foreground md:h-9 md:w-full md:max-w-md md:justify-start md:border md:border-border md:bg-surface md:px-3 md:text-sm md:shadow-xs md:hover:border-border-strong md:hover:bg-surface"
+        className="flex size-9 cursor-pointer items-center justify-center gap-2 rounded-md text-muted transition-colors hover:bg-surface-muted hover:text-foreground md:h-9 md:w-full md:max-w-xs md:justify-start md:border md:border-border md:bg-surface md:px-3 md:text-sm md:shadow-xs md:hover:border-border-strong md:hover:bg-surface xl:max-w-md"
       >
         <Search className="size-4 shrink-0" aria-hidden="true" />
         {/* The visible text is the accessible name; below md it is visually hidden behind the icon. */}
@@ -241,7 +241,7 @@ export const SearchPalette = () => {
                 aria-label={group.label ?? "Results"}
               >
                 {group.label && (
-                  <p className="px-3 pt-3 pb-1 text-[11px] font-medium tracking-wider text-muted uppercase">
+                  <p className="px-3 pt-3 pb-1 font-display text-xs font-semibold text-muted">
                     {group.label}
                   </p>
                 )}
@@ -259,8 +259,9 @@ export const SearchPalette = () => {
                       onKeyDown={(event) => event.key === "Enter" && go(entry)}
                       onMouseMove={() => setActive(results.indexOf(entry))}
                       className={cn(
-                        "flex cursor-pointer items-center gap-3 rounded-md px-3 py-2",
-                        selected && "bg-surface-muted",
+                        "relative flex cursor-pointer items-center gap-3 rounded-md px-3 py-2",
+                        selected &&
+                          "bg-surface-muted before:absolute before:inset-y-2 before:left-0 before:w-[3px] before:rounded-full before:bg-accent-bright",
                       )}
                     >
                       <span className="flex size-5 shrink-0 items-center justify-center text-muted">

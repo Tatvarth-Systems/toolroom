@@ -38,7 +38,7 @@ export const RoleTabs = ({ tabs }: { tabs: readonly RoleTab[] }) => {
       <div
         role="tablist"
         aria-label="Roles"
-        className="-mx-4 flex gap-1 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0"
+        className="-mx-4 flex gap-1 overflow-x-auto border-b border-border px-4 sm:mx-0 sm:px-0"
       >
         {tabs.map((tab, index) => {
           const active = index === selected;
@@ -57,10 +57,11 @@ export const RoleTabs = ({ tabs }: { tabs: readonly RoleTab[] }) => {
               onClick={() => setSelected(index)}
               onKeyDown={onKeyDown}
               className={cn(
-                "shrink-0 cursor-pointer rounded-md border px-3 py-1.5 text-sm font-medium whitespace-nowrap transition-colors",
+                "relative shrink-0 cursor-pointer px-3 pt-1 pb-3 text-sm font-medium whitespace-nowrap transition-colors",
+                "after:absolute after:inset-x-3 after:-bottom-px after:h-0.5 after:rounded-full",
                 active
-                  ? "border-foreground bg-foreground text-background"
-                  : "border-border bg-surface text-muted shadow-xs hover:text-foreground",
+                  ? "text-foreground after:bg-accent-bright"
+                  : "text-muted hover:text-foreground hover:after:bg-border-strong",
               )}
             >
               {tab.label}
