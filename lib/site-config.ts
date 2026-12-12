@@ -20,14 +20,20 @@ export const siteConfig = {
     "client-side tools",
     "Tatvarth Systems",
   ],
-  /** Directory links at the top of the sidebar. */
+  /** Main links in the topbar, from md up; below md they live in the navigation drawer. */
+  primaryNav: [
+    { title: "Tools", href: "/tools" },
+    { title: "Categories", href: "/categories" },
+    { title: "About", href: "/about" },
+    { title: "Contact", href: "/contact" },
+  ],
+  /** Directory pages, in the footer's Browse column. */
   browseNav: [
-    { title: "Home", href: "/" },
     { title: "All tools", href: "/tools" },
     { title: "Categories", href: "/categories" },
     { title: "Tools by role", href: "/for" },
   ],
-  /** Pages about ToolRoom itself, in the sidebar and footer. */
+  /** Pages about ToolRoom itself, in the footer and the mobile drawer. */
   siteNav: [
     { title: "About", href: "/about" },
     { title: "Contact", href: "/contact" },

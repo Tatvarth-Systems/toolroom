@@ -16,6 +16,7 @@
   --background: #fafaf9;
   --surface: #ffffff;
   --surface-muted: #f5f5f4;
+  --sidebar: #f3f2f0;
   --border: #e7e5e4;
   --border-strong: #d6d3d1;
   --foreground: #1c1917;
@@ -39,6 +40,7 @@
   --background: #0c0a09;
   --surface: #151311;
   --surface-muted: #1f1c1a;
+  --sidebar: #12100e;
   --border: #292524;
   --border-strong: #44403c;
   --foreground: #fafaf9;
@@ -62,6 +64,7 @@
   --color-background: var(--background);
   --color-surface: var(--surface);
   --color-surface-muted: var(--surface-muted);
+  --color-sidebar: var(--sidebar);
   --color-border: var(--border);
   --color-border-strong: var(--border-strong);
   --color-foreground: var(--foreground);
