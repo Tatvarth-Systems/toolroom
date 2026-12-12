@@ -3,6 +3,8 @@
 import { useEffect } from "react";
 import Link from "next/link";
 
+import { Button, buttonVariants } from "@/components/ui/button";
+
 type ErrorPageProps = {
   error: unknown;
   retry: () => void;
@@ -16,27 +18,18 @@ const ErrorPage = ({ error, retry }: ErrorPageProps) => {
   }, [error]);
 
   return (
-    <main className="flex flex-1 flex-col items-center justify-center gap-4 p-6 text-center">
-      <h1 className="text-2xl font-semibold">Something went wrong</h1>
-      <p className="max-w-sm text-sm opacity-80">
+    <div className="flex flex-1 flex-col items-center justify-center gap-4 px-6 py-24 text-center">
+      <h1 className="text-3xl font-bold">Something went wrong</h1>
+      <p className="max-w-sm text-muted">
         This page failed to load. Trying again usually works.
       </p>
       <div className="flex flex-wrap items-center justify-center gap-3">
-        <button
-          type="button"
-          onClick={() => retry()}
-          className="rounded-lg bg-foreground px-4 py-2 text-sm font-medium text-background"
-        >
-          Try again
-        </button>
-        <Link
-          href="/"
-          className="rounded-lg border border-foreground/20 px-4 py-2 text-sm font-medium"
-        >
+        <Button onClick={() => retry()}>Try again</Button>
+        <Link href="/" className={buttonVariants({ variant: "secondary" })}>
           Back to home
         </Link>
       </div>
-    </main>
+    </div>
   );
 };
 

@@ -4,23 +4,26 @@
   "private": true,
   "license": "UNLICENSED",
   "scripts": {
-    "build": "pnpm cf-typegen && next build",
+    "build": "pnpm gen:catalog && pnpm cf-typegen && next build",
     "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts",
-    "deploy": "pnpm cf-typegen && opennextjs-cloudflare build && opennextjs-cloudflare deploy",
-    "dev": "next dev",
+    "deploy": "pnpm gen:catalog && pnpm cf-typegen && opennextjs-cloudflare build && opennextjs-cloudflare deploy",
+    "dev": "pnpm gen:catalog && next dev",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "lint": "eslint",
+    "gen:catalog": "node scripts/generate-catalog.mts",
+    "postinstall": "node scripts/generate-catalog.mts",
+    "lint": "pnpm gen:catalog && eslint",
+    "new-tool": "node scripts/new-tool.mts",
     "prepare": "husky",
-    "preview": "pnpm cf-typegen && opennextjs-cloudflare build && opennextjs-cloudflare preview",
+    "preview": "pnpm gen:catalog && pnpm cf-typegen && opennextjs-cloudflare build && opennextjs-cloudflare preview",
     "start": "next start",
-    "test": "vitest run",
-    "test:watch": "vitest",
-    "typecheck": "pnpm cf-typegen && next typegen && tsc --noEmit",
-    "upload": "pnpm cf-typegen && opennextjs-cloudflare build && opennextjs-cloudflare upload"
+    "test": "pnpm gen:catalog && vitest run",
+    "test:watch": "pnpm gen:catalog && vitest",
+    "typecheck": "pnpm gen:catalog && pnpm cf-typegen && next typegen && tsc --noEmit",
+    "upload": "pnpm gen:catalog && pnpm cf-typegen && opennextjs-cloudflare build && opennextjs-cloudflare upload"
   },
   "lint-staged": {
-    "*.{js,jsx,mjs,cjs,ts,tsx}": [
+    "*.{js,jsx,mjs,cjs,ts,tsx,mts}": [
       "eslint --fix --no-warn-ignored",
       "prettier --write"
     ],
@@ -29,6 +32,7 @@
   "dependencies": {
     "@opennextjs/cloudflare": "^1.21.0",
     "clsx": "^2.1.1",
+    "lucide-react": "^1.91.0",
     "next": "16.5.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",

@@ -2,8 +2,59 @@
 
 Free browser tools. Every tool runs locally in your browser, so your data never leaves your device.
 
+Live at [tools.tatvarthsystems.com](https://tools.tatvarthsystems.com). Built with Next.js (App Router) and Tailwind CSS, deployed to Cloudflare Workers with OpenNext.
+
+## Getting started
+
+```sh
+pnpm install   # also generates the tool catalog
+pnpm dev       # http://localhost:3000
+```
+
+| Command                                       | What it does                                                               |
+| --------------------------------------------- | -------------------------------------------------------------------------- |
+| `pnpm dev`                                    | Start the dev server (draft tools are visible here only).                  |
+| `pnpm new-tool <category> <slug> "Name"`      | Scaffold a new tool. See [docs/adding-a-tool.md](./docs/adding-a-tool.md). |
+| `pnpm gen:catalog`                            | Regenerate the tool registry after adding or removing a tool folder.       |
+| `pnpm test`                                   | Unit tests plus catalog integrity and content checks.                      |
+| `pnpm lint` / `pnpm typecheck` / `pnpm build` | The same checks CI runs.                                                   |
+| `pnpm preview`                                | Build and run the Cloudflare Worker locally.                               |
+| `pnpm deploy`                                 | Build and deploy to Cloudflare.                                            |
+
+## How it is organised
+
+```
+app/                  Routes: home, /tools, /tools/[slug], /categories, /for, static pages,
+                      sitemap, robots, manifest, share images and /search-index.json
+tools/<category>/<slug>/
+  meta.ts             Catalog entry (name, SEO, category, audiences, keywords…)
+  content.ts          SEO copy for the tool page (how-to, article, FAQ)
+  tool.tsx            The interactive UI, code-split per tool
+  logic.ts(+ .test)   Pure, tested logic
+catalog/              Categories, audiences, types, getters and integrity tests
+  generated/          Registry built from tools/ by scripts/generate-catalog.mts (gitignored)
+components/
+  ui/                 Design-system primitives (Button, Card, Textarea…)
+  layout/             Header, footer, search palette, theme toggle
+  catalog/            Tool and category cards, grids, directory
+  tool/               Tool page sections (header, how-to, article, FAQ…)
+lib/                  Site config, SEO and JSON-LD helpers, search, storage, theme
+scripts/              Catalog generator and new-tool scaffolder
+docs/                 Contributor guides
+```
+
+Key ideas:
+
+- **One folder per tool.** The catalog is generated from the `tools/` folder, so tools never conflict in a shared registry file.
+- **Static everything.** Every page is prerendered at build time; unknown URLs return 404.
+- **Per-tool code splitting.** A tool page only downloads that tool's code.
+- **Drafts.** `status: "draft"` tools are visible in `pnpm dev` only.
+- **Privacy.** Tools must never send user input over the network.
+
 ## License
 
 Copyright (c) 2026 Tatvarth Systems LLP. All rights reserved. See [LICENSE](./LICENSE) for details.
+
+Fonts in `assets/fonts/` (Bricolage Grotesque and Inter, used for share images) are licensed under the SIL Open Font License 1.1; see the license files alongside them.
 
 For licensing questions, contact [legal@tatvarthsystems.com](mailto:legal@tatvarthsystems.com).
