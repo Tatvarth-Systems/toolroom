@@ -4,16 +4,20 @@
   "private": true,
   "license": "UNLICENSED",
   "scripts": {
-    "build": "next build",
+    "build": "pnpm cf-typegen && next build",
+    "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts",
+    "deploy": "pnpm cf-typegen && opennextjs-cloudflare build && opennextjs-cloudflare deploy",
     "dev": "next dev",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "lint": "eslint",
     "prepare": "husky",
+    "preview": "pnpm cf-typegen && opennextjs-cloudflare build && opennextjs-cloudflare preview",
     "start": "next start",
     "test": "vitest run",
     "test:watch": "vitest",
-    "typecheck": "next typegen && tsc --noEmit"
+    "typecheck": "pnpm cf-typegen && next typegen && tsc --noEmit",
+    "upload": "pnpm cf-typegen && opennextjs-cloudflare build && opennextjs-cloudflare upload"
   },
   "lint-staged": {
     "*.{js,jsx,mjs,cjs,ts,tsx}": [
@@ -23,6 +27,7 @@
     "*.{json,md,css,yml,yaml}": "prettier --write"
   },
   "dependencies": {
+    "@opennextjs/cloudflare": "^1.21.0",
     "clsx": "^2.1.1",
     "next": "16.5.1",
     "react": "19.3.1",
@@ -47,7 +52,8 @@
     "prettier-plugin-tailwindcss": "^0.8.1",
     "tailwindcss": "4.3.3",
     "typescript": "^5",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "wrangler": "^4.173.1"
   },
   "packageManager": "pnpm@10.28.2",
   "engines": {

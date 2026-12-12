@@ -8,12 +8,17 @@ out
 # production
 build
 
+# cloudflare / opennext
+.open-next
+.wrangler
+
 # testing
 coverage
 
 # generated
 pnpm-lock.yaml
 next-env.d.ts
+cloudflare-env.d.ts
 
 # static assets
 public

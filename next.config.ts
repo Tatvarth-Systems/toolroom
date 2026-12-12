@@ -1,16 +1,20 @@
 import type { NextConfig } from "next";
+// Enable calling `getCloudflareContext()` in `next dev`.
+// See https://opennext.js.org/cloudflare/bindings#local-access-to-bindings.
+import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare";
 
 const isDev = process.env.NODE_ENV === "development";
 
-// No nonces: they need dynamic rendering, and this app prerenders with Cache
-// Components and partial prefetching, so inline scripts are allowed instead.
-// Tools widen this as they need it (e.g. `blob:`, `worker-src`,
-// `'wasm-unsafe-eval'`); the Cloudflare Web Analytics beacon is added with the
-// Cloudflare deploy.
+// No nonces: they need every page rendered per request, and this app's pages
+// are prerendered, so inline scripts are allowed instead. Tools widen this as
+// they need it (e.g. `blob:`, `worker-src`, `'wasm-unsafe-eval'`).
 const contentSecurityPolicy = [
   "default-src 'self'",
   // 'unsafe-eval' is only for React's dev-mode error stacks, never shipped to production.
-  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
+  // static.cloudflareinsights.com serves the Cloudflare Web Analytics beacon, which the
+  // edge injects on every tatvarthsystems.com host. It reports to same-origin
+  // /cdn-cgi/rum, so connect-src 'self' already covers it.
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} https://static.cloudflareinsights.com`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data:",
   "font-src 'self'",
@@ -46,8 +50,9 @@ const nextConfig: NextConfig = {
   experimental: {
     agentUpgrade: false,
   },
-  cacheComponents: true,
-  partialPrefetching: true,
+  // cacheComponents (and partialPrefetching, which requires it) stay off until
+  // @opennextjs/cloudflare fully supports Cache Components, see
+  // https://github.com/opennextjs/opennextjs-cloudflare/pull/1318.
   turbopack: {
     rules: {
       "*.css": {
@@ -59,3 +64,5 @@ const nextConfig: NextConfig = {
 };
 
 export default nextConfig;
+
+initOpenNextCloudflareForDev();

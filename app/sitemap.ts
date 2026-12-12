@@ -2,9 +2,8 @@ import type { MetadataRoute } from "next";
 
 import { siteConfig } from "@/lib/site-config";
 
-// A fixed date rather than `new Date()`: it keeps the sitemap prerendered under
-// Cache Components and stops `lastmod` changing on every deploy. Bump it when
-// the page content changes.
+// A fixed date rather than `new Date()`, so `lastmod` doesn't change on every
+// deploy. Bump it when the page content changes.
 const HOME_LAST_MODIFIED = "2026-12-12";
 
 /** Lists every public route for search engines; tools are added as they ship. */
