@@ -20,10 +20,10 @@ export const AudienceLinks = ({
           href={`/for/${slug}`}
           aria-current={slug === activeSlug ? "page" : undefined}
           className={cn(
-            "inline-flex items-center gap-2 rounded-md border px-3 py-1.5 text-sm font-medium shadow-xs transition-colors",
+            "inline-flex items-center gap-2 rounded-md border px-3 py-1.5 text-sm font-medium transition-colors",
             slug === activeSlug
-              ? "border-accent bg-accent-soft text-accent"
-              : "border-border bg-surface hover:border-border-strong",
+              ? "border-accent-bright bg-accent-soft text-accent"
+              : "border-border-strong bg-surface hover:border-accent-bright hover:text-accent",
           )}
         >
           <Icon className="size-4" aria-hidden="true" />

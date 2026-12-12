@@ -15,7 +15,7 @@ export const UseCases = ({ items }: { items: readonly string[] }) => (
       {items.map((item) => (
         <li
           key={item}
-          className="flex gap-3 rounded-md border border-border bg-surface p-3 text-sm leading-relaxed"
+          className="flex gap-3 rounded-md border border-border bg-surface p-3 text-sm leading-relaxed shadow-[0_1px_0_var(--border)]"
         >
           <Check
             className="mt-0.5 size-4 shrink-0 text-success"

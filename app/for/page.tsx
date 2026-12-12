@@ -40,10 +40,10 @@ const AudiencesPage = () => {
           return (
             <li
               key={audience.slug}
-              className="flex flex-col gap-3 rounded-card border border-border bg-surface p-4"
+              className="flex flex-col gap-3 rounded-card border border-border bg-surface p-4 transition-colors hover:border-border-strong"
             >
               <div className="flex items-start gap-3">
-                <span className="flex size-9 shrink-0 items-center justify-center rounded-lg border border-border bg-surface-muted">
+                <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-accent-soft text-accent ring-1 ring-current/15 ring-inset">
                   <Icon className="size-[1.125rem]" aria-hidden="true" />
                 </span>
                 <div className="min-w-0">

@@ -1,9 +1,17 @@
-import { Briefcase, Bug, Lightbulb, type LucideIcon } from "lucide-react";
+import {
+  Briefcase,
+  Bug,
+  Check,
+  Lightbulb,
+  Mail,
+  type LucideIcon,
+} from "lucide-react";
 
 import { Breadcrumbs } from "@/components/tool/breadcrumbs";
 import { buttonVariants } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Container } from "@/components/ui/container";
+import { CopyButton } from "@/components/ui/copy-button";
 import { ExternalLink } from "@/components/ui/external-link";
 import { MailLink } from "@/components/ui/mail-link";
 import { PageHeader } from "@/components/ui/page-header";
@@ -28,7 +36,7 @@ type Channel = {
 const ctaClass = buttonVariants({
   variant: "secondary",
   size: "sm",
-  className: "mt-auto self-start",
+  className: "self-start sm:self-center",
 });
 
 const channels: Channel[] = [
@@ -55,7 +63,14 @@ const channels: Channel[] = [
   },
 ];
 
-/** Contact page: three clear reasons to get in touch, all by email or a link (no forms, no tracking). */
+const beforeYouWrite = [
+  "Name the tool, or paste its link.",
+  "Say which browser and device you used.",
+  "Describe what you expected and what happened instead.",
+  "Share a small example input, never real client or personal data.",
+] as const;
+
+/** Contact page: three reasons to get in touch, the address to copy and tips for a useful report (no forms, no tracking). */
 const ContactPage = () => (
   <Container className="space-y-12 py-12 sm:py-16">
     <div className="space-y-6">
@@ -67,38 +82,66 @@ const ContactPage = () => (
       />
       <PageHeader
         title="Get in touch"
-        lead={
-          <>
-            The quickest way to reach the team is email at{" "}
-            <MailLink className="font-medium text-accent underline-offset-4 hover:underline" />
-            .
-          </>
-        }
+        lead="Ideas, problems and project enquiries all land in the same inbox, read by the team that builds ToolRoom."
       />
     </div>
 
-    <ul className="grid gap-4 md:grid-cols-3">
-      {channels.map(({ icon: Icon, title, body, link, cta }) => (
-        <li key={title}>
-          <Card className="flex h-full flex-col gap-4 p-6">
-            <Icon className="size-6 text-accent-bright" aria-hidden="true" />
-            <div className="space-y-2">
-              <h2 className="text-base font-semibold">{title}</h2>
-              <p className="text-sm leading-relaxed text-muted">{body}</p>
-            </div>
-            {link.kind === "external" ? (
-              <ExternalLink href={link.href} showIcon className={ctaClass}>
-                {cta}
-              </ExternalLink>
-            ) : (
-              <MailLink subject={link.subject} className={ctaClass}>
-                {cta}
-              </MailLink>
-            )}
-          </Card>
-        </li>
-      ))}
-    </ul>
+    <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,20rem)]">
+      <ul className="space-y-3">
+        {channels.map(({ icon: Icon, title, body, link, cta }) => (
+          <li key={title}>
+            <Card className="flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:gap-5">
+              <span className="flex size-11 shrink-0 items-center justify-center rounded-lg bg-accent-soft text-accent ring-1 ring-current/15 ring-inset">
+                <Icon className="size-5" aria-hidden="true" />
+              </span>
+              <div className="flex-1 space-y-1">
+                <h2 className="text-base font-semibold">{title}</h2>
+                <p className="text-sm leading-relaxed text-muted">{body}</p>
+              </div>
+              {link.kind === "external" ? (
+                <ExternalLink href={link.href} showIcon className={ctaClass}>
+                  {cta}
+                </ExternalLink>
+              ) : (
+                <MailLink subject={link.subject} className={ctaClass}>
+                  {cta}
+                </MailLink>
+              )}
+            </Card>
+          </li>
+        ))}
+      </ul>
+
+      <aside className="space-y-4 self-start">
+        <Card className="space-y-3 p-5">
+          <div className="flex items-center gap-2">
+            <Mail className="size-4 text-accent" aria-hidden="true" />
+            <h2 className="text-base font-semibold">Email us</h2>
+          </div>
+          <MailLink className="block font-mono text-sm font-medium break-all text-accent underline-offset-4 hover:underline" />
+          <CopyButton value={siteConfig.contactEmail} label="Copy address" />
+        </Card>
+        <section
+          aria-labelledby="before-you-write"
+          className="space-y-3 rounded-card border border-dashed border-border-strong bg-accent-soft/40 p-5"
+        >
+          <h2 id="before-you-write" className="text-base font-semibold">
+            Before you write
+          </h2>
+          <ul className="space-y-2 text-sm text-muted">
+            {beforeYouWrite.map((tip) => (
+              <li key={tip} className="flex gap-2">
+                <Check
+                  className="mt-0.5 size-4 shrink-0 text-accent"
+                  aria-hidden="true"
+                />
+                {tip}
+              </li>
+            ))}
+          </ul>
+        </section>
+      </aside>
+    </div>
   </Container>
 );
 

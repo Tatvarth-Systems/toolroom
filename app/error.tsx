@@ -19,6 +19,12 @@ const ErrorPage = ({ error, retry }: ErrorPageProps) => {
 
   return (
     <div className="flex flex-1 flex-col items-center justify-center gap-4 px-6 py-24 text-center">
+      <p
+        className="font-display text-5xl font-bold text-accent"
+        aria-hidden="true"
+      >
+        Oops
+      </p>
       <h1 className="text-3xl font-semibold">Something went wrong</h1>
       <p className="max-w-sm text-muted">
         This page failed to load. Trying again usually works.
@@ -27,6 +33,9 @@ const ErrorPage = ({ error, retry }: ErrorPageProps) => {
         <Button onClick={() => retry()}>Try again</Button>
         <Link href="/" className={buttonVariants({ variant: "secondary" })}>
           Back to home
+        </Link>
+        <Link href="/contact" className={buttonVariants({ variant: "ghost" })}>
+          Report a problem
         </Link>
       </div>
     </div>

@@ -11,6 +11,8 @@ export const Stat = ({ label, value, className }: StatProps) => (
     )}
   >
     <dt className="mt-0.5 text-xs text-muted">{label}</dt>
-    <dd className="font-mono text-2xl font-semibold tabular-nums">{value}</dd>
+    <dd className="font-display text-2xl font-semibold tabular-nums">
+      {value}
+    </dd>
   </div>
 );

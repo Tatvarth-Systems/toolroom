@@ -17,7 +17,10 @@ export const Breadcrumbs = ({ crumbs }: { crumbs: readonly Crumb[] }) => (
               </span>
             ) : (
               <>
-                <Link href={crumb.path} className="hover:text-foreground">
+                <Link
+                  href={crumb.path}
+                  className="underline-offset-4 hover:text-foreground hover:underline"
+                >
                   {crumb.name}
                 </Link>
                 <ChevronRight className="size-3.5" aria-hidden="true" />

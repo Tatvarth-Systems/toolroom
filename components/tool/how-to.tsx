@@ -15,10 +15,10 @@ export const HowTo = ({
     <ol className="space-y-3">
       {steps.map((step, index) => (
         <li key={step} className="flex gap-3">
-          <span className="flex size-6 shrink-0 items-center justify-center rounded-md border border-border bg-surface-muted font-mono text-xs font-semibold text-foreground">
+          <span className="flex size-7 shrink-0 items-center justify-center rounded-md border border-b-2 border-border-strong bg-surface font-mono text-xs font-semibold text-accent">
             {index + 1}
           </span>
-          <p className="pt-0.5 leading-relaxed">
+          <p className="pt-1 leading-relaxed">
             <InlineText text={step} />
           </p>
         </li>

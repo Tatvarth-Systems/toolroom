@@ -162,7 +162,7 @@ export const ToolDirectory = ({
                 aria-labelledby={`dir-${section.slug}`}
                 className="space-y-4"
               >
-                <div className="flex items-baseline justify-between gap-4 border-b border-border pb-2">
+                <div className="flex items-baseline justify-between gap-4 border-b-2 border-border-strong pb-2">
                   <h2
                     id={`dir-${section.slug}`}
                     className="text-lg font-semibold"
@@ -171,14 +171,14 @@ export const ToolDirectory = ({
                   </h2>
                   <Link
                     href={`/categories/${section.slug}`}
-                    className="text-sm font-medium text-muted hover:text-accent"
+                    className="text-sm font-medium text-accent underline-offset-4 hover:underline"
                   >
                     View category
                   </Link>
                 </div>
                 {section.groups.map((group) => (
                   <div key={group.slug} className="space-y-1">
-                    <h3 className="px-2 text-xs font-medium tracking-wider text-muted uppercase">
+                    <h3 className="px-2 font-display text-sm font-semibold tracking-normal text-muted">
                       <Link
                         href={`/categories/${section.slug}/${group.slug}`}
                         className="hover:text-foreground"

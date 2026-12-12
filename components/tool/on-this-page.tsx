@@ -21,7 +21,7 @@ export const OnThisPage = ({ content }: { content: ToolContent }) => {
     <nav aria-labelledby="on-this-page" className="space-y-2">
       <h2
         id="on-this-page"
-        className="text-[11px] font-medium tracking-wider text-muted uppercase"
+        className="font-display text-sm font-semibold tracking-normal text-foreground"
       >
         On this page
       </h2>
@@ -30,7 +30,7 @@ export const OnThisPage = ({ content }: { content: ToolContent }) => {
           <li key={item.id}>
             <Link
               href={`#${item.id}`}
-              className="-ml-px block border-l border-transparent pl-3 text-muted transition-colors hover:border-foreground hover:text-foreground"
+              className="-ml-px block border-l border-transparent pl-3 text-muted transition-colors hover:border-accent-bright hover:text-foreground"
             >
               {item.label}
             </Link>
