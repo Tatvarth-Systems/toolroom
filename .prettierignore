@@ -22,3 +22,6 @@ cloudflare-env.d.ts
 
 # static assets
 public
+
+# generated tool registry
+catalog/generated

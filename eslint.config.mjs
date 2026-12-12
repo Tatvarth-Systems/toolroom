@@ -19,6 +19,8 @@ const eslintConfig = defineConfig([
     ".open-next/**",
     ".wrangler/**",
     "cloudflare-env.d.ts",
+    // Tool registry written by scripts/generate-catalog.mts:
+    "catalog/generated/**",
   ]),
 ]);
 
