@@ -17,10 +17,10 @@ import { Faq } from "@/components/tool/faq";
 import { Container } from "@/components/ui/container";
 import {
   breadcrumbJsonLd,
+  categoryMetadata,
   collectionJsonLd,
   faqJsonLd,
   jsonLdGraph,
-  pageMetadata,
   type Crumb,
 } from "@/lib/seo";
 import { cn, describeToolCounts } from "@/lib/utils";
@@ -37,13 +37,7 @@ export const generateMetadata = async ({
   params,
 }: PageProps<"/categories/[category]">): Promise<Metadata> => {
   const category = getCategory((await params).category);
-  return category
-    ? pageMetadata({
-        title: category.title,
-        description: category.description,
-        path: `/categories/${category.slug}`,
-      })
-    : {};
+  return category ? categoryMetadata(category) : {};
 };
 
 /** Category hub: SEO intro, a jump list of groups, each group's live and planned tools, FAQ and other categories. */

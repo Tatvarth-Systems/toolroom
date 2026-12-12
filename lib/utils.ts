@@ -17,3 +17,10 @@ export const describeToolCounts = (live: number, planned: number): string => {
   if (planned === 0) return pluralize(live, "tool");
   return `${pluralize(live, "tool")} · ${planned} coming soon`;
 };
+
+/** Joins names into a short readable list, e.g. "A, B and C" or "A, B, C and more" past the limit. */
+export const listPreview = (names: readonly string[], max = 3): string => {
+  if (names.length > max) return `${names.slice(0, max).join(", ")} and more`;
+  if (names.length < 2) return names.join("");
+  return `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`;
+};

@@ -69,6 +69,25 @@ describe("categories and audiences", () => {
       (item.description.length < 50 || item.description.length > 160) &&
         `${item.slug}: description is ${item.description.length} chars (want 50–160)`,
       item.intro.length === 0 && `${item.slug}: intro is empty`,
+      `${item.title}${SITE_SUFFIX}`.length > MAX_TITLE &&
+        `${item.slug}: title is too long with the site suffix (max ${MAX_TITLE - SITE_SUFFIX.length} chars)`,
+    ]);
+    expect(errors).toEqual([]);
+  });
+
+  it("each have an FAQ of at least 3 questions, shown on the page and in rich results", () => {
+    const items: readonly (Category | Audience)[] = [
+      ...categories,
+      ...audiences,
+    ];
+    const errors = problems(items, (item) => [
+      (item.faq?.length ?? 0) < 3 &&
+        `${item.slug}: needs an FAQ of at least 3 questions`,
+      ...(item.faq ?? []).map(
+        (entry) =>
+          (entry.answer.length < 40 || entry.answer.length > 400) &&
+          `${item.slug}: "${entry.question}" answer is ${entry.answer.length} chars (want 40–400)`,
+      ),
     ]);
     expect(errors).toEqual([]);
   });

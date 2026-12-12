@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { cn, describeToolCounts, pluralize } from "./utils";
+import { cn, describeToolCounts, listPreview, pluralize } from "./utils";
 
 describe("cn", () => {
   it("joins class names from strings, arrays and objects", () => {
@@ -38,5 +38,19 @@ describe("describeToolCounts", () => {
     expect(describeToolCounts(2, 0)).toBe("2 tools");
     expect(describeToolCounts(0, 1)).toBe("1 tool coming soon");
     expect(describeToolCounts(1, 4)).toBe("1 tool · 4 coming soon");
+  });
+});
+
+describe("listPreview", () => {
+  it("joins short lists naturally", () => {
+    expect(listPreview([])).toBe("");
+    expect(listPreview(["A"])).toBe("A");
+    expect(listPreview(["A", "B"])).toBe("A and B");
+    expect(listPreview(["A", "B", "C"])).toBe("A, B and C");
+  });
+
+  it("cuts long lists off with 'and more'", () => {
+    expect(listPreview(["A", "B", "C", "D"])).toBe("A, B, C and more");
+    expect(listPreview(["A", "B", "C"], 2)).toBe("A, B and more");
   });
 });

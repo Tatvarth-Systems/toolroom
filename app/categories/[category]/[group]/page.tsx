@@ -22,8 +22,8 @@ import {
   breadcrumbJsonLd,
   collectionJsonLd,
   faqJsonLd,
+  groupMetadata,
   jsonLdGraph,
-  pageMetadata,
   type Crumb,
 } from "@/lib/seo";
 import { cn, describeToolCounts } from "@/lib/utils";
@@ -42,15 +42,10 @@ export const generateStaticParams = () =>
 export const generateMetadata = async ({
   params,
 }: PageProps<"/categories/[category]/[group]">): Promise<Metadata> => {
-  const { category, group: groupSlug } = await params;
-  const group = getGroup(category, groupSlug);
-  return group
-    ? pageMetadata({
-        title: group.title,
-        description: group.description,
-        path: `/categories/${category}/${group.slug}`,
-      })
-    : {};
+  const { category: categorySlug, group: groupSlug } = await params;
+  const category = getCategory(categorySlug);
+  const group = getGroup(categorySlug, groupSlug);
+  return category && group ? groupMetadata(category, group) : {};
 };
 
 /** Group page: SEO intro, the group's live and planned tools, FAQ and sibling groups. */

@@ -23,7 +23,7 @@ export const ComingSoonList = ({
         >
           <Hourglass className="size-3.5 shrink-0" aria-hidden="true" />
           <span className="truncate">{tool.name}</span>
-          <span className="ml-auto shrink-0 text-xs text-muted/80">Soon</span>
+          <span className="ml-auto shrink-0 text-xs text-muted">Soon</span>
         </li>
       ))}
     </ul>

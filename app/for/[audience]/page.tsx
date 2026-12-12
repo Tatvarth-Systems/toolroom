@@ -17,11 +17,11 @@ import { Faq } from "@/components/tool/faq";
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
 import {
+  audienceMetadata,
   breadcrumbJsonLd,
   collectionJsonLd,
   faqJsonLd,
   jsonLdGraph,
-  pageMetadata,
   type Crumb,
 } from "@/lib/seo";
 import { pluralize } from "@/lib/utils";
@@ -38,13 +38,7 @@ export const generateMetadata = async ({
   params,
 }: PageProps<"/for/[audience]">): Promise<Metadata> => {
   const audience = getAudience((await params).audience);
-  return audience
-    ? pageMetadata({
-        title: audience.title,
-        description: audience.description,
-        path: `/for/${audience.slug}`,
-      })
-    : {};
+  return audience ? audienceMetadata(audience) : {};
 };
 
 /** Role page: "start here" picks, then every tool for the role grouped by category, FAQ and other roles. */

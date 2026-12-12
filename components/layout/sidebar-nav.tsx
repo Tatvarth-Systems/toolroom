@@ -89,7 +89,7 @@ const Count = ({ live }: { live: number }) =>
       {live}
     </span>
   ) : (
-    <span className="ml-auto text-[11px] text-muted/80">Soon</span>
+    <span className="ml-auto text-[11px] text-muted">Soon</span>
   );
 
 /** Returns the category and group slugs in a /categories/<category>/<group> path. */

@@ -36,6 +36,23 @@ export const categories = [
     ],
     icon: Type,
     tone: "amber",
+    faq: [
+      {
+        question: "Is the text I paste into these tools uploaded anywhere?",
+        answer:
+          "No. Text tools do their work inside your browser tab, so drafts, client documents and personal notes are never sent to a server. Closing the tab discards whatever you entered.",
+      },
+      {
+        question: "Do the text tools handle languages other than English?",
+        answer:
+          "Yes. They are built on your browser's Unicode support, so accented letters, emoji and scripts such as Devanagari, Chinese and Arabic are treated as the characters you see rather than as raw bytes.",
+      },
+      {
+        question: "How much text can I paste?",
+        answer:
+          "ToolRoom sets no limit of its own. The work happens on your device, so the practical limit is its memory: very large pastes may feel slower on older phones, but everyday documents are handled instantly.",
+      },
+    ],
     groups: [
       {
         slug: "counters",
@@ -45,6 +62,23 @@ export const categories = [
           "Free word, character, sentence and line counters with reading time. Check essays, posts and copy against limits, privately in your browser.",
         intro: [
           "Count words, characters, sentences, paragraphs and lines, and see how long a text takes to read. Useful for essays with word limits, meta descriptions, ad copy and anything else that has to fit.",
+        ],
+        faq: [
+          {
+            question: "What counts as a word?",
+            answer:
+              "A run of letters or numbers, found using your browser's language rules. Punctuation on its own is not a word, and contractions such as don't count once.",
+          },
+          {
+            question: "Do spaces count as characters?",
+            answer:
+              "Counters show both: characters with spaces, which is how most platforms and forms count, and characters without spaces.",
+          },
+          {
+            question: "How is reading time worked out?",
+            answer:
+              "From the word count, at an average silent reading speed of 238 words per minute. Speaking time uses a slower 140 words per minute.",
+          },
         ],
       },
       {
@@ -92,6 +126,23 @@ export const categories = [
     ],
     icon: CodeXml,
     tone: "indigo",
+    faq: [
+      {
+        question: "Is it safe to paste API responses, tokens or keys?",
+        answer:
+          "The tools run entirely in your browser and never send what you paste anywhere, so the data stays on your machine. You can confirm this in your browser's Network tab. As with any tool, follow your organisation's rules for handling secrets.",
+      },
+      {
+        question: "Do I need an account, an extension or an install?",
+        answer:
+          "No. Every developer tool opens in a normal browser tab on any operating system. There is nothing to install and no sign-up.",
+      },
+      {
+        question: "What happens when my input is invalid?",
+        answer:
+          "Tools validate input as they work and tell you what is wrong and where, such as the line and column of a JSON syntax error, instead of failing silently or guessing.",
+      },
+    ],
     groups: [
       {
         slug: "formatters",
@@ -101,6 +152,24 @@ export const categories = [
           "Format, validate and minify JSON, XML, SQL, HTML and CSS. Free code formatters that run locally, so your data and code never leave your browser.",
         intro: [
           "Beautify unreadable payloads, validate syntax with errors pinned to the line, and minify code for production. Paste in API responses and config files without sending them to a server.",
+        ],
+        faq: [
+          {
+            question:
+              "What is the difference between formatting and minifying?",
+            answer:
+              "Formatting adds indentation and line breaks so code is easy to read. Minifying removes them so the file is as small as possible for production.",
+          },
+          {
+            question: "Does formatting change my data?",
+            answer:
+              "No. Formatting only changes whitespace. Values stay exactly as you pasted them; the only optional change is sorting object keys, which JSON treats as unordered.",
+          },
+          {
+            question: "Why does my JSON fail to validate?",
+            answer:
+              "Common causes are trailing commas, single quotes, unquoted keys and comments, which JavaScript allows but JSON does not. The formatter points to the line and column of the first error.",
+          },
         ],
       },
       {
@@ -158,6 +227,23 @@ export const categories = [
     ],
     icon: Sheet,
     tone: "emerald",
+    faq: [
+      {
+        question: "Are my CSV, JSON or spreadsheet files uploaded?",
+        answer:
+          "No. Files you open are read by your browser and converted on your device. Nothing is sent to a server, which makes the tools suitable for customer lists, exports and other sensitive data.",
+      },
+      {
+        question: "Which formats do the data tools cover?",
+        answer:
+          "Converting between CSV, JSON, XML and YAML, cleaning up rows and columns, and viewing files as a readable table or tree. The groups on this page show which tools are live and which are coming soon.",
+      },
+      {
+        question: "How large a file can I work with?",
+        answer:
+          "There is no upload limit, because nothing is uploaded. The practical limit is your device's memory, so very large files are best handled on a laptop or desktop rather than a phone.",
+      },
+    ],
     groups: [
       {
         slug: "converters",
@@ -204,6 +290,23 @@ export const categories = [
     ],
     icon: ImageIcon,
     tone: "sky",
+    faq: [
+      {
+        question: "Are my photos uploaded when I resize or compress them?",
+        answer:
+          "No. Images are processed by your browser on your device, so personal photos, ID scans and client artwork never leave it.",
+      },
+      {
+        question: "Will the image tools reduce quality?",
+        answer:
+          "Cropping, rotating and saving as PNG keep every pixel. Compression and saving as JPG or WebP trade some quality for a smaller file, which is usually invisible at sensible settings.",
+      },
+      {
+        question: "Which image formats are supported?",
+        answer:
+          "The common web formats: JPG, PNG and WebP. Because images are decoded on your device, other formats work when your browser can open them.",
+      },
+    ],
     groups: [
       {
         slug: "resize-and-crop",
@@ -260,6 +363,23 @@ export const categories = [
     ],
     icon: FileText,
     tone: "rose",
+    faq: [
+      {
+        question: "Are my PDF files uploaded to a server?",
+        answer:
+          "No. PDFs are opened and edited in your browser, so contracts, statements and other private documents never leave your device.",
+      },
+      {
+        question: "Do I need Adobe Acrobat or other software?",
+        answer:
+          "No. The PDF tools work in any modern browser on Windows, macOS, Linux, Android and iOS, with nothing to install.",
+      },
+      {
+        question: "What can I do with the PDF tools?",
+        answer:
+          "Merge, split and reorder pages, compress files, convert between PDFs and images, and add page numbers. The groups on this page show which tools are live and which are coming soon.",
+      },
+    ],
     groups: [
       {
         slug: "organize",
@@ -316,6 +436,23 @@ export const categories = [
     ],
     icon: Palette,
     tone: "fuchsia",
+    faq: [
+      {
+        question: "What do the design tools give me?",
+        answer:
+          "Copy-ready values for stylesheets and design files: color codes in HEX, RGB and HSL, contrast ratios, gradients, shadows and type scales.",
+      },
+      {
+        question: "Is my client work kept private?",
+        answer:
+          "Yes. Colors, images and values you enter are processed in your browser and never uploaded, so unreleased brand work stays confidential.",
+      },
+      {
+        question: "Do I need a design app or a plugin?",
+        answer:
+          "No. Everything runs in a browser tab, so you can use the tools next to your design app or code editor without installing anything.",
+      },
+    ],
     groups: [
       {
         slug: "color",
@@ -362,6 +499,23 @@ export const categories = [
     ],
     icon: Calculator,
     tone: "orange",
+    faq: [
+      {
+        question: "How accurate are the calculators?",
+        answer:
+          "Calculators use standard published formulas, and each calculator's page explains the one it uses. Financial and health results are estimates to help you plan, not professional advice.",
+      },
+      {
+        question: "Are the numbers I enter saved or sent anywhere?",
+        answer:
+          "No. Calculations happen in your browser, so salaries, loan amounts and health details are never sent to a server or stored by us.",
+      },
+      {
+        question: "Can I use the calculators on my phone?",
+        answer:
+          "Yes. Every calculator works in a mobile browser, with layouts sized for touch and nothing to install.",
+      },
+    ],
     groups: [
       {
         slug: "math",
@@ -418,6 +572,23 @@ export const categories = [
     ],
     icon: ArrowLeftRight,
     tone: "teal",
+    faq: [
+      {
+        question: "Which units can I convert?",
+        answer:
+          "Everyday units such as length, weight and temperature, science and engineering units such as pressure and energy, and digital units such as data sizes and number bases. The groups on this page show what is live and what is coming soon.",
+      },
+      {
+        question: "How precise are the conversions?",
+        answer:
+          "Conversions use the internationally agreed definitions, such as one inch being exactly 2.54 centimetres, so results match what you would get from a reference table.",
+      },
+      {
+        question: "Do the converters need an internet connection?",
+        answer:
+          "The page has to load first, but the conversion itself is done on your device, with no round trip to a server.",
+      },
+    ],
     groups: [
       {
         slug: "everyday",
@@ -464,6 +635,23 @@ export const categories = [
     ],
     icon: Clock,
     tone: "lime",
+    faq: [
+      {
+        question: "Which time zone do the tools use?",
+        answer:
+          "By default, the one your device is set to. Time zone tools use the time zone database built into your browser, which includes daylight saving rules.",
+      },
+      {
+        question: "Are my dates and times sent to a server?",
+        answer:
+          "No. Every calculation runs in your browser, using your device's clock and time zone settings.",
+      },
+      {
+        question: "What is a Unix timestamp?",
+        answer:
+          "The number of seconds since 00:00:00 UTC on 1 January 1970. Many systems and APIs store time this way, and the timestamp tools convert it to and from readable dates.",
+      },
+    ],
     groups: [
       {
         slug: "dates",
@@ -520,6 +708,23 @@ export const categories = [
     ],
     icon: ShieldCheck,
     tone: "violet",
+    faq: [
+      {
+        question: "Does ToolRoom see the passwords or files I use?",
+        answer:
+          "No. Nothing you enter or open is sent to a server, logged or stored. You can check this in your browser's Network tab while you use a tool.",
+      },
+      {
+        question: "How are passwords and hashes generated?",
+        answer:
+          "With the cryptography built into your browser, the Web Crypto API, which provides secure randomness and standard hash functions. Everything happens on your device.",
+      },
+      {
+        question: "What is the difference between hashing and encryption?",
+        answer:
+          "Hashing turns data into a fixed-length fingerprint that cannot be reversed, which is useful for checking files. Encryption scrambles data so that it can be read again with the right key.",
+      },
+    ],
     groups: [
       {
         slug: "passwords",
@@ -566,6 +771,23 @@ export const categories = [
     ],
     icon: Briefcase,
     tone: "stone",
+    faq: [
+      {
+        question: "Are my invoices and business figures uploaded?",
+        answer:
+          "No. Invoices, quotes and pricing figures are created in your browser and never sent to a server. You download the result directly.",
+      },
+      {
+        question: "Can I rely on the GST calculations for filing?",
+        answer:
+          "The tax tools apply the standard GST rates to help you check amounts quickly. They are not a substitute for an accountant or the official GST portal when you file.",
+      },
+      {
+        question: "Do I need an account to create invoices?",
+        answer:
+          "No. There is no sign-up. Because nothing is stored on our side, keep a copy of anything you download.",
+      },
+    ],
     groups: [
       {
         slug: "invoicing",
@@ -612,6 +834,23 @@ export const categories = [
     ],
     icon: Megaphone,
     tone: "rose",
+    faq: [
+      {
+        question: "Do the social media tools post to my accounts?",
+        answer:
+          "No. They never connect to your social accounts. They help you prepare posts, links and images, which you then publish yourself.",
+      },
+      {
+        question: "What is a UTM link?",
+        answer:
+          "An ordinary link with extra tags, such as utm_source and utm_campaign, that tell analytics tools where a visit came from. A UTM builder adds the tags for you.",
+      },
+      {
+        question: "Is my content uploaded?",
+        answer:
+          "No. Drafts, links and images stay in your browser while you work on them.",
+      },
+    ],
     groups: [
       {
         slug: "writing",
@@ -658,6 +897,23 @@ export const categories = [
     ],
     icon: Clapperboard,
     tone: "sky",
+    faq: [
+      {
+        question: "Are my audio and video files uploaded?",
+        answer:
+          "No. Files are processed in your browser on your device, so recordings and footage stay private.",
+      },
+      {
+        question: "Why can media tools be slower than online converters?",
+        answer:
+          "The work happens on your device rather than on a powerful server, so long or high-resolution files take longer on older phones. In exchange, nothing is uploaded and there is no queue.",
+      },
+      {
+        question: "Which audio and video formats are supported?",
+        answer:
+          "Common formats such as MP3, WAV and MP4 work in every modern browser. Other formats depend on what your browser can decode.",
+      },
+    ],
     groups: [
       {
         slug: "audio",

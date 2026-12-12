@@ -10,7 +10,7 @@ Category (e.g. Developer)            /categories/developer
     └── Tool (e.g. Base64 Encoder)     /tools/base64-encoder
 ```
 
-- **Categories** and their **groups** live in [`catalog/categories.ts`](../catalog/categories.ts). Every tool belongs to exactly one group. Every category and group has its own indexed page, so each group carries its own SEO copy (`title`, `description`, `intro`, optional `faq`).
+- **Categories** and their **groups** live in [`catalog/categories.ts`](../catalog/categories.ts). Every tool belongs to exactly one group. Every category and group has its own indexed page, in the sitemap and with its own share image, so each carries its own SEO copy: `title` (at most 49 characters, since " | ToolRoom" is appended), `description` (50–160 characters) and `intro`. Every category and role needs an `faq` of at least 3 questions; a group FAQ is optional and worth adding once the group has live tools. Tests enforce all of this. FAQ answers are published as FAQ structured data, so keep them true to what the tools actually do.
 - **Roles** (`/for/<role>`) live in [`catalog/audiences.ts`](../catalog/audiences.ts). A tool lists the roles it serves; a role can hand-pick `featured` "start here" tools.
 - **Planned tools** live in [`catalog/planned.ts`](../catalog/planned.ts) and show as "Coming soon" in their group. When a live tool ships with the same slug, its planned entry disappears automatically.
 - Category, group and tool slugs are all URLs. **Never rename one** after it ships.

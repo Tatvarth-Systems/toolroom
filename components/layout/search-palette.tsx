@@ -163,12 +163,14 @@ export const SearchPalette = () => {
       <button
         type="button"
         onClick={show}
-        aria-label="Search tools"
         className="flex size-9 cursor-pointer items-center justify-center gap-2 rounded-md text-muted transition-colors hover:bg-surface-muted hover:text-foreground md:h-9 md:w-full md:max-w-md md:justify-start md:border md:border-border md:bg-surface md:px-3 md:text-sm md:shadow-xs md:hover:border-border-strong md:hover:bg-surface"
       >
         <Search className="size-4 shrink-0" aria-hidden="true" />
-        <span className="hidden md:inline">Search tools…</span>
-        <Kbd className="ml-auto hidden md:inline-flex">{shortcut}</Kbd>
+        {/* The visible text is the accessible name; below md it is visually hidden behind the icon. */}
+        <span className="sr-only md:not-sr-only">Search tools…</span>
+        <Kbd className="ml-auto hidden md:inline-flex" aria-hidden="true">
+          {shortcut}
+        </Kbd>
       </button>
 
       <dialog

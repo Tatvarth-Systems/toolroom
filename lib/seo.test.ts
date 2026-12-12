@@ -1,13 +1,21 @@
 import { describe, expect, it } from "vitest";
 
+import { getAllGroups, getAllTools, getAudience, getCategory } from "@/catalog";
+
 import {
   absoluteUrl,
+  audienceMetadata,
   breadcrumbJsonLd,
+  categoryMetadata,
+  collectionId,
   collectionJsonLd,
   faqJsonLd,
+  groupMetadata,
   jsonLdGraph,
+  organizationJsonLd,
   pageMetadata,
   serializeJsonLd,
+  toolJsonLd,
 } from "./seo";
 import { siteConfig } from "./site-config";
 
@@ -125,5 +133,60 @@ describe("pageMetadata images", () => {
       },
     ]);
     expect(meta.twitter?.images).toEqual(meta.openGraph?.images);
+  });
+});
+
+describe("collection metadata helpers", () => {
+  it("give categories, groups and roles their own canonical URL and share image", () => {
+    const category = getCategory("text");
+    const audience = getAudience("writers");
+    const pair = getAllGroups()[0];
+    if (!category || !audience || !pair) throw new Error("fixture missing");
+
+    const categoryMeta = categoryMetadata(category);
+    expect(categoryMeta.alternates?.canonical).toBe("/categories/text");
+    expect(JSON.stringify(categoryMeta.openGraph)).toContain(
+      "/categories/text/opengraph-image",
+    );
+
+    const groupPath = `/categories/${pair.category.slug}/${pair.group.slug}`;
+    const groupMeta = groupMetadata(pair.category, pair.group);
+    expect(groupMeta.alternates?.canonical).toBe(groupPath);
+    expect(groupMeta.title).toBe(pair.group.title);
+    expect(JSON.stringify(groupMeta.openGraph)).toContain(
+      `${groupPath}/opengraph-image`,
+    );
+
+    expect(audienceMetadata(audience).alternates?.canonical).toBe(
+      "/for/writers",
+    );
+  });
+});
+
+describe("organizationJsonLd", () => {
+  it("includes contact details and company profiles", () => {
+    const node = organizationJsonLd();
+    expect(node.email).toBe(siteConfig.contactEmail);
+    expect(node.sameAs).toEqual(Object.values(siteConfig.social));
+    expect(node.contactPoint).toMatchObject({ email: siteConfig.contactEmail });
+  });
+});
+
+describe("toolJsonLd", () => {
+  it("points each tool at the collection page of its group", () => {
+    for (const tool of getAllTools()) {
+      const groupPath = `/categories/${tool.category}/${tool.group}`;
+      expect(toolJsonLd(tool).isPartOf).toEqual({
+        "@id": collectionId(groupPath),
+      });
+      expect(
+        collectionJsonLd({
+          name: "",
+          description: "",
+          path: groupPath,
+          tools: [],
+        })["@id"],
+      ).toBe(collectionId(groupPath));
+    }
   });
 });

@@ -26,7 +26,7 @@ const ToolList = ({
   return (
     entries.length > 0 && (
       <div>
-        <p className="px-2.5 pt-1 pb-0.5 text-xs text-muted/80">{label}</p>
+        <p className="px-2.5 pt-1 pb-0.5 text-xs text-muted">{label}</p>
         <ul className="space-y-px">
           {entries.map((entry) => {
             const active = pathname === entry.href;

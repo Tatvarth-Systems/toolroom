@@ -89,15 +89,6 @@ export const getCategory = (slug: string): Category | undefined =>
 export const getToolsByCategory = (slug: CategorySlug | string) =>
   toolsByCategory.get(slug) ?? [];
 
-/** Returns categories that have at least one public tool, in display order, with their tool counts. */
-export const getActiveCategories = (): WithToolCount<Category>[] =>
-  categories
-    .map((category) => ({
-      ...category,
-      toolCount: getToolsByCategory(category.slug).length,
-    }))
-    .filter((category) => category.toolCount > 0);
-
 /** Returns every category in display order, with live and planned tool counts. */
 export const getCategoryOverview = (): WithCounts<Category>[] =>
   categories.map((category) => ({
