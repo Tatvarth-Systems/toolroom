@@ -10,8 +10,8 @@ import {
 import { AudienceLinks } from "@/components/catalog/audience-links";
 import { CategoryCard } from "@/components/catalog/category-card";
 import { ToolGrid } from "@/components/catalog/tool-grid";
-import { SearchTrigger } from "@/components/home/search-trigger";
 import { YourTools } from "@/components/home/your-tools";
+import { SearchTrigger } from "@/components/layout/search-trigger";
 import { JsonLd } from "@/components/seo/json-ld";
 import { Container } from "@/components/ui/container";
 import { jsonLdGraph, organizationJsonLd, websiteJsonLd } from "@/lib/seo";

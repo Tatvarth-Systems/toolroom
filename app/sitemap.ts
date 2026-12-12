@@ -49,6 +49,9 @@ const sitemap = (): MetadataRoute.Sitemap => {
       ),
     ),
     ...tools.map((tool) => entry(`/tools/${tool.slug}`, tool.updatedAt, 0.8)),
+    ...["/about", "/contact", "/privacy", "/terms"].map((path) =>
+      entry(path, STATIC_PAGES_UPDATED, 0.3),
+    ),
   ];
 };
 

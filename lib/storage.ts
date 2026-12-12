@@ -1,9 +1,9 @@
 import { useSyncExternalStore } from "react";
 
+import { FAVORITES_KEY, RECENTS_KEY } from "@/lib/storage-keys";
+
 import { parseSlugList, pushRecentSlug, toggleSlug } from "./slug-list";
 
-const FAVORITES_KEY = "toolroom-favorites";
-const RECENTS_KEY = "toolroom-recents";
 const MAX_RECENTS = 12;
 const EMPTY: readonly string[] = [];
 

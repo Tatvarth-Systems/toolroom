@@ -112,3 +112,18 @@ describe("collectionJsonLd", () => {
     });
   });
 });
+
+describe("pageMetadata images", () => {
+  it("uses the site-wide share image by default, for Open Graph and Twitter", () => {
+    const meta = pageMetadata({ title: "T", description: "D", path: "/x" });
+    expect(meta.openGraph?.images).toEqual([
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: `T | ${siteConfig.name}`,
+      },
+    ]);
+    expect(meta.twitter?.images).toEqual(meta.openGraph?.images);
+  });
+});

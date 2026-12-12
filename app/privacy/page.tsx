@@ -1,0 +1,95 @@
+import { Breadcrumbs } from "@/components/tool/breadcrumbs";
+import { Container } from "@/components/ui/container";
+import { PageHeader } from "@/components/ui/page-header";
+import { Prose } from "@/components/ui/prose";
+import { pageMetadata } from "@/lib/seo";
+import { siteConfig } from "@/lib/site-config";
+import { FAVORITES_KEY, RECENTS_KEY } from "@/lib/storage-keys";
+import { THEME_STORAGE_KEY } from "@/lib/theme";
+
+const LAST_UPDATED = "12 December 2026";
+
+export const metadata = pageMetadata({
+  title: "Privacy policy",
+  description:
+    "How ToolRoom handles your data: tools run in your browser, nothing you enter is uploaded, and there are no accounts, ads or tracking cookies.",
+  path: "/privacy",
+});
+
+/** Privacy policy written in plain language. */
+const PrivacyPage = () => (
+  <Container className="space-y-10 py-12 sm:py-16">
+    <div className="space-y-6">
+      <Breadcrumbs
+        crumbs={[
+          { name: "Home", path: "/" },
+          { name: "Privacy", path: "/privacy" },
+        ]}
+      />
+      <PageHeader
+        title="Privacy policy"
+        lead={`Last updated ${LAST_UPDATED}. The short version: what you put into a tool stays on your device.`}
+      />
+    </div>
+    <Prose>
+      <h2>What you enter into tools</h2>
+      <p>
+        Every ToolRoom tool runs in your browser. Text you type or paste and
+        files you open are processed on your device and are never uploaded to
+        our servers or anyone else’s. We cannot see, store or recover them.
+        Closing the page discards them.
+      </p>
+
+      <h2>What is stored in your browser</h2>
+      <p>
+        ToolRoom saves a few preferences in your browser’s local storage so the
+        site remembers them between visits. They never leave your device:
+      </p>
+      <ul>
+        <li>
+          <code>{THEME_STORAGE_KEY}</code>: whether you chose light or dark
+          mode.
+        </li>
+        <li>
+          <code>{FAVORITES_KEY}</code>: the tools you saved.
+        </li>
+        <li>
+          <code>{RECENTS_KEY}</code>: the tools you opened recently.
+        </li>
+      </ul>
+      <p>
+        You can remove them at any time by clearing this site’s data in your
+        browser settings. ToolRoom does not set advertising or tracking cookies.
+      </p>
+
+      <h2>Analytics and hosting</h2>
+      <p>
+        ToolRoom is hosted on Cloudflare. To deliver and protect the site,
+        Cloudflare processes standard request information such as IP address,
+        browser type and the page requested, and may set strictly necessary
+        security cookies. We use Cloudflare Web Analytics to count page views in
+        aggregate. It does not use cookies and does not track you across
+        websites.
+      </p>
+
+      <h2>When you contact us</h2>
+      <p>
+        If you email us, we receive your email address and whatever you include
+        in the message. We use it only to reply and to improve ToolRoom, and we
+        do not sell or share it.
+      </p>
+
+      <h2>Changes and questions</h2>
+      <p>
+        If this policy changes, we will update this page and the date above.
+        Questions about privacy can be sent to{" "}
+        <a href={`mailto:${siteConfig.contactEmail}`}>
+          {siteConfig.contactEmail}
+        </a>
+        . ToolRoom is operated by {siteConfig.legalName}.
+      </p>
+    </Prose>
+  </Container>
+);
+
+export default PrivacyPage;

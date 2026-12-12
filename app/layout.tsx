@@ -74,6 +74,8 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title,
     description: siteConfig.description,
+    // Open Graph picks up app/opengraph-image.tsx on its own; Twitter needs it named.
+    images: ["/opengraph-image"],
   },
 };
 

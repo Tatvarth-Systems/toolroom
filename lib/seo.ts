@@ -17,14 +17,18 @@ export const pageMetadata = ({
   description,
   path,
   keywords,
+  image = "/opengraph-image",
 }: {
   title: string;
   description: string;
   path: string;
   keywords?: readonly string[];
+  /** Share image path; defaults to the site-wide image from app/opengraph-image.tsx. */
+  image?: string;
 }): Metadata => {
   // Open Graph and Twitter don't use the layout's title template, so add the suffix here.
   const socialTitle = `${title} | ${siteConfig.name}`;
+  const images = [{ url: image, width: 1200, height: 630, alt: socialTitle }];
   return {
     title,
     description,
@@ -38,8 +42,14 @@ export const pageMetadata = ({
       siteName: siteConfig.name,
       locale: siteConfig.locale,
       type: "website",
+      images,
     },
-    twitter: { card: "summary_large_image", title: socialTitle, description },
+    twitter: {
+      card: "summary_large_image",
+      title: socialTitle,
+      description,
+      images,
+    },
   };
 };
 
@@ -50,6 +60,7 @@ export const toolMetadata = (tool: ToolMeta): Metadata =>
     description: tool.description,
     path: `/tools/${tool.slug}`,
     keywords: tool.keywords,
+    image: `/tools/${tool.slug}/opengraph-image`,
   });
 
 /** Returns the Organization node for Tatvarth Systems, referenced as publisher everywhere. */
