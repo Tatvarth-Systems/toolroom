@@ -14,12 +14,13 @@ const fonts = Promise.all([
 ]);
 
 const colors = {
-  background: "#09090b",
-  foreground: "#fafafa",
-  muted: "#a1a1aa",
-  accent: "#60a5fa",
-  tile: "#3b82f6",
-  border: "#27272a",
+  background: "#0c0a09",
+  foreground: "#fafaf9",
+  muted: "#a8a29e",
+  accent: "#fb923c",
+  tile: "#f97316",
+  border: "#292524",
+  glow: "#2a1709",
 };
 
 /** Renders the ToolRoom mark (2×2 tiles, one in the accent color) for share images. */
@@ -64,7 +65,7 @@ export const renderOgImage = async ({
         color: colors.foreground,
         fontFamily: "Inter",
         backgroundColor: colors.background,
-        backgroundImage: `radial-gradient(circle at 85% 0%, #172036 0%, ${colors.background} 55%)`,
+        backgroundImage: `radial-gradient(circle at 85% 0%, ${colors.glow} 0%, ${colors.background} 55%)`,
       }}
     >
       <div style={{ display: "flex", alignItems: "center", gap: 20 }}>

@@ -1,6 +1,6 @@
 /**
- * Category tints. The UI is monochrome; a tone only tints an icon glyph or a
- * small dot, so categories stay distinguishable without coloured blocks.
+ * Category tints. Neutrals and the orange accent carry the UI; a tone tints a
+ * category's icon tile, glyph or dot so categories stay distinguishable.
  * Full class strings live here so Tailwind can see them.
  */
 export const toneClasses = {
@@ -16,6 +16,21 @@ export const toneClasses = {
   rose: "text-rose-600 dark:text-rose-400",
   stone: "text-stone-600 dark:text-stone-400",
 } as const;
+
+/** Soft tinted fills for icon tiles, so each category reads as its own colour at a glance. */
+export const toneSoftClasses = {
+  orange: "bg-orange-50 dark:bg-orange-950/50",
+  amber: "bg-amber-50 dark:bg-amber-950/50",
+  lime: "bg-lime-50 dark:bg-lime-950/50",
+  emerald: "bg-emerald-50 dark:bg-emerald-950/50",
+  teal: "bg-teal-50 dark:bg-teal-950/50",
+  sky: "bg-sky-50 dark:bg-sky-950/50",
+  indigo: "bg-indigo-50 dark:bg-indigo-950/50",
+  violet: "bg-violet-50 dark:bg-violet-950/50",
+  fuchsia: "bg-fuchsia-50 dark:bg-fuchsia-950/50",
+  rose: "bg-rose-50 dark:bg-rose-950/50",
+  stone: "bg-stone-100 dark:bg-stone-900",
+} as const satisfies Record<keyof typeof toneClasses, string>;
 
 /** Background fills for the small category dots in search results and chips. */
 export const toneDotClasses = {

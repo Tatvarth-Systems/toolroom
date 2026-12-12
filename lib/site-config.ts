@@ -38,8 +38,8 @@ export const siteConfig = {
   ],
   /** Matches `--background` in `app/globals.css` for each color scheme. */
   themeColor: {
-    light: "#fafafa",
-    dark: "#09090b",
+    light: "#fafaf9",
+    dark: "#0c0a09",
   },
 } as const;
 

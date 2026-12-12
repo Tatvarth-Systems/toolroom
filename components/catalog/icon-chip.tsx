@@ -1,6 +1,6 @@
 import type { LucideIcon } from "lucide-react";
 
-import { toneClasses, type Tone } from "@/catalog/tones";
+import { toneClasses, toneSoftClasses, type Tone } from "@/catalog/tones";
 import { cn } from "@/lib/utils";
 
 const sizes = {
@@ -16,7 +16,7 @@ type IconChipProps = {
   className?: string;
 };
 
-/** Renders an icon on a neutral tile; the glyph's tint identifies the category. */
+/** Renders an icon on a tile tinted in its category's tone. */
 export const IconChip = ({
   icon: Icon,
   tone,
@@ -25,8 +25,9 @@ export const IconChip = ({
 }: IconChipProps) => (
   <span
     className={cn(
-      "inline-flex shrink-0 items-center justify-center border border-border bg-surface-muted",
+      "inline-flex shrink-0 items-center justify-center ring-1 ring-current/15 ring-inset",
       toneClasses[tone],
+      toneSoftClasses[tone],
       sizes[size],
       className,
     )}

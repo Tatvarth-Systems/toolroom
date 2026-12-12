@@ -4,26 +4,29 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /*
- * "Neutral pro" palette: zinc neutrals with one blue accent. Components use
- * the semantic tokens below (bg-background, text-muted, border-border,
- * bg-accent…) so dark mode swaps the variables instead of needing `dark:` on
- * every element, and the accent can be rebranded by changing it here only.
- * Text/background pairs are checked against WCAG AA (4.5:1).
+ * "Workshop" palette: warm stone neutrals with one safety-orange accent.
+ * Components use the semantic tokens below (bg-background, text-muted,
+ * border-border, bg-accent…) so dark mode swaps the variables instead of
+ * needing `dark:` on every element, and the accent can be rebranded by
+ * changing it here only. Text/background pairs are checked against WCAG AA
+ * (4.5:1); `--accent-bright` and `--ring` are for icons, marks and focus
+ * outlines only (3:1).
  */
 :root {
-  --background: #fafafa;
+  --background: #fafaf9;
   --surface: #ffffff;
-  --surface-muted: #f4f4f5;
-  --border: #e4e4e7;
-  --border-strong: #d4d4d8;
-  --foreground: #18181b;
-  --muted: #52525b;
-  --accent: #2563eb;
-  --accent-hover: #1d4ed8;
+  --surface-muted: #f5f5f4;
+  --border: #e7e5e4;
+  --border-strong: #d6d3d1;
+  --foreground: #1c1917;
+  --muted: #57534e;
+  --accent: #c2410c;
+  --accent-hover: #9a3412;
   --accent-foreground: #ffffff;
-  --accent-soft: #eff6ff;
-  --accent-bright: #2563eb;
-  --ring: #2563eb;
+  --accent-soft: #fff7ed;
+  --accent-bright: #ea580c;
+  --ring: #ea580c;
+  --pegboard-dot: #d6d3d1;
   --success: #15803d;
   --success-soft: #ecfdf3;
   --warning: #a16207;
@@ -33,19 +36,20 @@
 }
 
 .dark {
-  --background: #09090b;
-  --surface: #111113;
-  --surface-muted: #1c1c1f;
-  --border: #27272a;
-  --border-strong: #3f3f46;
-  --foreground: #fafafa;
-  --muted: #a1a1aa;
-  --accent: #60a5fa;
-  --accent-hover: #93c5fd;
-  --accent-foreground: #09090b;
-  --accent-soft: #172036;
-  --accent-bright: #60a5fa;
-  --ring: #60a5fa;
+  --background: #0c0a09;
+  --surface: #151311;
+  --surface-muted: #1f1c1a;
+  --border: #292524;
+  --border-strong: #44403c;
+  --foreground: #fafaf9;
+  --muted: #a8a29e;
+  --accent: #fb923c;
+  --accent-hover: #fdba74;
+  --accent-foreground: #0c0a09;
+  --accent-soft: #2a1709;
+  --accent-bright: #f97316;
+  --ring: #fb923c;
+  --pegboard-dot: #2c2724;
   --success: #4ade80;
   --success-soft: #0c2215;
   --warning: #facc15;
@@ -68,6 +72,7 @@
   --color-accent-soft: var(--accent-soft);
   --color-accent-bright: var(--accent-bright);
   --color-ring: var(--ring);
+  --color-pegboard-dot: var(--pegboard-dot);
   --color-success: var(--success);
   --color-success-soft: var(--success-soft);
   --color-warning: var(--warning);
@@ -76,11 +81,23 @@
   --color-danger-soft: var(--danger-soft);
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display:
+    var(--font-space-grotesk), var(--font-inter), ui-sans-serif, system-ui,
+    sans-serif;
   --font-mono:
     var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --radius-card: 0.625rem;
+  --radius-card: 0.75rem;
+}
+
+/* A faint pegboard of dots, used behind the hero, the sidebar's logo strip and empty states. */
+@utility bg-pegboard {
+  background-image: radial-gradient(
+    circle,
+    var(--pegboard-dot) 1px,
+    transparent 1.5px
+  );
+  background-size: 18px 18px;
 }
 
 @layer base {
@@ -107,7 +124,7 @@
   h4 {
     font-family: var(--font-display);
     font-weight: 600;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.025em;
     text-wrap: balance;
   }
 

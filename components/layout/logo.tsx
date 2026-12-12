@@ -11,7 +11,7 @@ export const MARK_TILES = [
   [17, 17],
 ] as const;
 
-/** Renders the ToolRoom mark: a 2×2 grid of tool tiles, one lit in the accent color. */
+/** Renders the ToolRoom mark: a 2×2 grid of tool tiles, one lit in safety orange. */
 export const LogoMark = ({ className }: { className?: string }) => (
   <svg
     viewBox="0 0 32 32"
@@ -27,7 +27,7 @@ export const LogoMark = ({ className }: { className?: string }) => (
         width="7"
         height="7"
         rx="1.75"
-        className={index === 1 ? "fill-accent" : "fill-background"}
+        className={index === 1 ? "fill-accent-bright" : "fill-background"}
       />
     ))}
   </svg>
@@ -41,7 +41,7 @@ export const Logo = ({ className }: { className?: string }) => (
     aria-label={`${siteConfig.name} home`}
   >
     <LogoMark />
-    <span className="text-[0.9375rem] font-semibold tracking-tight">
+    <span className="font-display text-base font-bold tracking-tight">
       {siteConfig.name}
     </span>
   </Link>

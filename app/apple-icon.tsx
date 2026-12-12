@@ -15,7 +15,7 @@ const AppleIcon = () =>
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
-        backgroundColor: "#18181b",
+        backgroundColor: "#1c1917",
       }}
     >
       <svg width="120" height="120" viewBox="6 6 20 20">
@@ -27,7 +27,7 @@ const AppleIcon = () =>
             width="7"
             height="7"
             rx="1.75"
-            fill={index === 1 ? "#3b82f6" : "#fafafa"}
+            fill={index === 1 ? "#ea580c" : "#fafaf9"}
           />
         ))}
       </svg>
