@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { buttonVariants } from "@/components/ui/button";
+
 export const metadata: Metadata = {
   title: "Page not found",
 };
@@ -8,18 +10,21 @@ export const metadata: Metadata = {
 /** Root 404 page, shown for unmatched URLs and for notFound() calls without a closer boundary. */
 const NotFound = () => {
   return (
-    <main className="flex flex-1 flex-col items-center justify-center gap-4 p-6 text-center">
-      <h1 className="text-2xl font-semibold">Page not found</h1>
-      <p className="max-w-sm text-sm opacity-80">
+    <div className="flex flex-1 flex-col items-center justify-center gap-4 px-6 py-24 text-center">
+      <p className="font-mono text-sm font-medium text-accent">404</p>
+      <h1 className="text-3xl font-bold">Page not found</h1>
+      <p className="max-w-sm text-muted">
         The page you’re looking for doesn’t exist or has moved.
       </p>
-      <Link
-        href="/"
-        className="rounded-lg bg-foreground px-4 py-2 text-sm font-medium text-background"
-      >
-        Back to home
-      </Link>
-    </main>
+      <div className="flex flex-wrap items-center justify-center gap-3">
+        <Link href="/tools" className={buttonVariants()}>
+          Browse all tools
+        </Link>
+        <Link href="/" className={buttonVariants({ variant: "secondary" })}>
+          Back to home
+        </Link>
+      </div>
+    </div>
   );
 };
 

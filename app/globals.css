@@ -1,26 +1,135 @@
 @import "tailwindcss";
 
+/* Dark styles follow the `.dark` class that the theme script puts on <html>. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * "Workshop warm" palette. Components use the semantic tokens below
+ * (bg-background, text-muted, border-border, bg-accent…) so dark mode
+ * swaps the variables instead of needing `dark:` on every element.
+ * Text/background pairs are checked against WCAG AA (4.5:1).
+ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #faf8f5;
+  --surface: #ffffff;
+  --surface-muted: #f3efe9;
+  --border: #e7e2da;
+  --border-strong: #d4cdc2;
+  --foreground: #1c1917;
+  --muted: #6b645c;
+  --accent: #c2410c;
+  --accent-hover: #a7380a;
+  --accent-foreground: #ffffff;
+  --accent-soft: #fdeee4;
+  --accent-bright: #e8590c;
+  --ring: #e8590c;
+  --success: #15803d;
+  --success-soft: #e7f5ec;
+  --warning: #a16207;
+  --warning-soft: #fbf3dc;
+  --danger: #b91c1c;
+  --danger-soft: #fce9e9;
+}
+
+.dark {
+  --background: #151311;
+  --surface: #1f1c19;
+  --surface-muted: #282420;
+  --border: #2e2a26;
+  --border-strong: #423c36;
+  --foreground: #f5f2ee;
+  --muted: #a39b91;
+  --accent: #ff7a3d;
+  --accent-hover: #ff9361;
+  --accent-foreground: #151311;
+  --accent-soft: #3a2418;
+  --accent-bright: #ff7a3d;
+  --ring: #ff7a3d;
+  --success: #4ade80;
+  --success-soft: #16291c;
+  --warning: #facc15;
+  --warning-soft: #2e2810;
+  --danger: #f87171;
+  --danger-soft: #331a1a;
 }
 
 @theme inline {
   --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-bright: var(--accent-bright);
+  --color-ring: var(--ring);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display:
+    var(--font-bricolage), var(--font-inter), ui-sans-serif, system-ui,
+    sans-serif;
+  --font-mono:
+    var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --radius-card: 0.75rem;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    color-scheme: light;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--accent-soft);
+    color: var(--foreground);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

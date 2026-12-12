@@ -1,12 +1,14 @@
 export const siteConfig = {
   name: "ToolRoom",
   legalName: "Tatvarth Systems LLP",
+  companyName: "Tatvarth Systems",
   companyUrl: "https://tatvarthsystems.com",
   url: "https://tools.tatvarthsystems.com",
   tagline: "Free browser tools",
   description:
     "Free browser tools. Every tool runs locally in your browser, so your data never leaves your device.",
   locale: "en_IN",
+  contactEmail: "hello@tatvarthsystems.com",
   keywords: [
     "browser tools",
     "free online tools",
@@ -14,9 +16,37 @@ export const siteConfig = {
     "client-side tools",
     "Tatvarth Systems",
   ],
+  /** Primary links shown in the header and mobile menu. */
+  mainNav: [
+    { title: "All tools", href: "/tools" },
+    { title: "About", href: "/about" },
+  ],
+  /** Secondary links shown in the footer. */
+  footerNav: [
+    { title: "All tools", href: "/tools" },
+    { title: "About", href: "/about" },
+    { title: "Contact", href: "/contact" },
+    { title: "Privacy", href: "/privacy" },
+    { title: "Terms", href: "/terms" },
+  ],
   /** Matches `--background` in `app/globals.css` for each color scheme. */
   themeColor: {
-    light: "#ffffff",
-    dark: "#0a0a0a",
+    light: "#faf8f5",
+    dark: "#151311",
   },
 } as const;
+
+export type NavItem = { title: string; href: string };
+
+/** Returns a Tatvarth Systems URL tagged with UTM params so ToolRoom referrals show up in analytics. */
+export const companyLink = (placement: string, path = "/"): string => {
+  const url = new URL(path, siteConfig.companyUrl);
+  url.searchParams.set("utm_source", "toolroom");
+  url.searchParams.set("utm_medium", "referral");
+  url.searchParams.set("utm_content", placement);
+  return url.toString();
+};
+
+/** Returns a mailto link to the ToolRoom inbox with a prefilled subject. */
+export const contactMailto = (subject: string): string =>
+  `mailto:${siteConfig.contactEmail}?subject=${encodeURIComponent(subject)}`;

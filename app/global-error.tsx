@@ -2,7 +2,9 @@
 
 import { useEffect } from "react";
 
+import { Button } from "@/components/ui/button";
 import { siteConfig } from "@/lib/site-config";
+import { THEME_STORAGE_KEY } from "@/lib/theme";
 
 import "./globals.css";
 
@@ -11,28 +13,35 @@ type GlobalErrorProps = {
   retry: () => void;
 };
 
-/** Replaces the root layout when it crashes, so it renders its own document and styles. */
+/** Replaces the root layout when it crashes, so it renders its own document, styles and theme. */
 const GlobalError = ({ error, retry }: GlobalErrorProps) => {
   useEffect(() => {
     // TODO: forward to an error-reporting service once one is wired up.
     console.error(error);
   }, [error]);
 
+  useEffect(() => {
+    // The root layout's theme script doesn't run here, so apply the theme by hand.
+    try {
+      const stored = localStorage.getItem(THEME_STORAGE_KEY);
+      const dark = stored
+        ? stored === "dark"
+        : matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.classList.toggle("dark", dark);
+    } catch {
+      // Storage blocked: keep the light theme.
+    }
+  }, []);
+
   return (
-    <html lang="en" className="h-full antialiased">
+    <html lang="en" className="h-full antialiased" suppressHydrationWarning>
       <body className="flex min-h-full flex-col items-center justify-center gap-4 p-6 text-center">
         <title>{`Something went wrong | ${siteConfig.name}`}</title>
-        <h1 className="text-2xl font-semibold">Something went wrong</h1>
-        <p className="max-w-sm text-sm opacity-80">
+        <h1 className="text-3xl font-bold">Something went wrong</h1>
+        <p className="max-w-sm text-muted">
           {siteConfig.name} failed to load. Please try again.
         </p>
-        <button
-          type="button"
-          onClick={() => retry()}
-          className="rounded-lg bg-foreground px-4 py-2 text-sm font-medium text-background"
-        >
-          Try again
-        </button>
+        <Button onClick={() => retry()}>Try again</Button>
       </body>
     </html>
   );
