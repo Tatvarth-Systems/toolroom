@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
 
-import { MARK_TILES } from "@/components/layout/logo";
+import { MARK_ORANGE, toolboxShapes } from "@/components/layout/logo";
 import { siteConfig } from "@/lib/site-config";
 
 export const ogSize = { width: 1200, height: 630 };
@@ -18,26 +18,15 @@ const colors = {
   foreground: "#fafaf9",
   muted: "#a8a29e",
   accent: "#fb923c",
-  tile: "#f97316",
   border: "#292524",
   glow: "#2a1709",
 };
 
-/** Renders the ToolRoom mark (2×2 tiles, one in the accent color) for share images. */
+/** Renders the ToolRoom mark (toolbox on a safety-orange tile) for share images. */
 const Mark = ({ size }: { size: number }) => (
   <svg width={size} height={size} viewBox="0 0 32 32">
-    <rect width="32" height="32" rx="8" fill={colors.foreground} />
-    {MARK_TILES.map(([x, y], index) => (
-      <rect
-        key={`${x}-${y}`}
-        x={x}
-        y={y}
-        width="7"
-        height="7"
-        rx="1.75"
-        fill={index === 1 ? colors.tile : colors.background}
-      />
-    ))}
+    <rect width="32" height="32" rx="8" fill={MARK_ORANGE} />
+    {toolboxShapes("#ffffff")}
   </svg>
 );
 
