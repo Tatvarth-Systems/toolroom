@@ -24,7 +24,8 @@ pnpm dev       # http://localhost:3000
 ## How it is organised
 
 ```
-app/                  Routes: home, /tools, /tools/[slug], /categories, /for, static pages,
+app/                  Routes: home, /tools, /tools/[slug], /categories, /categories/[category],
+                      /categories/[category]/[group], /for, /for/[audience], static pages,
                       sitemap, robots, manifest, share images and /search-index.json
 tools/<category>/<slug>/
   meta.ts             Catalog entry (name, SEO, category, audiences, keywords…)
@@ -35,8 +36,8 @@ catalog/              Categories and groups, roles, planned tools, types, getter
   generated/          Registry built from tools/ by scripts/generate-catalog.mts (gitignored)
 components/
   ui/                 Design-system primitives (Button, Card, Textarea…)
-  layout/             Header, footer, search palette, theme toggle
-  catalog/            Tool and category cards, grids, directory
+  layout/             App shell: header, sidebar (drawer on mobile), footer, search palette
+  catalog/            Tool cards and rows, category index, group sections, directory
   tool/               Tool page sections (header, how-to, article, FAQ…)
 lib/                  Site config, SEO and JSON-LD helpers, search, storage, theme
 scripts/              Catalog generator and new-tool scaffolder

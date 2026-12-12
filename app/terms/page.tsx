@@ -52,8 +52,18 @@ const TermsPage = () => (
       <p>
         Please don’t attempt to disrupt, overload or gain unauthorised access to
         the site, and don’t copy or republish the site’s design, code or written
-        content as your own. Links to other websites are provided for
-        convenience; we are not responsible for their content.
+        content. Links to other websites are provided for convenience; we are
+        not responsible for their content.
+      </p>
+
+      <h2>Ownership</h2>
+      <p>
+        The ToolRoom name and logo, the site’s design, source code and written
+        content are the property of {siteConfig.legalName}. All rights are
+        reserved, and no licence to them is granted by your use of the site.
+        Where the source code is publicly viewable, that is for transparency
+        only: it may not be copied, modified, redistributed or reused without
+        our written permission.
       </p>
 
       <h2>Changes</h2>

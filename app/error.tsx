@@ -19,7 +19,7 @@ const ErrorPage = ({ error, retry }: ErrorPageProps) => {
 
   return (
     <div className="flex flex-1 flex-col items-center justify-center gap-4 px-6 py-24 text-center">
-      <h1 className="text-3xl font-bold">Something went wrong</h1>
+      <h1 className="text-3xl font-semibold">Something went wrong</h1>
       <p className="max-w-sm text-muted">
         This page failed to load. Trying again usually works.
       </p>

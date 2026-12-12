@@ -13,7 +13,7 @@ export const Faq = ({
   title?: string;
 }) => (
   <section aria-labelledby="faq" className="space-y-4">
-    <h2 id="faq" className="text-2xl font-bold">
+    <h2 id="faq" className="scroll-mt-20 text-xl font-semibold sm:text-2xl">
       {title}
     </h2>
     <div className="divide-y divide-border rounded-card border border-border bg-surface">

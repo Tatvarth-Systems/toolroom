@@ -25,6 +25,8 @@ export type {
   ToolMeta,
 };
 
+export { slugify } from "./planned";
+
 export type WithToolCount<T> = T & { toolCount: number };
 
 /** A category or group with its live tool count and the number of tools still planned. */
@@ -224,6 +226,17 @@ export const getRelatedTools = (slug: string, limit = 4): ToolMeta[] => {
   return [...picked.values()];
 };
 
+/** Returns a role's "start here" tools: hand-picked ones first, topped up with the role's other tools. */
+export const getStartHereTools = (slug: string, limit = 6): ToolMeta[] => {
+  const picked = (getAudience(slug)?.featured ?? [])
+    .map(getTool)
+    .filter((tool): tool is ToolMeta => Boolean(tool));
+  const rest = getToolsByAudience(slug).filter(
+    (tool) => !picked.includes(tool),
+  );
+  return [...picked, ...rest].slice(0, limit);
+};
+
 /** Returns the most recently added public tools. */
 export const getNewestTools = (limit = 8): ToolMeta[] =>
   [...tools].sort((a, b) => b.addedAt.localeCompare(a.addedAt)).slice(0, limit);
@@ -249,7 +262,7 @@ export const getToolContent = async (
 };
 
 /** What a search result points at. */
-export type SearchKind = "tool" | "category" | "role";
+export type SearchKind = "tool" | "category" | "group" | "role" | "planned";
 
 /** The slice of a page the client-side search needs; served as /search-index.json. */
 export type SearchEntry = {
@@ -290,10 +303,10 @@ const toolEntry = (tool: ToolMeta): SearchEntry => {
 export const getToolSearchEntries = (): SearchEntry[] =>
   getFeaturedTools(tools.length).map(toolEntry);
 
-/** Builds the full search index: tools, then categories and roles that have a page. */
+/** Builds the full search index: tools, categories, groups, roles, then planned tools. */
 export const getSearchIndex = (): SearchEntry[] => [
   ...getToolSearchEntries(),
-  ...getActiveCategories().map((category): SearchEntry => ({
+  ...getCategoryOverview().map((category): SearchEntry => ({
     kind: "category",
     id: `category:${category.slug}`,
     slug: category.slug,
@@ -304,6 +317,19 @@ export const getSearchIndex = (): SearchEntry[] => [
     categoryName: "Category",
     tone: category.tone,
     keywords: category.groups.map((group) => group.name),
+    featured: false,
+  })),
+  ...getAllGroups().map(({ category, group }): SearchEntry => ({
+    kind: "group",
+    id: `group:${category.slug}/${group.slug}`,
+    slug: group.slug,
+    href: `/categories/${category.slug}/${group.slug}`,
+    name: group.title,
+    tagline: group.description,
+    category: category.slug,
+    categoryName: category.shortName,
+    tone: category.tone,
+    keywords: [group.name],
     featured: false,
   })),
   ...getActiveAudiences().map((audience): SearchEntry => ({
@@ -319,6 +345,23 @@ export const getSearchIndex = (): SearchEntry[] => [
     keywords: [audience.name],
     featured: false,
   })),
+  ...getPlannedTools().map((planned): SearchEntry => {
+    const category = getCategory(planned.category);
+    const group = getGroup(planned.category, planned.group);
+    return {
+      kind: "planned",
+      id: `planned:${planned.slug}`,
+      slug: planned.slug,
+      href: `/categories/${planned.category}/${planned.group}`,
+      name: planned.name,
+      tagline: `Coming soon to ${group?.name ?? category?.shortName ?? "ToolRoom"}`,
+      category: planned.category,
+      categoryName: category?.shortName ?? planned.category,
+      tone: category?.tone ?? "stone",
+      keywords: [],
+      featured: false,
+    };
+  }),
 ];
 
 /** Returns the latest `updatedAt` among the given tools, for sitemap lastmod. */

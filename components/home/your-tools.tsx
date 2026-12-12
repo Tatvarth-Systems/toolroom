@@ -45,7 +45,7 @@ const ToolRow = ({
   );
 
 /** Shows returning visitors their saved and recently used tools; renders nothing on a first visit. */
-export const YourTools = () => {
+export const YourTools = ({ className }: { className?: string }) => {
   const favorites = useFavorites();
   const recents = useRecents();
   const hasHistory = favorites.length + recents.length > 0;
@@ -71,9 +71,9 @@ export const YourTools = () => {
   if (saved.length + recent.length === 0) return null;
 
   return (
-    <section aria-labelledby="your-tools">
+    <section aria-labelledby="your-tools" className={className}>
       <Container>
-        <div className="space-y-4 rounded-card border border-border bg-surface-muted/50 p-5">
+        <div className="space-y-4 rounded-card border border-border bg-surface p-4">
           <h2 id="your-tools" className="sr-only">
             Your tools
           </h2>

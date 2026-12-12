@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { cn } from "./utils";
+import { cn, describeToolCounts, pluralize } from "./utils";
 
 describe("cn", () => {
   it("joins class names from strings, arrays and objects", () => {
@@ -22,5 +22,21 @@ describe("cn", () => {
 
   it("keeps non-conflicting utilities that share a prefix", () => {
     expect(cn("text-lg", "text-red-500")).toBe("text-lg text-red-500");
+  });
+});
+
+describe("pluralize", () => {
+  it("uses the singular only for exactly one", () => {
+    expect(pluralize(1, "tool")).toBe("1 tool");
+    expect(pluralize(0, "tool")).toBe("0 tools");
+    expect(pluralize(3, "category", "categories")).toBe("3 categories");
+  });
+});
+
+describe("describeToolCounts", () => {
+  it("covers live-only, planned-only and mixed sections", () => {
+    expect(describeToolCounts(2, 0)).toBe("2 tools");
+    expect(describeToolCounts(0, 1)).toBe("1 tool coming soon");
+    expect(describeToolCounts(1, 4)).toBe("1 tool · 4 coming soon");
   });
 });

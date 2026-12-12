@@ -10,8 +10,8 @@ export const PageHeader = ({
   lead?: ReactNode;
   children?: ReactNode;
 }) => (
-  <header className="max-w-3xl space-y-4">
-    <h1 className="text-4xl font-bold sm:text-5xl">{title}</h1>
+  <header className="max-w-3xl space-y-3">
+    <h1 className="text-3xl font-semibold sm:text-4xl">{title}</h1>
     {lead && <p className="text-lg leading-relaxed text-muted">{lead}</p>}
     {children}
   </header>

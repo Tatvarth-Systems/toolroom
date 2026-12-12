@@ -11,6 +11,7 @@ import { useRouter } from "next/navigation";
 import {
   CornerDownLeft,
   FolderTree,
+  Hourglass,
   Search,
   Users,
   type LucideIcon,
@@ -27,19 +28,24 @@ import { useShortcutLabel } from "@/lib/shortcut-label";
 import { useRecents } from "@/lib/storage";
 import { cn } from "@/lib/utils";
 
-const MAX_RESULTS = 12;
-
-/** Result sections, in the order they are listed. */
-const KIND_LABELS: Record<SearchKind, string> = {
-  tool: "Tools",
-  category: "Categories",
-  role: "Roles",
-};
+/** Result sections, in the order they are listed, and the kinds of entry each one holds. */
+const SECTIONS: readonly {
+  label: string;
+  kinds: readonly SearchKind[];
+  limit: number;
+}[] = [
+  { label: "Tools", kinds: ["tool"], limit: 8 },
+  { label: "Categories", kinds: ["category", "group"], limit: 4 },
+  { label: "Roles", kinds: ["role"], limit: 3 },
+  { label: "Coming soon", kinds: ["planned"], limit: 4 },
+];
 
 /** Icons for non-tool results; tools show their category dot instead. */
 const KIND_ICONS: Partial<Record<SearchKind, LucideIcon>> = {
   category: FolderTree,
+  group: FolderTree,
   role: Users,
+  planned: Hourglass,
 };
 
 type Group = { label?: string; entries: SearchEntry[] };
@@ -58,13 +64,14 @@ const buildGroups = (
 ): Group[] => {
   if (!entries) return [];
   if (query.trim()) {
-    const matches = searchTools(entries, query, MAX_RESULTS);
-    return (Object.keys(KIND_LABELS) as SearchKind[])
-      .map((kind) => ({
-        label: KIND_LABELS[kind],
-        entries: matches.filter((entry) => entry.kind === kind),
-      }))
-      .filter((group) => group.entries.length > 0);
+    return SECTIONS.map(({ label, kinds, limit }) => ({
+      label,
+      entries: searchTools(
+        entries.filter((entry) => kinds.includes(entry.kind)),
+        query,
+        limit,
+      ),
+    })).filter((group) => group.entries.length > 0);
   }
   const toolEntries = entries.filter((entry) => entry.kind === "tool");
   const recent = recentSlugs

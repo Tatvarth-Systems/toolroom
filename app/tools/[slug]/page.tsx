@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import {
   getAllTools,
   getCategory,
+  getGroup,
   getRelatedTools,
   getTool,
   getToolContent,
@@ -13,6 +14,7 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { Breadcrumbs } from "@/components/tool/breadcrumbs";
 import { Faq } from "@/components/tool/faq";
 import { HowTo } from "@/components/tool/how-to";
+import { OnThisPage } from "@/components/tool/on-this-page";
 import { RecordVisit } from "@/components/tool/record-visit";
 import { RelatedTools } from "@/components/tool/related-tools";
 import { RequestToolCard } from "@/components/tool/request-tool-card";
@@ -64,16 +66,18 @@ const ToolPage = async ({ params }: PageProps<"/tools/[slug]">) => {
   if (!tool || !content) notFound();
 
   const category = getCategory(tool.category);
+  const group = getGroup(tool.category, tool.group);
+  const categoryPath = `/categories/${tool.category}`;
+  const groupPath = `${categoryPath}/${tool.group}`;
   const crumbs: Crumb[] = [
     { name: "Home", path: "/" },
-    ...(category
-      ? [{ name: category.name, path: `/categories/${category.slug}` }]
-      : []),
+    ...(category ? [{ name: category.name, path: categoryPath }] : []),
+    ...(group ? [{ name: group.name, path: groupPath }] : []),
     { name: tool.name, path: `/tools/${tool.slug}` },
   ];
 
   return (
-    <Container className="space-y-8 py-8 sm:py-12">
+    <Container className="space-y-8 py-8 sm:py-10">
       <JsonLd
         data={jsonLdGraph([
           toolJsonLd(tool),
@@ -90,13 +94,13 @@ const ToolPage = async ({ params }: PageProps<"/tools/[slug]">) => {
 
       <section
         aria-label={tool.name}
-        className="rounded-card border border-border bg-surface p-4 shadow-sm sm:p-6"
+        className="rounded-card border border-border bg-surface p-4 shadow-xs sm:p-6"
       >
         <ToolRenderer slug={tool.slug} />
       </section>
 
-      <div className="grid gap-12 pt-8 lg:grid-cols-[minmax(0,1fr)_18rem]">
-        <article className="max-w-3xl space-y-14">
+      <div className="grid gap-12 pt-6 lg:grid-cols-[minmax(0,1fr)_16rem] xl:gap-16">
+        <article className="max-w-3xl space-y-12">
           <HowTo toolName={tool.name} steps={content.howTo} />
           <ToolArticle sections={content.sections} />
           <UseCases items={content.useCases} />
@@ -106,8 +110,19 @@ const ToolPage = async ({ params }: PageProps<"/tools/[slug]">) => {
             <time dateTime={tool.updatedAt}>{formatDate(tool.updatedAt)}</time>
           </p>
         </article>
-        <aside className="space-y-8 self-start lg:sticky lg:top-24">
-          <RelatedTools tools={getRelatedTools(tool.slug)} />
+        <aside className="space-y-8 self-start lg:sticky lg:top-20">
+          <div className="hidden lg:block">
+            <OnThisPage content={content} />
+          </div>
+          <RelatedTools
+            tools={getRelatedTools(tool.slug)}
+            more={
+              group && {
+                label: `More in ${group.name}`,
+                href: groupPath,
+              }
+            }
+          />
           <RequestToolCard placement={`tool-${tool.slug}`} />
         </aside>
       </div>
