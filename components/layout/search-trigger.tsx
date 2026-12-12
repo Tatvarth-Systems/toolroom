@@ -14,9 +14,9 @@ export const SearchTrigger = ({ toolCount }: { toolCount: number }) => {
     <button
       type="button"
       onClick={openSearch}
-      className="flex h-14 w-full max-w-xl cursor-text items-center gap-3 rounded-xl border border-border-strong bg-surface px-4 text-left text-muted shadow-sm transition-colors hover:border-accent/60"
+      className="flex h-14 w-full max-w-xl cursor-text items-center gap-3 rounded-xl border border-border-strong bg-surface px-4 text-left text-muted shadow-[inset_0_-2px_0_var(--border),0_8px_24px_-16px_rgb(28_25_23/0.35)] transition-colors hover:border-accent-bright"
     >
-      <Search className="size-5 shrink-0" aria-hidden="true" />
+      <Search className="size-5 shrink-0 text-accent" aria-hidden="true" />
       <span className="flex-1 text-base">
         Search {toolCount} free {toolCount === 1 ? "tool" : "tools"}…
       </span>

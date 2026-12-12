@@ -37,10 +37,13 @@ export const SectionHeading = ({
     {href && (
       <Link
         href={href}
-        className="inline-flex shrink-0 items-center gap-1 text-sm font-medium text-muted transition-colors hover:text-accent"
+        className="group inline-flex shrink-0 items-center gap-1 rounded-md border border-border-strong bg-surface px-2.5 py-1 text-sm font-medium text-foreground transition-colors hover:border-accent-bright hover:text-accent"
       >
         {linkLabel}
-        <ArrowRight className="size-4" aria-hidden="true" />
+        <ArrowRight
+          className="size-4 transition-transform group-hover:translate-x-0.5"
+          aria-hidden="true"
+        />
       </Link>
     )}
   </div>

@@ -17,6 +17,21 @@ export const toneClasses = {
   stone: "text-stone-600 dark:text-stone-400",
 } as const;
 
+/** Tone colours for small text such as a category label; darker than the glyph tints so they pass WCAG AA. */
+export const toneTextClasses = {
+  orange: "text-orange-700 dark:text-orange-400",
+  amber: "text-amber-700 dark:text-amber-400",
+  lime: "text-lime-800 dark:text-lime-400",
+  emerald: "text-emerald-700 dark:text-emerald-400",
+  teal: "text-teal-700 dark:text-teal-400",
+  sky: "text-sky-700 dark:text-sky-400",
+  indigo: "text-indigo-700 dark:text-indigo-400",
+  violet: "text-violet-700 dark:text-violet-400",
+  fuchsia: "text-fuchsia-700 dark:text-fuchsia-400",
+  rose: "text-rose-700 dark:text-rose-400",
+  stone: "text-stone-700 dark:text-stone-400",
+} as const satisfies Record<keyof typeof toneClasses, string>;
+
 /** Soft tinted fills for icon tiles, so each category reads as its own colour at a glance. */
 export const toneSoftClasses = {
   orange: "bg-orange-50 dark:bg-orange-950/50",
