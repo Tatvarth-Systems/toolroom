@@ -1,19 +1,30 @@
-import { Wrench } from "lucide-react";
+import { LetterText } from "lucide-react";
 
 import { defineTool } from "@/catalog/types";
 
 export const meta = defineTool({
   slug: "word-counter",
   name: "Word Counter",
+  seoTitle: "Word Counter: Count Words, Characters and Reading Time",
   description:
-    "TODO: 50–160 character meta description that says what Word Counter does and that it runs in the browser.",
-  tagline: "TODO: one-line pitch for cards, up to 90 characters.",
+    "Free word counter that shows words, characters, sentences, paragraphs and reading time as you type. Runs in your browser, so your text stays private.",
+  tagline:
+    "Count words, characters and sentences as you type, with reading time.",
   category: "text",
-  audiences: [],
-  keywords: [],
-  icon: Wrench,
+  audiences: ["writers", "students", "educators", "marketers"],
+  keywords: [
+    "word counter",
+    "character counter",
+    "word count",
+    "letter counter",
+    "sentence counter",
+    "reading time calculator",
+    "essay word count",
+  ],
+  icon: LetterText,
   related: [],
   addedAt: "2026-12-12",
   updatedAt: "2026-12-12",
-  status: "draft",
+  status: "stable",
+  featured: true,
 });
