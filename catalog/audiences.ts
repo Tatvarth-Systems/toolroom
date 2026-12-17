@@ -208,7 +208,11 @@ export const audiences = [
       "Prices, customer details and financial figures are processed in your browser and never stored by us.",
     ],
     icon: Store,
-    featured: ["margin-calculator", "break-even-calculator"],
+    featured: [
+      "gst-calculator",
+      "margin-calculator",
+      "msme-interest-calculator",
+    ],
     faq: [
       {
         question: "Can I use the tools for my business?",
@@ -267,7 +271,7 @@ export const audiences = [
       "The numbers you enter are processed in your browser and are never sent to a server.",
     ],
     icon: Landmark,
-    featured: ["margin-calculator", "break-even-calculator"],
+    featured: ["tds-calculator", "gst-calculator", "gstin-validator"],
     faq: [
       {
         question: "Are the figures I enter uploaded?",

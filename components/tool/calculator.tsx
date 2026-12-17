@@ -12,7 +12,7 @@ export const CalculatorLayout = ({
   results: ReactNode;
   working?: ReactNode;
 }) => (
-  <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] lg:grid-rows-[auto_1fr] lg:gap-x-8">
+  <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] lg:grid-rows-[auto_1fr] lg:gap-x-8">
     <div className="space-y-5">{inputs}</div>
     <div className="space-y-5 lg:row-span-2">{results}</div>
     {working && <div className="lg:col-start-1 lg:row-start-2">{working}</div>}

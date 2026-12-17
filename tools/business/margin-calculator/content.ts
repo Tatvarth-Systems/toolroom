@@ -44,7 +44,7 @@ export const content = defineContent({
     {
       heading: "Why GST has to come out first",
       paragraphs: [
-        "If your price tag says ₹590 including 18% GST, you do not earn ₹590. You earn ₹500 and pass ₹90 on to the government. On a ₹350 cost your margin is 30%. Work it out on the full ₹590 and you get 40.68%, which is wrong by more than ten points.",
+        "If your price tag says ₹590 including 18% GST, you do not earn ₹590. You earn ₹500 and pass ₹90 on to the government. The [GST calculator](/tools/gst-calculator) does this step for any price. On a ₹350 cost your margin is 30%. Work it out on the full ₹590 and you get 40.68%, which is wrong by more than ten points.",
         "The same applies to cost. If you are registered and claim input tax credit, the GST you paid on stock comes back to you, so use the cost before GST. If you cannot claim the credit, for example under the composition scheme, the GST is a real cost and belongs in the figure.",
       ],
     },

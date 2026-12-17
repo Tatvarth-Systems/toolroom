@@ -142,12 +142,6 @@ export const plannedTools: readonly PlannedTool[] = [
     "Expense Report Generator",
     "Barcode Generator",
   ]),
-  ...plan("business", "tax", [
-    "GST Calculator",
-    "GSTIN Validator",
-    "TDS Calculator",
-    "MSME Interest Calculator",
-  ]),
   ...plan("business", "pricing", [
     "Discount Impact Calculator",
     "Freelance Rate Calculator",

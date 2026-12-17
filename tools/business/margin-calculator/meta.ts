@@ -24,7 +24,7 @@ export const meta = defineTool({
     "cost price selling price calculator",
   ],
   icon: Percent,
-  related: ["break-even-calculator"],
+  related: ["break-even-calculator", "gst-calculator"],
   addedAt: "2026-12-17",
   updatedAt: "2026-12-17",
   status: "stable",

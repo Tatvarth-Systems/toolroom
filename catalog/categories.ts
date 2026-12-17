@@ -804,9 +804,27 @@ export const categories = [
         name: "Tax",
         title: "GST and tax calculators",
         description:
-          "Calculate GST inclusive and exclusive amounts, TDS and other tax figures with the working shown. Free business tax calculators in your browser.",
+          "Work out GST, TDS and interest on late MSME payments, and check GST numbers. Free Indian business tax tools with every step shown.",
         intro: [
-          "Add or remove GST from a price, split CGST and SGST, and check tax figures before they go on an invoice.",
+          "Tax sums are simple until one detail goes wrong: GST taken off a price the wrong way, TDS missed because earlier bills weren't counted, or a GSTIN with one letter mistyped. These tools deal with those details and show the working, so you can check it or pass it to your accountant.",
+          "Rates come from government sources and each page says when they were last checked. The tools help you get the figures right, but they don't replace professional advice on a disputed or unusual case.",
+        ],
+        faq: [
+          {
+            question: "What is the difference between GST and TDS?",
+            answer:
+              "GST is a tax on the sale, added to the bill and paid by the buyer through the seller. TDS is an advance on the seller's income tax, held back by the buyer and deposited in the seller's name. One bill can have both.",
+          },
+          {
+            question: "Are the tax rates up to date?",
+            answer:
+              "They were last checked in December 2026 against the Act, government notifications and RBI circulars. Where a rate changes often, or your case is different, you can type in your own.",
+          },
+          {
+            question: "Do I need to sign in or share my GST number?",
+            answer:
+              "No. Everything is worked out on your device. Amounts, GST numbers and vendor lists you enter are never uploaded.",
+          },
         ],
       },
       {
