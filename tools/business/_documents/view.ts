@@ -25,44 +25,84 @@ import type {
   ViewTotal,
 } from "./types";
 
-/** Labels for each set of copies, worded as in rule 48 of the CGST Rules. */
-const COPY_LABELS: Readonly<Record<CopyChoice, readonly string[]>> = {
-  single: [""],
-  original: ["Original for recipient"],
-  services: ["Original for recipient", "Duplicate for supplier"],
-  goods: [
-    "Original for recipient",
-    "Duplicate for transporter",
-    "Triplicate for supplier",
-  ],
-};
+/** Labels for each set of copies, worded as in rules 48 (invoices) and 55 (challans) of the CGST Rules. */
+const COPY_LABELS = {
+  invoice: {
+    original: ["Original for recipient"],
+    services: ["Original for recipient", "Duplicate for supplier"],
+    goods: [
+      "Original for recipient",
+      "Duplicate for transporter",
+      "Triplicate for supplier",
+    ],
+  },
+  challan: {
+    original: ["Original for consignee"],
+    services: ["Original for consignee", "Duplicate for consigner"],
+    goods: [
+      "Original for consignee",
+      "Duplicate for transporter",
+      "Triplicate for consigner",
+    ],
+  },
+} as const satisfies Record<
+  string,
+  Record<Exclude<CopyChoice, "single">, readonly string[]>
+>;
 
 /** Lists the labels to print on each copy; a blank label means one plain copy. */
-export const copyLabels = (draft: DocumentDraft): readonly string[] =>
-  COPY_LABELS[draft.copies];
+export const copyLabels = (
+  config: DocumentConfig,
+  draft: DocumentDraft,
+): readonly string[] =>
+  config.copySet && draft.copies !== "single"
+    ? COPY_LABELS[config.copySet][draft.copies]
+    : [""];
+
+/** Says whether a document that may go out without prices has none. */
+export const hidesPrices = (
+  config: DocumentConfig,
+  draft: DocumentDraft,
+): boolean =>
+  Boolean(config.optionalPrices) &&
+  draft.lines.every((line) => line.rate.trim() === "");
+
+/** Finds the chosen mode, or the first one when a saved draft names a mode this document doesn't have. */
+export const modeOf = (config: DocumentConfig, draft: DocumentDraft) =>
+  config.modes.find((option) => option.value === draft.mode) ?? config.modes[0];
+
+/** Finds the chosen variant, or the first; undefined when the document has none. */
+export const variantOf = (config: DocumentConfig, draft: DocumentDraft) =>
+  config.variants?.find((option) => option.value === draft.variant) ??
+  config.variants?.[0];
+
+/** Lists the reasons to choose from, which can depend on the variant. */
+export const reasonsOf = (config: DocumentConfig, draft: DocumentDraft) =>
+  variantOf(config, draft)?.reasons ?? config.reasons;
 
 /** Splits typed text into lines, dropping blank ones. */
-const textLines = (text: string): string[] =>
+export const textLines = (text: string): string[] =>
   text
     .split("\n")
     .map((line) => line.trim())
     .filter(Boolean);
 
 /** Writes a state as it appears on GST documents, e.g. "Maharashtra (27)". */
-const stateText = (code: string): string => `${GST_STATES[code]} (${code})`;
+export const stateText = (code: string): string =>
+  `${GST_STATES[code]} (${code})`;
 
 /** Writes a typed date for reading, or nothing when it is blank. */
-const dateText = (iso: string): string => {
+export const dateText = (iso: string): string => {
   const day = parseDay(iso);
   return day === undefined ? "" : formatDay(day);
 };
 
 /** Keeps only facts that have a value. */
-const filled = (facts: readonly ViewFact[]): ViewFact[] =>
+export const filled = (facts: readonly ViewFact[]): ViewFact[] =>
   facts.filter((fact) => fact.value.trim() !== "");
 
 /** Lays out a party's address block; the PAN is read from the GSTIN. */
-const partyView = (
+export const partyView = (
   heading: string,
   party: Party,
   { showGst, country = "" }: { showGst: boolean; country?: string },
@@ -85,7 +125,7 @@ const partyView = (
 };
 
 /** Scales column shares so they add up to 100 whatever columns are shown. */
-const withShares = (columns: readonly ViewColumn[]): ViewColumn[] => {
+export const withShares = (columns: readonly ViewColumn[]): ViewColumn[] => {
   const sum = columns.reduce((total, column) => total + column.width, 0);
   return columns.map((column) => ({
     ...column,
@@ -97,6 +137,7 @@ const withShares = (columns: readonly ViewColumn[]): ViewColumn[] => {
 const itemsTable = (
   draft: DocumentDraft,
   totals: DocumentTotals,
+  prices: boolean,
 ): ViewTable => {
   const { currency } = draft;
   const hasCode =
@@ -107,15 +148,17 @@ const itemsTable = (
     { key: "item", label: "Description", align: "left", width: 34 },
     hasCode && { key: "code", label: "HSN/SAC", align: "left", width: 10 },
     { key: "quantity", label: "Qty", align: "right", width: 10 },
-    { key: "rate", label: "Rate", align: "right", width: 13 },
-    hasDiscount && {
-      key: "discount",
-      label: "Disc.",
-      align: "right",
-      width: 7,
-    },
-    totals.hasGst && { key: "gst", label: "GST", align: "right", width: 7 },
-    {
+    prices && { key: "rate", label: "Rate", align: "right", width: 13 },
+    prices &&
+      hasDiscount && {
+        key: "discount",
+        label: "Disc.",
+        align: "right",
+        width: 7,
+      },
+    prices &&
+      totals.hasGst && { key: "gst", label: "GST", align: "right", width: 7 },
+    prices && {
       key: "amount",
       label: totals.hasGst ? "Taxable value" : "Amount",
       align: "right",
@@ -123,6 +166,7 @@ const itemsTable = (
     },
   ];
   return {
+    label: "Items",
     columns: withShares(
       columns.filter((column): column is ViewColumn => Boolean(column)),
     ),
@@ -167,6 +211,7 @@ const taxTable = (draft: DocumentDraft, totals: DocumentTotals): ViewTable => {
   const withRate = (rate: number, amount: number): string =>
     `${formatNumber(rate, 3)}%  ${formatAmount(amount, currency)}`;
   return {
+    label: "Tax summary",
     columns: withShares(columns),
     rows: totals.groups.map((group) => ({
       code: group.code || "–",
@@ -181,8 +226,10 @@ const taxTable = (draft: DocumentDraft, totals: DocumentTotals): ViewTable => {
 
 /** Lists the totals from the value before tax down to what is still to be paid. */
 const totalsList = (
+  config: DocumentConfig,
   draft: DocumentDraft,
   totals: DocumentTotals,
+  advance: number,
 ): ViewTotal[] => {
   /** Formats money in the document's currency. */
   const money = (value: number): string =>
@@ -196,19 +243,39 @@ const totalsList = (
         ]
       : [{ label: "IGST", value: money(totals.igst) }];
   const reverse = draft.mode === "gst" && draft.reverseCharge;
+  const received = config.payment ? totals.received : 0;
   return [
-    {
-      label: totals.hasGst ? "Taxable value" : "Subtotal",
-      value: money(totals.taxable),
-    },
+    // Without tax or rounding the subtotal would only repeat the total.
+    ...(totals.hasGst || totals.roundOff !== 0
+      ? [
+          {
+            label: totals.hasGst ? "Taxable value" : "Subtotal",
+            value: money(totals.taxable),
+          },
+        ]
+      : []),
     ...taxes.map((tax) =>
       reverse ? { ...tax, label: `${tax.label} (paid by buyer)` } : tax,
     ),
     ...(totals.roundOff !== 0
       ? [{ label: "Round off", value: money(totals.roundOff) }]
       : []),
-    { label: "Total", value: money(totals.total), strong: true },
-    ...(totals.received > 0
+    {
+      label:
+        variantOf(config, draft)?.totalLabel ?? config.totalLabel ?? "Total",
+      value: money(totals.total),
+      strong: true,
+    },
+    ...(advance > 0
+      ? [
+          {
+            label: `Advance due (${formatNumber((advance / totals.total) * 100, 2)}%)`,
+            value: money(advance),
+            strong: true,
+          },
+        ]
+      : []),
+    ...(received > 0
       ? [
           { label: "Received", value: money(totals.received) },
           { label: "Balance due", value: money(totals.balance), strong: true },
@@ -228,33 +295,55 @@ const bannerText = (draft: DocumentDraft): string => {
     : "SUPPLY MEANT FOR EXPORT/SUPPLY TO SEZ UNIT OR SEZ DEVELOPER FOR AUTHORISED OPERATIONS UNDER BOND OR LETTER OF UNDERTAKING WITHOUT PAYMENT OF INTEGRATED TAX";
 };
 
+/** Works out how much to ask for up front, or 0 when no valid percentage is given. */
+const advanceAmount = (
+  config: DocumentConfig,
+  draft: DocumentDraft,
+  total: number,
+): number => {
+  const percent = readNumber(draft.advance, { max: 100 }).value ?? 0;
+  if (!config.advance || percent === 0) return 0;
+  const advance = (total * percent) / 100;
+  return draft.currency === "INR" ? Math.round(advance) : roundTo(advance);
+};
+
 /** Turns a draft into a finished document, ready to preview, print or save as a PDF. */
 export const buildView = (
   config: DocumentConfig,
   draft: DocumentDraft,
 ): DocumentView => {
-  const totals = computeTotals(draft);
-  const mode =
-    config.modes.find((option) => option.value === draft.mode) ??
-    config.modes[0];
-  const showGst = draft.mode !== "none";
+  const totals = computeTotals(draft, config);
+  const mode = modeOf(config, draft);
+  const title = variantOf(config, draft)?.title ?? mode.title;
+  const showGst = draft.mode !== "none" || Boolean(mode.optionalGstin);
   const isExport = draft.mode === "export";
+  const prices = !hidesPrices(config, draft);
   const seller = partyView("From", draft.seller, { showGst });
   const exchangeRate = readNumber(draft.exchangeRate).value;
   const foreign = draft.currency !== "INR";
-  const due = totals.balance;
-  const canPayByUpi = !foreign && isUpiId(draft.upiId) && due > 0;
+  const advance = advanceAmount(config, draft, totals.total);
+  const due = advance || totals.balance;
+  const payable =
+    prices && (config.payment === "advance" ? advance > 0 : config.payment);
 
   return {
-    title: mode.title,
+    title,
     accent: draft.accent,
     logo: draft.logo,
     seller,
     facts: filled([
       { label: "Number", value: draft.number },
       { label: "Date", value: dateText(draft.date) },
-      { label: "Due date", value: dateText(draft.dueDate) },
-      { label: "PO or reference", value: draft.reference },
+      {
+        label: config.due?.paper ?? "",
+        value: config.due ? dateText(draft.dueDate) : "",
+      },
+      { label: config.reference.paper, value: draft.reference },
+      {
+        label: config.reference.date?.paper ?? "",
+        value: config.reference.date ? dateText(draft.referenceDate) : "",
+      },
+      { label: "Reason", value: reasonsOf(config, draft) ? draft.reason : "" },
       {
         label: "Place of supply",
         value:
@@ -266,15 +355,28 @@ export const buildView = (
       { label: "Currency", value: foreign ? draft.currency : "" },
       {
         label: "LUT or bond no.",
-        value: isExport && !draft.exportWithTax ? draft.lut : "",
+        value:
+          config.invoice && isExport && !draft.exportWithTax ? draft.lut : "",
       },
       {
         label: "Reverse charge",
-        value: draft.mode === "gst" ? (draft.reverseCharge ? "Yes" : "No") : "",
+        value:
+          config.invoice && draft.mode === "gst"
+            ? draft.reverseCharge
+              ? "Yes"
+              : "No"
+            : "",
       },
+      ...(config.transport
+        ? [
+            { label: "Transporter", value: draft.transporter },
+            { label: "Vehicle no.", value: draft.vehicle.toUpperCase() },
+            { label: "E-way bill no.", value: draft.ewayBill },
+          ]
+        : []),
     ]),
     parties: [
-      partyView("Bill to", draft.buyer, {
+      partyView(config.party.heading, draft.buyer, {
         showGst,
         country: isExport ? draft.country : "",
       }),
@@ -282,52 +384,63 @@ export const buildView = (
         ? [{ heading: "Deliver to", name: "", lines: textLines(draft.shipTo) }]
         : []),
     ],
-    banner: bannerText(draft),
-    items: itemsTable(draft, totals),
-    totals: [
-      ...totalsList(draft, totals),
-      ...(foreign && exchangeRate
-        ? [
-            {
-              label: `In rupees at ${formatNumber(exchangeRate, 4)}`,
-              value: formatMoney(roundTo(totals.total * exchangeRate), "INR", {
-                fixed: true,
-              }),
-            },
-          ]
-        : []),
-    ],
-    words: amountInWords(totals.total, draft.currency) ?? "",
+    banner: config.invoice ? bannerText(draft) : "",
+    items: itemsTable(draft, totals, prices),
+    totals: prices
+      ? [
+          ...totalsList(config, draft, totals, advance),
+          ...(foreign && exchangeRate
+            ? [
+                {
+                  label: `In rupees at ${formatNumber(exchangeRate, 4)}`,
+                  value: formatMoney(
+                    roundTo(totals.total * exchangeRate),
+                    "INR",
+                    { fixed: true },
+                  ),
+                },
+              ]
+            : []),
+        ]
+      : [],
+    words: prices ? (amountInWords(totals.total, draft.currency) ?? "") : "",
     taxTable:
-      totals.hasGst && totals.tax > 0 ? taxTable(draft, totals) : undefined,
-    payment: filled([
-      { label: "Account name", value: draft.bank.accountName },
-      { label: "Account no.", value: draft.bank.accountNumber },
-      { label: "IFSC", value: draft.bank.ifsc.toUpperCase() },
-      { label: "SWIFT", value: foreign ? draft.bank.swift : "" },
-      { label: "Bank", value: draft.bank.bankName },
-      { label: "UPI", value: foreign ? "" : draft.upiId },
-    ]),
-    upi: canPayByUpi
-      ? {
-          link: buildUpiLink({
-            id: draft.upiId,
-            name: seller.name || "Payment",
-            amount: due,
-            note: draft.number,
-          }),
-          caption: `Scan to pay ${formatMoney(due)}`,
-        }
-      : undefined,
+      config.statutory && totals.hasGst && totals.tax > 0
+        ? taxTable(draft, totals)
+        : undefined,
+    payment: payable
+      ? filled([
+          { label: "Account name", value: draft.bank.accountName },
+          { label: "Account no.", value: draft.bank.accountNumber },
+          { label: "IFSC", value: draft.bank.ifsc.toUpperCase() },
+          { label: "SWIFT", value: foreign ? draft.bank.swift : "" },
+          { label: "Bank", value: draft.bank.bankName },
+          { label: "UPI", value: foreign ? "" : draft.upiId },
+        ])
+      : [],
+    upi:
+      payable && !foreign && isUpiId(draft.upiId) && due > 0
+        ? {
+            link: buildUpiLink({
+              id: draft.upiId,
+              name: seller.name || "Payment",
+              amount: due,
+              note: draft.number,
+            }),
+            caption: `Scan to pay ${formatMoney(due)}`,
+          }
+        : undefined,
     notes: [
       { heading: "Notes", text: draft.notes.trim() },
       { heading: "Terms", text: draft.terms.trim() },
     ].filter((note) => note.text),
+    disclaimer: config.disclaimer ?? "",
     signature: {
       above: seller.name && `For ${seller.name}`,
       image: draft.signature,
       below: draft.signatory.trim() || "Authorised signatory",
     },
-    footer: [mode.title, draft.number.trim()].filter(Boolean).join(" "),
+    counterSign: config.counterSign ?? "",
+    footer: [title, draft.number.trim()].filter(Boolean).join(" "),
   };
 };

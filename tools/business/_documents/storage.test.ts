@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import { BLANK_DRAFT } from "./draft";
-import { forgetAll, isRemembering, loadDraft, saveDraft } from "./storage";
+import { BLANK_DRAFT, parseDraft } from "./draft";
+import { forgetAll, isRemembering, loadSaved, saveDraft } from "./storage";
 
 const draft = {
   ...BLANK_DRAFT,
@@ -32,21 +32,27 @@ beforeEach(() => {
 describe("document storage", () => {
   it("starts empty", () => {
     expect(isRemembering()).toBe(false);
-    expect(loadDraft("a")).toBeUndefined();
+    expect(loadSaved("a")).toBeUndefined();
   });
 
   it("brings back what was saved", () => {
     expect(saveDraft("a", draft)).toBe(true);
     expect(isRemembering()).toBe(true);
-    expect(loadDraft("a")).toEqual(draft);
+    expect(loadSaved("a")).toEqual(draft);
   });
 
   it("shares business details, but not the document, between tools", () => {
     saveDraft("a", draft);
-    const other = loadDraft("b");
+    const other = parseDraft(loadSaved("b"));
     expect(other?.seller.name).toBe("Me");
     expect(other?.upiId).toBe("me@bank");
     expect(other?.number).toBe("");
+  });
+
+  it("keeps shared details a document doesn't have", () => {
+    saveDraft("a", draft);
+    saveDraft("slip", { seller: draft.seller, number: "1" });
+    expect(parseDraft(loadSaved("a"))?.upiId).toBe("me@bank");
   });
 
   it("forgets every tool's data and nothing else", () => {
@@ -59,7 +65,7 @@ describe("document storage", () => {
 
   it("survives damaged data and blocked storage", () => {
     localStorage.setItem("toolroom-business", "{oops");
-    expect(loadDraft("a")).toBeUndefined();
+    expect(loadSaved("a")).toBeUndefined();
     vi.stubGlobal("localStorage", {
       getItem: () => {
         throw new Error("blocked");

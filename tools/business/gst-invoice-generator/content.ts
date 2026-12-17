@@ -52,6 +52,7 @@ export const content = defineContent({
       paragraphs: [
         "A GST invoice number can have up to 16 characters, using only letters, digits, hyphens and slashes. It must follow in order and not repeat within a financial year. `INV/26-27/001` is a common pattern because it starts afresh each April. Next invoice adds one to the number and keeps your own details, so you only fill in the new sale.",
         "You can run more than one series, say one for each shop, as long as each stays in order.",
+        "Don't edit an invoice once the customer has it. To bring the amount down or up later, issue a [credit or debit note](/tools/credit-note-generator) that quotes the invoice number.",
       ],
     },
     {

@@ -26,10 +26,10 @@ export const meta = defineTool({
   ],
   icon: FileText,
   related: [
-    "gst-calculator",
+    "quotation-generator",
+    "credit-note-generator",
+    "payment-receipt-generator",
     "gstin-validator",
-    "amount-in-words",
-    "upi-qr-code-generator",
   ],
   addedAt: "2026-12-17",
   updatedAt: "2026-12-17",

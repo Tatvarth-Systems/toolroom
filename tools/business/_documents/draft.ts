@@ -1,6 +1,6 @@
 import { checkGstin, GST_STATES } from "@/lib/gstin";
 
-import type { DocumentDraft, DraftLine, Party } from "./types";
+import type { BaseDraft, DocumentDraft, DraftLine, Party } from "./types";
 
 /** Most lines a document can hold; far past any real bill, and keeps a bad saved file from freezing the page. */
 export const MAX_LINES = 300;
@@ -15,7 +15,8 @@ export const ACCENTS = [
   { value: "#6d28d9", label: "Purple" },
 ] as const;
 
-const EMPTY_PARTY: Party = {
+/** A party with nothing filled in. */
+export const EMPTY_PARTY: Party = {
   name: "",
   address: "",
   gstin: "",
@@ -39,6 +40,7 @@ const EMPTY_LINE: DraftLine = {
 /** A document with nothing filled in. */
 export const BLANK_DRAFT: DocumentDraft = {
   mode: "gst",
+  variant: "",
   currency: "INR",
   seller: EMPTY_PARTY,
   logo: "",
@@ -51,6 +53,8 @@ export const BLANK_DRAFT: DocumentDraft = {
   date: "",
   dueDate: "",
   reference: "",
+  referenceDate: "",
+  reason: "",
   placeOfSupply: "",
   reverseCharge: false,
   composition: false,
@@ -61,6 +65,10 @@ export const BLANK_DRAFT: DocumentDraft = {
   roundOff: true,
   lines: [EMPTY_LINE],
   received: "",
+  advance: "",
+  transporter: "",
+  vehicle: "",
+  ewayBill: "",
   bank: {
     accountName: "",
     accountNumber: "",
@@ -112,6 +120,7 @@ export const startNext = (
 ): DocumentDraft => ({
   ...BLANK_DRAFT,
   mode: draft.mode,
+  variant: draft.variant,
   currency: draft.currency,
   seller: draft.seller,
   logo: draft.logo,
@@ -132,7 +141,10 @@ export const startNext = (
 });
 
 /** Copies values from saved data onto a template, taking only keys the template has and only matching types. */
-const mergeShape = <T extends object>(template: T, saved: unknown): T => {
+export const mergeShape = <T extends object>(
+  template: T,
+  saved: unknown,
+): T => {
   if (typeof saved !== "object" || saved === null) return template;
   const source = saved as Record<string, unknown>;
   return Object.fromEntries(
@@ -148,7 +160,7 @@ const mergeShape = <T extends object>(template: T, saved: unknown): T => {
 };
 
 /** Keeps a value only if it is one of the allowed ones. */
-const oneOf = <T extends string>(
+export const oneOf = <T extends string>(
   value: T,
   allowed: readonly T[],
   fallback: T,
@@ -158,17 +170,31 @@ const oneOf = <T extends string>(
 const safeImage = (value: string): string =>
   /^data:image\/(png|jpeg);base64,[A-Za-z0-9+/=]+$/.test(value) ? value : "";
 
+/** Cleans the parts every saved draft has: pictures must be ours and the colour one we offer. */
+export const cleanBase = <D extends BaseDraft>(draft: D): D => ({
+  ...draft,
+  accent: ACCENTS.some((accent) => accent.value === draft.accent)
+    ? draft.accent
+    : ACCENTS[0].value,
+  logo: safeImage(draft.logo),
+  signature: safeImage(draft.signature),
+});
+
+/** Rebuilds saved rows on a template, with fresh ids and no more than the limit. */
+export const parseRows = <R extends { id: string }>(
+  template: R,
+  saved: unknown,
+): R[] =>
+  (Array.isArray(saved) ? saved : []).slice(0, MAX_LINES).map((row, index) => ({
+    ...mergeShape(template, row),
+    id: String(index + 1),
+  }));
+
 /** Rebuilds a draft from saved data, dropping anything unknown or damaged; undefined when there is nothing to use. */
 export const parseDraft = (saved: unknown): DocumentDraft | undefined => {
   if (typeof saved !== "object" || saved === null) return undefined;
-  const draft = mergeShape(BLANK_DRAFT, saved);
-  const savedLines = (saved as { lines?: unknown }).lines;
-  const lines = (Array.isArray(savedLines) ? savedLines : [])
-    .slice(0, MAX_LINES)
-    .map((line, index) => ({
-      ...mergeShape(EMPTY_LINE, line),
-      id: String(index + 1),
-    }));
+  const draft = cleanBase(mergeShape(BLANK_DRAFT, saved));
+  const lines = parseRows(EMPTY_LINE, (saved as { lines?: unknown }).lines);
   return {
     ...draft,
     mode: oneOf(draft.mode, ["gst", "supply", "export", "none"], "gst"),
@@ -177,11 +203,6 @@ export const parseDraft = (saved: unknown): DocumentDraft | undefined => {
       ["single", "original", "services", "goods"],
       "single",
     ),
-    accent: ACCENTS.some((accent) => accent.value === draft.accent)
-      ? draft.accent
-      : BLANK_DRAFT.accent,
-    logo: safeImage(draft.logo),
-    signature: safeImage(draft.signature),
     lines: lines.length > 0 ? lines : BLANK_DRAFT.lines,
   };
 };

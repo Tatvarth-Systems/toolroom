@@ -23,7 +23,11 @@ export const meta = defineTool({
     "static upi qr",
   ],
   icon: QrCode,
-  related: ["gst-invoice-generator", "amount-in-words"],
+  related: [
+    "gst-invoice-generator",
+    "payment-receipt-generator",
+    "amount-in-words",
+  ],
   addedAt: "2026-12-17",
   updatedAt: "2026-12-17",
   status: "stable",

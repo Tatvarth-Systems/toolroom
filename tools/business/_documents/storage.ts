@@ -1,8 +1,5 @@
 import { BUSINESS_KEY, DRAFT_KEY_PREFIX } from "@/lib/storage-keys";
 
-import { BLANK_DRAFT, parseDraft } from "./draft";
-import type { DocumentDraft } from "./types";
-
 /** The seller's own details, shared by every document tool. */
 const BUSINESS_FIELDS = [
   "seller",
@@ -12,7 +9,7 @@ const BUSINESS_FIELDS = [
   "bank",
   "upiId",
   "accent",
-] as const satisfies readonly (keyof DocumentDraft)[];
+] as const;
 
 /** Parses stored JSON, or returns undefined when it is missing or damaged. */
 const readJson = (key: string): unknown => {
@@ -33,31 +30,27 @@ export const isRemembering = (): boolean => {
   }
 };
 
-/** Splits a draft into the shared business details and everything else. */
-const split = (draft: DocumentDraft) => {
-  const entries = Object.entries(draft);
-  const shared: ReadonlySet<string> = new Set(BUSINESS_FIELDS);
-  return {
-    business: Object.fromEntries(entries.filter(([key]) => shared.has(key))),
-    rest: Object.fromEntries(entries.filter(([key]) => !shared.has(key))),
-  };
-};
-
-/** Loads a tool's saved draft with the shared business details, or undefined when nothing is saved. */
-export const loadDraft = (slug: string): DocumentDraft | undefined => {
+/** Loads a tool's saved draft with the shared business details, as plain data to be checked; undefined when saving is off. */
+export const loadSaved = (slug: string): object | undefined => {
   const business = readJson(BUSINESS_KEY);
   if (typeof business !== "object" || business === null) return undefined;
   const draft = readJson(DRAFT_KEY_PREFIX + slug);
-  return parseDraft({
-    ...BLANK_DRAFT,
-    ...(typeof draft === "object" && draft),
-    ...business,
-  });
+  return { ...(typeof draft === "object" && draft), ...business };
 };
 
-/** Saves a draft and the business details in it; returns false when the browser refuses, e.g. storage is full. */
-export const saveDraft = (slug: string, draft: DocumentDraft): boolean => {
-  const { business, rest } = split(draft);
+/**
+ * Saves a draft and the business details in it; returns false when the browser refuses, e.g. storage
+ * is full. Details a document doesn't have, such as a UPI ID on a salary slip, stay as they were.
+ */
+export const saveDraft = (slug: string, draft: object): boolean => {
+  const shared: ReadonlySet<string> = new Set(BUSINESS_FIELDS);
+  const entries = Object.entries(draft);
+  const kept = readJson(BUSINESS_KEY);
+  const business = {
+    ...(typeof kept === "object" && kept),
+    ...Object.fromEntries(entries.filter(([key]) => shared.has(key))),
+  };
+  const rest = Object.fromEntries(entries.filter(([key]) => !shared.has(key)));
   try {
     localStorage.setItem(BUSINESS_KEY, JSON.stringify(business));
     localStorage.setItem(DRAFT_KEY_PREFIX + slug, JSON.stringify(rest));

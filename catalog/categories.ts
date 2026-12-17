@@ -792,11 +792,12 @@ export const categories = [
       {
         slug: "invoicing",
         name: "Invoices and documents",
-        title: "GST invoice, UPI QR and billing tools",
+        title: "GST invoice, quotation and salary slip",
         description:
-          "Make GST invoices and bills of supply as PDF, write amounts in words for cheques, and create UPI QR codes. Free, private and no sign-up.",
+          "Make GST invoices, quotations, purchase orders, challans, credit notes, receipts and salary slips as PDF. Free, private and no sign-up.",
         intro: [
-          "A small business doesn't always need billing software. Sometimes you need one correct invoice this afternoon, the amount in words for a cheque, or a payment code for the counter. These tools are for that. They follow Indian practice: GSTIN checks, HSN codes, CGST and SGST or IGST, lakh and crore, and UPI.",
+          "A small business doesn't always need billing software. Sometimes you need one correct invoice this afternoon, a quotation before the customer calls someone else, or a challan before the van leaves. These tools are for that. They follow Indian practice: GSTIN checks, HSN codes, CGST and SGST or IGST, lakh and crore, and UPI.",
+          "They also work together. A quotation can become a proforma or an invoice, and an invoice can become a receipt, a challan or a credit note, without typing the details again.",
           "Documents carry your name and nobody else's. There is no watermark, no account and no limit. Your customers' details stay in your browser, and nothing is saved unless you ask for it.",
         ],
         faq: [
@@ -806,9 +807,9 @@ export const categories = [
               "They are free and carry no watermark or ToolRoom logo. There is no limit on how many you make and no account to create.",
           },
           {
-            question: "Can I come back and edit an invoice later?",
+            question: "Can I come back and edit a document later?",
             answer:
-              "Yes, if you turn on Remember on this device. It keeps your business details and the current draft in that browser. Past invoices aren't kept, so save each PDF.",
+              "Yes, if you turn on Remember on this device. It keeps your business details and the current draft in that browser. Past documents aren't kept, so save each PDF.",
           },
           {
             question: "Can these tools replace billing software?",

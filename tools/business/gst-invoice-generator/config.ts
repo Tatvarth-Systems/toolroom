@@ -9,6 +9,13 @@ export const config: DocumentConfig = {
   slug: "gst-invoice-generator",
   noun: "invoice",
   prefix: "INV",
+  invoice: true,
+  statutory: true,
+  payment: true,
+  copySet: "invoice",
+  party: { section: "Customer", heading: "Bill to", word: "customer" },
+  due: { form: "Due date (optional)", paper: "Due date", days: 30 },
+  reference: { form: "PO or reference (optional)", paper: "PO or reference" },
   modes: [
     {
       value: "gst",

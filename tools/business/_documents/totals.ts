@@ -128,13 +128,22 @@ const groupTax = (
   }));
 };
 
-/** Adds up a whole document. Under reverse charge the tax is shown but left out of what the buyer pays the seller. */
-export const computeTotals = (draft: DocumentDraft): DocumentTotals => {
-  const sellerState = partyState(draft.seller);
+/**
+ * Adds up a whole document. Under reverse charge the tax is shown but left out of what the buyer pays
+ * the seller. When the issuer is the buyer, the two sides swap: goods come from the other party's state.
+ */
+export const computeTotals = (
+  draft: DocumentDraft,
+  { issuerBuys = false }: { issuerBuys?: boolean } = {},
+): DocumentTotals => {
+  const [from, to] = issuerBuys
+    ? [draft.buyer, draft.seller]
+    : [draft.seller, draft.buyer];
+  const sellerState = partyState(from);
   const place =
     draft.mode === "export"
       ? ""
-      : draft.placeOfSupply || partyState(draft.buyer) || sellerState;
+      : draft.placeOfSupply || partyState(to) || sellerState;
   const supply: GstSupply =
     draft.mode === "export" || (sellerState && place && sellerState !== place)
       ? "inter"

@@ -202,7 +202,7 @@ export const audiences = [
     name: "Small businesses",
     title: "Free tools for small businesses",
     description:
-      "Free business tools for owners and freelancers: GST and margin calculators, invoice helpers, PDF tools and more. Private, simple and free.",
+      "Free business tools for owners and freelancers: GST calculators, invoices, quotations, receipts and salary slips. Private, simple and free.",
     intro: [
       "Calculate GST and margins, prepare documents and handle the everyday admin of running a business without paying for another subscription.",
       "Prices, customer details and financial figures are processed in your browser and never stored by us.",

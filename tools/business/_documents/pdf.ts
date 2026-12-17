@@ -234,6 +234,7 @@ const drawHeader = (
 
 /** Draws the totals on the right with the amount in words beside them, and returns the y below both. */
 const drawTotals = (pen: Pen, view: DocumentView, y: number): number => {
+  if (view.totals.length === 0) return y;
   const { doc, width } = pen;
   const boxX = width - MARGIN - 230;
   const wordsWidth = boxX - MARGIN - 24;
@@ -317,6 +318,21 @@ const drawClosing = (pen: Pen, view: DocumentView, y: number): number => {
   }
 
   const signX = width - MARGIN;
+  if (view.signature.stamp) {
+    const side = 58;
+    const stampX = signX - 170 - 16 - side;
+    doc.setDrawColor(MUTED);
+    doc.setLineWidth(0.5);
+    doc.setLineDashPattern([3, 2], 0);
+    doc.rect(stampX, start, side, side);
+    doc.setLineDashPattern([], 0);
+    pen.write("Revenue stamp", stampX + side / 2, start + 18, side - 8, {
+      size: 8,
+      color: MUTED,
+      align: "center",
+    });
+    end = Math.max(end, start + side);
+  }
   let sign = pen.write(view.signature.above, signX, start, 170, {
     align: "right",
   });
@@ -342,6 +358,19 @@ const drawClosing = (pen: Pen, view: DocumentView, y: number): number => {
     color: MUTED,
   });
   return Math.max(end, sign);
+};
+
+/** Draws the place where the other side signs and returns the y below it. */
+const drawCounterSign = (pen: Pen, text: string, y: number): number => {
+  const start = pen.room(y, 64);
+  const line = pen.write(text, MARGIN, start, 210) + 34;
+  pen.doc.setDrawColor(MUTED);
+  pen.doc.setLineWidth(0.5);
+  pen.doc.line(MARGIN, line, MARGIN + 210, line);
+  return pen.write("Name, signature and date", MARGIN, line + 4, 210, {
+    size: 8,
+    color: MUTED,
+  });
 };
 
 /** Draws notes and terms line by line, so long terms can run on to another page. */
@@ -386,7 +415,14 @@ const drawCopy = (pen: Pen, view: DocumentView, copy: string) => {
     y = drawTable(pen, view.taxTable, y, { accent: MUTED, size: 8 }) + GAP;
   }
   y = drawNotes(pen, view, y);
-  drawClosing(pen, view, y);
+  if (view.disclaimer) {
+    y = pen.room(y, 24);
+    y =
+      pen.write(view.disclaimer, MARGIN, y, inner, { size: 8, color: MUTED }) +
+      GAP;
+  }
+  y = drawClosing(pen, view, y) + GAP;
+  if (view.counterSign) drawCounterSign(pen, view.counterSign, y);
 };
 
 /** Builds the PDF for a document, one run of pages per copy, with real text that can be selected and searched. */

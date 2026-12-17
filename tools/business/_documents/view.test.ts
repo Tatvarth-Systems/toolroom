@@ -62,7 +62,7 @@ describe("buildView", () => {
   });
 
   it("labels copies as rule 48 does", () => {
-    expect(copyLabels({ ...config.example, copies: "goods" })).toEqual([
+    expect(copyLabels(config, { ...config.example, copies: "goods" })).toEqual([
       "Original for recipient",
       "Duplicate for transporter",
       "Triplicate for supplier",
@@ -72,25 +72,23 @@ describe("buildView", () => {
 
 describe("findProblems", () => {
   it("is happy with the example", () => {
-    expect(findProblems(config.example, "invoice")).toEqual([]);
+    expect(findProblems(config, config.example)).toEqual([]);
   });
 
   it("wants an HSN code for registered buyers only", () => {
     const lines = [{ ...config.example.lines[0], code: "" }];
     const buyer = { ...config.example.buyer, gstin: "" };
-    expect(findProblems({ ...config.example, lines }, "invoice")).toEqual([
+    expect(findProblems(config, { ...config.example, lines })).toEqual([
       "Add the HSN or SAC code of Corrugated cartons, 3-ply.",
     ]);
-    expect(
-      findProblems({ ...config.example, lines, buyer }, "invoice"),
-    ).toEqual([]);
+    expect(findProblems(config, { ...config.example, lines, buyer })).toEqual(
+      [],
+    );
   });
 
   it("catches a number GST won't accept", () => {
     const number = "INVOICE/2026-2027/0001";
-    expect(findProblems({ ...config.example, number }, "invoice")).toHaveLength(
-      1,
-    );
+    expect(findProblems(config, { ...config.example, number })).toHaveLength(1);
   });
 });
 

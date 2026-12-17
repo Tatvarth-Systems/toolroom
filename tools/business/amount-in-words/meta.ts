@@ -23,7 +23,11 @@ export const meta = defineTool({
     "paise in words",
   ],
   icon: WholeWord,
-  related: ["gst-invoice-generator", "gst-calculator"],
+  related: [
+    "payment-receipt-generator",
+    "gst-invoice-generator",
+    "salary-slip-generator",
+  ],
   addedAt: "2026-12-17",
   updatedAt: "2026-12-17",
   status: "stable",

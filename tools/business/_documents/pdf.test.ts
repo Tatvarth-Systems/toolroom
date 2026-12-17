@@ -2,7 +2,14 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 
+import { config as creditNote } from "../credit-note-generator/config";
+import { config as challan } from "../delivery-challan-generator/config";
 import { config } from "../gst-invoice-generator/config";
+import { kind as receipt } from "../payment-receipt-generator/kind";
+import { config as proforma } from "../proforma-invoice-generator/config";
+import { config as order } from "../purchase-order-generator/config";
+import { config as quotation } from "../quotation-generator/config";
+import { kind as slip } from "../salary-slip-generator/kind";
 import { undrawable } from "./characters";
 import { renderPdf } from "./pdf";
 import { buildView } from "./view";
@@ -25,6 +32,20 @@ describe("renderPdf", () => {
     expect(renderPdf(example, ["A", "B", "C"], fonts).getNumberOfPages()).toBe(
       3,
     );
+  });
+
+  it("fits every other document's example on one page, in letters it can draw", () => {
+    const views = [
+      ...[quotation, proforma, order, creditNote, challan].map((other) =>
+        buildView(other, other.example),
+      ),
+      receipt.view(receipt.example),
+      slip.view(slip.example),
+    ];
+    for (const view of views) {
+      expect(undrawable(view)).toEqual([]);
+      expect(renderPdf(view, [""], fonts).getNumberOfPages()).toBe(1);
+    }
   });
 
   it("runs long documents over several pages", () => {

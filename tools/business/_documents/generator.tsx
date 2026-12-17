@@ -1,26 +1,24 @@
 "use client";
 
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 import { ArrowRight, Download, FilePlus, Printer, Undo2 } from "lucide-react";
 import { createPortal } from "react-dom";
 
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { SegmentedControl } from "@/components/ui/segmented-control";
-import { addMonths, parseDay, todayIso, toIsoDate } from "@/lib/dates";
+import { todayIso } from "@/lib/dates";
 import { useHydrated } from "@/lib/use-hydrated";
 import { cn } from "@/lib/utils";
 
 import { fileName, undrawable } from "./characters";
-import { findProblems } from "./checks";
-import { BLANK_DRAFT, firstNumber, startNext } from "./draft";
-import { DocumentEditor } from "./editor";
 import { downloadPdf } from "./export";
+import { clearHandover, handOver, peekHandover } from "./handoff";
+import type { DocumentKind } from "./kind";
 import { DocumentSheet } from "./sheet";
-import { forgetAll, isRemembering, loadDraft, saveDraft } from "./storage";
-import { computeTotals } from "./totals";
-import type { DocumentConfig, DocumentDraft, DocumentView } from "./types";
-import { buildView, copyLabels } from "./view";
+import { forgetAll, isRemembering, loadSaved, saveDraft } from "./storage";
+import type { BaseDraft, DocumentView } from "./types";
 
 /** Reminders shown at once; the rest are counted. */
 const MAX_PROBLEMS = 5;
@@ -29,31 +27,6 @@ const PANES = [
   { value: "edit", label: "Edit" },
   { value: "preview", label: "Preview" },
 ] as const;
-
-/** Fills in today's date and a first number where they are blank. */
-const withDefaults = (
-  config: DocumentConfig,
-  draft: DocumentDraft,
-): DocumentDraft => {
-  const today = todayIso();
-  return {
-    ...draft,
-    date: draft.date || today,
-    number: draft.number || firstNumber(config.prefix, today),
-  };
-};
-
-/** Returns the example with dates around today, so it never looks years old. */
-const datedExample = (config: DocumentConfig): DocumentDraft => {
-  const today = todayIso();
-  const nextMonth = toIsoDate(addMonths(parseDay(today) ?? 0, 1));
-  return withDefaults(config, {
-    ...config.example,
-    date: today,
-    dueDate: config.example.dueDate && nextMonth,
-    number: "",
-  });
-};
 
 /** Keeps a print-ready copy under <body>, where the print styles show it and hide everything else. */
 const PrintCopies = ({
@@ -113,20 +86,34 @@ const Problems = ({ problems }: { problems: readonly string[] }) =>
     </div>
   );
 
+/** Picks what to open with: a document handed over by another tool, the saved one, or the example. */
+const openWith = <D extends BaseDraft>(
+  kind: DocumentKind<D>,
+): { draft: D; previous?: D; handed: boolean } => {
+  const today = todayIso();
+  const saved = kind.restore(loadSaved(kind.slug), today);
+  const handed = kind.restore(peekHandover(kind.slug), today);
+  return handed
+    ? { draft: handed, previous: saved, handed: true }
+    : { draft: saved ?? kind.dateExample(today), handed: false };
+};
+
 /** The form and the live document side by side, with downloading, printing and saving. */
-const Workspace = ({
-  config,
+const Workspace = <D extends BaseDraft>({
+  kind,
   hydrated,
 }: {
-  config: DocumentConfig;
+  kind: DocumentKind<D>;
   hydrated: boolean;
 }) => {
-  const [draft, setDraft] = useState<DocumentDraft>(() => {
-    if (!hydrated) return config.example;
-    const saved = loadDraft(config.slug);
-    return saved ? withDefaults(config, saved) : datedExample(config);
-  });
-  const [previous, setPrevious] = useState<DocumentDraft>();
+  const router = useRouter();
+  const [opened] = useState(() =>
+    hydrated
+      ? openWith(kind)
+      : { draft: kind.example, previous: undefined, handed: false },
+  );
+  const [draft, setDraft] = useState<D>(opened.draft);
+  const [previous, setPrevious] = useState<D | undefined>(opened.previous);
   const [remember, setRemember] = useState(() => hydrated && isRemembering());
   const [saveFailed, setSaveFailed] = useState(false);
   const [pane, setPane] = useState<"edit" | "preview">("edit");
@@ -137,17 +124,17 @@ const Workspace = ({
   const latest = useRef(draft);
 
   /** Puts a draft on screen and, when saving is on, in storage. */
-  const replace = (next: DocumentDraft) => {
+  const replace = (next: D) => {
     latest.current = next;
     setDraft(next);
     if (!remember) return;
     // Saving may have been turned off in another tab.
-    if (isRemembering()) setSaveFailed(!saveDraft(config.slug, next));
+    if (isRemembering()) setSaveFailed(!saveDraft(kind.slug, next));
     else setRemember(false);
   };
 
   /** Swaps the whole document for another, keeping the old one for Undo. */
-  const startOver = (next: DocumentDraft) => {
+  const startOver = (next: D) => {
     setPrevious(draft);
     replace(next);
     setPane("edit");
@@ -156,32 +143,35 @@ const Workspace = ({
   /** Turns saving on or off; off deletes everything that was kept. */
   const toggleRemember = (on: boolean) => {
     setRemember(on);
-    setSaveFailed(on && !saveDraft(config.slug, draft));
+    setSaveFailed(on && !saveDraft(kind.slug, draft));
     if (!on) forgetAll();
   };
 
   const shown = useDeferredValue(draft);
-  const view = useMemo(() => buildView(config, shown), [config, shown]);
-  const copies = copyLabels(shown);
-  const totals = useMemo(() => computeTotals(draft), [draft]);
-  const problems = useMemo(
-    () => findProblems(shown, config.noun),
-    [shown, config.noun],
-  );
+  const view = useMemo(() => kind.view(shown), [kind, shown]);
+  const copies = kind.copies(shown);
+  const problems = useMemo(() => kind.problems(shown), [kind, shown]);
   const foreign = useMemo(() => undrawable(view), [view]);
-  const isExample = draft.seller.name === config.example.seller.name;
+  const isExample = draft.seller.name === kind.example.seller.name;
 
   /** Builds and saves the PDF, reporting a failure instead of doing nothing. */
   const download = async () => {
     setBusy(true);
     setFailed(false);
     try {
-      await downloadPdf(buildView(config, draft), copyLabels(draft));
+      await downloadPdf(kind.view(draft), kind.copies(draft));
     } catch {
       setFailed(true);
     }
     setBusy(false);
   };
+
+  // A handed-over draft is on screen now: keep it if saving is on, and let nothing else pick it up.
+  useEffect(() => {
+    if (!opened.handed) return;
+    if (isRemembering()) saveDraft(kind.slug, opened.draft);
+    clearHandover(kind.slug);
+  }, [kind.slug, opened]);
 
   /** Switches to the preview and scrolls up to it, for small screens. */
   const showPreview = () => {
@@ -202,26 +192,26 @@ const Workspace = ({
           <Printer aria-hidden="true" />
           Print
         </Button>
-        <Button
-          variant={isExample ? "secondary" : "ghost"}
-          onClick={() =>
-            startOver(
-              withDefaults(
-                config,
-                isExample
-                  ? { ...BLANK_DRAFT, mode: draft.mode }
-                  : startNext(draft, todayIso()),
-              ),
-            )
-          }
-        >
-          {isExample ? (
+        {isExample ? (
+          <Button
+            variant="secondary"
+            onClick={() => startOver(kind.start(draft, todayIso()))}
+          >
             <FilePlus aria-hidden="true" />
-          ) : (
-            <ArrowRight aria-hidden="true" />
-          )}
-          {isExample ? `Start my ${config.noun}` : `Next ${config.noun}`}
-        </Button>
+            Start my {kind.noun}
+          </Button>
+        ) : (
+          kind.next.map(({ label, build }) => (
+            <Button
+              key={label}
+              variant="ghost"
+              onClick={() => startOver(build(draft, todayIso()))}
+            >
+              <ArrowRight aria-hidden="true" />
+              {label}
+            </Button>
+          ))
+        )}
         {previous && (
           <Button
             variant="ghost"
@@ -258,17 +248,37 @@ const Workspace = ({
       )}
       {isExample && (
         <p className="text-sm text-muted">
-          This is an example with made-up details. Press Start my {config.noun}{" "}
+          This is an example with made-up details. Press Start my {kind.noun}{" "}
           for a blank one.
         </p>
       )}
 
+      {!isExample && kind.conversions && (
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="text-sm text-muted">Use these details to:</span>
+          {kind.conversions.map((conversion) => (
+            <Button
+              key={conversion.slug}
+              variant="secondary"
+              size="sm"
+              onClick={() => {
+                handOver(
+                  conversion.slug,
+                  conversion.convert(draft, todayIso()),
+                );
+                router.push(`/tools/${conversion.slug}`);
+              }}
+            >
+              {conversion.label}
+            </Button>
+          ))}
+        </div>
+      )}
+
       <div className="grid grid-cols-1 gap-6 xl:grid-cols-2 xl:gap-8">
         <div className={cn("space-y-5", pane !== "edit" && "max-xl:hidden")}>
-          <DocumentEditor
-            config={config}
+          <kind.Editor
             draft={draft}
-            totals={totals}
             onChange={(patch) => replace({ ...latest.current, ...patch })}
           />
           <div className="space-y-1">
@@ -325,9 +335,11 @@ const Workspace = ({
 };
 
 /** A complete document generator for one kind of document. Starts again once hydrated, with today's date and anything saved. */
-export const DocumentGenerator = ({ config }: { config: DocumentConfig }) => {
+export const DocumentGenerator = <D extends BaseDraft>({
+  kind,
+}: {
+  kind: DocumentKind<D>;
+}) => {
   const hydrated = useHydrated();
-  return (
-    <Workspace key={String(hydrated)} config={config} hydrated={hydrated} />
-  );
+  return <Workspace key={String(hydrated)} kind={kind} hydrated={hydrated} />;
 };

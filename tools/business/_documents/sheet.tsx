@@ -58,16 +58,11 @@ const PartyBlock = ({ party }: { party: ViewParty }) => (
 );
 
 /** A table with a coloured heading row that repeats when it runs over printed pages. */
-const SheetTable = ({
-  table,
-  color,
-  label,
-}: {
-  table: ViewTable;
-  color: string;
-  label: string;
-}) => (
-  <table className="w-full table-fixed border-collapse" aria-label={label}>
+const SheetTable = ({ table, color }: { table: ViewTable; color: string }) => (
+  <table
+    className="w-full table-fixed border-collapse"
+    aria-label={table.label}
+  >
     <colgroup>
       {table.columns.map((column) => (
         <col key={column.key} style={{ width: `${column.width}%` }} />
@@ -183,27 +178,29 @@ export const DocumentSheet = ({
       ))}
     </div>
 
-    <SheetTable table={view.items} color={view.accent} label="Items" />
+    <SheetTable table={view.items} color={view.accent} />
 
-    <div className="flex break-inside-avoid items-start gap-[2.5em]">
-      <div className="min-w-0 flex-1">
-        {view.words && (
-          <>
-            <Heading>Amount in words</Heading>
-            <p>{view.words}</p>
-          </>
-        )}
+    {view.totals.length > 0 && (
+      <div className="flex break-inside-avoid items-start gap-[2.5em]">
+        <div className="min-w-0 flex-1">
+          {view.words && (
+            <>
+              <Heading>Amount in words</Heading>
+              <p>{view.words}</p>
+            </>
+          )}
+        </div>
+        <dl className="w-[25em] shrink-0">
+          {view.totals.map((total) => (
+            <TotalRow key={total.label} total={total} />
+          ))}
+        </dl>
       </div>
-      <dl className="w-[25em] shrink-0">
-        {view.totals.map((total) => (
-          <TotalRow key={total.label} total={total} />
-        ))}
-      </dl>
-    </div>
+    )}
 
     {view.taxTable && (
       <div className="text-[0.94em]">
-        <SheetTable table={view.taxTable} color="#57534e" label="Tax summary" />
+        <SheetTable table={view.taxTable} color="#57534e" />
       </div>
     )}
 
@@ -213,6 +210,10 @@ export const DocumentSheet = ({
         <p className="whitespace-pre-line">{note.text}</p>
       </div>
     ))}
+
+    {view.disclaimer && (
+      <p className="text-[0.9em] text-stone-600">{view.disclaimer}</p>
+    )}
 
     <footer className="flex break-inside-avoid items-start gap-[2em]">
       {view.upi && (
@@ -233,6 +234,11 @@ export const DocumentSheet = ({
           </>
         )}
       </div>
+      {view.signature.stamp && (
+        <div className="flex size-[6.5em] shrink-0 items-center justify-center border border-dashed border-stone-400 text-center text-[0.9em] text-stone-600">
+          Revenue stamp
+        </div>
+      )}
       <div className="w-[19em] shrink-0 text-right wrap-anywhere">
         <p>{view.signature.above}</p>
         {view.signature.image ? (
@@ -247,5 +253,14 @@ export const DocumentSheet = ({
         <p className="text-stone-600">{view.signature.below}</p>
       </div>
     </footer>
+
+    {view.counterSign && (
+      <div className="w-[24em] break-inside-avoid">
+        <p>{view.counterSign}</p>
+        <p className="mt-[4em] border-t border-stone-400 pt-[0.3em] text-[0.9em] text-stone-600">
+          Name, signature and date
+        </p>
+      </div>
+    )}
   </div>
 );

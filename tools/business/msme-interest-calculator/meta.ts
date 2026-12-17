@@ -24,7 +24,7 @@ export const meta = defineTool({
     "late payment interest india",
   ],
   icon: CalendarClock,
-  related: ["tds-calculator", "gst-calculator", "break-even-calculator"],
+  related: ["purchase-order-generator", "tds-calculator", "gst-calculator"],
   addedAt: "2026-12-17",
   updatedAt: "2026-12-17",
   status: "stable",

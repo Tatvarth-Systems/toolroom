@@ -89,7 +89,7 @@ const PrivacyPage = () => (
         </li>
         <li>
           <code>{DRAFT_KEY_PREFIX}…</code>: the document you are working on in
-          each of these tools, including your customer’s details.
+          each of these tools, including your customer’s or employee’s details.
         </li>
       </ul>
       <p>
