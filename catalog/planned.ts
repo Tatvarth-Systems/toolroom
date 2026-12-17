@@ -127,7 +127,6 @@ export const plannedTools: readonly PlannedTool[] = [
   ]),
 
   ...plan("business", "invoicing", [
-    "GST Invoice Generator",
     "Quotation Generator",
     "Proforma Invoice Generator",
     "Payment Receipt Generator",
@@ -135,8 +134,6 @@ export const plannedTools: readonly PlannedTool[] = [
     "Credit Note Generator",
     "Delivery Challan Generator",
     "Salary Slip Generator",
-    "Amount in Words",
-    "UPI QR Code Generator",
     "Rent Receipt Generator",
     "Packing Slip Generator",
     "Expense Report Generator",

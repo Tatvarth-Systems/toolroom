@@ -24,7 +24,7 @@ export const meta = defineTool({
     "gst number structure",
   ],
   icon: BadgeCheck,
-  related: ["gst-calculator", "tds-calculator"],
+  related: ["gst-invoice-generator", "gst-calculator", "tds-calculator"],
   addedAt: "2026-12-17",
   updatedAt: "2026-12-17",
   status: "stable",

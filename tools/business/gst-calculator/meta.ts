@@ -24,7 +24,12 @@ export const meta = defineTool({
     "gst exclusive amount",
   ],
   icon: ReceiptIndianRupee,
-  related: ["margin-calculator", "gstin-validator", "tds-calculator"],
+  related: [
+    "gst-invoice-generator",
+    "gstin-validator",
+    "margin-calculator",
+    "tds-calculator",
+  ],
   addedAt: "2026-12-17",
   updatedAt: "2026-12-17",
   status: "stable",

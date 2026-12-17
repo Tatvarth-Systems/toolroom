@@ -54,7 +54,7 @@ export const content = defineContent({
     {
       heading: "Paise and rounding",
       paragraphs: [
-        "CGST and SGST are each rounded to the nearest paisa here, so the two halves always match, as they should on an invoice. Many businesses then round the bill total to the nearest rupee and show the difference as a separate round-off line.",
+        "CGST and SGST are each rounded to the nearest paisa here, so the two halves always match, as they should on an invoice. Many businesses then round the bill total to the nearest rupee and show the difference as a separate round-off line. The [GST invoice generator](/tools/gst-invoice-generator) does both for you.",
       ],
     },
   ],

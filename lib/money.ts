@@ -48,6 +48,13 @@ export const formatMoney = (
     trailingZeroDisplay: fixed ? "auto" : "stripIfInteger",
   } as Intl.NumberFormatOptions).format(value === 0 ? 0 : value);
 
+/** Formats an amount with two decimals and its currency's digit grouping but no symbol, for table columns. */
+export const formatAmount = (value: number, currency = "INR"): string =>
+  formatter(currencyLocale(currency), {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  }).format(value === 0 ? 0 : value);
+
 /** Formats a plain number with Indian digit grouping and up to the given decimals. */
 export const formatNumber = (
   value: number,

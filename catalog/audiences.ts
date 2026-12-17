@@ -208,11 +208,7 @@ export const audiences = [
       "Prices, customer details and financial figures are processed in your browser and never stored by us.",
     ],
     icon: Store,
-    featured: [
-      "gst-calculator",
-      "margin-calculator",
-      "msme-interest-calculator",
-    ],
+    featured: ["gst-invoice-generator", "gst-calculator", "margin-calculator"],
     faq: [
       {
         question: "Can I use the tools for my business?",

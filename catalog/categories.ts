@@ -792,11 +792,29 @@ export const categories = [
       {
         slug: "invoicing",
         name: "Invoices and documents",
-        title: "Invoice and quotation generators",
+        title: "GST invoice, UPI QR and billing tools",
         description:
-          "Create clean invoices, quotations and receipts and download them as PDF. Free invoicing tools for freelancers that keep client data private.",
+          "Make GST invoices and bills of supply as PDF, write amounts in words for cheques, and create UPI QR codes. Free, private and no sign-up.",
         intro: [
-          "Produce professional-looking invoices and quotes without an accounting subscription. Client details stay in your browser.",
+          "A small business doesn't always need billing software. Sometimes you need one correct invoice this afternoon, the amount in words for a cheque, or a payment code for the counter. These tools are for that. They follow Indian practice: GSTIN checks, HSN codes, CGST and SGST or IGST, lakh and crore, and UPI.",
+          "Documents carry your name and nobody else's. There is no watermark, no account and no limit. Your customers' details stay in your browser, and nothing is saved unless you ask for it.",
+        ],
+        faq: [
+          {
+            question: "Are the PDFs free, and do they have a watermark?",
+            answer:
+              "They are free and carry no watermark or ToolRoom logo. There is no limit on how many you make and no account to create.",
+          },
+          {
+            question: "Can I come back and edit an invoice later?",
+            answer:
+              "Yes, if you turn on Remember on this device. It keeps your business details and the current draft in that browser. Past invoices aren't kept, so save each PDF.",
+          },
+          {
+            question: "Can these tools replace billing software?",
+            answer:
+              "For a handful of bills a month, often yes. They don't keep a ledger, track stock, file returns or create e-invoices, so a growing business will want proper software.",
+          },
         ],
       },
       {

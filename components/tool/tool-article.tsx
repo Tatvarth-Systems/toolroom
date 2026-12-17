@@ -6,7 +6,7 @@ import { sectionId } from "./on-this-page";
 
 /** Renders formulas as a quiet monospace block. */
 const Formula = ({ lines }: { lines: readonly string[] }) => (
-  <div className="space-y-1.5 rounded-md border [border-left-width:3px] border-border border-l-accent-bright bg-surface-muted px-4 py-3 font-mono text-sm leading-relaxed">
+  <div className="space-y-1.5 rounded-md border [border-left-width:3px] border-border border-l-accent-bright bg-surface-muted px-4 py-3 font-mono text-sm leading-relaxed wrap-anywhere">
     {lines.map((line) => (
       <p key={line}>{line}</p>
     ))}
