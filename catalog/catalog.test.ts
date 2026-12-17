@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 
+import { inlineLinks } from "@/lib/inline-markup";
+
 import { audiences } from "./audiences";
 import { categories as categoryEntries } from "./categories";
 import { contentLoaders } from "./generated/content";
@@ -40,7 +42,14 @@ const countWords = (texts: readonly string[]): number =>
 /** Returns every string inside a tool's content, for TODO and length checks. */
 const contentStrings = (content: ToolContent): string[] => [
   ...content.howTo,
-  ...content.sections.flatMap((s) => [s.heading, ...s.paragraphs]),
+  ...content.sections.flatMap((s) => [
+    s.heading,
+    ...s.paragraphs,
+    ...(s.formula ?? []),
+    ...(s.table
+      ? [s.table.caption, ...s.table.head, ...s.table.rows.flat()]
+      : []),
+  ]),
   ...content.useCases,
   ...content.faq.flatMap((f) => [f.question, f.answer]),
 ];
@@ -268,6 +277,65 @@ describe("tool content", () => {
             `${tool.slug}: content still has TODOs`,
         ].filter(Boolean) as string[]),
       );
+    }
+    expect(errors).toEqual([]);
+  });
+});
+
+describe("links and duplicates across tool pages", () => {
+  it("only link to pages that exist", async () => {
+    const paths = new Set<string>([
+      ...published.map((tool) => `/tools/${tool.slug}`),
+      ...categories.flatMap((category) => [
+        `/categories/${category.slug}`,
+        ...category.groups.map(
+          (group) => `/categories/${category.slug}/${group.slug}`,
+        ),
+      ]),
+    ]);
+    const errors: string[] = [];
+    for (const tool of published) {
+      const { content } = await contentLoaders[tool.slug]();
+      for (const href of contentStrings(content).flatMap(inlineLinks)) {
+        if (!paths.has(href)) errors.push(`${tool.slug}: broken link ${href}`);
+        if (href === `/tools/${tool.slug}`)
+          errors.push(`${tool.slug}: links to itself`);
+      }
+    }
+    expect(errors).toEqual([]);
+  });
+
+  it("never reuse a title, description or tagline, so pages don't compete in search", () => {
+    for (const field of ["description", "tagline"] as const) {
+      const values = published.map((tool) => tool[field]);
+      expect(new Set(values).size).toBe(values.length);
+    }
+    const titles = published.map((tool) => tool.seoTitle ?? tool.name);
+    expect(new Set(titles).size).toBe(titles.length);
+  });
+
+  it("never reuse an article paragraph between tools", async () => {
+    const seen = new Map<string, string>();
+    const errors: string[] = [];
+    for (const tool of published) {
+      const { content } = await contentLoaders[tool.slug]();
+      for (const text of content.sections.flatMap((s) => s.paragraphs)) {
+        const owner = seen.get(text);
+        if (owner) errors.push(`${tool.slug}: repeats a paragraph of ${owner}`);
+        seen.set(text, tool.slug);
+      }
+    }
+    expect(errors).toEqual([]);
+  });
+
+  it("use tables whose rows match their header", async () => {
+    const errors: string[] = [];
+    for (const tool of published) {
+      const { content } = await contentLoaders[tool.slug]();
+      for (const { heading, table } of content.sections) {
+        if (table?.rows.some((row) => row.length !== table.head.length))
+          errors.push(`${tool.slug}: uneven table in "${heading}"`);
+      }
     }
     expect(errors).toEqual([]);
   });

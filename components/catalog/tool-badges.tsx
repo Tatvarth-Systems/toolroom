@@ -1,9 +1,21 @@
 import { isNewTool, type ToolMeta } from "@/catalog";
+import type { ToolCountry } from "@/catalog/types";
 import { Badge } from "@/components/ui/badge";
 
-/** Renders the status badges for a tool (New, Beta, Draft), or nothing. */
+/** Short country names for badges. */
+const COUNTRY_NAMES: Readonly<Record<ToolCountry, string>> = {
+  AU: "Australia",
+  CA: "Canada",
+  GB: "UK",
+  US: "US",
+};
+
+/** Renders a tool's badges: its country when made for one, and its status (New, Beta, Draft). */
 export const ToolBadges = ({ tool }: { tool: ToolMeta }) => (
   <>
+    {tool.country && (
+      <Badge tone="neutral">{COUNTRY_NAMES[tool.country]}</Badge>
+    )}
     {tool.status === "draft" && <Badge tone="warning">Draft</Badge>}
     {tool.status === "beta" && <Badge tone="neutral">Beta</Badge>}
     {tool.status !== "draft" && isNewTool(tool) && (

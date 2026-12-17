@@ -6,10 +6,15 @@ import { PageHeader } from "@/components/ui/page-header";
 import { Prose } from "@/components/ui/prose";
 import { pageMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/site-config";
-import { FAVORITES_KEY, RECENTS_KEY } from "@/lib/storage-keys";
+import {
+  BUSINESS_KEY,
+  DRAFT_KEY_PREFIX,
+  FAVORITES_KEY,
+  RECENTS_KEY,
+} from "@/lib/storage-keys";
 import { THEME_STORAGE_KEY } from "@/lib/theme";
 
-const LAST_UPDATED = "12 December 2026";
+const LAST_UPDATED = "17 December 2026";
 
 export const metadata = pageMetadata({
   title: "Privacy policy",
@@ -43,7 +48,8 @@ const PrivacyPage = () => (
         Every ToolRoom tool runs in your browser. Text you type or paste and
         files you open are processed on your device and are never uploaded to
         our servers or anyone else’s. We cannot see, store or recover them.
-        Closing the page discards them.
+        Closing the page discards them, unless you turn on saving in a tool that
+        offers it (see below).
       </p>
       <p>
         If we ever add a tool that needs a server for part of its job, its page
@@ -72,8 +78,30 @@ const PrivacyPage = () => (
         </li>
       </ul>
       <p>
-        You can remove them at any time by clearing this site’s data in your
-        browser settings. ToolRoom does not set advertising or tracking cookies.
+        Tools that make invoices and other business documents have a “Remember
+        on this device” switch. It is off unless you turn it on. While it is on,
+        two more items are stored:
+      </p>
+      <ul>
+        <li>
+          <code>{BUSINESS_KEY}</code>: your business details, including bank
+          details, UPI ID, logo and signature if you added them.
+        </li>
+        <li>
+          <code>{DRAFT_KEY_PREFIX}…</code>: the document you are working on in
+          each of these tools, including the details of other people in it, such
+          as a customer, employee, tenant or landlord.
+        </li>
+      </ul>
+      <p>
+        Turning the switch off deletes both, for every document tool. Anyone who
+        uses the same browser profile can see saved details, so leave it off on
+        a shared computer.
+      </p>
+      <p>
+        You can remove everything at any time by clearing this site’s data in
+        your browser settings. ToolRoom does not set advertising or tracking
+        cookies.
       </p>
 
       <h2>Analytics and hosting</h2>

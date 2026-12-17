@@ -78,6 +78,9 @@ export type ToolStatus = "draft" | "beta" | "stable";
  */
 export type ToolProcessing = "browser" | "server";
 
+/** A country other than India that a tool is made for, as an ISO 3166-1 code. */
+export type ToolCountry = "AU" | "CA" | "GB" | "US";
+
 /** Everything the catalog knows about a tool without loading its UI or long-form copy. */
 export type ToolMeta = {
   /** URL slug: /tools/<slug>. Must equal the tool's folder name and never change once published. */
@@ -107,6 +110,8 @@ export type ToolMeta = {
   status: ToolStatus;
   /** Where the tool runs; defaults to "browser". */
   processing?: ToolProcessing;
+  /** Set when the tool follows one country's rules outside India: adds a badge and sets the share locale. */
+  country?: ToolCountry;
   /** Pins the tool to the home page's featured list. */
   featured?: boolean;
 };
@@ -120,12 +125,30 @@ export type PlannedTool = {
   group: string;
 };
 
+/** A small reference table inside an article section; cells take the same inline markup as paragraphs. */
+export type ContentTable = {
+  /** Says what the table shows; read out by screen readers and shown above it. */
+  caption: string;
+  head: readonly string[];
+  rows: readonly (readonly string[])[];
+};
+
+/** One article section: paragraphs first, then any formulas, then a table. */
+export type ContentSection = {
+  heading: string;
+  /** Plain text; `code` in backticks and [label](/path) links to other pages are allowed. */
+  paragraphs: readonly string[];
+  /** Formulas, one per line, shown as a block. */
+  formula?: readonly string[];
+  table?: ContentTable;
+};
+
 /** Long-form SEO copy for a tool page, kept apart from the meta so listings stay light. */
 export type ToolContent = {
   /** Short numbered steps for the "How to use" block (3–6). */
   howTo: readonly string[];
-  /** Explanatory article sections; each paragraph is plain text, `code` in backticks is allowed. */
-  sections: readonly { heading: string; paragraphs: readonly string[] }[];
+  /** Explanatory article sections. */
+  sections: readonly ContentSection[];
   /** Short bullet list of who uses this and why. */
   useCases: readonly string[];
   faq: readonly FaqItem[];

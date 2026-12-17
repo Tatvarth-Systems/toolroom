@@ -97,7 +97,7 @@ const ToolPage = async ({ params }: PageProps<"/tools/[slug]">) => {
         <ToolRenderer slug={tool.slug} />
       </ToolWorkbench>
 
-      <div className="grid gap-12 pt-6 lg:grid-cols-[minmax(0,1fr)_17rem] xl:gap-14">
+      <div className="grid grid-cols-1 gap-12 pt-6 lg:grid-cols-[minmax(0,1fr)_17rem] xl:gap-14">
         <article className="max-w-3xl space-y-12">
           <HowTo toolName={tool.name} steps={content.howTo} />
           <ToolArticle sections={content.sections} />

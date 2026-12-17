@@ -18,7 +18,7 @@ export const ToolWorkbench = ({
   return (
     <section
       aria-label={tool.name}
-      className="overflow-hidden rounded-2xl border border-border-strong bg-surface shadow-[0_24px_48px_-32px_rgb(28_25_23/0.35)]"
+      className="overflow-clip rounded-2xl border border-border-strong bg-surface shadow-[0_24px_48px_-32px_rgb(28_25_23/0.35)]"
     >
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-border bg-surface-muted px-4 py-2.5 sm:px-6">
         <p

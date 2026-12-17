@@ -764,10 +764,11 @@ export const categories = [
     name: "Business tools",
     shortName: "Business",
     description:
-      "Free business tools for invoices, GST, margins, pricing and everyday paperwork. Built for freelancers and small businesses, private in your browser.",
+      "Free business tools for GST, invoices, margins, pricing and cash planning. Built for Indian freelancers and small businesses, private in your browser.",
     intro: [
-      "Work out margins and markups, calculate GST, draft simple invoices and handle the small calculations that come with running a business.",
-      "Your numbers never leave your browser, so you can work with real client and pricing data without exposing it.",
+      "Price a product, check a GST amount, raise an invoice or find out how long your cash will last. These are the sums and documents that come up every week when you run a shop, an agency or a one-person business in India.",
+      "Each calculator shows its working, so you can check the method and explain the number to a client or your accountant. Your figures stay in your browser, which means you can use real prices and real customer details.",
+      "If you work with clients in the UK, the US, Canada or Australia, there are separate tools for their taxes and late payment rules too.",
     ],
     icon: Briefcase,
     tone: "stone",
@@ -792,11 +793,31 @@ export const categories = [
       {
         slug: "invoicing",
         name: "Invoices and documents",
-        title: "Invoice and quotation generators",
+        title: "GST invoice, quotation and salary slip",
         description:
-          "Create clean invoices, quotations and receipts and download them as PDF. Free invoicing tools for freelancers that keep client data private.",
+          "Make GST invoices, quotations, challans, receipts, salary slips, rent receipts, packing slips and barcode labels as PDF. Free, with no sign-up.",
         intro: [
-          "Produce professional-looking invoices and quotes without an accounting subscription. Client details stay in your browser.",
+          "A small business doesn't always need billing software. Sometimes you need one correct invoice this afternoon, a quotation before the customer calls someone else, or a challan before the van leaves. These tools are for that. They follow Indian practice: GSTIN checks, HSN codes, CGST and SGST or IGST, lakh and crore, and UPI.",
+          "They also work together. A quotation can become a proforma or an invoice, and an invoice can become a receipt, a packing slip, a challan or a credit note, without typing the details again.",
+          "Some jobs around the business need paper too: labels for the shelf, a claim after a work trip, or a year of rent receipts for payroll. Those are here as well.",
+          "Documents carry your name and nobody else's. There is no watermark, no account and no limit. Your customers' details stay in your browser, and nothing is saved unless you ask for it.",
+        ],
+        faq: [
+          {
+            question: "Are the PDFs free, and do they have a watermark?",
+            answer:
+              "They are free and carry no watermark or ToolRoom logo. There is no limit on how many you make and no account to create.",
+          },
+          {
+            question: "Can I come back and edit a document later?",
+            answer:
+              "Yes, if you turn on Remember on this device. It keeps your details and the current draft in that browser. Past documents aren't kept, so save each PDF.",
+          },
+          {
+            question: "Can these tools replace billing software?",
+            answer:
+              "For a handful of bills a month, often yes. They don't keep a ledger, track stock, file returns or create e-invoices, so a growing business will want proper software.",
+          },
         ],
       },
       {
@@ -804,9 +825,27 @@ export const categories = [
         name: "Tax",
         title: "GST and tax calculators",
         description:
-          "Calculate GST inclusive and exclusive amounts, TDS and other tax figures with the working shown. Free business tax calculators in your browser.",
+          "Work out GST, TDS and interest on late MSME payments, and check GST numbers. Free Indian business tax tools with every step shown.",
         intro: [
-          "Add or remove GST from a price, split CGST and SGST, and check tax figures before they go on an invoice.",
+          "Tax sums are simple until one detail goes wrong: GST taken off a price the wrong way, TDS missed because earlier bills weren't counted, or a GSTIN with one letter mistyped. These tools deal with those details and show the working, so you can check it or pass it to your accountant.",
+          "Rates come from government sources and each page says when they were last checked. The tools help you get the figures right, but they don't replace professional advice on a disputed or unusual case.",
+        ],
+        faq: [
+          {
+            question: "What is the difference between GST and TDS?",
+            answer:
+              "GST is a tax on the sale, added to the bill and paid by the buyer through the seller. TDS is an advance on the seller's income tax, held back by the buyer and deposited in the seller's name. One bill can have both.",
+          },
+          {
+            question: "Are the tax rates up to date?",
+            answer:
+              "They were last checked in December 2026 against the Act, government notifications and RBI circulars. Where a rate changes often, or your case is different, you can type in your own.",
+          },
+          {
+            question: "Do I need to sign in or share my GST number?",
+            answer:
+              "No. Everything is worked out on your device. Amounts, GST numbers and vendor lists you enter are never uploaded.",
+          },
         ],
       },
       {
@@ -814,9 +853,85 @@ export const categories = [
         name: "Pricing and margins",
         title: "Pricing, margin and markup calculators",
         description:
-          "Work out profit margins, markups, break-even points and discounts. Free pricing calculators for small businesses and freelancers.",
+          "Work out margin, break-even, discounts, marketplace profit, commission and freelance rates in rupees. Free pricing calculators with the working shown.",
         intro: [
-          "Set prices with confidence by seeing margin, markup and break-even side by side.",
+          "Most pricing mistakes come from mixing up margin and markup, forgetting the GST inside a selling price, or not knowing how many sales it takes to cover the rent. These calculators deal with each of those directly.",
+          "Then come the questions each trade has to answer. Online sellers need the profit left after fees and returns. Shops need to know what a festival offer really costs. Freelancers need a rate that pays for their holidays too.",
+          "Enter your own costs in rupees and see the profit, the percentage and the steps in between.",
+        ],
+        faq: [
+          {
+            question: "Should I use margin or markup to set prices?",
+            answer:
+              "Either works if you are consistent. Markup is quicker at the counter because you add it to the cost. Margin is better for planning, because it tells you how much of each rupee of sales you keep.",
+          },
+          {
+            question: "Should I include GST when I work out profit?",
+            answer:
+              "No. GST you collect belongs to the government, so take it out of the selling price first. If you claim input tax credit, take GST out of your cost as well.",
+          },
+          {
+            question: "What is a good profit margin for a small business?",
+            answer:
+              "It depends on the trade. Grocery shops live on thin margins and fast turnover, while services and handmade goods need much higher ones. Compare with others in your line of work, and make sure your margin covers rent, salaries and other fixed costs.",
+          },
+        ],
+      },
+      {
+        slug: "planning",
+        name: "Planning and growth",
+        title: "Cash flow, stock and marketing calculators",
+        description:
+          "Work out cash runway, when to reorder stock, what your ads cost and what a customer is worth. Free planning calculators for small businesses.",
+        intro: [
+          "Answer the questions that decide whether a business grows or stalls: how many months the bank balance will last, when to place the next stock order, and whether the money spent on ads is coming back.",
+          "None of them needs an accounting system. A bank balance, last month's sales and an honest guess are enough to start, and you can change one figure at a time to see what matters most.",
+        ],
+        faq: [
+          {
+            question: "Which figure should a small business watch first?",
+            answer:
+              "Cash. A business can survive a poor month of sales, but not an empty bank account. Check your runway every month, and look at stock and marketing once you know you have time.",
+          },
+          {
+            question: "How accurate are these estimates?",
+            answer:
+              "The sums are exact, but the answer is only as good as the figures you type. Use real numbers from the last three months where you can, and try a worse case as well as the likely one.",
+          },
+          {
+            question: "Are my business figures stored?",
+            answer:
+              "No. These calculators work in your browser and keep nothing. Reload the page and the example figures come back.",
+          },
+        ],
+      },
+      {
+        slug: "tax-by-country",
+        name: "Tax tools by country",
+        title: "UK, US, Canada and Australia tax tools",
+        description:
+          "Tax calculators made for one country at a time: UK VAT and late payment interest, US self-employment tax, Canadian sales tax and Australian GST.",
+        intro: [
+          "Tax rules don't travel well, so each tool here is built for a single country, with that country's rates, wording and currency. Useful if you run a business there, or invoice clients who do.",
+          "Every rate was read from that country's own tax office or government site, and the pages say when. Where a rule has exceptions, the page tells you which ones to check before you rely on the figure.",
+        ],
+        faq: [
+          {
+            question:
+              "Do I charge foreign tax when I invoice a client abroad from India?",
+            answer:
+              "Usually not on services to a business client. You follow Indian export rules, and the client deals with tax at their end. Selling goods or digital products to consumers abroad can be different, so check that country's rules.",
+          },
+          {
+            question: "What is the difference between VAT, GST and sales tax?",
+            answer:
+              "VAT and GST are the same idea: businesses charge tax at each step and claim back what they paid. A plain sales tax, like PST in some Canadian provinces, is charged once on the final sale and can't be claimed back.",
+          },
+          {
+            question: "How current are the rates?",
+            answer:
+              "They were checked in December 2026 on official sites, including GOV.UK, the Bank of England, the IRS, the Canada Revenue Agency and business.gov.au. Check again if you're reading this long after that.",
+          },
         ],
       },
     ],

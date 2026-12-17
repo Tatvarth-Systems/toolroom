@@ -34,6 +34,9 @@
   --warning-soft: #fefce8;
   --danger: #b91c1c;
   --danger-soft: #fef2f2;
+  /* Chart series, checked for colour-blind separation and contrast against --surface. */
+  --chart-1: #ea580c;
+  --chart-2: #2563eb;
 }
 
 .dark {
@@ -58,6 +61,8 @@
   --warning-soft: #261f05;
   --danger: #f87171;
   --danger-soft: #2a1214;
+  --chart-1: #ea580c;
+  --chart-2: #3b82f6;
 }
 
 @theme inline {
@@ -82,6 +87,8 @@
   --color-warning-soft: var(--warning-soft);
   --color-danger: var(--danger);
   --color-danger-soft: var(--danger-soft);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-display:
@@ -147,6 +154,41 @@
   :focus-visible {
     outline: 2px solid var(--ring);
     outline-offset: 2px;
+  }
+}
+
+/*
+ * A tool that makes a printable document puts it in a `.print-only` element directly under
+ * <body>. Printing then shows that alone, on A4; every other page prints as usual.
+ */
+.print-only {
+  display: none;
+}
+
+@page document {
+  size: A4;
+  margin: 14mm;
+}
+
+@media print {
+  html:has(> body > .print-only) {
+    color-scheme: light;
+  }
+
+  body:has(> .print-only) {
+    display: block;
+    min-height: 0;
+    background: #fff;
+  }
+
+  body:has(> .print-only) > :not(.print-only) {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block;
+    page: document;
+    print-color-adjust: exact;
   }
 }
 
