@@ -66,9 +66,9 @@ const WordCounter = () => {
         </dl>
         {keywords.length > 0 && (
           <div className="space-y-2">
-            <h3 className="font-sans text-sm font-semibold tracking-normal text-muted">
+            <h2 className="font-sans text-sm font-semibold tracking-normal text-muted">
               Top keywords
-            </h3>
+            </h2>
             <ul className="flex flex-wrap gap-1.5">
               {keywords.map(({ word, count }) => (
                 <li

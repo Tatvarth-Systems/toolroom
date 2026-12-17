@@ -768,6 +768,7 @@ export const categories = [
     intro: [
       "Price a product, check a GST amount, raise an invoice or find out how long your cash will last. These are the sums and documents that come up every week when you run a shop, an agency or a one-person business in India.",
       "Each calculator shows its working, so you can check the method and explain the number to a client or your accountant. Your figures stay in your browser, which means you can use real prices and real customer details.",
+      "If you work with clients in the UK, the US, Canada or Australia, there are separate tools for their taxes and late payment rules too.",
     ],
     icon: Briefcase,
     tone: "stone",
@@ -911,6 +912,25 @@ export const categories = [
           "Tax calculators made for one country at a time: UK VAT and late payment interest, US self-employment tax, Canadian sales tax and Australian GST.",
         intro: [
           "Tax rules don't travel well, so each tool here is built for a single country, with that country's rates, wording and currency. Useful if you run a business there, or invoice clients who do.",
+          "Every rate was read from that country's own tax office or government site, and the pages say when. Where a rule has exceptions, the page tells you which ones to check before you rely on the figure.",
+        ],
+        faq: [
+          {
+            question:
+              "Do I charge foreign tax when I invoice a client abroad from India?",
+            answer:
+              "Usually not on services to a business client. You follow Indian export rules, and the client deals with tax at their end. Selling goods or digital products to consumers abroad can be different, so check that country's rules.",
+          },
+          {
+            question: "What is the difference between VAT, GST and sales tax?",
+            answer:
+              "VAT and GST are the same idea: businesses charge tax at each step and claim back what they paid. A plain sales tax, like PST in some Canadian provinces, is charged once on the final sale and can't be claimed back.",
+          },
+          {
+            question: "How current are the rates?",
+            answer:
+              "They were checked in December 2026 on official sites, including GOV.UK, the Bank of England, the IRS, the Canada Revenue Agency and business.gov.au. Check again if you're reading this long after that.",
+          },
         ],
       },
     ],

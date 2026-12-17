@@ -1,3 +1,4 @@
+import { toCsv } from "@/lib/csv";
 import { checkGstin, type GstinCheck } from "@/lib/gstin";
 
 /** The most numbers checked in one go; enough for a large vendor list without freezing the page. */
@@ -41,15 +42,9 @@ export const checkGstinList = (text: string): GstinReport => {
   };
 };
 
-/** Quotes a CSV cell, and disarms text that a spreadsheet would run as a formula. */
-const csvCell = (text: string): string => {
-  const safe = /^[=+\-@]/.test(text) ? `'${text}` : text;
-  return `"${safe.replaceAll('"', '""')}"`;
-};
-
 /** Turns a report into a CSV file's text, ready for a spreadsheet. */
 export const reportToCsv = (rows: readonly GstinRow[]): string =>
-  [
+  toCsv([
     ["GSTIN", "Result", "State", "PAN", "Problem", "Did you mean", "Repeated"],
     ...rows.map((row) => [
       row.gstin,
@@ -60,6 +55,4 @@ export const reportToCsv = (rows: readonly GstinRow[]): string =>
       row.suggestion ?? "",
       row.repeated ? "Yes" : "",
     ]),
-  ]
-    .map((cells) => cells.map(csvCell).join(","))
-    .join("\r\n");
+  ]);

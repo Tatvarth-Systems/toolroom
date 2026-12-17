@@ -6,6 +6,7 @@ import type {
   Category,
   CategoryGroup,
   FaqItem,
+  ToolCountry,
   ToolMeta,
 } from "@/catalog/types";
 import { stripInline } from "@/lib/inline-markup";
@@ -13,6 +14,14 @@ import { siteConfig } from "@/lib/site-config";
 
 export type JsonLdObject = Record<string, unknown>;
 export type Crumb = { name: string; path: string };
+
+/** Open Graph locale for tools made for one country; every other page uses the site's own. */
+const COUNTRY_LOCALES: Readonly<Record<ToolCountry, string>> = {
+  AU: "en_AU",
+  CA: "en_CA",
+  GB: "en_GB",
+  US: "en_US",
+};
 
 /** Turns a site-relative path into an absolute URL on the production domain. */
 export const absoluteUrl = (path = "/"): string =>
@@ -25,6 +34,7 @@ export const pageMetadata = ({
   path,
   keywords,
   image = "/opengraph-image",
+  locale = siteConfig.locale,
 }: {
   title: string;
   description: string;
@@ -32,6 +42,8 @@ export const pageMetadata = ({
   keywords?: readonly string[];
   /** Share image path; defaults to the site-wide image from app/opengraph-image.tsx. */
   image?: string;
+  /** Open Graph locale such as en_GB; defaults to the site's. */
+  locale?: string;
 }): Metadata => {
   // Open Graph and Twitter don't use the layout's title template, so add the suffix here.
   const socialTitle = `${title} | ${siteConfig.name}`;
@@ -47,7 +59,7 @@ export const pageMetadata = ({
       description,
       url: path,
       siteName: siteConfig.name,
-      locale: siteConfig.locale,
+      locale,
       type: "website",
       images,
     },
@@ -68,6 +80,7 @@ export const toolMetadata = (tool: ToolMeta): Metadata =>
     path: `/tools/${tool.slug}`,
     keywords: tool.keywords,
     image: `/tools/${tool.slug}/opengraph-image`,
+    locale: tool.country && COUNTRY_LOCALES[tool.country],
   });
 
 /** Builds a category page's metadata from its catalog entry. */
@@ -207,6 +220,7 @@ export const toolJsonLd = (tool: ToolMeta): JsonLdObject => ({
   operatingSystem: "Any",
   browserRequirements: "Requires JavaScript. Works in any modern browser.",
   isAccessibleForFree: true,
+  ...(tool.country && { countriesSupported: tool.country }),
   offers: { "@type": "Offer", price: "0", priceCurrency: "INR" },
   keywords: tool.keywords.join(", "),
   datePublished: tool.addedAt,

@@ -1,6 +1,12 @@
 import { describe, expect, it } from "vitest";
 
-import { getAllGroups, getAllTools, getAudience, getCategory } from "@/catalog";
+import {
+  getAllGroups,
+  getAllTools,
+  getAudience,
+  getCategory,
+  getTool,
+} from "@/catalog";
 
 import {
   absoluteUrl,
@@ -16,6 +22,7 @@ import {
   pageMetadata,
   serializeJsonLd,
   toolJsonLd,
+  toolMetadata,
 } from "./seo";
 import { siteConfig } from "./site-config";
 
@@ -196,6 +203,23 @@ describe("toolJsonLd", () => {
           tools: [],
         })["@id"],
       ).toBe(collectionId(groupPath));
+    }
+  });
+});
+
+describe("tools made for one country", () => {
+  it("share with that country's locale, and others with the site's", () => {
+    expect(toolMetadata(getTool("uk-vat-calculator")!).openGraph).toMatchObject(
+      { locale: "en_GB" },
+    );
+    expect(toolMetadata(getTool("gst-calculator")!).openGraph).toMatchObject({
+      locale: siteConfig.locale,
+    });
+  });
+
+  it("mark every tool in the by-country group, and no other", () => {
+    for (const tool of getAllTools()) {
+      expect(Boolean(tool.country)).toBe(tool.group === "tax-by-country");
     }
   });
 });

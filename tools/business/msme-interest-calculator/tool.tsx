@@ -83,9 +83,9 @@ const Schedule = ({ periods }: { periods: readonly InterestPeriod[] }) => (
     className="rounded-card border border-border bg-surface"
   >
     <div className="flex flex-wrap items-center justify-between gap-2 border-b border-dashed border-border-strong px-4 py-2">
-      <h3 className="font-sans text-sm font-semibold tracking-normal">
+      <h2 className="font-sans text-sm font-semibold tracking-normal">
         Month by month
-      </h3>
+      </h2>
       <Button
         variant="ghost"
         size="sm"

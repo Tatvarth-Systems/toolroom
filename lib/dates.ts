@@ -29,16 +29,28 @@ export const addMonths = (day: DayNumber, months: number): DayNumber => {
   return Date.UTC(year, month, Math.min(date.getUTCDate(), lastDate)) / DAY_MS;
 };
 
-const dayFormat = new Intl.DateTimeFormat("en-IN", {
-  day: "numeric",
-  month: "short",
-  year: "numeric",
-  timeZone: "UTC",
-});
+// Written out because browsers disagree on short names ("Sep" or "Sept"), and a page built on the
+// server must match what the browser draws.
+const MONTHS = [
+  "Jan",
+  "Feb",
+  "Mar",
+  "Apr",
+  "May",
+  "Jun",
+  "Jul",
+  "Aug",
+  "Sep",
+  "Oct",
+  "Nov",
+  "Dec",
+] as const;
 
 /** Formats a day for reading, e.g. "17 Dec 2026". */
-export const formatDay = (day: DayNumber): string =>
-  dayFormat.format(day * DAY_MS);
+export const formatDay = (day: DayNumber): string => {
+  const date = new Date(day * DAY_MS);
+  return `${date.getUTCDate()} ${MONTHS[date.getUTCMonth()]} ${date.getUTCFullYear()}`;
+};
 
 /** Returns today's date on the visitor's own calendar as YYYY-MM-DD. */
 export const todayIso = (): string => {

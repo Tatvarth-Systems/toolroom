@@ -76,9 +76,9 @@ export const FigureTable = ({
     aria-label={caption}
     className="rounded-card border border-border bg-surface"
   >
-    <h3 className="border-b border-dashed border-border-strong px-4 py-2.5 font-sans text-sm font-semibold tracking-normal">
+    <h2 className="border-b border-dashed border-border-strong px-4 py-2.5 font-sans text-sm font-semibold tracking-normal">
       {caption}
-    </h3>
+    </h2>
     <div
       role="region"
       aria-label={`${caption}, table`}

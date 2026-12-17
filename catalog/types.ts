@@ -78,6 +78,9 @@ export type ToolStatus = "draft" | "beta" | "stable";
  */
 export type ToolProcessing = "browser" | "server";
 
+/** A country other than India that a tool is made for, as an ISO 3166-1 code. */
+export type ToolCountry = "AU" | "CA" | "GB" | "US";
+
 /** Everything the catalog knows about a tool without loading its UI or long-form copy. */
 export type ToolMeta = {
   /** URL slug: /tools/<slug>. Must equal the tool's folder name and never change once published. */
@@ -107,6 +110,8 @@ export type ToolMeta = {
   status: ToolStatus;
   /** Where the tool runs; defaults to "browser". */
   processing?: ToolProcessing;
+  /** Set when the tool follows one country's rules outside India: adds a badge and sets the share locale. */
+  country?: ToolCountry;
   /** Pins the tool to the home page's featured list. */
   featured?: boolean;
 };

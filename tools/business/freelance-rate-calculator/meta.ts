@@ -28,7 +28,7 @@ export const meta = defineTool({
     "quotation-generator",
     "gst-invoice-generator",
     "tds-calculator",
-    "margin-calculator",
+    "us-self-employment-tax-calculator",
   ],
   addedAt: "2026-12-17",
   updatedAt: "2026-12-17",

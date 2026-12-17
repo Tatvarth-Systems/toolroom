@@ -12,9 +12,9 @@ export const Working = ({ steps }: { steps: readonly WorkingStep[] }) =>
       aria-label="How this was worked out"
       className="rounded-card border border-border bg-surface"
     >
-      <h3 className="border-b border-dashed border-border-strong px-4 py-2.5 font-sans text-sm font-semibold tracking-normal">
+      <h2 className="border-b border-dashed border-border-strong px-4 py-2.5 font-sans text-sm font-semibold tracking-normal">
         How this was worked out
-      </h3>
+      </h2>
       <ol className="divide-y divide-dashed divide-border px-4">
         {steps.map((step) => (
           <li key={step.label} className="space-y-1 py-2.5">

@@ -9,6 +9,8 @@ describe("dates", () => {
   it("reads and writes the same date", () => {
     expect(toIsoDate(day("2028-02-29"))).toBe("2028-02-29");
     expect(formatDay(day("2026-12-17"))).toBe("17 Dec 2026");
+    // Some browsers write "Sept", which would not match the page built on the server.
+    expect(formatDay(day("2026-09-30"))).toBe("30 Sep 2026");
   });
 
   it("rejects dates that don't exist", () => {

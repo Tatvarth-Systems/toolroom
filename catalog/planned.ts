@@ -132,14 +132,6 @@ export const plannedTools: readonly PlannedTool[] = [
     "Expense Report Generator",
     "Barcode Generator",
   ]),
-  ...plan("business", "tax-by-country", [
-    "UK Late Payment Interest Calculator",
-    "UK VAT Calculator",
-    "US Self-Employment Tax Calculator",
-    "Canada Sales Tax Calculator",
-    "Australia GST Calculator",
-    "ABN Validator",
-  ]),
 
   ...plan("social", "writing", ["Social Post Character Counter"]),
   ...plan("social", "links", ["UTM Builder", "QR Code Generator"]),

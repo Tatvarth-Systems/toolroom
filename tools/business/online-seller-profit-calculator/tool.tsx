@@ -235,9 +235,9 @@ const OnlineSellerProfitCalculator = () => {
             />
             <ResultRows rows={rows} />
             <div className="space-y-2 rounded-card border border-border px-4 py-3">
-              <h3 className="font-sans text-sm font-semibold tracking-normal">
+              <h2 className="font-sans text-sm font-semibold tracking-normal">
                 Paid to your bank for a delivered order
-              </h3>
+              </h2>
               <ResultRows
                 rows={[
                   {

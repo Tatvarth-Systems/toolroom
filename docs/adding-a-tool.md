@@ -41,6 +41,17 @@ This creates `tools/<category>/<slug>/` and regenerates the catalog. The tool st
 
 Use the shared building blocks in `components/ui/` (`Button`, `Textarea`, `Input`, `Select`, `Checkbox`, `SegmentedControl`, `CopyButton`, `Stat`) so every tool looks and behaves the same.
 
+**Calculators** have their own shared parts, so most need little more than `logic.ts` and a form:
+
+- `components/tool/figures.tsx`: `useFigures` keeps the typed figures, reads them with rules and gives each `NumberField` its props. `FigureActions` adds the Clear button.
+- `components/tool/calculator.tsx`: the two-column layout, the main answer and the result rows.
+- `components/tool/working.tsx`: "How this was worked out". Every calculator should show its steps.
+- `components/tool/sales-tax.tsx`: a complete add, remove and work-back form for any sales tax.
+- `components/tool/number-check.tsx`: pass or fail marks and a list with CSV, for checking registration numbers.
+- `lib/money.ts`, `lib/dates.ts` and `lib/csv.ts`: rounding, lakh and crore grouping, lenient number reading, day sums and safe CSV.
+
+**Code shared by a few tools in one category** goes in a folder starting with `_`, such as `tools/business/_documents/`, which powers the invoice, quotation, receipt and salary slip tools. The catalog generator skips these folders, so they never become pages. To add another document, copy a small one such as `quotation-generator`: it is mostly a config of labels and fields.
+
 ## 3. Write the meta
 
 - **`description`** (50–160 characters): the meta description. Say what the tool does and that it runs in the browser.
@@ -52,6 +63,7 @@ Use the shared building blocks in `components/ui/` (`Button`, `Textarea`, `Input
 - **`group`**: the group within the category. Related tools and "More in this group" links come from it.
 - **`related`**: hand-picked related tool slugs. Same-group, same-category and same-audience tools are added automatically.
 - **`processing`** (optional, default `"browser"`): set `"server"` only if the tool genuinely needs a server for part of its job. The tool page then says so plainly instead of showing "Runs in your browser". Site-wide privacy copy depends on this being accurate.
+- **`country`** (optional): `"AU"`, `"CA"`, `"GB"` or `"US"`, only for a tool built on one country's rules outside India. It shows a country badge and sets the page's share locale. Leave it out everywhere else.
 - **`addedAt` / `updatedAt`**: `YYYY-MM-DD`. Bump `updatedAt` on meaningful changes; it feeds the sitemap.
 - **`featured`**: pins the tool to the home page.
 
@@ -60,11 +72,29 @@ Use the shared building blocks in `components/ui/` (`Button`, `Textarea`, `Input
 The content is what makes a tool page rank. Write for a person who just landed from search:
 
 - **`howTo`**: 3–6 short steps.
-- **`sections`**: at least 2 sections and 250+ words in total. Explain what the tool does, how it works and any gotchas. Wrap inline code in backticks.
+- **`sections`**: at least 2 sections and 250+ words in total. Explain what the tool does, how it works and any gotchas. Wrap inline code in backticks. A section can also have a `formula` (one per line) and a `table`. Link to other tools with `[label](/tools/slug)`; tests check that every link works.
 - **`useCases`**: at least 2 bullets about who uses it and why.
 - **`faq`**: at least 3 questions people really ask. Answers are plain text; they are also published as FAQ structured data.
 
-Be accurate. Don't claim speeds, limits or behaviour you haven't checked.
+Be accurate. Don't claim speeds, limits or behaviour you haven't checked. Write each page for its own search: tests reject a paragraph, title or description that another tool already uses.
+
+### Rates and rules
+
+- Take tax rates, limits and legal rules from official sources only, and leave out anything you can't confirm.
+- Keep them as constants with the source and the date checked in a comment, as in `tools/business/tds-calculator/rules.ts`.
+- Test the figures in the copy against `logic.ts`, so an example can't drift from what the tool says.
+- Let people type their own rate where rates change often.
+
+These need a look on a schedule:
+
+| What                      | Where                                                             | When                                    |
+| ------------------------- | ----------------------------------------------------------------- | --------------------------------------- |
+| Bank of England rate      | `tools/business/uk-late-payment-interest-calculator/bank-rate.ts` | Just after 30 June and 31 December      |
+| RBI Bank Rate             | `tools/business/msme-interest-calculator/bank-rates.ts`           | After each RBI policy meeting           |
+| US Social Security limit  | `tools/business/us-self-employment-tax-calculator/logic.ts`       | Every October                           |
+| TDS rates and limits      | `tools/business/tds-calculator/rules.ts`                          | After the Union Budget, and every April |
+| GST rates                 | `lib/gst.ts`                                                      | After each GST Council meeting          |
+| Canadian GST, HST and PST | `tools/business/canada-sales-tax-calculator/logic.ts`             | Every April                             |
 
 ## 5. Publish
 

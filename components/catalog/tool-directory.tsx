@@ -44,7 +44,7 @@ const RowGrid = ({
   slugs: readonly string[];
   rows: ToolDirectoryProps["rows"];
 }) => (
-  <ul className="grid gap-x-4 sm:grid-cols-2 xl:grid-cols-3">
+  <ul className="grid grid-cols-1 gap-x-4 sm:grid-cols-2 xl:grid-cols-3">
     {slugs.map((slug) => (
       <li key={slug}>{rows[slug]}</li>
     ))}

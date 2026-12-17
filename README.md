@@ -32,14 +32,16 @@ tools/<category>/<slug>/
   content.ts          SEO copy for the tool page (how-to, article, FAQ)
   tool.tsx            The interactive UI, code-split per tool
   logic.ts(+ .test)   Pure, tested logic
+tools/<category>/_<name>/
+                      Code shared by several tools in a category, e.g. business/_documents; never a page
 catalog/              Categories and groups, roles, planned tools, types, getters and integrity tests
   generated/          Registry built from tools/ by scripts/generate-catalog.mts (gitignored)
 components/
   ui/                 Design-system primitives (Button, Card, Textarea…)
   layout/             App shell: header, sidebar (drawer on mobile), footer, search palette
   catalog/            Tool cards and rows, category index, group sections, directory
-  tool/               Tool page sections (header, how-to, article, FAQ…)
-lib/                  Site config, SEO and JSON-LD helpers, search, storage, theme
+  tool/               Tool page sections (header, how-to, article, FAQ…) and shared calculator parts
+lib/                  Site config, SEO and JSON-LD helpers, search, storage, theme, money, dates, GST
 scripts/              Catalog generator and new-tool scaffolder
 docs/                 Contributor guides
 ```
@@ -50,7 +52,9 @@ Key ideas:
 - **Static everything.** Every page is prerendered at build time; unknown URLs return 404.
 - **Per-tool code splitting.** A tool page only downloads that tool's code.
 - **Drafts.** `status: "draft"` tools are visible in `pnpm dev` only.
-- **Privacy.** Tools must never send user input over the network.
+- **Privacy.** Tools must never send user input over the network. Saving on the device is opt-in and off by default.
+- **India first.** Business tools use rupees and Indian rules. Tools for another country are separate pages with their own copy, marked with `country` in their meta.
+- **Rates that change.** Tax rates and limits carry their source and the date checked. [docs/adding-a-tool.md](./docs/adding-a-tool.md#rates-and-rules) lists which to review and when.
 
 ## License
 
