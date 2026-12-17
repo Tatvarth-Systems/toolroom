@@ -126,13 +126,6 @@ export const plannedTools: readonly PlannedTool[] = [
     "Image Metadata Remover",
   ]),
 
-  ...plan("business", "invoicing", [
-    "Rent Receipt Generator",
-    "Packing Slip Generator",
-    "Expense Report Generator",
-    "Barcode Generator",
-  ]),
-
   ...plan("social", "writing", ["Social Post Character Counter"]),
   ...plan("social", "links", ["UTM Builder", "QR Code Generator"]),
   ...plan("social", "previews", ["Social Image Size Guide"]),

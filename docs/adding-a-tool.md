@@ -50,7 +50,7 @@ Use the shared building blocks in `components/ui/` (`Button`, `Textarea`, `Input
 - `components/tool/number-check.tsx`: pass or fail marks and a list with CSV, for checking registration numbers.
 - `lib/money.ts`, `lib/dates.ts` and `lib/csv.ts`: rounding, lakh and crore grouping, lenient number reading, day sums and safe CSV.
 
-**Code shared by a few tools in one category** goes in a folder starting with `_`, such as `tools/business/_documents/`, which powers the invoice, quotation, receipt and salary slip tools. The catalog generator skips these folders, so they never become pages. To add another document, copy a small one such as `quotation-generator`: it is mostly a config of labels and fields.
+**Code shared by a few tools in one category** goes in a folder starting with `_`, such as `tools/business/_documents/`, which powers the invoice, quotation, receipt and salary slip tools. The catalog generator skips these folders, so they never become pages. To add another document, copy a small one such as `quotation-generator`: it is mostly a config of labels and fields. A document with its own form, such as `rent-receipt-generator`, brings a `kind.ts` instead. Two options there are easy to miss: `pages` makes several documents from one form (a receipt for each month), and `ownDetails` keeps the names in it apart from the saved business details. Set `ownDetails` whenever the person on the document isn’t the visitor’s own business.
 
 ## 3. Write the meta
 
@@ -94,6 +94,8 @@ These need a look on a schedule:
 | US Social Security limit  | `tools/business/us-self-employment-tax-calculator/logic.ts`       | Every October                           |
 | TDS rates and limits      | `tools/business/tds-calculator/rules.ts`                          | After the Union Budget, and every April |
 | GST rates                 | `lib/gst.ts`                                                      | After each GST Council meeting          |
+| Landlord PAN limit (HRA)  | `tools/business/rent-receipt-generator/logic.ts`                  | After the Union Budget, and every April |
+| GS1 barcode sizes         | `tools/business/barcode-generator/logic.ts`                       | Every January                           |
 | Canadian GST, HST and PST | `tools/business/canada-sales-tax-calculator/logic.ts`             | Every April                             |
 
 ## 5. Publish

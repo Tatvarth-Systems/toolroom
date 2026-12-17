@@ -1,6 +1,14 @@
 import { describe, expect, it } from "vitest";
 
-import { addMonths, formatDay, parseDay, toIsoDate } from "./dates";
+import {
+  addMonths,
+  daysInMonth,
+  formatDay,
+  monthText,
+  parseDay,
+  shiftMonth,
+  toIsoDate,
+} from "./dates";
 
 /** Reads a date that is known to be valid. */
 const day = (iso: string): number => parseDay(iso)!;
@@ -27,5 +35,21 @@ describe("dates", () => {
     expect(toIsoDate(addMonths(day("2027-01-31"), 1))).toBe("2027-02-28");
     expect(toIsoDate(addMonths(day("2027-01-31"), 2))).toBe("2027-03-31");
     expect(toIsoDate(addMonths(day("2026-12-15"), 1))).toBe("2027-01-15");
+  });
+});
+
+describe("months", () => {
+  it("knows how long they are and moves between years", () => {
+    expect(daysInMonth("2028-02")).toBe(29);
+    expect(daysInMonth("2026-12")).toBe(31);
+    expect(daysInMonth("")).toBe(30);
+    expect(shiftMonth("2026-12", 1)).toBe("2027-01");
+    expect(shiftMonth("2026-01", -1)).toBe("2025-12");
+  });
+
+  it("writes them out, or nothing when one is damaged", () => {
+    expect(monthText("2026-09")).toBe("September 2026");
+    expect(monthText("2026-13")).toBe("");
+    expect(monthText("")).toBe("");
   });
 });

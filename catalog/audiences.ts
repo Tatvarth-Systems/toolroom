@@ -204,7 +204,7 @@ export const audiences = [
     description:
       "Free business tools for owners and freelancers: GST calculators, invoices, quotations, receipts and salary slips. Private, simple and free.",
     intro: [
-      "Calculate GST and margins, prepare documents and handle the everyday admin of running a business without paying for another subscription.",
+      "Calculate GST and margins, prepare documents, print barcode labels and handle the everyday admin of running a business without paying for another subscription.",
       "Prices, customer details and financial figures are processed in your browser and never stored by us.",
     ],
     icon: Store,

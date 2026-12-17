@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { undrawable } from "../_documents/characters";
 import { kind } from "./kind";
-import { daysInMonth, readSlip, shiftMonth } from "./logic";
+import { readSlip } from "./logic";
 
 const TODAY = "2026-12-17";
 const { example } = kind;
@@ -30,16 +30,6 @@ describe("readSlip", () => {
   });
 });
 
-describe("months", () => {
-  it("knows how long they are and moves between years", () => {
-    expect(daysInMonth("2028-02")).toBe(29);
-    expect(daysInMonth("2026-12")).toBe(31);
-    expect(daysInMonth("")).toBe(30);
-    expect(shiftMonth("2026-12", 1)).toBe("2027-01");
-    expect(shiftMonth("2026-01", -1)).toBe("2025-12");
-  });
-});
-
 describe("salary slip", () => {
   it("has an example with nothing to fix, drawable in the PDF font", () => {
     expect(kind.problems(example)).toEqual([]);
@@ -48,8 +38,8 @@ describe("salary slip", () => {
 
   it("puts earnings and deductions side by side and leaves out blank rows", () => {
     const { items, words, facts } = kind.view(example);
-    expect(items.rows).toHaveLength(4);
-    expect(items.rows[0]).toEqual({
+    expect(items?.rows).toHaveLength(4);
+    expect(items?.rows[0]).toEqual({
       earning: "Basic pay",
       rate: "15,000.00",
       earned: "14,000.00",
@@ -58,7 +48,7 @@ describe("salary slip", () => {
     });
     expect(words).toBe("Rupees Twenty Thousand Five Hundred Eighty Four Only");
     expect(facts).toContainEqual({ label: "Days paid", value: "28 of 30" });
-    expect(kind.view(kind.start(example, TODAY)).items.rows[0].earning).toBe(
+    expect(kind.view(kind.start(example, TODAY)).items?.rows[0].earning).toBe(
       "",
     );
   });

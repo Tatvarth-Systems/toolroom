@@ -35,6 +35,8 @@ const EMPTY_LINE: DraftLine = {
   rate: "",
   discount: "",
   gstRate: "18",
+  box: "",
+  weight: "",
 };
 
 /** A document with nothing filled in. */
@@ -69,6 +71,7 @@ export const BLANK_DRAFT: DocumentDraft = {
   transporter: "",
   vehicle: "",
   ewayBill: "",
+  grossWeight: "",
   bank: {
     accountName: "",
     accountNumber: "",

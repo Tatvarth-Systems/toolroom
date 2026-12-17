@@ -29,6 +29,7 @@ export const meta = defineTool({
     "quotation-generator",
     "credit-note-generator",
     "payment-receipt-generator",
+    "packing-slip-generator",
     "gstin-validator",
   ],
   addedAt: "2026-12-17",

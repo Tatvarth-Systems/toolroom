@@ -26,6 +26,7 @@ export const meta = defineTool({
   icon: Truck,
   related: [
     "gst-invoice-generator",
+    "packing-slip-generator",
     "purchase-order-generator",
     "credit-note-generator",
     "gstin-validator",

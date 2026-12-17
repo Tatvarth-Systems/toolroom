@@ -172,13 +172,19 @@ export const DocumentSheet = ({
       </div>
     </header>
 
-    <div className="flex gap-[2em]">
-      {view.parties.map((party) => (
-        <PartyBlock key={party.heading} party={party} />
-      ))}
-    </div>
+    {view.parties.length > 0 && (
+      <div className="flex gap-[2em]">
+        {view.parties.map((party) => (
+          <PartyBlock key={party.heading} party={party} />
+        ))}
+      </div>
+    )}
 
-    <SheetTable table={view.items} color={view.accent} />
+    {view.statement && (
+      <p className="text-[1.16em] wrap-anywhere">{view.statement}</p>
+    )}
+
+    {view.items && <SheetTable table={view.items} color={view.accent} />}
 
     {view.totals.length > 0 && (
       <div className="flex break-inside-avoid items-start gap-[2.5em]">
@@ -250,7 +256,9 @@ export const DocumentSheet = ({
         ) : (
           <div className="h-[5.5em]" />
         )}
-        <p className="text-stone-600">{view.signature.below}</p>
+        <p className="whitespace-pre-line text-stone-600">
+          {view.signature.below}
+        </p>
       </div>
     </footer>
 
@@ -264,3 +272,20 @@ export const DocumentSheet = ({
     )}
   </div>
 );
+
+/** Draws several short documents one below another, with a line to cut along; none is split over two pages. */
+export const DocumentStack = ({
+  views,
+  copy,
+}: {
+  views: readonly DocumentView[];
+  copy: string;
+}) =>
+  views.map((view, index) => (
+    <div
+      key={index}
+      className="break-inside-avoid not-first:mt-[1.4em] not-first:border-t not-first:border-dashed not-first:border-stone-400 not-first:pt-[1.4em]"
+    >
+      <DocumentSheet view={view} copy={copy} />
+    </div>
+  ));

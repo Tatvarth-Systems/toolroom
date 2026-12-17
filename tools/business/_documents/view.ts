@@ -11,6 +11,7 @@ import {
 import { buildUpiLink, isUpiId } from "@/lib/upi";
 
 import { partyState } from "./draft";
+import { readPacking } from "./packing";
 import { computeTotals, stateTaxName, type DocumentTotals } from "./totals";
 import type {
   CopyChoice,
@@ -59,13 +60,14 @@ export const copyLabels = (
     ? COPY_LABELS[config.copySet][draft.copies]
     : [""];
 
-/** Says whether a document that may go out without prices has none. */
+/** Says whether a document shows no prices: a packing slip never does, and some others may go out without. */
 export const hidesPrices = (
   config: DocumentConfig,
   draft: DocumentDraft,
 ): boolean =>
-  Boolean(config.optionalPrices) &&
-  draft.lines.every((line) => line.rate.trim() === "");
+  Boolean(config.packing) ||
+  (Boolean(config.optionalPrices) &&
+    draft.lines.every((line) => line.rate.trim() === ""));
 
 /** Finds the chosen mode, or the first one when a saved draft names a mode this document doesn't have. */
 export const modeOf = (config: DocumentConfig, draft: DocumentDraft) =>
@@ -133,8 +135,35 @@ export const withShares = (columns: readonly ViewColumn[]): ViewColumn[] => {
   }));
 };
 
+/** Writes a typed weight with its unit, or nothing when there is none. */
+const weightText = (text: string): string => {
+  const { value } = readNumber(text);
+  return value ? `${formatNumber(value, 3)} kg` : "";
+};
+
+/** Adds up a packing slip: boxes, quantity when every line has the same unit, and weights. */
+const packingTotals = (draft: DocumentDraft): ViewTotal[] => {
+  const packed = readPacking(draft);
+  return filled([
+    {
+      label: "Total quantity",
+      value:
+        packed.quantity === undefined
+          ? ""
+          : `${formatNumber(packed.quantity, 3)} ${draft.lines[0].unit.trim()}`.trim(),
+    },
+    { label: "Net weight", value: weightText(String(packed.netWeight)) },
+    { label: "Gross weight", value: weightText(draft.grossWeight) },
+    {
+      label: "Boxes",
+      value: packed.boxes > 0 ? formatNumber(packed.boxes) : "",
+    },
+  ]).map((total) => ({ ...total, strong: total.label === "Boxes" }));
+};
+
 /** Builds the table of items, leaving out columns nobody filled in. */
 const itemsTable = (
+  config: DocumentConfig,
   draft: DocumentDraft,
   totals: DocumentTotals,
   prices: boolean,
@@ -142,12 +171,22 @@ const itemsTable = (
   const { currency } = draft;
   const hasCode =
     draft.mode !== "none" || draft.lines.some((line) => line.code);
+  const hasBox = config.packing && draft.lines.some((line) => line.box?.trim());
+  const hasWeight =
+    config.packing && draft.lines.some((line) => line.weight?.trim());
   const hasDiscount = totals.lines.some((line) => line.discount > 0);
-  const columns: (ViewColumn | false)[] = [
+  const columns: (ViewColumn | false | undefined)[] = [
     { key: "index", label: "#", align: "left", width: 4 },
+    hasBox && { key: "box", label: "Box", align: "left", width: 8 },
     { key: "item", label: "Description", align: "left", width: 34 },
     hasCode && { key: "code", label: "HSN/SAC", align: "left", width: 10 },
     { key: "quantity", label: "Qty", align: "right", width: 10 },
+    hasWeight && {
+      key: "weight",
+      label: "Net weight",
+      align: "right",
+      width: 12,
+    },
     prices && { key: "rate", label: "Rate", align: "right", width: 13 },
     prices &&
       hasDiscount && {
@@ -174,6 +213,8 @@ const itemsTable = (
       const computed = totals.lines[index];
       return {
         index: String(index + 1),
+        box: line.box?.trim() || "–",
+        weight: weightText(line.weight ?? "") || "–",
         item: line.description.trim(),
         details: line.details.trim(),
         code: line.code.trim(),
@@ -352,7 +393,7 @@ export const buildView = (
             : "",
       },
       // "$" alone could be any of four currencies.
-      { label: "Currency", value: foreign ? draft.currency : "" },
+      { label: "Currency", value: foreign && prices ? draft.currency : "" },
       {
         label: "LUT or bond no.",
         value:
@@ -385,7 +426,7 @@ export const buildView = (
         : []),
     ],
     banner: config.invoice ? bannerText(draft) : "",
-    items: itemsTable(draft, totals, prices),
+    items: itemsTable(config, draft, totals, prices),
     totals: prices
       ? [
           ...totalsList(config, draft, totals, advance),
@@ -402,7 +443,9 @@ export const buildView = (
               ]
             : []),
         ]
-      : [],
+      : config.packing
+        ? packingTotals(draft)
+        : [],
     words: prices ? (amountInWords(totals.total, draft.currency) ?? "") : "",
     taxTable:
       config.statutory && totals.hasGst && totals.tax > 0

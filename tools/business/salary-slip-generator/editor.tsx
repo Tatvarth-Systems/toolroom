@@ -6,48 +6,27 @@ import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { DateField } from "@/components/ui/date-field";
 import { NumberField } from "@/components/ui/number-field";
-import { SelectField } from "@/components/ui/select-field";
 import { TextField } from "@/components/ui/text-field";
+import { daysInMonth } from "@/lib/dates";
 import { formatMoney, readNumber } from "@/lib/money";
 
 import { MAX_LINES } from "../_documents/draft";
 import {
   AccentField,
   ImageField,
+  MonthFields,
   Pair,
   PartyFields,
   Section,
   SignatureFields,
 } from "../_documents/fields";
 import {
-  daysInMonth,
   readSlip,
   type EarningRow,
   type Employee,
   type PayRow,
   type SlipDraft,
 } from "./logic";
-
-const MONTH_OPTIONS = [
-  "January",
-  "February",
-  "March",
-  "April",
-  "May",
-  "June",
-  "July",
-  "August",
-  "September",
-  "October",
-  "November",
-  "December",
-].map((label, index) => ({
-  value: String(index + 1).padStart(2, "0"),
-  label,
-}));
-
-/** Years offered on each side of the one chosen. */
-const YEAR_SPAN = 5;
 
 type SlipEditorProps = {
   draft: SlipDraft;
@@ -127,7 +106,6 @@ const PayRows = <R extends PayRow>({
 export const SlipEditor = ({ draft, onChange }: SlipEditorProps) => {
   const { employee } = draft;
   const figures = readSlip(draft);
-  const [year, month] = draft.month.split("-");
 
   /** Changes one detail of the employee. */
   const setEmployee = (patch: Partial<Employee>) =>
@@ -193,20 +171,9 @@ export const SlipEditor = ({ draft, onChange }: SlipEditorProps) => {
 
       <Section title="Month and days" open>
         <Pair>
-          <SelectField
-            label="Month"
-            value={month}
-            onChange={(value) => onChange({ month: `${year}-${value}` })}
-            options={MONTH_OPTIONS}
-          />
-          <SelectField
-            label="Year"
-            value={year}
-            onChange={(value) => onChange({ month: `${value}-${month}` })}
-            options={Array.from({ length: YEAR_SPAN * 2 + 1 }, (_, index) => {
-              const value = String(Number(year) - YEAR_SPAN + index);
-              return { value, label: value };
-            })}
+          <MonthFields
+            value={draft.month}
+            onChange={(month) => onChange({ month })}
           />
           <NumberField
             label="Days to pay for"

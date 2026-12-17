@@ -6,6 +6,7 @@ import { ChevronDown, ImagePlus, X } from "lucide-react";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { SelectField } from "@/components/ui/select-field";
 import { TextField } from "@/components/ui/text-field";
+import { MONTH_NAMES } from "@/lib/dates";
 import { GST_RATES, OLD_GST_RATES } from "@/lib/gst";
 import { checkGstin, GST_STATES } from "@/lib/gstin";
 import { cn } from "@/lib/utils";
@@ -57,6 +58,48 @@ export const Section = ({
 export const Pair = ({ children }: { children: ReactNode }) => (
   <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">{children}</div>
 );
+
+const MONTH_OPTIONS = MONTH_NAMES.map((label, index) => ({
+  value: String(index + 1).padStart(2, "0"),
+  label,
+}));
+
+/** Years offered on each side of the one chosen. */
+const YEAR_SPAN = 5;
+
+/** Two dropdowns for a YYYY-MM month, because not every browser has a month picker. */
+export const MonthFields = ({
+  label = "Month",
+  yearLabel = "Year",
+  value,
+  onChange,
+}: {
+  label?: string;
+  yearLabel?: string;
+  value: string;
+  onChange: (month: string) => void;
+}) => {
+  const [year, month] = value.split("-");
+  return (
+    <>
+      <SelectField
+        label={label}
+        value={month}
+        onChange={(next) => onChange(`${year}-${next}`)}
+        options={MONTH_OPTIONS}
+      />
+      <SelectField
+        label={yearLabel}
+        value={year}
+        onChange={(next) => onChange(`${next}-${month}`)}
+        options={Array.from({ length: YEAR_SPAN * 2 + 1 }, (_, index) => {
+          const option = String(Number(year) - YEAR_SPAN + index);
+          return { value: option, label: option };
+        })}
+      />
+    </>
+  );
+};
 
 /** GSTIN input that checks the number once all 15 characters are in. */
 const GstinField = ({

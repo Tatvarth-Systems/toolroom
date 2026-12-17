@@ -1,3 +1,5 @@
+import { PAN_HOLDERS } from "./pan";
+
 /** States and union territories by the code that starts a GSTIN, in code order. */
 export const GST_STATES: Readonly<Record<string, string>> = {
   "01": "Jammu and Kashmir",
@@ -43,20 +45,6 @@ export const GST_STATES: Readonly<Record<string, string>> = {
 const OLD_STATE_CODES: Readonly<Record<string, string>> = {
   "25": "25 was Daman and Diu, which now uses 26",
   "28": "28 was Andhra Pradesh before the 2014 split, which now uses 37",
-};
-
-/** What the fourth letter of a PAN says about its holder. */
-const PAN_HOLDERS: Readonly<Record<string, string>> = {
-  A: "Association of persons",
-  B: "Body of individuals",
-  C: "Company",
-  F: "Firm or LLP",
-  G: "Government body",
-  H: "Hindu undivided family",
-  J: "Artificial juridical person",
-  L: "Local authority",
-  P: "Individual",
-  T: "Trust",
 };
 
 /** What the fourteenth character says about the registration. */

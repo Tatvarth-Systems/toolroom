@@ -28,6 +28,7 @@ export const meta = defineTool({
     "amount-in-words",
     "proforma-invoice-generator",
     "upi-qr-code-generator",
+    "rent-receipt-generator",
   ],
   addedAt: "2026-12-17",
   updatedAt: "2026-12-17",

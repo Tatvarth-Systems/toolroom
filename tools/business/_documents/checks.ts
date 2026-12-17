@@ -108,9 +108,13 @@ export const findProblems = (
     const read = readLine(line);
     if (!line.description.trim()) problems.push(`Describe item ${index + 1}.`);
     if (read.quantity.error) problems.push(`Check the quantity of ${name}.`);
-    if (read.rate.error || (read.rate.value === undefined && !unpriced))
+    if (
+      !config.packing &&
+      (read.rate.error || (read.rate.value === undefined && !unpriced))
+    )
       problems.push(`Add the price of ${name}.`);
-    if (read.discount.error) problems.push(`Check the discount on ${name}.`);
+    if (!config.packing && read.discount.error)
+      problems.push(`Check the discount on ${name}.`);
     const code = line.code.trim();
     // Sellers up to ₹5 crore may leave the code off bills to unregistered buyers (Notification 78/2020).
     if (config.statutory && (buyerGstin || mode === "export") && !code) {

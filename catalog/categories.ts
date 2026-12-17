@@ -795,10 +795,11 @@ export const categories = [
         name: "Invoices and documents",
         title: "GST invoice, quotation and salary slip",
         description:
-          "Make GST invoices, quotations, purchase orders, challans, credit notes, receipts and salary slips as PDF. Free, private and no sign-up.",
+          "Make GST invoices, quotations, challans, receipts, salary slips, rent receipts, packing slips and barcode labels as PDF. Free, with no sign-up.",
         intro: [
           "A small business doesn't always need billing software. Sometimes you need one correct invoice this afternoon, a quotation before the customer calls someone else, or a challan before the van leaves. These tools are for that. They follow Indian practice: GSTIN checks, HSN codes, CGST and SGST or IGST, lakh and crore, and UPI.",
-          "They also work together. A quotation can become a proforma or an invoice, and an invoice can become a receipt, a challan or a credit note, without typing the details again.",
+          "They also work together. A quotation can become a proforma or an invoice, and an invoice can become a receipt, a packing slip, a challan or a credit note, without typing the details again.",
+          "Some jobs around the business need paper too: labels for the shelf, a claim after a work trip, or a year of rent receipts for payroll. Those are here as well.",
           "Documents carry your name and nobody else's. There is no watermark, no account and no limit. Your customers' details stay in your browser, and nothing is saved unless you ask for it.",
         ],
         faq: [
@@ -810,7 +811,7 @@ export const categories = [
           {
             question: "Can I come back and edit a document later?",
             answer:
-              "Yes, if you turn on Remember on this device. It keeps your business details and the current draft in that browser. Past documents aren't kept, so save each PDF.",
+              "Yes, if you turn on Remember on this device. It keeps your details and the current draft in that browser. Past documents aren't kept, so save each PDF.",
           },
           {
             question: "Can these tools replace billing software?",

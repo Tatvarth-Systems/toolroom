@@ -16,7 +16,7 @@ import { fileName, undrawable } from "./characters";
 import { downloadPdf } from "./export";
 import { clearHandover, handOver, peekHandover } from "./handoff";
 import type { DocumentKind } from "./kind";
-import { DocumentSheet } from "./sheet";
+import { DocumentSheet, DocumentStack } from "./sheet";
 import { forgetAll, isRemembering, loadSaved, saveDraft } from "./storage";
 import type { BaseDraft, DocumentView } from "./types";
 
@@ -28,15 +28,35 @@ const PANES = [
   { value: "preview", label: "Preview" },
 ] as const;
 
+/** Draws one copy of everything in the file: a single document, or several sharing pages. */
+const Pages = ({
+  views,
+  copy,
+}: {
+  views: readonly DocumentView[];
+  copy: string;
+}) =>
+  views.length > 1 ? (
+    <DocumentStack views={views} copy={copy} />
+  ) : (
+    <DocumentSheet view={views[0]} copy={copy} />
+  );
+
+/** Lists the documents a draft makes; most kinds make one. */
+const viewsOf = <D extends BaseDraft>(
+  kind: DocumentKind<D>,
+  draft: D,
+): readonly DocumentView[] => kind.pages?.(draft) ?? [kind.view(draft)];
+
 /** Keeps a print-ready copy under <body>, where the print styles show it and hide everything else. */
 const PrintCopies = ({
-  view,
+  views,
   copies,
 }: {
-  view: DocumentView;
+  views: readonly DocumentView[];
   copies: readonly string[];
 }) => {
-  const title = fileName(view, "pdf").replace(/\.pdf$/, "");
+  const title = fileName(views[0], "pdf").replace(/\.pdf$/, "");
 
   useEffect(() => {
     const pageTitle = document.title;
@@ -60,7 +80,7 @@ const PrintCopies = ({
     <div className="print-only text-[9pt]">
       {copies.map((copy) => (
         <div key={copy} className="not-first:break-before-page">
-          <DocumentSheet view={view} copy={copy} />
+          <Pages views={views} copy={copy} />
         </div>
       ))}
     </div>,
@@ -91,7 +111,7 @@ const openWith = <D extends BaseDraft>(
   kind: DocumentKind<D>,
 ): { draft: D; previous?: D; handed: boolean } => {
   const today = todayIso();
-  const saved = kind.restore(loadSaved(kind.slug), today);
+  const saved = kind.restore(loadSaved(kind.slug, kind.ownDetails), today);
   const handed = kind.restore(peekHandover(kind.slug), today);
   return handed
     ? { draft: handed, previous: saved, handed: true }
@@ -129,7 +149,8 @@ const Workspace = <D extends BaseDraft>({
     setDraft(next);
     if (!remember) return;
     // Saving may have been turned off in another tab.
-    if (isRemembering()) setSaveFailed(!saveDraft(kind.slug, next));
+    if (isRemembering())
+      setSaveFailed(!saveDraft(kind.slug, next, kind.ownDetails));
     else setRemember(false);
   };
 
@@ -143,15 +164,18 @@ const Workspace = <D extends BaseDraft>({
   /** Turns saving on or off; off deletes everything that was kept. */
   const toggleRemember = (on: boolean) => {
     setRemember(on);
-    setSaveFailed(on && !saveDraft(kind.slug, draft));
+    setSaveFailed(on && !saveDraft(kind.slug, draft, kind.ownDetails));
     if (!on) forgetAll();
   };
 
   const shown = useDeferredValue(draft);
-  const view = useMemo(() => kind.view(shown), [kind, shown]);
+  const views = useMemo(() => viewsOf(kind, shown), [kind, shown]);
   const copies = kind.copies(shown);
   const problems = useMemo(() => kind.problems(shown), [kind, shown]);
-  const foreign = useMemo(() => undrawable(view), [view]);
+  const foreign = useMemo(
+    () => [...new Set(views.flatMap(undrawable))],
+    [views],
+  );
   const isExample = draft.seller.name === kind.example.seller.name;
 
   /** Builds and saves the PDF, reporting a failure instead of doing nothing. */
@@ -159,7 +183,7 @@ const Workspace = <D extends BaseDraft>({
     setBusy(true);
     setFailed(false);
     try {
-      await downloadPdf(kind.view(draft), kind.copies(draft));
+      await downloadPdf(viewsOf(kind, draft), kind.copies(draft));
     } catch {
       setFailed(true);
     }
@@ -169,9 +193,9 @@ const Workspace = <D extends BaseDraft>({
   // A handed-over draft is on screen now: keep it if saving is on, and let nothing else pick it up.
   useEffect(() => {
     if (!opened.handed) return;
-    if (isRemembering()) saveDraft(kind.slug, opened.draft);
+    if (isRemembering()) saveDraft(kind.slug, opened.draft, kind.ownDetails);
     clearHandover(kind.slug);
-  }, [kind.slug, opened]);
+  }, [kind.slug, kind.ownDetails, opened]);
 
   /** Switches to the preview and scrolls up to it, for small screens. */
   const showPreview = () => {
@@ -181,7 +205,7 @@ const Workspace = <D extends BaseDraft>({
 
   return (
     <div ref={topRef} className="scroll-mt-24 space-y-5">
-      {hydrated && <PrintCopies view={view} copies={copies} />}
+      {hydrated && <PrintCopies views={views} copies={copies} />}
 
       <div className="flex flex-wrap items-center gap-2">
         <Button onClick={download} disabled={busy || foreign.length > 0}>
@@ -296,7 +320,9 @@ const Workspace = <D extends BaseDraft>({
             >
               {saveFailed
                 ? "Your browser wouldn’t save this. Its storage may be full or turned off."
-                : "Keeps your business details, logo and this draft in this browser only. Turn it off to delete them. Leave it off on a shared computer."}
+                : kind.ownDetails
+                  ? "Keeps this draft, with the names and details in it, in this browser only. Turn it off to delete everything the document tools saved. Leave it off on a shared computer."
+                  : "Keeps your business details, logo and this draft in this browser only. Turn it off to delete them. Leave it off on a shared computer."}
             </p>
           </div>
           <Button
@@ -324,7 +350,7 @@ const Workspace = <D extends BaseDraft>({
             {/* Sizes follow the sheet's width, so the preview is a scaled A4 page: 12px text on a 794px sheet. */}
             <div className="@container min-w-136 xl:min-w-0">
               <div className="min-h-[141.4cqw] bg-white p-[6.7cqw] text-[1.511cqw]">
-                <DocumentSheet view={view} copy={copies[0]} />
+                <Pages views={views} copy={copies[0]} />
               </div>
             </div>
           </div>

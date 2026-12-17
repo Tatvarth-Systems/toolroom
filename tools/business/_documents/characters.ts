@@ -23,14 +23,18 @@ const textsIn = (value: unknown): string[] => {
   return Object.values(value).flatMap(textsIn);
 };
 
-/** Finds the characters in a document that the PDF font can't draw, such as Hindi or Tamil letters. */
-export const undrawable = (view: DocumentView): string[] => [
+/** Finds the characters in some text that the PDF font can't draw, such as Hindi or Tamil letters. */
+export const undrawableIn = (texts: readonly string[]): string[] => [
   ...new Set(
-    textsIn({ ...view, upi: view.upi?.caption })
+    texts
       .flatMap((text) => [...tidyText(text)])
       .filter((character) => !DRAWABLE.test(character)),
   ),
 ];
+
+/** Finds the characters anywhere in a document that the PDF font can't draw. */
+export const undrawable = (view: DocumentView): string[] =>
+  undrawableIn(textsIn({ ...view, upi: view.upi?.caption }));
 
 /** Names a file after the document, e.g. "INV-26-27-001.pdf", without characters file systems refuse. */
 export const fileName = (view: DocumentView, extension: string): string => {

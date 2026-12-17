@@ -26,6 +26,7 @@ export const meta = defineTool({
   related: [
     "gst-invoice-generator",
     "payment-receipt-generator",
+    "barcode-generator",
     "amount-in-words",
   ],
   addedAt: "2026-12-17",

@@ -1,6 +1,7 @@
 import { downloadBlob } from "@/lib/download";
 
 import { fileName } from "./characters";
+import type { PdfFonts } from "./pdf";
 import type { DocumentView } from "./types";
 
 /** Loads a font from this site as the binary string jsPDF expects. */
@@ -15,18 +16,26 @@ const loadFont = async (url: URL): Promise<string> => {
   return text;
 };
 
-/** Makes the PDF and saves it. The PDF code and fonts are only fetched the first time this runs. */
-export const downloadPdf = async (
-  view: DocumentView,
-  copies: readonly string[],
-) => {
-  const [{ renderPdf }, regular, bold] = await Promise.all([
-    import("./pdf"),
+/** Loads the two fonts the PDFs embed. */
+export const loadFonts = async (): Promise<PdfFonts> => {
+  const [regular, bold] = await Promise.all([
     loadFont(new URL("./fonts/inter-regular.ttf", import.meta.url)),
     loadFont(new URL("./fonts/inter-semibold.ttf", import.meta.url)),
   ]);
+  return { regular, bold };
+};
+
+/** Makes the PDF and saves it. The PDF code and fonts are only fetched the first time this runs. */
+export const downloadPdf = async (
+  views: readonly DocumentView[],
+  copies: readonly string[],
+) => {
+  const [{ renderPdf }, fonts] = await Promise.all([
+    import("./pdf"),
+    loadFonts(),
+  ]);
   downloadBlob(
-    renderPdf(view, copies, { regular, bold }).output("blob"),
-    fileName(view, "pdf"),
+    renderPdf(views, copies, fonts).output("blob"),
+    fileName(views[0], "pdf"),
   );
 };

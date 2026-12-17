@@ -24,6 +24,7 @@ export const meta = defineTool({
   ],
   icon: Boxes,
   related: [
+    "barcode-generator",
     "online-seller-profit-calculator",
     "purchase-order-generator",
     "break-even-calculator",

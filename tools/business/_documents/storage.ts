@@ -30,20 +30,35 @@ export const isRemembering = (): boolean => {
   }
 };
 
-/** Loads a tool's saved draft with the shared business details, as plain data to be checked; undefined when saving is off. */
-export const loadSaved = (slug: string): object | undefined => {
+/**
+ * Loads a tool's saved draft with the shared business details, as plain data to be checked; undefined
+ * when saving is off. A tool with details of its own gets only its draft.
+ */
+export const loadSaved = (
+  slug: string,
+  ownDetails = false,
+): object | undefined => {
   const business = readJson(BUSINESS_KEY);
   if (typeof business !== "object" || business === null) return undefined;
   const draft = readJson(DRAFT_KEY_PREFIX + slug);
+  if (ownDetails)
+    return typeof draft === "object" && draft !== null ? draft : undefined;
   return { ...(typeof draft === "object" && draft), ...business };
 };
 
 /**
  * Saves a draft and the business details in it; returns false when the browser refuses, e.g. storage
  * is full. Details a document doesn't have, such as a UPI ID on a salary slip, stay as they were.
+ * With `ownDetails`, everything goes in the draft and the business details aren't touched.
  */
-export const saveDraft = (slug: string, draft: object): boolean => {
-  const shared: ReadonlySet<string> = new Set(BUSINESS_FIELDS);
+export const saveDraft = (
+  slug: string,
+  draft: object,
+  ownDetails = false,
+): boolean => {
+  const shared: ReadonlySet<string> = new Set(
+    ownDetails ? [] : BUSINESS_FIELDS,
+  );
   const entries = Object.entries(draft);
   const kept = readJson(BUSINESS_KEY);
   const business = {

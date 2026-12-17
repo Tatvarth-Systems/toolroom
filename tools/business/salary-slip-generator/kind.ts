@@ -1,4 +1,5 @@
 import { amountInWords } from "@/lib/amount-in-words";
+import { monthText, shiftMonth } from "@/lib/dates";
 import {
   formatAmount,
   formatMoney,
@@ -19,7 +20,6 @@ import { config as invoice } from "../gst-invoice-generator/config";
 import { SlipEditor } from "./editor";
 import {
   readSlip,
-  shiftMonth,
   type EarningRow,
   type Employee,
   type PayRow,
@@ -108,16 +108,6 @@ const EXAMPLE: SlipDraft = {
 /** Returns the month before a date: pay is usually written up once the month is over. */
 const monthBefore = (today: string): string =>
   shiftMonth(today.slice(0, 7), -1);
-
-/** Writes a month for reading, e.g. "November 2026"; blank when there is none. */
-export const monthText = (month: string): string =>
-  /^\d{4}-\d{2}$/.test(month)
-    ? new Intl.DateTimeFormat("en-IN", {
-        month: "long",
-        year: "numeric",
-        timeZone: "UTC",
-      }).format(new Date(`${month}-01T00:00:00Z`))
-    : "";
 
 /** Clears the amounts of some rows but keeps their names. */
 const clearRows = <R extends PayRow>(

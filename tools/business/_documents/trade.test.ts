@@ -149,7 +149,7 @@ describe("delivery challan", () => {
   it("drops the price columns when nobody typed a price", () => {
     const lines = challan.example.lines.map((line) => ({ ...line, rate: "" }));
     const { items, totals, words } = view(challan, { lines, mode: "none" });
-    expect(items.columns.map((column) => column.key)).toEqual([
+    expect(items?.columns.map((column) => column.key)).toEqual([
       "index",
       "item",
       "code",

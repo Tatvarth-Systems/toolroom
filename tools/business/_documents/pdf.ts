@@ -13,11 +13,16 @@ export type PdfFonts = { regular: string; bold: string };
 const MARGIN = 40;
 const FOOTER = 34;
 const GAP = 16;
+/** Space on each side of the line between two documents on one page. */
+const CUT_GAP = 12;
 const FONT = "Inter";
 const INK = "#1c1917";
 const MUTED = "#57534e";
 const LINE = "#d6d3d1";
 const LINE_HEIGHT = 1.35;
+/** Least height kept free for the signature block, and the part of it that can stay blank at the end. */
+const SIGNATURE_ROOM = 96;
+const SIGNATURE_SLACK = 20;
 
 type TextStyle = {
   size?: number;
@@ -279,7 +284,7 @@ const drawClosing = (pen: Pen, view: DocumentView, y: number): number => {
   const bankHeight = view.payment.length * 14 + 18;
   const start = pen.room(
     y,
-    Math.max(bankHeight, view.upi ? qrSize + 16 : 0, 96),
+    Math.max(bankHeight, view.upi ? qrSize + 16 : 0, SIGNATURE_ROOM),
   );
   let end = start;
 
@@ -392,24 +397,33 @@ const drawNotes = (pen: Pen, view: DocumentView, y: number): number => {
   return next;
 };
 
-/** Draws one complete copy of the document, starting on the current page. */
-const drawCopy = (pen: Pen, view: DocumentView, copy: string) => {
+/** Draws one complete copy of the document from `start` down the current page, and returns the y below it. */
+const drawCopy = (
+  pen: Pen,
+  view: DocumentView,
+  copy: string,
+  start: number,
+): number => {
   const inner = pen.width - MARGIN * 2;
   const top = view.banner
-    ? pen.write(view.banner, MARGIN, MARGIN, inner, { size: 8, bold: true }) + 8
-    : MARGIN;
+    ? pen.write(view.banner, MARGIN, start, inner, { size: 8, bold: true }) + 8
+    : start;
   let y = drawHeader(pen, view, copy, top);
 
-  const column = inner / view.parties.length;
-  y =
-    Math.max(
-      ...view.parties.map((party, index) =>
-        drawParty(pen, party, MARGIN + index * column, y, column - 16),
-      ),
-    ) + GAP;
-
-  y = drawTable(pen, view.items, y, { accent: view.accent, size: 8.5 }) + GAP;
-  y = drawTotals(pen, view, y) + GAP;
+  if (view.parties.length > 0) {
+    const column = inner / view.parties.length;
+    y =
+      Math.max(
+        ...view.parties.map((party, index) =>
+          drawParty(pen, party, MARGIN + index * column, y, column - 16),
+        ),
+      ) + GAP;
+  }
+  if (view.statement)
+    y = pen.write(view.statement, MARGIN, y, inner, { size: 10.5 }) + GAP;
+  if (view.items)
+    y = drawTable(pen, view.items, y, { accent: view.accent, size: 8.5 }) + GAP;
+  if (view.totals.length > 0) y = drawTotals(pen, view, y) + GAP;
   if (view.taxTable) {
     y = pen.room(y, 60);
     y = drawTable(pen, view.taxTable, y, { accent: MUTED, size: 8 }) + GAP;
@@ -421,29 +435,70 @@ const drawCopy = (pen: Pen, view: DocumentView, copy: string) => {
       pen.write(view.disclaimer, MARGIN, y, inner, { size: 8, color: MUTED }) +
       GAP;
   }
-  y = drawClosing(pen, view, y) + GAP;
-  if (view.counterSign) drawCounterSign(pen, view.counterSign, y);
+  y = drawClosing(pen, view, y);
+  return view.counterSign ? drawCounterSign(pen, view.counterSign, y + GAP) : y;
 };
 
-/** Builds the PDF for a document, one run of pages per copy, with real text that can be selected and searched. */
+/** One document to draw, with the label of its copy. */
+type Part = { view: DocumentView; copy: string };
+
+/** Draws several short documents one below another, with a line to cut along, moving to a new page when one wouldn't fit. */
+const drawStack = (pen: Pen, parts: readonly Part[], fonts: PdfFonts) => {
+  // Drawn on spare paper first: a receipt split over two pages is no use to anyone.
+  const spare = createPen(fonts);
+  /** Finds how tall a document is, or Infinity when it needs more than a page. */
+  const measure = ({ view, copy }: Part): number => {
+    spare.doc.addPage();
+    const page = spare.doc.getNumberOfPages();
+    const end = drawCopy(spare, view, copy, MARGIN);
+    return spare.doc.getNumberOfPages() > page ? Infinity : end - MARGIN;
+  };
+  let y = MARGIN;
+  parts.forEach((part, index) => {
+    if (index > 0) {
+      if (y + CUT_GAP * 2 + measure(part) + SIGNATURE_SLACK <= pen.bottom) {
+        const { doc, width } = pen;
+        doc.setDrawColor(MUTED);
+        doc.setLineWidth(0.5);
+        doc.setLineDashPattern([3, 3], 0);
+        doc.line(MARGIN, y + CUT_GAP, width - MARGIN, y + CUT_GAP);
+        doc.setLineDashPattern([], 0);
+        y += CUT_GAP * 2;
+      } else {
+        pen.doc.addPage();
+        y = MARGIN;
+      }
+    }
+    y = drawCopy(pen, part.view, part.copy, y);
+  });
+};
+
+/**
+ * Builds the PDF, with real text that can be selected and searched. One document gets a run of pages
+ * per copy; several short ones, such as a year of receipts, share pages where they fit.
+ */
 export const renderPdf = (
-  view: DocumentView,
+  views: readonly DocumentView[],
   copies: readonly string[],
   fonts: PdfFonts,
 ): jsPDF => {
   const pen = createPen(fonts);
   const { doc, width } = pen;
-  doc.setProperties({ title: tidyText(view.footer) });
+  const { footer } = views[0];
+  doc.setProperties({ title: tidyText(footer) });
+  const parts = views.flatMap((view) => copies.map((copy) => ({ view, copy })));
+  const runs = views.length > 1 ? [parts] : parts.map((part) => [part]);
 
-  copies.forEach((copy, index) => {
+  runs.forEach((run, index) => {
     if (index > 0) doc.addPage();
     const first = doc.getNumberOfPages();
-    drawCopy(pen, view, copy);
+    if (run.length > 1) drawStack(pen, run, fonts);
+    else drawCopy(pen, run[0].view, run[0].copy, MARGIN);
     const last = doc.getNumberOfPages();
     const footerY = doc.internal.pageSize.getHeight() - MARGIN - 8;
     for (let page = first; page <= last; page++) {
       doc.setPage(page);
-      pen.write(view.footer, MARGIN, footerY, width / 2, {
+      pen.write(footer, MARGIN, footerY, width / 2, {
         size: 8,
         color: MUTED,
       });

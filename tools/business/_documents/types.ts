@@ -42,6 +42,10 @@ export type DraftLine = {
   /** Percent off this line. */
   discount: string;
   gstRate: string;
+  /** Box the goods are in, e.g. "3" or "4-6"; only on packing slips. */
+  box?: string;
+  /** Net weight of the whole line in kilograms; only on packing slips. */
+  weight?: string;
 };
 
 export type BankDetails = {
@@ -104,6 +108,8 @@ export type DocumentDraft = BaseDraft & {
   transporter: string;
   vehicle: string;
   ewayBill: string;
+  /** Weight of the packed shipment in kilograms; only on packing slips. */
+  grossWeight: string;
   bank: BankDetails;
   upiId: string;
   notes: string;
@@ -146,10 +152,12 @@ export type DocumentView = {
   parties: readonly ViewParty[];
   /** Wording the law wants on the page, such as the export endorsement. */
   banner: string;
-  items: ViewTable;
+  /** One sentence that says it all, as on a rent receipt, where a table would be too much. */
+  statement?: string;
+  items?: ViewTable;
   totals: readonly ViewTotal[];
   words: string;
-  /** Tax split by HSN and rate. */
+  /** A smaller second table: tax by HSN and rate, or spending by category. */
   taxTable?: ViewTable;
   payment: readonly ViewFact[];
   upi?: { link: string; caption: string };
@@ -186,7 +194,7 @@ export type DocumentVariant = {
   hint: string;
   prefix: string;
   totalLabel: string;
-  reasons: readonly string[];
+  reasons?: readonly string[];
 };
 
 /** What makes one item-based document different from another. */
@@ -224,6 +232,8 @@ export type DocumentConfig = {
   advance?: boolean;
   /** Vehicle, transporter and e-way bill. */
   transport?: boolean;
+  /** Lists box numbers and weights, and never shows a price. */
+  packing?: boolean;
   /** Leaves prices off the page when none are typed. */
   optionalPrices?: boolean;
   copySet?: "invoice" | "challan";

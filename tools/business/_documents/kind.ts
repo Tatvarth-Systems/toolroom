@@ -28,11 +28,18 @@ export type DocumentKind<D extends BaseDraft> = {
   /** Rebuilds a draft from saved data, filling gaps and dropping anything damaged. */
   restore: (saved: unknown, today: string) => D | undefined;
   view: (draft: D) => DocumentView;
+  /** Every document in the file when one form makes several, such as a receipt for each month. */
+  pages?: (draft: D) => readonly DocumentView[];
   copies: (draft: D) => readonly string[];
   problems: (draft: D) => readonly string[];
   Editor: ComponentType<{
     draft: D;
     onChange: (patch: Partial<D>) => void;
   }>;
+  /**
+   * The names and signature belong to someone else, such as a landlord. Saving then keeps them with
+   * this tool's draft, away from the business details the other tools share.
+   */
+  ownDetails?: boolean;
   conversions?: readonly Conversion<D>[];
 };

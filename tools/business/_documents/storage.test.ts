@@ -55,6 +55,20 @@ describe("document storage", () => {
     expect(parseDraft(loadSaved("a"))?.upiId).toBe("me@bank");
   });
 
+  it("keeps a landlord's or employee's details away from the business details", () => {
+    saveDraft("a", draft);
+    expect(loadSaved("rent", true)).toBeUndefined();
+    const rent = { seller: { ...draft.seller, name: "Landlord" }, accent: "x" };
+    expect(saveDraft("rent", rent, true)).toBe(true);
+    expect(loadSaved("rent", true)).toEqual(rent);
+    expect(parseDraft(loadSaved("a"))?.seller.name).toBe("Me");
+    forgetAll();
+    expect(loadSaved("rent", true)).toBeUndefined();
+    saveDraft("rent", rent, true);
+    expect(isRemembering()).toBe(true);
+    expect(parseDraft(loadSaved("a"))?.seller.name).toBe("");
+  });
+
   it("forgets every tool's data and nothing else", () => {
     localStorage.setItem("toolroom-favorites", "[]");
     saveDraft("a", draft);

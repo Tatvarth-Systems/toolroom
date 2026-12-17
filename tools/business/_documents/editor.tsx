@@ -81,6 +81,7 @@ const LineCard = ({
   symbol,
   showGst,
   showCode,
+  packing,
   onChange,
   onMove,
   onRemove,
@@ -92,6 +93,8 @@ const LineCard = ({
   symbol: string;
   showGst: boolean;
   showCode: boolean;
+  /** Asks for a box and a weight in place of a price. */
+  packing: boolean;
   onChange: (line: DraftLine) => void;
   onMove: (by: -1 | 1) => void;
   onRemove: () => void;
@@ -165,20 +168,39 @@ const LineCard = ({
           value={line.unit}
           onChange={(unit) => set({ unit })}
         />
-        <NumberField
-          label="Price each"
-          prefix={symbol}
-          value={line.rate}
-          onChange={(rate) => set({ rate })}
-          error={read.rate.error}
-        />
-        <NumberField
-          label="Discount"
-          suffix="%"
-          value={line.discount}
-          onChange={(discount) => set({ discount })}
-          error={read.discount.error}
-        />
+        {packing ? (
+          <>
+            <TextField
+              label="Box number"
+              placeholder="1 or 4-6"
+              value={line.box ?? ""}
+              onChange={(box) => set({ box })}
+            />
+            <NumberField
+              label="Net weight, kg"
+              value={line.weight ?? ""}
+              onChange={(weight) => set({ weight })}
+              error={readNumber(line.weight ?? "").error}
+            />
+          </>
+        ) : (
+          <>
+            <NumberField
+              label="Price each"
+              prefix={symbol}
+              value={line.rate}
+              onChange={(rate) => set({ rate })}
+              error={read.rate.error}
+            />
+            <NumberField
+              label="Discount"
+              suffix="%"
+              value={line.discount}
+              onChange={(discount) => set({ discount })}
+              error={read.discount.error}
+            />
+          </>
+        )}
         {showCode && (
           <TextField
             label="HSN or SAC"
@@ -235,10 +257,17 @@ const ItemsSection = ({ config, draft, totals, onChange }: EditorProps) => {
           line={line}
           index={index}
           count={lines.length}
-          total={formatMoney(totals.lines[index].total, currency)}
+          total={
+            config.packing
+              ? line.box?.trim()
+                ? `Box ${line.box.trim()}`
+                : ""
+              : formatMoney(totals.lines[index].total, currency)
+          }
           symbol={symbol}
           showGst={showGst}
-          showCode={draft.mode !== "none"}
+          showCode={draft.mode !== "none" || Boolean(config.packing)}
+          packing={Boolean(config.packing)}
           onChange={(next) =>
             onChange({ lines: lines.map((old) => (old === line ? next : old)) })
           }
@@ -248,6 +277,15 @@ const ItemsSection = ({ config, draft, totals, onChange }: EditorProps) => {
           }
         />
       ))}
+      {config.packing && (
+        <NumberField
+          label="Gross weight of everything packed, kg (optional)"
+          value={draft.grossWeight}
+          onChange={(grossWeight) => onChange({ grossWeight })}
+          hint="Goods, boxes and padding together"
+          error={readNumber(draft.grossWeight).error}
+        />
+      )}
       <Button
         variant="secondary"
         size="sm"
@@ -418,23 +456,25 @@ const DetailsSection = ({
           }
         />
       )}
-      <Pair>
-        <SelectField
-          label="Currency"
-          value={draft.currency}
-          onChange={(currency) => onChange({ currency })}
-          options={CURRENCY_OPTIONS}
-        />
-        {draft.currency !== "INR" && (
-          <NumberField
-            label={`₹ for 1 ${draft.currency} (optional)`}
-            value={draft.exchangeRate}
-            onChange={(exchangeRate) => onChange({ exchangeRate })}
-            hint="Adds the total in rupees"
+      {!config.packing && (
+        <Pair>
+          <SelectField
+            label="Currency"
+            value={draft.currency}
+            onChange={(currency) => onChange({ currency })}
+            options={CURRENCY_OPTIONS}
           />
-        )}
-      </Pair>
-      {draft.currency === "INR" && (
+          {draft.currency !== "INR" && (
+            <NumberField
+              label={`₹ for 1 ${draft.currency} (optional)`}
+              value={draft.exchangeRate}
+              onChange={(exchangeRate) => onChange({ exchangeRate })}
+              hint="Adds the total in rupees"
+            />
+          )}
+        </Pair>
+      )}
+      {!config.packing && draft.currency === "INR" && (
         <Checkbox
           label="Round the total to the nearest rupee"
           checked={draft.roundOff}

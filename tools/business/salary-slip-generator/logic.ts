@@ -1,3 +1,4 @@
+import { daysInMonth } from "@/lib/dates";
 import { readNumber, roundTo } from "@/lib/money";
 
 import type { BaseDraft } from "../_documents/types";
@@ -46,18 +47,6 @@ export type SlipFigures = {
   gross: number;
   totalDeductions: number;
   net: number;
-};
-
-/** Returns how many days a month has; 30 when the month can't be read. */
-export const daysInMonth = (month: string): number => {
-  const [year, index] = month.split("-").map(Number);
-  return (index && new Date(Date.UTC(year, index, 0)).getUTCDate()) || 30;
-};
-
-/** Moves a YYYY-MM month by some months. */
-export const shiftMonth = (month: string, by: number): string => {
-  const [year, index] = month.split("-").map(Number);
-  return new Date(Date.UTC(year, index - 1 + by, 1)).toISOString().slice(0, 7);
 };
 
 /** Adds up a salary slip. Monthly pay is cut to the days paid for; one-time pay and deductions count as typed. */
