@@ -1,8 +1,11 @@
+const COMPANY_URL = "https://tatvarthsystems.com";
+const PRIVACY_URL = `${COMPANY_URL}/toolroom/privacy`;
+
 export const siteConfig = {
   name: "ToolRoom",
   legalName: "Tatvarth Systems LLP",
   companyName: "Tatvarth Systems",
-  companyUrl: "https://tatvarthsystems.com",
+  companyUrl: COMPANY_URL,
   url: "https://tools.tatvarthsystems.com",
   tagline: "Free browser tools",
   description:
@@ -38,9 +41,11 @@ export const siteConfig = {
     { title: "About", href: "/about" },
     { title: "Contact", href: "/contact" },
   ],
+  privacyUrl: PRIVACY_URL,
+  /** Legal pages, kept on the company website with our other products' ones. The old paths here redirect to them. */
   legalNav: [
-    { title: "Privacy", href: "/privacy" },
-    { title: "Terms", href: "/terms" },
+    { title: "Privacy", href: PRIVACY_URL },
+    { title: "Terms", href: `${COMPANY_URL}/toolroom/terms` },
   ],
   /** Matches `--background` in `app/globals.css` for each color scheme. */
   themeColor: {

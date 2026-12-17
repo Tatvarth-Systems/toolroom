@@ -1,4 +1,5 @@
-// Kept apart from lib/storage.ts (client hooks) so server pages such as /privacy can list them.
+// The privacy policy lists every key here, plus the one in lib/theme.ts. It lives in the
+// tatvarthsystems-web repo (content/toolroom/privacy.tsx): update it there before adding or changing a key.
 export const FAVORITES_KEY = "toolroom-favorites";
 export const RECENTS_KEY = "toolroom-recents";
 /** Business details kept for the invoice and document tools. Present only while the visitor has saving turned on. */

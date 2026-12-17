@@ -41,7 +41,7 @@ describe("sitemap", () => {
   it("only lists pages that are generated", () => {
     const pages = new Set([
       ...["/", "/tools", "/categories", "/for"],
-      ...["/about", "/contact", "/privacy", "/terms"],
+      ...["/about", "/contact"],
       ...getCategoryOverview().map(({ slug }) => `/categories/${slug}`),
       ...getAllGroups().map(
         ({ category, group }) => `/categories/${category.slug}/${group.slug}`,

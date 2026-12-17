@@ -99,12 +99,12 @@ export const SiteFooter = () => {
             <ul aria-label="Legal" className="flex gap-4">
               {siteConfig.legalNav.map((link) => (
                 <li key={link.href}>
-                  <Link
+                  <ExternalLink
                     href={link.href}
                     className="underline-offset-4 transition-colors hover:text-foreground hover:underline"
                   >
                     {link.title}
-                  </Link>
+                  </ExternalLink>
                 </li>
               ))}
             </ul>

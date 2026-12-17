@@ -45,6 +45,14 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   headers: async () => [{ source: "/:path*", headers: securityHeaders }],
+  // The legal pages moved to the company website. Browsers cache these for good,
+  // so the pages there must keep their URLs.
+  redirects: async () =>
+    ["privacy", "terms"].map((page) => ({
+      source: `/${page}`,
+      destination: `https://tatvarthsystems.com/toolroom/${page}`,
+      permanent: true,
+    })),
   // Agent instructions live in CLAUDE.md; stop `next dev` from recreating AGENTS.md.
   agentRules: false,
   experimental: {

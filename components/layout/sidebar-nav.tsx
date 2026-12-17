@@ -7,6 +7,7 @@ import { ChevronRight } from "lucide-react";
 
 import type { NavCategory } from "@/catalog";
 import { toneClasses } from "@/catalog/tones";
+import { ExternalLink } from "@/components/ui/external-link";
 import { cn } from "@/lib/utils";
 
 import { useShell } from "./shell-provider";
@@ -91,6 +92,7 @@ export const SidebarLinks = ({
   title,
   links,
   matchPrefix = false,
+  external = false,
   heading,
   className,
 }: {
@@ -100,6 +102,8 @@ export const SidebarLinks = ({
   links: readonly SidebarLink[];
   /** Also highlight a link when the current page is below it, e.g. /for/students under /for. */
   matchPrefix?: boolean;
+  /** The links go to another site, so they open in a new tab and are never current. */
+  external?: boolean;
   /** Heading props, or false to label the nav without a visible heading. */
   heading?: { href: string; linkLabel: string } | false;
   className?: string;
@@ -119,6 +123,18 @@ export const SidebarLinks = ({
       )}
       <ul className="space-y-px">
         {links.map((link) => {
+          if (external)
+            return (
+              <li key={link.href}>
+                <ExternalLink
+                  href={link.href}
+                  showIcon
+                  className={rowClasses(false)}
+                >
+                  {link.title}
+                </ExternalLink>
+              </li>
+            );
           const active = isCurrent(pathname, link.href, matchPrefix);
           return (
             <li key={link.href}>

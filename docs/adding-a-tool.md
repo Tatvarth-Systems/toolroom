@@ -62,7 +62,7 @@ Use the shared building blocks in `components/ui/` (`Button`, `Textarea`, `Input
 - **`icon`**: any [Lucide](https://lucide.dev/icons) icon.
 - **`group`**: the group within the category. Related tools and "More in this group" links come from it.
 - **`related`**: hand-picked related tool slugs. Same-group, same-category and same-audience tools are added automatically.
-- **`processing`** (optional, default `"browser"`): set `"server"` only if the tool genuinely needs a server for part of its job. The tool page then says so plainly instead of showing "Runs in your browser". Site-wide privacy copy depends on this being accurate.
+- **`processing`** (optional, default `"browser"`): set `"server"` only if the tool genuinely needs a server for part of its job. The tool page then says so plainly instead of showing "Runs in your browser". Site-wide privacy copy depends on this being accurate, and the privacy policy says no tool uses a server, so update it first (see [Things to keep in mind](#things-to-keep-in-mind)).
 - **`country`** (optional): `"AU"`, `"CA"`, `"GB"` or `"US"`, only for a tool built on one country's rules outside India. It shows a country badge and sets the page's share locale. Leave it out everywhere else.
 - **`addedAt` / `updatedAt`**: `YYYY-MM-DD`. Bump `updatedAt` on meaningful changes; it feeds the sitemap.
 - **`featured`**: pins the tool to the home page.
@@ -108,6 +108,7 @@ These need a look on a schedule:
 ## Things to keep in mind
 
 - **Privacy is the product.** Tools must never send user input over the network. If a tool needs extra browser capabilities (`blob:`, web workers, WebAssembly), widen the Content-Security-Policy in [`next.config.ts`](../next.config.ts) for that need only.
+- **The privacy policy lives in the `tatvarthsystems-web` repo**, in `content/toolroom/privacy.tsx`, and is published at [tatvarthsystems.com/toolroom/privacy](https://tatvarthsystems.com/toolroom/privacy). It names every local storage key and says no tool uses a server. Publish the updated policy there before shipping a tool that saves something new or needs a server.
 - **Heavy libraries** (PDF, image or video processing) should be imported inside `tool.tsx` or lazily on first use, never from `meta.ts` or `content.ts`.
 - **Links** in components go through `next/link` for internal pages, `ExternalLink` (`components/ui/external-link.tsx`, opens in a new tab with `rel="noopener noreferrer"`) for other sites, and `MailLink` for email. ESLint rejects a raw `<a>`.
 - **New groups**: add them to the category's `groups` with full SEO copy (the tests check the lengths) and at least one live or planned tool, so the page is never empty.
