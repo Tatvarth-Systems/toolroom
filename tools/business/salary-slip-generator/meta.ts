@@ -27,7 +27,7 @@ export const meta = defineTool({
     "amount-in-words",
     "tds-calculator",
     "payment-receipt-generator",
-    "break-even-calculator",
+    "commission-calculator",
   ],
   addedAt: "2026-12-17",
   updatedAt: "2026-12-17",

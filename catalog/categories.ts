@@ -851,9 +851,10 @@ export const categories = [
         name: "Pricing and margins",
         title: "Pricing, margin and markup calculators",
         description:
-          "Work out profit margins, markups, break-even points and discounts. Free pricing calculators for small businesses and freelancers.",
+          "Work out margin, break-even, discounts, marketplace profit, commission and freelance rates in rupees. Free pricing calculators with the working shown.",
         intro: [
           "Most pricing mistakes come from mixing up margin and markup, forgetting the GST inside a selling price, or not knowing how many sales it takes to cover the rent. These calculators deal with each of those directly.",
+          "Then come the questions each trade has to answer. Online sellers need the profit left after fees and returns. Shops need to know what a festival offer really costs. Freelancers need a rate that pays for their holidays too.",
           "Enter your own costs in rupees and see the profit, the percentage and the steps in between.",
         ],
         faq: [
@@ -882,6 +883,24 @@ export const categories = [
           "Work out cash runway, when to reorder stock, what your ads cost and what a customer is worth. Free planning calculators for small businesses.",
         intro: [
           "Answer the questions that decide whether a business grows or stalls: how many months the bank balance will last, when to place the next stock order, and whether the money spent on ads is coming back.",
+          "None of them needs an accounting system. A bank balance, last month's sales and an honest guess are enough to start, and you can change one figure at a time to see what matters most.",
+        ],
+        faq: [
+          {
+            question: "Which figure should a small business watch first?",
+            answer:
+              "Cash. A business can survive a poor month of sales, but not an empty bank account. Check your runway every month, and look at stock and marketing once you know you have time.",
+          },
+          {
+            question: "How accurate are these estimates?",
+            answer:
+              "The sums are exact, but the answer is only as good as the figures you type. Use real numbers from the last three months where you can, and try a worse case as well as the likely one.",
+          },
+          {
+            question: "Are my business figures stored?",
+            answer:
+              "No. These calculators work in your browser and keep nothing. Reload the page and the example figures come back.",
+          },
         ],
       },
       {

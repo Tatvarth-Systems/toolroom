@@ -25,7 +25,12 @@ export const meta = defineTool({
     "tds on commission",
   ],
   icon: HandCoins,
-  related: ["gst-calculator", "msme-interest-calculator", "gstin-validator"],
+  related: [
+    "commission-calculator",
+    "gst-calculator",
+    "msme-interest-calculator",
+    "gstin-validator",
+  ],
   addedAt: "2026-12-17",
   updatedAt: "2026-12-17",
   status: "stable",

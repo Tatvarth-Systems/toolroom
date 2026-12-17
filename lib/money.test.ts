@@ -55,6 +55,7 @@ describe("parseAmount", () => {
     ["18%", 18],
     [".5", 0.5],
     ["-20", -20],
+    ["−20", -20],
     ["5.", 5],
   ])("reads %j", (text, expected) => {
     expect(parseAmount(text)).toBe(expected);

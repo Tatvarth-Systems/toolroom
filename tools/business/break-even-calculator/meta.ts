@@ -23,7 +23,11 @@ export const meta = defineTool({
     "sales target calculator",
   ],
   icon: Scale,
-  related: ["margin-calculator"],
+  related: [
+    "margin-calculator",
+    "discount-impact-calculator",
+    "cash-runway-calculator",
+  ],
   addedAt: "2026-12-17",
   updatedAt: "2026-12-17",
   status: "stable",

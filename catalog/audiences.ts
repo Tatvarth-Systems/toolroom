@@ -172,7 +172,7 @@ export const audiences = [
     name: "Marketers",
     title: "Free tools for marketers",
     description:
-      "Free marketing tools: character counters for every platform, UTM builders, image resizers and copy helpers. Quick, private and no sign-up.",
+      "Free marketing tools: ROAS and CPC calculator, customer lifetime value, discount planning and word counts. Quick, private and no sign-up.",
     intro: [
       "Fit copy to platform limits, build tracking links, resize images for every channel and tidy up campaign data.",
       "Campaign plans and customer data stay in your browser rather than on a third-party server.",
@@ -195,7 +195,7 @@ export const audiences = [
           "No. Everything you enter is processed in your browser, so launch plans and client copy stay private.",
       },
     ],
-    featured: ["word-counter"],
+    featured: ["ad-metrics-calculator", "ltv-cac-calculator", "word-counter"],
   },
   {
     slug: "small-business",

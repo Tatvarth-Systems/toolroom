@@ -18,6 +18,8 @@ type NumberFieldProps = {
   hint?: ReactNode;
   error?: string;
   placeholder?: string;
+  /** For figures that can be below zero: the decimal keypad on iPhones has no minus key. */
+  allowNegative?: boolean;
   className?: string;
 };
 
@@ -34,6 +36,7 @@ export const NumberField = ({
   hint,
   error,
   placeholder,
+  allowNegative,
   className,
 }: NumberFieldProps) => {
   const id = useId();
@@ -59,7 +62,7 @@ export const NumberField = ({
           id={id}
           value={value}
           onChange={(event) => onChange(event.target.value)}
-          inputMode="decimal"
+          inputMode={allowNegative ? "text" : "decimal"}
           autoComplete="off"
           placeholder={placeholder}
           aria-invalid={Boolean(error)}

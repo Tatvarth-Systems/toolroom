@@ -27,7 +27,7 @@ export const meta = defineTool({
   related: [
     "proforma-invoice-generator",
     "gst-invoice-generator",
-    "margin-calculator",
+    "freelance-rate-calculator",
     "purchase-order-generator",
   ],
   addedAt: "2026-12-17",

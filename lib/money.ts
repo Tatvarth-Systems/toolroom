@@ -48,6 +48,10 @@ export const formatMoney = (
     trailingZeroDisplay: fixed ? "auto" : "stripIfInteger",
   } as Intl.NumberFormatOptions).format(value === 0 ? 0 : value);
 
+/** Formats rupees rounded to the paisa, the usual way calculators show an answer. */
+export const formatRupees = (value: number): string =>
+  formatMoney(roundTo(value));
+
 /** Formats an amount with two decimals and its currency's digit grouping but no symbol, for table columns. */
 export const formatAmount = (value: number, currency = "INR"): string =>
   formatter(currencyLocale(currency), {
@@ -69,7 +73,10 @@ export const formatPercent = (value: number, decimals = 2): string =>
 
 /** Parses a typed amount, ignoring currency signs, spaces and any digit grouping; undefined when it isn't a number. */
 export const parseAmount = (text: string): number | undefined => {
-  const cleaned = text.replace(/[\s,₹$£€%]|^rs\.?/gi, "");
+  const cleaned = text
+    .replace(/[\s,₹$£€%]|^rs\.?/gi, "")
+    // Copied figures often use the proper minus sign.
+    .replace("−", "-");
   if (!/^[+-]?(?:\d+\.?\d*|\.\d+)$/.test(cleaned)) return undefined;
   const value = Number(cleaned);
   return Number.isFinite(value) ? value : undefined;

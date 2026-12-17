@@ -132,18 +132,6 @@ export const plannedTools: readonly PlannedTool[] = [
     "Expense Report Generator",
     "Barcode Generator",
   ]),
-  ...plan("business", "pricing", [
-    "Discount Impact Calculator",
-    "Freelance Rate Calculator",
-    "Online Seller Profit Calculator",
-    "Commission Calculator",
-  ]),
-  ...plan("business", "planning", [
-    "Cash Runway Calculator",
-    "Reorder Point Calculator",
-    "Ad Metrics Calculator",
-    "LTV CAC Calculator",
-  ]),
   ...plan("business", "tax-by-country", [
     "UK Late Payment Interest Calculator",
     "UK VAT Calculator",

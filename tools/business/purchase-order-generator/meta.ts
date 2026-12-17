@@ -27,7 +27,7 @@ export const meta = defineTool({
     "msme-interest-calculator",
     "gstin-validator",
     "delivery-challan-generator",
-    "gst-calculator",
+    "reorder-point-calculator",
   ],
   addedAt: "2026-12-17",
   updatedAt: "2026-12-17",
