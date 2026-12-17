@@ -764,10 +764,10 @@ export const categories = [
     name: "Business tools",
     shortName: "Business",
     description:
-      "Free business tools for invoices, GST, margins, pricing and everyday paperwork. Built for freelancers and small businesses, private in your browser.",
+      "Free business tools for GST, invoices, margins, pricing and cash planning. Built for Indian freelancers and small businesses, private in your browser.",
     intro: [
-      "Work out margins and markups, calculate GST, draft simple invoices and handle the small calculations that come with running a business.",
-      "Your numbers never leave your browser, so you can work with real client and pricing data without exposing it.",
+      "Price a product, check a GST amount, raise an invoice or find out how long your cash will last. These are the sums and documents that come up every week when you run a shop, an agency or a one-person business in India.",
+      "Each calculator shows its working, so you can check the method and explain the number to a client or your accountant. Your figures stay in your browser, which means you can use real prices and real customer details.",
     ],
     icon: Briefcase,
     tone: "stone",
@@ -816,7 +816,45 @@ export const categories = [
         description:
           "Work out profit margins, markups, break-even points and discounts. Free pricing calculators for small businesses and freelancers.",
         intro: [
-          "Set prices with confidence by seeing margin, markup and break-even side by side.",
+          "Most pricing mistakes come from mixing up margin and markup, forgetting the GST inside a selling price, or not knowing how many sales it takes to cover the rent. These calculators deal with each of those directly.",
+          "Enter your own costs in rupees and see the profit, the percentage and the steps in between.",
+        ],
+        faq: [
+          {
+            question: "Should I use margin or markup to set prices?",
+            answer:
+              "Either works if you are consistent. Markup is quicker at the counter because you add it to the cost. Margin is better for planning, because it tells you how much of each rupee of sales you keep.",
+          },
+          {
+            question: "Should I include GST when I work out profit?",
+            answer:
+              "No. GST you collect belongs to the government, so take it out of the selling price first. If you claim input tax credit, take GST out of your cost as well.",
+          },
+          {
+            question: "What is a good profit margin for a small business?",
+            answer:
+              "It depends on the trade. Grocery shops live on thin margins and fast turnover, while services and handmade goods need much higher ones. Compare with others in your line of work, and make sure your margin covers rent, salaries and other fixed costs.",
+          },
+        ],
+      },
+      {
+        slug: "planning",
+        name: "Planning and growth",
+        title: "Cash flow, stock and marketing calculators",
+        description:
+          "Work out cash runway, when to reorder stock, what your ads cost and what a customer is worth. Free planning calculators for small businesses.",
+        intro: [
+          "Answer the questions that decide whether a business grows or stalls: how many months the bank balance will last, when to place the next stock order, and whether the money spent on ads is coming back.",
+        ],
+      },
+      {
+        slug: "tax-by-country",
+        name: "Tax tools by country",
+        title: "UK, US, Canada and Australia tax tools",
+        description:
+          "Tax calculators made for one country at a time: UK VAT and late payment interest, US self-employment tax, Canadian sales tax and Australian GST.",
+        intro: [
+          "Tax rules don't travel well, so each tool here is built for a single country, with that country's rates, wording and currency. Useful if you run a business there, or invoice clients who do.",
         ],
       },
     ],

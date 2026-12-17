@@ -15,6 +15,7 @@ import { CopyButton } from "@/components/ui/copy-button";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { Select } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
+import { downloadText } from "@/lib/download";
 
 import {
   byteSize,
@@ -34,17 +35,9 @@ const MODES = [
   { value: "minify", label: "Minify" },
 ] as const;
 
-/** Saves text as a .json file using a temporary in-memory link. */
-const downloadJson = (text: string) => {
-  const url = URL.createObjectURL(
-    new Blob([text], { type: "application/json" }),
-  );
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = "formatted.json";
-  link.click();
-  URL.revokeObjectURL(url);
-};
+/** Saves the result as a .json file. */
+const downloadJson = (text: string) =>
+  downloadText(text, "formatted.json", "application/json");
 
 /** JSON formatter UI: live validation, pretty-print or minify, and copy/download of the result. */
 const JsonFormatter = () => {

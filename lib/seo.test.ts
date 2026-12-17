@@ -82,6 +82,15 @@ describe("faqJsonLd", () => {
   });
 });
 
+describe("faqJsonLd markup", () => {
+  it("publishes plain words, without backticks or link syntax", () => {
+    const node = faqJsonLd([
+      { question: "Q?", answer: "Use `x` or [this](/tools/word-counter)." },
+    ]);
+    expect(JSON.stringify(node)).toContain("Use x or this.");
+  });
+});
+
 describe("serializeJsonLd", () => {
   it("escapes < so a value can't close the script tag", () => {
     const json = serializeJsonLd(

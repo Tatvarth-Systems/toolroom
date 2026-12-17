@@ -8,6 +8,7 @@ import type {
   FaqItem,
   ToolMeta,
 } from "@/catalog/types";
+import { stripInline } from "@/lib/inline-markup";
 import { siteConfig } from "@/lib/site-config";
 
 export type JsonLdObject = Record<string, unknown>;
@@ -181,11 +182,17 @@ export const faqJsonLd = (faq: readonly FaqItem[]): JsonLdObject | undefined =>
         "@type": "FAQPage",
         mainEntity: faq.map((item) => ({
           "@type": "Question",
-          name: item.question,
-          acceptedAnswer: { "@type": "Answer", text: item.answer },
+          name: stripInline(item.question),
+          acceptedAnswer: { "@type": "Answer", text: stripInline(item.answer) },
         })),
       }
     : undefined;
+
+/** schema.org application categories for tool categories that have a better fit than "utilities". */
+const APPLICATION_CATEGORIES: Readonly<Record<string, string>> = {
+  developer: "DeveloperApplication",
+  business: "BusinessApplication",
+};
 
 /** Returns a WebApplication node describing a free, browser-based tool. */
 export const toolJsonLd = (tool: ToolMeta): JsonLdObject => ({
@@ -195,9 +202,7 @@ export const toolJsonLd = (tool: ToolMeta): JsonLdObject => ({
   description: tool.description,
   url: absoluteUrl(`/tools/${tool.slug}`),
   applicationCategory:
-    tool.category === "developer"
-      ? "DeveloperApplication"
-      : "UtilitiesApplication",
+    APPLICATION_CATEGORIES[tool.category] ?? "UtilitiesApplication",
   applicationSubCategory: getCategory(tool.category)?.shortName,
   operatingSystem: "Any",
   browserRequirements: "Requires JavaScript. Works in any modern browser.",
