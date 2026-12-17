@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
@@ -34,6 +35,10 @@ import {
 } from "@/lib/seo";
 import { siteConfig } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
+
+// Set here, not in the layout, where every page without its own canonical would
+// inherit it. Title, description and share image come from the layout.
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 const homeFaq: readonly FaqItem[] = [
   {
