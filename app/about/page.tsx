@@ -120,8 +120,10 @@ const AboutPage = () => {
         <p>
           Your preferences, such as the theme and the tools you save, are kept
           in your browser’s own storage, never in an account on our side. The{" "}
-          <Link href="/privacy">privacy policy</Link> lists exactly what is
-          stored.
+          <ExternalLink href={siteConfig.privacyUrl}>
+            privacy policy
+          </ExternalLink>{" "}
+          lists exactly what is stored.
         </p>
         <h3>Check it yourself</h3>
         <p>

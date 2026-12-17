@@ -89,6 +89,7 @@ export const Sidebar = () => {
           id="sidebar-legal"
           title="Legal"
           links={siteConfig.legalNav}
+          external
           className="md:hidden"
         />
       </div>
