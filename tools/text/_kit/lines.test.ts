@@ -1,0 +1,37 @@
+import { describe, expect, it } from "vitest";
+
+import { detectLineEnding, naturalCollator, splitLines } from "./lines";
+
+describe("splitLines", () => {
+  it("returns no lines for empty text", () => {
+    expect(splitLines("")).toEqual([]);
+  });
+
+  it("treats a final line break as the end of the last line", () => {
+    expect(splitLines("a\nb\n")).toEqual(["a", "b"]);
+  });
+
+  it("keeps blank lines in the middle and handles every line ending", () => {
+    expect(splitLines("a\r\n\r\nb\rc")).toEqual(["a", "", "b", "c"]);
+  });
+
+  it("keeps a lone line break as one blank line", () => {
+    expect(splitLines("\n")).toEqual([""]);
+  });
+});
+
+describe("detectLineEnding", () => {
+  it("picks the ending most lines use", () => {
+    expect(detectLineEnding("a\r\nb\r\nc\n")).toBe("\r\n");
+    expect(detectLineEnding("a\nb")).toBe("\n");
+  });
+});
+
+describe("naturalCollator", () => {
+  it("puts numbers in counting order", () => {
+    expect(["item 10", "item 2"].sort(naturalCollator.compare)).toEqual([
+      "item 2",
+      "item 10",
+    ]);
+  });
+});

@@ -72,6 +72,14 @@ Tools in `tools/developer/` share code in `tools/developer/_kit/`. Look there be
 - Commands: `shell.ts` splits a command the way a shell does and quotes words for Bash, PowerShell and Command Prompt. `curl.ts` builds on it.
 - `secrets.ts`: recognises secrets by their name or form. Add a new kind of key here, so that every tool that hides secrets learns it. In tests, join sample keys from pieces, because scanners report anything that looks real.
 
+### Shared parts for text tools
+
+Tools in `tools/text/` share code in `tools/text/_kit/`. They also reuse `useDataSource`, `DataInput`, `OutputPanel` and `OptionBar` from `tools/data/_table/`.
+
+- Splitting text: `segment.ts` (words with their positions, characters as people see them, sentences, UTF-8 size and the English `STOP_WORDS` list, all on `Intl.Segmenter`) and `lines.ts` (`splitLines`, where a final line break closes the last line rather than adding an empty one, line-ending detection and a natural-order collator).
+- Numbers: `format.ts` formats counts with Indian digit grouping, one-decimal figures and plurals such as "3 lines".
+- Layout: `prose-input.tsx` (a writing box with readable type and spell check, plus Open file, Sample and Clear, for prose; use `DataInput` for lists and code), `stat-grid.tsx` (a grid of totals) and `marked-text.tsx` (text with stretches highlighted in red, amber or orange, each with a hover note).
+
 ## 3. Write the meta
 
 - **`description`** (50–160 characters): the meta description. Say what the tool does and that it runs in the browser.

@@ -29,10 +29,10 @@ export const categories = [
     name: "Text tools",
     shortName: "Text",
     description:
-      "Free text tools to count words, change case, clean up and compare text. Everything runs in your browser, so your writing stays private.",
+      "Free text tools to count words, check readability, change case, clean up, sort and extract text. Everything runs in your browser, so your writing stays private.",
     intro: [
-      "Count words and characters, change letter case, strip extra spaces, sort lines or compare two drafts. These text tools work on whatever you paste in and give you the result instantly.",
-      "Nothing you type is uploaded. Each tool runs entirely in your browser, which makes them safe for unpublished drafts, client documents and anything else you would rather keep to yourself.",
+      "Count words, characters and SMS segments, score how readable a draft is, fix letter case, strip extra spaces and line breaks, sort and deduplicate lists, pull email addresses out of a page or turn Markdown into HTML. These text tools work on whatever you paste in and give you the result instantly.",
+      "Nothing you type is uploaded. Each tool runs entirely in your browser, which makes them safe for unpublished drafts, client documents, customer lists and anything else you would rather keep to yourself.",
     ],
     icon: Type,
     tone: "amber",
@@ -45,23 +45,33 @@ export const categories = [
       {
         question: "Do the text tools handle languages other than English?",
         answer:
-          "Yes. They are built on your browser's Unicode support, so accented letters, emoji and scripts such as Devanagari, Chinese and Arabic are treated as the characters you see rather than as raw bytes.",
+          "Yes. They are built on your browser's Unicode support, so accented letters, emoji and scripts such as Devanagari, Chinese and Arabic are treated as the characters you see rather than as raw bytes. A few tools, such as the readability checker, are for English only and say so.",
       },
       {
         question: "How much text can I paste?",
         answer:
           "ToolRoom sets no limit of its own. The work happens on your device, so the practical limit is its memory: very large pastes may feel slower on older phones, but everyday documents are handled instantly.",
       },
+      {
+        question: "Can I open a file instead of pasting?",
+        answer:
+          "Yes. Most text tools have an Open file button and accept a file dropped on the text box. The file is read on your device, and text saved in older Windows encodings is detected and shown correctly.",
+      },
+      {
+        question: "Can you build a text-processing tool for my team?",
+        answer:
+          "Yes. If your team cleans, checks or reformats the same kind of text every day, Tatvarth Systems, the company behind ToolRoom, builds custom tools and automations for that. Tell us about it through the contact page.",
+      },
     ],
     groups: [
       {
         slug: "counters",
         name: "Counters",
-        title: "Word and character counters",
+        title: "Text counters and readability checkers",
         description:
-          "Free word, character, sentence and line counters with reading time. Check essays, posts and copy against limits, privately in your browser.",
+          "Free word, character, line and SMS counters, word frequency and readability scores. Check text against any limit, privately in your browser.",
         intro: [
-          "Count words, characters, sentences, paragraphs and lines, and see how long a text takes to read. Useful for essays with word limits, meta descriptions, ad copy and anything else that has to fit.",
+          "Count words, characters, sentences and lines, see how many SMS a message takes, find the words you repeat most and score how easy a draft is to read. Useful for essays with word limits, meta descriptions, ad copy, bulk SMS and anything else that has to fit.",
         ],
         faq: [
           {
@@ -79,6 +89,11 @@ export const categories = [
             answer:
               "From the word count, at an average silent reading speed of 238 words per minute. Speaking time uses a slower 140 words per minute.",
           },
+          {
+            question: "Why does my SMS count as two messages?",
+            answer:
+              "A plain SMS holds 160 characters, but one character outside the basic GSM alphabet, such as a curly quote, ₹ or any Hindi letter, cuts that to 70. The SMS counter shows which characters did it.",
+          },
         ],
       },
       {
@@ -88,17 +103,37 @@ export const categories = [
         description:
           "Change text to upper, lower, title or sentence case, remove extra spaces and line breaks, and tidy pasted text. Free and private in your browser.",
         intro: [
-          "Fix letter case, strip double spaces, remove line breaks and clean up text pasted from PDFs, emails and spreadsheets so it is ready to use.",
+          "Fix letter case, strip double spaces, remove line breaks and clean up text pasted from PDFs, emails, web pages and AI chat tools so it is ready to use.",
         ],
       },
       {
         slug: "compare-and-sort",
         name: "Compare and sort",
-        title: "Sort and deduplicate lines of text",
+        title: "Sort, deduplicate and compare lists",
         description:
-          "Sort lines alphabetically, remove duplicate lines and put lists in order. Fast, free text utilities that run in your browser, with nothing uploaded.",
+          "Sort lines, remove duplicate lines, compare two lists and find and replace text. Fast, free text utilities that run in your browser, with nothing uploaded.",
         intro: [
-          "Put lists in order and remove repeated lines. To see what changed between two drafts, use the Diff Checker in the developer tools; it works for ordinary text too.",
+          "Put lists in order, remove repeated lines, see which entries two lists share and replace words across a whole document. To see what changed between two drafts, use the Diff Checker in the developer tools; it works for ordinary text too.",
+        ],
+      },
+      {
+        slug: "lines-and-lists",
+        name: "Lines and lists",
+        title: "Line and list tools",
+        description:
+          "Turn a column into a comma-separated list, add text to every line, split long text into parts and wrap or reverse lines. Free, in your browser.",
+        intro: [
+          "Reshape text one line at a time: join a column of values with commas or quotes for SQL and spreadsheets, add a prefix or suffix to every line, split a long text into chunks that fit a limit, and wrap lines to a fixed width.",
+        ],
+      },
+      {
+        slug: "extractors",
+        name: "Extractors",
+        title: "Extract emails, links and numbers from text",
+        description:
+          "Pull every email address, link or number out of a page, a document or an export, remove duplicates and download the list. Free and private.",
+        intro: [
+          "Paste a web page, an email thread, a PDF's text or a messy export and get a clean list of the email addresses, links or numbers in it, with duplicates removed and ready to copy or save as CSV.",
         ],
       },
       {
@@ -106,9 +141,29 @@ export const categories = [
         name: "Generators",
         title: "Text generators",
         description:
-          "Generate placeholder text, random words and slugs for designs, tests and drafts. Free text generators that work instantly in your browser.",
+          "Generate placeholder text and URL slugs, repeat text and pick random names from a list. Free text generators that work instantly in your browser.",
         intro: [
-          "Create lorem ipsum, random words and URL slugs when you need filler content for a layout, sample data for a test or a clean URL for a page.",
+          "Create lorem ipsum for a layout, a clean URL slug for a page, repeated text to test a field's limit, or a fair random pick from a list of names for a giveaway or a classroom.",
+        ],
+      },
+      {
+        slug: "markdown",
+        name: "Markdown",
+        title: "Markdown editor and converters",
+        description:
+          "Write Markdown with a live preview, convert Markdown to HTML and HTML to Markdown. Free tools that run in your browser, with nothing uploaded.",
+        intro: [
+          "Draft README files, notes and documentation in Markdown and see the result as you type, or convert between Markdown and HTML for a blog, a CMS or an email.",
+        ],
+      },
+      {
+        slug: "codes-and-scripts",
+        name: "Codes and scripts",
+        title: "Morse code, NATO alphabet and Hindi fonts",
+        description:
+          "Translate Morse code, spell names with the NATO alphabet, convert Kruti Dev Hindi to Unicode and listen to text read aloud. Free, in your browser.",
+        intro: [
+          "Translate to and from Morse code, spell out names and booking codes clearly over the phone, convert old Kruti Dev Hindi text to Unicode that works everywhere, and hear your text read aloud by your device.",
         ],
       },
     ],
