@@ -76,9 +76,10 @@ Tools in `tools/developer/` share code in `tools/developer/_kit/`. Look there be
 
 Tools in `tools/text/` share code in `tools/text/_kit/`. They also reuse `useDataSource`, `DataInput`, `OutputPanel` and `OptionBar` from `tools/data/_table/`.
 
-- Splitting text: `segment.ts` (words with their positions, characters as people see them, sentences, UTF-8 size and the English `STOP_WORDS` list, all on `Intl.Segmenter`) and `lines.ts` (`splitLines`, where a final line break closes the last line rather than adding an empty one, line-ending detection and a natural-order collator).
+- Splitting text: `segment.ts` (words with their positions, characters as people see them, sentences, UTF-8 size and the English `STOP_WORDS` list, all on `Intl.Segmenter`) and `lines.ts` (`splitLines`, where a final line break closes the last line rather than adding an empty one, `mapLines`, which rewrites each line and keeps every line break as it was, line-ending detection and a natural-order collator).
 - Numbers: `format.ts` formats counts with Indian digit grouping, one-decimal figures and plurals such as "3 lines".
-- Layout: `prose-input.tsx` (a writing box with readable type and spell check, plus Open file, Sample and Clear, for prose; use `DataInput` for lists and code), `stat-grid.tsx` (a grid of totals) and `marked-text.tsx` (text with stretches highlighted in red, amber or orange, each with a hover note).
+- Layout: `text-tool.tsx` (options, input and result side by side with a one-line summary, for tools that turn one text into another), `prose-input.tsx` (a writing box with readable type and spell check, plus Open file, Sample and Clear, for prose; use `DataInput` for lists, code and HTML), `text-output.tsx` (the result box with Copy, Download and Use as input, which passes the result back in so steps can be chained), `stat-grid.tsx` (a grid of totals) and `marked-text.tsx` (text with stretches highlighted in red, amber or orange, each with a hover note).
+- Text tools reuse logic across folders where a job is shared: the Case Converter takes its Title Case from `title-case-converter/logic.ts`, and the Text Cleaner uses the Unicode Inspector's cleaning and `remove-extra-spaces/logic.ts`, so the same input always gets the same treatment.
 
 ## 3. Write the meta
 

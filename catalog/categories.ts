@@ -104,6 +104,25 @@ export const categories = [
           "Change text to upper, lower, title or sentence case, remove extra spaces and line breaks, and tidy pasted text. Free and private in your browser.",
         intro: [
           "Fix letter case, strip double spaces, remove line breaks and clean up text pasted from PDFs, emails, web pages and AI chat tools so it is ready to use.",
+          "Each tool shows the result beside your text as you type, with a line saying what changed. Use as input passes the result back in, so you can chain steps: join the lines of a PDF, then clean it, then fix its case.",
+        ],
+        faq: [
+          {
+            question: "Which tool fixes text copied from a PDF?",
+            answer:
+              "Start with Remove Line Breaks, which joins the broken lines back into paragraphs and mends words split by a hyphen. Then run the Text Cleaner if quotes, spaces or hidden characters still look wrong.",
+          },
+          {
+            question: "How do I remove the asterisks from ChatGPT answers?",
+            answer:
+              "Paste the answer into the Text Cleaner with Remove Markdown ticked. Bold marks, heading hashes, backticks and link syntax go, and the words stay.",
+          },
+          {
+            question:
+              "What is the difference between Title Case and Capitalized Case?",
+            answer:
+              "Capitalized Case gives every word a capital. Title Case follows a style guide and keeps short words such as of, the and and in lower case, unless they start or end the title.",
+          },
         ],
       },
       {

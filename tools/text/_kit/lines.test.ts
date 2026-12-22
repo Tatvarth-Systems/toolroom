@@ -1,6 +1,11 @@
 import { describe, expect, it } from "vitest";
 
-import { detectLineEnding, naturalCollator, splitLines } from "./lines";
+import {
+  detectLineEnding,
+  mapLines,
+  naturalCollator,
+  splitLines,
+} from "./lines";
 
 describe("splitLines", () => {
   it("returns no lines for empty text", () => {
@@ -33,5 +38,13 @@ describe("naturalCollator", () => {
       "item 2",
       "item 10",
     ]);
+  });
+});
+
+describe("mapLines", () => {
+  it("changes each line and keeps every kind of line break", () => {
+    expect(mapLines("a\r\nb\n\nc", (line, i) => `${i}${line}`)).toBe(
+      "0a\r\n1b\n2\n3c",
+    );
   });
 });

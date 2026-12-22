@@ -29,3 +29,13 @@ export const naturalCollator = new Intl.Collator(undefined, {
   numeric: true,
   sensitivity: "base",
 });
+
+/** Rewrites each line of a text and keeps its line breaks exactly as they were. */
+export const mapLines = (
+  text: string,
+  change: (line: string, index: number) => string,
+): string =>
+  text
+    .split(/(\r\n|\r|\n)/)
+    .map((part, index) => (index % 2 ? part : change(part, index / 2)))
+    .join("");
