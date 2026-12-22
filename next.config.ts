@@ -34,7 +34,9 @@ const securityHeaders = [
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   {
     key: "Permissions-Policy",
-    value: "camera=(), microphone=(), geolocation=()",
+    // The QR scanner needs the camera. This has to be site-wide, because moving
+    // between pages inside the app keeps the policy of the first page loaded.
+    value: "camera=(self), microphone=(), geolocation=()",
   },
   {
     key: "Strict-Transport-Security",
@@ -47,12 +49,29 @@ const nextConfig: NextConfig = {
   headers: async () => [{ source: "/:path*", headers: securityHeaders }],
   // The legal pages moved to the company website. Browsers cache these for good,
   // so the pages there must keep their URLs.
-  redirects: async () =>
-    ["privacy", "terms"].map((page) => ({
+  redirects: async () => [
+    ...["privacy", "terms"].map((page) => ({
       source: `/${page}`,
       destination: `https://tatvarthsystems.com/toolroom/${page}`,
       permanent: true,
     })),
+    // Images used to be served from these addresses, which link previews and feeds still hold.
+    {
+      source: "/opengraph-image",
+      destination: "/og/home.png",
+      permanent: true,
+    },
+    {
+      source: "/:path+/opengraph-image",
+      destination: "/og/:path+.png",
+      permanent: true,
+    },
+    {
+      source: "/apple-icon",
+      destination: "/apple-icon.png",
+      permanent: true,
+    },
+  ],
   // Agent instructions live in CLAUDE.md; stop `next dev` from recreating AGENTS.md.
   agentRules: false,
   experimental: {

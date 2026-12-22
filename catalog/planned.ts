@@ -23,39 +23,6 @@ const plan = <C extends CategorySlug>(
  * pruned at leisure.
  */
 export const plannedTools: readonly PlannedTool[] = [
-  ...plan("developer", "formatters", [
-    "SQL Formatter",
-    "XML Formatter",
-    "HTML Formatter",
-    "CSS Minifier",
-    "SVG to JSX",
-    "TOML to JSON",
-  ]),
-  ...plan("developer", "generators", [
-    "UUID Generator",
-    "Random String Generator",
-    "Key Pair Generator",
-    "JSON to TypeScript",
-  ]),
-  ...plan("developer", "testers", [
-    "Regex Tester",
-    "Cron Expression Parser",
-    "Diff Checker",
-    "Unicode Inspector",
-    "SemVer Calculator",
-    "HTML CSS JS Playground",
-  ]),
-  ...plan("developer", "web", [
-    "URL Parser",
-    "User Agent Parser",
-    "HTTP Status Codes",
-    "MIME Type Lookup",
-    "cURL Converter",
-    "cURL Builder",
-    "CSP Generator",
-    "HAR Viewer",
-  ]),
-
   ...plan("image", "resize-and-crop", ["Image Resizer", "Image Cropper"]),
   ...plan("image", "compress", ["Image Compressor"]),
   ...plan("image", "convert", ["PNG to JPG", "JPG to PNG", "WebP Converter"]),
@@ -77,49 +44,17 @@ export const plannedTools: readonly PlannedTool[] = [
     "Type Scale Generator",
   ]),
 
-  ...plan("calculators", "math", [
-    "Percentage Calculator",
-    "Fraction Calculator",
-  ]),
-  ...plan("calculators", "finance", [
-    "EMI Calculator",
-    "Compound Interest Calculator",
-    "SIP Calculator",
-  ]),
-  ...plan("calculators", "health", ["BMI Calculator", "Calorie Calculator"]),
-  ...plan("calculators", "everyday", ["Age Calculator", "Discount Calculator"]),
-
-  ...plan("converters", "everyday", [
-    "Length Converter",
-    "Weight Converter",
-    "Temperature Converter",
-  ]),
-  ...plan("converters", "science", ["Pressure Converter", "Energy Converter"]),
-  ...plan("converters", "digital", [
-    "Data Size Converter",
-    "Number Base Converter",
-  ]),
-
-  ...plan("time", "dates", [
-    "Date Difference Calculator",
-    "Working Days Calculator",
-  ]),
-  ...plan("time", "time-zones", ["Time Zone Converter"]),
-  ...plan("time", "timestamps", ["Unix Timestamp Converter"]),
-  ...plan("time", "timers", ["Countdown Timer", "Pomodoro Timer"]),
-
   ...plan("security", "passwords", [
     "Password Generator",
     "Password Strength Checker",
   ]),
-  ...plan("security", "hashing", ["Hash Generator", "File Checksum"]),
   ...plan("security", "encryption", [
     "Text Encryption",
     "Image Metadata Remover",
   ]),
 
   ...plan("social", "writing", ["Social Post Character Counter"]),
-  ...plan("social", "links", ["UTM Builder", "QR Code Generator"]),
+  ...plan("social", "links", ["UTM Builder"]),
   ...plan("social", "previews", ["Social Image Size Guide"]),
 
   ...plan("media", "audio", ["Audio Trimmer", "Audio Converter"]),

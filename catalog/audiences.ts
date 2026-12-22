@@ -114,9 +114,11 @@ export const audiences = [
     ],
     featured: [
       "word-counter",
-      "text-to-speech",
-      "title-case-converter",
-      "readability-checker",
+      "percentage-calculator",
+      "cgpa-to-percentage-calculator",
+      "attendance-calculator",
+      "pomodoro-timer",
+      "scientific-calculator",
     ],
   },
   {
@@ -150,8 +152,10 @@ export const audiences = [
     featured: [
       "word-counter",
       "random-picker",
-      "kruti-dev-to-unicode",
+      "countdown-timer",
+      "average-calculator",
       "readability-checker",
+      "kruti-dev-to-unicode",
     ],
   },
   {
@@ -220,6 +224,7 @@ export const audiences = [
     ],
     featured: [
       "ad-metrics-calculator",
+      "qr-code-generator",
       "ltv-cac-calculator",
       "character-counter",
     ],
@@ -235,7 +240,13 @@ export const audiences = [
       "Prices, customer details and financial figures are processed in your browser and never stored by us.",
     ],
     icon: Store,
-    featured: ["gst-invoice-generator", "gst-calculator", "margin-calculator"],
+    featured: [
+      "gst-invoice-generator",
+      "gst-calculator",
+      "margin-calculator",
+      "qr-code-generator",
+      "timesheet-calculator",
+    ],
     faq: [
       {
         question: "Can I use the tools for my business?",
@@ -295,7 +306,13 @@ export const audiences = [
       "The numbers you enter are processed in your browser and are never sent to a server.",
     ],
     icon: Landmark,
-    featured: ["tds-calculator", "gst-calculator", "gstin-validator"],
+    featured: [
+      "tds-calculator",
+      "gst-calculator",
+      "gstin-validator",
+      "emi-calculator",
+      "compound-interest-calculator",
+    ],
     faq: [
       {
         question: "Are the figures I enter uploaded?",

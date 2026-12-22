@@ -50,6 +50,20 @@ Use the shared building blocks in `components/ui/` (`Button`, `Textarea`, `Input
 - `components/tool/number-check.tsx`: pass or fail marks and a list with CSV, for checking registration numbers.
 - `lib/money.ts`, `lib/dates.ts` and `lib/csv.ts`: rounding, lakh and crore grouping, lenient number reading, day sums and safe CSV.
 
+- `components/tool/currency-select.tsx`: `useCurrency` for money tools that aren't tied to one country. It opens in rupees.
+- `tools/calculators/_kit/`: loan schedules (`loan.ts`, `loan-table.tsx`), loan terms (`term.tsx`), exact fractions (`rational.ts`), pasted lists of numbers (`number-list.ts`), rows that can be added and removed (`rows.tsx`), height and weight (`body.tsx`, `body-units.ts`), room sizes (`room.ts`) and splitting money to the last paisa (`share-out.ts`).
+
+**Unit converters** are mostly data. `tools/converters/_kit/units.ts` holds the maths and `unit-converter.tsx` the whole page, so a new one needs a list of units with exact factors and the source of each factor in a comment.
+
+**Date and time tools** share `tools/time/_kit/`:
+
+- Dates: `calendar.ts`, and `use-today.ts` for tools that open on today's date. The server can't know the visitor's date, so anything that depends on it waits for the browser.
+- Time zones: `zones.ts` (offsets and local times from `Intl`) and `zone-picker.tsx`.
+- Timers: `countdown.ts` and `use-countdown.ts` work from the moment a timer should end, never by counting ticks, and `alarm.ts` books the sound ahead on the Web Audio clock, so both stay right in a background tab. `timer-face.tsx` is the large display, and `use-page.ts` sets the tab title, keeps the screen on and listens for shortcuts.
+- `use-hash.ts`: keeps a tool's setup after the `#` in the address. Browsers never send that part to a server, so it can be shared by link without storing anything.
+
+**QR codes**: `lib/qr.ts` draws them and `tools/social/qr-code-scanner/decode.ts` reads them. The reader (jsQR) loads in the browser only. `next.config.ts` allows the camera for this site because of the scanner; start it only when the visitor presses a button, and stop it when they leave.
+
 **Code shared by a few tools in one category** goes in a folder starting with `_`, such as `tools/business/_documents/`, which powers the invoice, quotation, receipt and salary slip tools. The catalog generator skips these folders, so they never become pages. To add another document, copy a small one such as `quotation-generator`: it is mostly a config of labels and fields. A document with its own form, such as `rent-receipt-generator`, brings a `kind.ts` instead. Two options there are easy to miss: `pages` makes several documents from one form (a receipt for each month), and `ownDetails` keeps the names in it apart from the saved business details. Set `ownDetails` whenever the person on the document isn’t the visitor’s own business.
 
 The data tools share `tools/data/_table/`. A new data tool usually needs only its own `logic.ts` and a form built from these:
@@ -142,6 +156,7 @@ These need a look on a schedule:
 
 - **Privacy is the product.** Tools must never send user input over the network. If a tool needs extra browser capabilities (`blob:`, web workers, WebAssembly), widen the Content-Security-Policy in [`next.config.ts`](../next.config.ts) for that need only.
 - **The privacy policy lives in the `tatvarthsystems-web` repo**, in `content/toolroom/privacy.tsx`, and is published at [tatvarthsystems.com/toolroom/privacy](https://tatvarthsystems.com/toolroom/privacy). It names every local storage key and says no tool uses a server. Publish the updated policy there before shipping a tool that saves something new or needs a server.
+- **Share images** are drawn before each build by `scripts/generate-share-images.mts`, from the list in `lib/share-images.ts`, and served as plain files from `public/og/`. Don't use `opengraph-image.tsx` or `next/og` in `app/`: their renderer would add about 800 KiB to the Worker. `pnpm dev` doesn't draw them; run `pnpm gen:share-images` to see them locally.
 - **Heavy libraries** (Excel, PDF, image or video processing, parsers) must stay out of the server bundle, not just out of `meta.ts` and `content.ts`. Tool components are server-rendered, so anything `tool.tsx` imports, even through `logic.ts` or a plain `import()`, ships in the Cloudflare Worker, and the Workers Free plan caps the Worker at 3 MiB gzipped. Load the library through a loader that Turbopack can drop on the server, and keep `tool.tsx` to type-only imports from that module:
 
   ```ts

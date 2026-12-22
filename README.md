@@ -26,7 +26,7 @@ pnpm dev       # http://localhost:3000
 ```
 app/                  Routes: home, /tools, /tools/[slug], /categories, /categories/[category],
                       /categories/[category]/[group], /for, /for/[audience], static pages,
-                      sitemap, robots, llms.txt, manifest, share images and /search-index.json
+                      sitemap, robots, llms.txt, manifest and /search-index.json
 tools/<category>/<slug>/
   meta.ts             Catalog entry (name, SEO, category, audiences, keywords…)
   content.ts          SEO copy for the tool page (how-to, article, FAQ)

@@ -9,6 +9,7 @@ import { Sidebar } from "@/components/layout/sidebar";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SkipLink } from "@/components/ui/skip-link";
+import { shareImagePath } from "@/lib/seo";
 import { siteConfig } from "@/lib/site-config";
 import { themeScript } from "@/lib/theme";
 
@@ -28,6 +29,14 @@ const jetbrainsMono = JetBrains_Mono({
   variable: "--font-jetbrains-mono",
   subsets: ["latin"],
 });
+
+/** Share image for pages that don't set their own metadata. */
+const shareImage = {
+  url: shareImagePath("/"),
+  width: 1200,
+  height: 630,
+  alt: `${siteConfig.name}: free tools that run in your browser`,
+};
 
 const title = `${siteConfig.name} · ${siteConfig.tagline}`;
 
@@ -75,13 +84,13 @@ export const metadata: Metadata = {
     siteName: siteConfig.name,
     locale: siteConfig.locale,
     type: "website",
+    images: [shareImage],
   },
   twitter: {
     card: "summary_large_image",
     title,
     description: siteConfig.description,
-    // Open Graph picks up app/opengraph-image.tsx on its own; Twitter needs it named.
-    images: ["/opengraph-image"],
+    images: [shareImage],
   },
 };
 

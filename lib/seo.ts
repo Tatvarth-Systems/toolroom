@@ -27,20 +27,24 @@ const COUNTRY_LOCALES: Readonly<Record<ToolCountry, string>> = {
 export const absoluteUrl = (path = "/"): string =>
   new URL(path, siteConfig.url).toString();
 
+/** Returns where a page's share image is served from; scripts/generate-share-images.mts draws the files. */
+export const shareImagePath = (path: string): string =>
+  `/og${path === "/" ? "/home" : path}.png`;
+
 /** Builds page metadata with canonical URL, Open Graph and Twitter fields filled in consistently. */
 export const pageMetadata = ({
   title,
   description,
   path,
   keywords,
-  image = "/opengraph-image",
+  image = shareImagePath("/"),
   locale = siteConfig.locale,
 }: {
   title: string;
   description: string;
   path: string;
   keywords?: readonly string[];
-  /** Share image path; defaults to the site-wide image from app/opengraph-image.tsx. */
+  /** Share image path; defaults to the site-wide image. */
   image?: string;
   /** Open Graph locale such as en_GB; defaults to the site's. */
   locale?: string;
@@ -79,7 +83,7 @@ export const toolMetadata = (tool: ToolMeta): Metadata =>
     description: tool.description,
     path: `/tools/${tool.slug}`,
     keywords: tool.keywords,
-    image: `/tools/${tool.slug}/opengraph-image`,
+    image: shareImagePath(`/tools/${tool.slug}`),
     locale: tool.country && COUNTRY_LOCALES[tool.country],
   });
 
@@ -89,7 +93,7 @@ export const categoryMetadata = (category: Category): Metadata =>
     title: category.title,
     description: category.description,
     path: `/categories/${category.slug}`,
-    image: `/categories/${category.slug}/opengraph-image`,
+    image: shareImagePath(`/categories/${category.slug}`),
   });
 
 /** Builds a group page's metadata from its catalog entry. */
@@ -101,7 +105,7 @@ export const groupMetadata = (
     title: group.title,
     description: group.description,
     path: `/categories/${category.slug}/${group.slug}`,
-    image: `/categories/${category.slug}/${group.slug}/opengraph-image`,
+    image: shareImagePath(`/categories/${category.slug}/${group.slug}`),
   });
 
 /** Builds a role page's metadata from its catalog entry. */
@@ -110,7 +114,7 @@ export const audienceMetadata = (audience: Audience): Metadata =>
     title: audience.title,
     description: audience.description,
     path: `/for/${audience.slug}`,
-    image: `/for/${audience.slug}/opengraph-image`,
+    image: shareImagePath(`/for/${audience.slug}`),
   });
 
 /** Returns the schema.org @id of a collection page, so tools can point at the group they belong to. */
@@ -124,8 +128,8 @@ export const organizationJsonLd = (): JsonLdObject => ({
   name: siteConfig.legalName,
   alternateName: siteConfig.companyName,
   url: siteConfig.companyUrl,
-  // Google wants a raster logo of at least 112px; app/apple-icon.tsx renders a 180px PNG.
-  logo: absoluteUrl("/apple-icon"),
+  // Google wants a raster logo of at least 112px; app/apple-icon.png is 180px.
+  logo: absoluteUrl("/apple-icon.png"),
   email: siteConfig.contactEmail,
   sameAs: Object.values(siteConfig.social),
   contactPoint: {

@@ -49,3 +49,6 @@ cloudflare-env.d.ts
 
 # generated tool registry (scripts/generate-catalog.mts)
 /catalog/generated
+
+# generated share images (scripts/generate-share-images.mts)
+/public/og

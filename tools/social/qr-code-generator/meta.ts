@@ -1,0 +1,30 @@
+import { QrCode } from "lucide-react";
+
+import { defineTool } from "@/catalog/types";
+
+export const meta = defineTool({
+  slug: "qr-code-generator",
+  name: "QR Code Generator",
+  seoTitle: "QR Code Generator: Free Codes for Links and Wi-Fi",
+  description:
+    "Make a QR code for a link, Wi-Fi, a contact or plain text. Free PNG and SVG downloads that never expire, with no sign-up and nothing uploaded.",
+  tagline: "Make QR codes that never expire, for links, Wi-Fi and contacts.",
+  category: "social",
+  group: "links",
+  audiences: ["marketers", "small-business"],
+  keywords: [
+    "qr code generator",
+    "free qr code generator",
+    "wifi qr code",
+    "qr code for link",
+    "vcard qr code",
+    "qr code without expiry",
+    "qr code svg",
+    "create qr code",
+  ],
+  icon: QrCode,
+  related: ["qr-code-scanner", "upi-qr-code-generator", "barcode-generator"],
+  addedAt: "2026-12-22",
+  updatedAt: "2026-12-22",
+  status: "stable",
+});

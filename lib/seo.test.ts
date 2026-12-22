@@ -142,7 +142,7 @@ describe("pageMetadata images", () => {
     const meta = pageMetadata({ title: "T", description: "D", path: "/x" });
     expect(meta.openGraph?.images).toEqual([
       {
-        url: "/opengraph-image",
+        url: "/og/home.png",
         width: 1200,
         height: 630,
         alt: `T | ${siteConfig.name}`,
@@ -162,7 +162,7 @@ describe("collection metadata helpers", () => {
     const categoryMeta = categoryMetadata(category);
     expect(categoryMeta.alternates?.canonical).toBe("/categories/text");
     expect(JSON.stringify(categoryMeta.openGraph)).toContain(
-      "/categories/text/opengraph-image",
+      "/og/categories/text.png",
     );
 
     const groupPath = `/categories/${pair.category.slug}/${pair.group.slug}`;
@@ -170,7 +170,7 @@ describe("collection metadata helpers", () => {
     expect(groupMeta.alternates?.canonical).toBe(groupPath);
     expect(groupMeta.title).toBe(pair.group.title);
     expect(JSON.stringify(groupMeta.openGraph)).toContain(
-      `${groupPath}/opengraph-image`,
+      `/og${groupPath}.png`,
     );
 
     expect(audienceMetadata(audience).alternates?.canonical).toBe(
