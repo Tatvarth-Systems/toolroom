@@ -24,7 +24,7 @@ export const meta = defineTool({
     "cron job schedule",
   ],
   icon: CalendarClock,
-  related: ["unix-timestamp-converter", "regex-tester", "semver-calculator"],
+  related: ["unix-timestamp-converter", "regex-tester", "crontab-to-systemd"],
   addedAt: "2026-12-22",
   updatedAt: "2026-12-22",
   status: "stable",

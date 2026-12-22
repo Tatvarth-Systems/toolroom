@@ -45,17 +45,15 @@ export const findSecrets = (text: string): string[] =>
     ({ name }) => name,
   );
 
-/** Replaces every known secret in a text, calling `onFound` for each. */
+/** Replaces every known secret in a text with a fixed text, or with one made from the secret. */
 export const maskSecrets = (
   text: string,
-  mask: string,
-  onFound?: () => void,
+  mask: string | ((found: string) => string),
 ): string =>
   SECRET_PATTERNS.reduce(
     (current, { pattern }) =>
-      current.replace(pattern, () => {
-        onFound?.();
-        return mask;
-      }),
+      current.replace(pattern, (found) =>
+        typeof mask === "string" ? mask : mask(found),
+      ),
     text,
   );

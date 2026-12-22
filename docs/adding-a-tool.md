@@ -61,6 +61,17 @@ The data tools share `tools/data/_table/`. A new data tool usually needs only it
 - `use-browser-module.ts`: loads a large library in the browser only. See _Heavy libraries_ below.
 - `samples.ts`: the shared sample files. `SALES_CSV` deliberately has a blank city, an `n/a` amount and one huge order, so tools show their warnings on the sample.
 
+### Shared parts for developer tools
+
+Tools in `tools/developer/` share code in `tools/developer/_kit/`. Look there before you write your own:
+
+- Layout: `code-tool.tsx` (options, input, output, status and notes for tools that turn one text into another), `note-list.tsx`, `value-list.tsx` (labelled results with Copy buttons), `pair-rows.tsx` (editable name and value rows), `key-field.tsx`, `zone-select.tsx` and `whole-number-input.tsx`.
+- Hooks: `use-async-value.ts` for Web Crypto and other promises, and `use-now.ts` for a clock that ticks.
+- `result.ts`: `success` and `failure`. Readers return a sentence for the visitor instead of throwing.
+- Encodings: `bytes.ts` (UTF-8, hex, Base64, Base32), `pem.ts` (PEM and DER), `hashing.ts`, `random.ts`, `ip.ts` (IPv4 and IPv6) and `xml.ts`.
+- Commands: `shell.ts` splits a command the way a shell does and quotes words for Bash, PowerShell and Command Prompt. `curl.ts` builds on it.
+- `secrets.ts`: recognises secrets by their name or form. Add a new kind of key here, so that every tool that hides secrets learns it. In tests, join sample keys from pieces, because scanners report anything that looks real.
+
 ## 3. Write the meta
 
 - **`description`** (50–160 characters): the meta description. Say what the tool does and that it runs in the browser.

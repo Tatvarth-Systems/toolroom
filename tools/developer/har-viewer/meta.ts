@@ -25,7 +25,7 @@ export const meta = defineTool({
     "http archive",
   ],
   icon: ChartGantt,
-  related: ["curl-converter", "http-status-codes", "user-agent-parser"],
+  related: ["curl-converter", "http-status-codes", "secret-redactor"],
   addedAt: "2026-12-22",
   updatedAt: "2026-12-22",
   status: "stable",

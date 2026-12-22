@@ -121,7 +121,7 @@ export const categories = [
     description:
       "Free developer tools to format JSON, decode JWTs, encode Base64 and URLs, escape strings and more. Runs locally in your browser with no uploads or sign-ups.",
     intro: [
-      "Format and validate JSON, encode Base64 and URLs, decode and sign JWTs, generate UUIDs and SSH keys, test a regular expression, compare two files, convert a cURL command and open a HAR file. These are the small utilities developers reach for a dozen times a day.",
+      "Format and validate JSON, encode Base64 and URLs, decode and sign JWTs, generate UUIDs and SSH keys, test a regular expression, compare two files, convert a cURL command, open a HAR file and turn a Docker command into a Compose file. These are the small utilities developers reach for a dozen times a day.",
       "Because every tool runs locally in your browser, you can paste API responses, tokens and config files without sending them to someone else's server.",
     ],
     icon: CodeXml,
@@ -289,6 +289,34 @@ export const categories = [
             question: "How do I find out why a request fails?",
             answer:
               "Start with the status code: 4 at the beginning points to the request, 5 to the server. Then repeat the request with cURL and show the response headers, or record a HAR file and look at the failed entries.",
+          },
+        ],
+      },
+      {
+        slug: "devops",
+        name: "DevOps and config",
+        title: "Free DevOps and config file tools",
+        description:
+          "Convert docker run to Compose, compare .env files, calculate subnets and chmod, read certificates and clean logs. Free tools that run in your browser.",
+        intro: [
+          "The small jobs around running software: turn a Docker command into a file, find the setting that is missing on the server, plan a network, read a certificate or move a cron job to a systemd timer.",
+          "Config files and logs are where passwords live. Everything here works on your own device, and the tools warn you when a result contains something private.",
+        ],
+        faq: [
+          {
+            question: "Is it safe to paste server configuration here?",
+            answer:
+              "Nothing you paste is sent or stored. The tools work in the browser and have no connection to your servers. For production passwords, still follow the rules of your team.",
+          },
+          {
+            question: "Do these tools change anything on my server?",
+            answer:
+              "No. They write files and commands for you to copy. Nothing runs until you use them yourself, so read a result before you run it as an administrator.",
+          },
+          {
+            question: "Which tool helps before I share a log or config file?",
+            answer:
+              "The Secret Redactor hides passwords, tokens, email addresses and IP addresses. For an .env file, Env File Compare writes a copy that has the names but not the values.",
           },
         ],
       },

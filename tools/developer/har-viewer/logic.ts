@@ -297,7 +297,10 @@ export const cleanHar = (
   };
   /** Cleans any text. */
   const cleanText = (text: string): string => {
-    const known = maskSecrets(text, REMOVED, count);
+    const known = maskSecrets(text, () => {
+      count();
+      return REMOVED;
+    });
     if (/^\s*[[{]/.test(known)) return cleanJson(known, count);
     return known.includes("=") ? cleanQuery(known, count) : known;
   };

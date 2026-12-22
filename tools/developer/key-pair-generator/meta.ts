@@ -23,7 +23,7 @@ export const meta = defineTool({
     "jwk generator",
   ],
   icon: KeySquare,
-  related: ["jwt-generator", "random-string-generator", "hash-generator"],
+  related: ["jwt-generator", "random-string-generator", "certificate-decoder"],
   addedAt: "2026-12-22",
   updatedAt: "2026-12-22",
   status: "stable",
