@@ -1186,9 +1186,9 @@ export const categories = [
     name: "Security and privacy tools",
     shortName: "Security",
     description:
-      "Free security tools to make strong passwords and passphrases, encrypt files, clean photos of hidden data and check hashes. Nothing you enter is sent or stored.",
+      "Free security tools to make strong passwords and passphrases, encrypt files, clean photos and check suspicious links. Nothing you enter is sent.",
     intro: [
-      "Make a strong password, a passphrase you can remember or a PIN nobody guesses. Check how long a password would last, and find the ones you have used twice. Lock messages and files before you send them, and take the location out of your photos.",
+      "Make a strong password, a passphrase you can remember or a PIN nobody guesses. Check how long a password would last, and find the ones you have used twice. Lock messages and files before you send them, take the location out of your photos, and look into a link, email or file that seems wrong.",
       "Secrets shouldn't travel to a website to be made or checked. Here your own browser does the work with its built-in cryptography, and nothing is transmitted, logged or stored. Most tools keep working when you go offline.",
     ],
     icon: ShieldCheck,
@@ -1325,6 +1325,34 @@ export const categories = [
             question: "Is blurring enough to hide something?",
             answer:
               "Not for text and numbers. Blurred and pixelated text has been recovered by researchers. A solid box leaves nothing to recover, as long as the picture is saved as a new file.",
+          },
+        ],
+      },
+      {
+        slug: "safety-checks",
+        name: "Safety checks",
+        title: "Scam and safety checks",
+        description:
+          "Look into a suspicious link, email or file before you open it, and see what your browser tells every website. Nothing is uploaded or opened.",
+        intro: [
+          "Most scams start with something small: a link to update your KYC, an email from the bank, a wedding invitation that is really an app. Each of them carries signs that give it away, if you know where to look.",
+          "These tools look there for you and explain in plain words what they find. They never open the link or run the file. They also never tell you that something is safe, because no tool can know that. If a message puts you under pressure, call the company on a number you already have.",
+        ],
+        faq: [
+          {
+            question: "Can these tools tell me that something is safe?",
+            answer:
+              "No, and you should be careful with any tool that does. They list warning signs. When none are found, it only means that this kind of check found nothing.",
+          },
+          {
+            question: "Is what I check sent to a scanner?",
+            answer:
+              "No. Links, emails and files are examined by your browser on your device. That keeps them private, but it also means that no list of known scam sites or viruses is asked.",
+          },
+          {
+            question: "I have already lost money. What should I do?",
+            answer:
+              "In India, tell your bank at once, then call 1930 or report it at cybercrime.gov.in. Suspicious calls and messages that did no damage can be reported through Chakshu on sancharsaathi.gov.in.",
           },
         ],
       },

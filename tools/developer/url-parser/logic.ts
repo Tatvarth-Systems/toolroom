@@ -52,7 +52,7 @@ const decode = (text: string): string => {
 };
 
 /** Decodes one xn-- label of a domain name back to its letters (RFC 3492). */
-const decodeLabel = (label: string): string => {
+export const decodeLabel = (label: string): string => {
   if (!/^xn--/i.test(label)) return label;
   const body = label.slice(4).toLowerCase();
   const dash = body.lastIndexOf("-");

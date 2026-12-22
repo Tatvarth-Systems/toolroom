@@ -114,7 +114,7 @@ const REDIRECTS: readonly { address: RegExp; params: readonly string[] }[] = [
   },
 ];
 
-const SHORTENERS =
+export const SHORTENERS =
   /^(?:bit\.ly|t\.co|tinyurl\.com|goo\.gl|amzn\.to|amzn\.in|lnkd\.in|cutt\.ly|is\.gd|v\.gd|ow\.ly|rb\.gy|buff\.ly|t\.ly|shorturl\.at|fkrt\.it|dl\.flipkart\.com|youtube\.app\.goo\.gl|maps\.app\.goo\.gl|vm\.tiktok\.com|pin\.it|fb\.me|rebrand\.ly|s\.id|tiny\.cc|wa\.link)$/;
 
 /** Reads the host of a link, or gives undefined when it isn't valid. */
@@ -127,7 +127,7 @@ const readHost = (link: string): string | undefined => {
 };
 
 /** Returns the address inside a link that only passes visitors on. */
-const unwrap = (link: string): string | undefined => {
+export const unwrap = (link: string): string | undefined => {
   const url = new URL(link);
   const address = url.hostname + url.pathname;
   // Proofpoint, used by many offices, writes the address into the path.

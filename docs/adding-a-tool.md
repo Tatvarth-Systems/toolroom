@@ -99,6 +99,18 @@ Tools in `tools/text/` share code in `tools/text/_kit/`. They also reuse `useDat
 - Random output (the Lorem Ipsum Generator, the Random Picker) is made only in the browser: wait for `useHydrated()` from `lib/use-hydrated.ts` or a button press, so the server-rendered page and the first browser render agree. A counter in state, read with `void round` inside `useMemo`, gives a "New text" or "Pick again" button.
 - Markdown: `markdown.ts` renders GitHub Flavored Markdown with marked and cleans HTML with DOMPurify (`sanitizeHtml`, and `sanitizeWithReport` to name what was removed). It is large and needs a DOM, so load it with `useBrowserModule`, and keep a tool's settings in a light `options.ts` so `tool.tsx` never imports the heavy module (see `markdown-to-html`). `markdown-text.ts` has the helpers that need no library (GitHub-style heading anchors, a standalone HTML page, file names), and `markdown-preview.tsx` shows cleaned HTML with readable styles, opens links in a new tab and has a Copy formatted button for pasting into email or Docs. Tests for code that needs a DOM are named `*.dom.test.ts`: they run in jsdom, after the other tests, so jsdom's slow start doesn't upset tests that time themselves.
 
+### Shared parts for security tools
+
+Tools in `tools/security/` share code in `tools/security/_kit/`:
+
+- Passwords: `secret-field.tsx` (hidden input with a Show button), `secret-display.tsx`, `strength.ts` with `strength-meter.tsx`, `guess-time.ts`, `length-slider.tsx` and `new-password.tsx`. `password-hash.ts` makes and checks slow hashes in a worker through `use-hash-job.ts`.
+- `encryption.ts`: the documented file and text format. A saved file must stay readable for good, so never change how a version is read; add a new version instead.
+- Photo files: `image-parts.ts` splits JPEG, PNG, WebP, HEIC and AVIF into their parts and writes them back without metadata or a loss of quality. `exif.ts` and `image-report.ts` explain what is inside.
+- Editing photos: `use-covers.ts` holds the picture, the covers and Undo, and `cover-editor.tsx` has the drop area, the editor and the Save button. Covers are painted into the pixels by `cover.ts` and saved as a new file. Never draw a cover as a layer that could be taken off.
+- Safety checks: a check returns `Finding`s (`findings.ts`) and `finding-list.tsx` shows them. `site.ts` finds the registered domain of a host and the names scams like to borrow. Add a brand there with all its real domains, and test both a fake and a real address.
+
+**Never say that something is safe.** A check can only say that it found no warning signs, and what that doesn't prove. Say on the page what a tool can't detect.
+
 ## 3. Write the meta
 
 - **`description`** (50–160 characters): the meta description. Say what the tool does and that it runs in the browser.
