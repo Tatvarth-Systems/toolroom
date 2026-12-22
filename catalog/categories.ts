@@ -920,6 +920,16 @@ export const categories = [
         ],
       },
       {
+        slug: "backgrounds",
+        name: "Backgrounds",
+        title: "Background, pattern and texture generators",
+        description:
+          "Make mesh gradients, repeating patterns, grain textures and wave dividers for websites and slides. Copy the CSS or save an image, free.",
+        intro: [
+          "Give a flat page or slide some depth with a soft gradient, a quiet pattern, a little grain or a curved divider, then copy the code or save it as an image.",
+        ],
+      },
+      {
         slug: "typography",
         name: "Typography",
         title: "Typography tools",
@@ -927,6 +937,27 @@ export const categories = [
           "Build type scales, convert px to rem and preview font pairings. Free typography tools for designers and front-end developers.",
         intro: [
           "Set up consistent type scales, convert units for responsive CSS and try font combinations before committing to them.",
+        ],
+      },
+      {
+        slug: "layout",
+        name: "Layout and sizing",
+        title: "Layout, aspect ratio and print size tools",
+        description:
+          "Build CSS grid and flexbox layouts visually, work out aspect ratios and find the pixels a print needs. Free layout tools in your browser.",
+        intro: [
+          "Plan a layout on screen and copy the CSS, scale a picture or video without stretching it, and check that a file has enough pixels before it goes to the printer.",
+        ],
+      },
+      {
+        slug: "svg-and-icons",
+        name: "SVG and icons",
+        title: "SVG, favicon and app icon tools",
+        description:
+          "Shrink SVG files, turn SVG into PNG, and make favicons, app icons and placeholder images. Free tools that work on your files without uploading them.",
+        intro: [
+          "Prepare the small graphics that every site and app needs: lean SVG files, sharp PNG copies, and icons in the sizes that browsers and app stores ask for.",
+          "Logos and icons are read and drawn by your browser, so work that isn't public yet stays with you.",
         ],
       },
     ],

@@ -37,11 +37,36 @@ export const plannedTools: readonly PlannedTool[] = [
     "Color Converter",
     "Contrast Checker",
     "Palette Generator",
+    "Image Color Extractor",
+    "Color Blindness Simulator",
   ]),
-  ...plan("design", "css", ["Gradient Generator", "Box Shadow Generator"]),
+  ...plan("design", "css", [
+    "Gradient Generator",
+    "Box Shadow Generator",
+    "Border Radius Generator",
+    "Clip Path Generator",
+  ]),
+  ...plan("design", "backgrounds", [
+    "Mesh Gradient Generator",
+    "CSS Pattern Generator",
+    "SVG Wave Generator",
+  ]),
   ...plan("design", "typography", [
     "PX to REM Converter",
     "Type Scale Generator",
+    "Clamp Generator",
+  ]),
+  ...plan("design", "layout", [
+    "CSS Grid Generator",
+    "Flexbox Generator",
+    "Aspect Ratio Calculator",
+    "Print Size Calculator",
+  ]),
+  ...plan("design", "svg-and-icons", [
+    "SVG Optimizer",
+    "SVG to PNG",
+    "Favicon Generator",
+    "App Icon Generator",
   ]),
 
   ...plan("social", "writing", ["Social Post Character Counter"]),

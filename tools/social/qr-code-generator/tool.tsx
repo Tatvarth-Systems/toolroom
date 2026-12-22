@@ -6,6 +6,7 @@ import { Download, Eraser } from "lucide-react";
 import { ResultEmpty } from "@/components/tool/calculator";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
+import { ColorField } from "@/components/ui/color-field";
 import { CopyButton } from "@/components/ui/copy-button";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { SelectField } from "@/components/ui/select-field";
@@ -70,27 +71,6 @@ const NO_CONTACT: Contact = {
 
 /** More squares across than this, and a code printed small is hard to scan. */
 const BUSY = 65;
-
-/** A colour swatch that opens the device's own colour picker. */
-const ColourField = ({
-  label,
-  value,
-  onChange,
-}: {
-  label: string;
-  value: string;
-  onChange: (value: string) => void;
-}) => (
-  <label className="inline-flex cursor-pointer items-center gap-2 text-sm">
-    <input
-      type="color"
-      value={value}
-      onChange={(event) => onChange(event.target.value)}
-      className="size-9 cursor-pointer rounded-md border border-border bg-surface p-1"
-    />
-    {label}
-  </label>
-);
 
 /** QR code generator for links, Wi-Fi, contacts and text. */
 const QrCodeGenerator = () => {
@@ -248,9 +228,9 @@ const QrCodeGenerator = () => {
             onChange={(value) => setStrength(value as QrStrength)}
             hint="Choose a stronger one for stickers and outdoor signs"
           />
-          <div className="flex flex-wrap items-center gap-5">
-            <ColourField label="Squares" value={dark} onChange={setDark} />
-            <ColourField label="Background" value={light} onChange={setLight} />
+          <div className="grid gap-4 sm:grid-cols-2">
+            <ColorField label="Squares" value={dark} onChange={setDark} />
+            <ColorField label="Background" value={light} onChange={setLight} />
           </div>
           {problem && (
             <p role="alert" className="text-sm text-danger">
