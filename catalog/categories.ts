@@ -1002,6 +1002,16 @@ export const categories = [
           "The small sums that come up every day, from splitting a bill to working out a sale price, answered in seconds.",
         ],
       },
+      {
+        slug: "home",
+        name: "Home & DIY",
+        title: "Home and DIY calculators",
+        description:
+          "Work out how much paint or how many tiles to buy, and what your appliances add to the electricity bill. Free home calculators, in your browser.",
+        intro: [
+          "Measure the room, enter the sizes and get a shopping list with a sensible allowance for waste. You can also see which appliances push up the electricity bill.",
+        ],
+      },
     ],
   },
   {

@@ -52,6 +52,8 @@ export const useCurrency = () => {
     symbol: CURRENCIES.find((item) => item.code === currency)?.symbol ?? "",
     /** Formats an amount in the chosen currency. */
     money: (value: number): string => formatRounded(value, currency),
+    /** Formats an amount to the last paisa or cent, for shares and bills. */
+    exact: (value: number): string => formatMoney(roundTo(value), currency),
     /** Says a large amount in words such as lakh or million. */
     spoken: (value: number): string | undefined =>
       spokenAmount(value, currency),
