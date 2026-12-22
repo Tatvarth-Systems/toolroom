@@ -249,6 +249,24 @@ export const categories = [
           "Write Markdown with a live preview, convert Markdown to HTML and HTML to Markdown. Free tools that run in your browser, with nothing uploaded.",
         intro: [
           "Draft README files, notes and documentation in Markdown and see the result as you type, or convert between Markdown and HTML for a blog, a CMS or an email.",
+          "The tools follow GitHub Flavored Markdown, with tables, task lists and heading anchors. HTML made from Markdown is cleaned of scripts and other unsafe code, and formatted text copied from a web page or Google Docs can be pasted straight in to become Markdown.",
+        ],
+        faq: [
+          {
+            question: "Which kind of Markdown do these tools use?",
+            answer:
+              "GitHub Flavored Markdown, the version most sites and editors use. It adds tables, task lists, strikethrough and automatic links to the original Markdown.",
+          },
+          {
+            question: "Can I turn a Google Doc into Markdown?",
+            answer:
+              "Yes. Copy the text in Google Docs and paste it into HTML to Markdown. The formatting comes from the clipboard, so headings, bold, lists, links and tables are kept.",
+          },
+          {
+            question: "Is the HTML these tools make safe?",
+            answer:
+              "By default, scripts, event handlers, javascript: links and frames written into the Markdown are removed, and the preview is always cleaned before it is shown.",
+          },
         ],
       },
       {
