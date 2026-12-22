@@ -87,7 +87,7 @@ const Base64Encoder = () => {
 
   const text = useDeferredValue(source.text);
   const decoded = useMemo(
-    () => (mode === "decode" && text.trim() ? decodeBase64(text) : null),
+    () => mode === "decode" && Boolean(text.trim()) && decodeBase64(text),
     [mode, text],
   );
   const encoded = useMemo(() => {
@@ -110,7 +110,7 @@ const Base64Encoder = () => {
     }
   };
 
-  const value = decoded?.ok ? decoded.value : null;
+  const value = decoded && decoded.ok && decoded.value;
   const plainOptionsOff = mode === "file" && dataUri;
 
   return (
@@ -181,7 +181,7 @@ const Base64Encoder = () => {
         <OutputPanel
           id="base64-output"
           label={mode === "decode" ? "Decoded text" : "Base64"}
-          value={mode === "decode" ? (value?.text ?? "") : encoded}
+          value={mode === "decode" ? (value && value.text) || "" : encoded}
           filename={mode === "decode" ? "decoded.txt" : "encoded.txt"}
           mime="text/plain"
           placeholder={

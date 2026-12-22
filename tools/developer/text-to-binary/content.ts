@@ -12,7 +12,7 @@ export const content = defineContent({
     {
       heading: "How text becomes ones and zeros",
       paragraphs: [
-        "Computers store text as numbers. Each character has a number, called a code point, and an encoding turns that number into bytes of eight bits. The letter A is number 65, which is `01000001` in binary, `41` in hex and `101` in octal. They are the same value written in different bases.",
+        "Computers store text as numbers. Each character has a number, called a code point, and an encoding turns that number into bytes of eight bits. The letter A is number 65, which is `01000001` in binary, `41` in hex and `101` in octal. They are the same value written in different bases. To convert a number rather than text, use the [Number Base Converter](/tools/number-base-converter).",
         "This tool uses UTF-8, the encoding used by almost every web page and modern file. For English letters, digits and common punctuation, UTF-8 is identical to ASCII: one character, one byte. That is why an ASCII to binary table and this converter agree for plain English text.",
       ],
       table: {

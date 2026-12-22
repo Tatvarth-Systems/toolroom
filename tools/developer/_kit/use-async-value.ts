@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
 
-/** Runs a memoised async task and returns its result, or null while it is running or there is none. */
-export const useAsyncValue = <T>(task: (() => Promise<T>) | null): T | null => {
+/** Runs a memoised async task and returns its result, or undefined while it is running or there is none. */
+export const useAsyncValue = <T>(
+  task: (() => Promise<T>) | null,
+): T | undefined => {
   const [done, setDone] = useState<{
     task: () => Promise<T>;
     value: T;
@@ -14,5 +16,5 @@ export const useAsyncValue = <T>(task: (() => Promise<T>) | null): T | null => {
       live = false;
     };
   }, [task]);
-  return done && done.task === task ? done.value : null;
+  return done?.task === task ? done?.value : undefined;
 };

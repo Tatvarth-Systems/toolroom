@@ -92,12 +92,16 @@ const matches = (bytes: Uint8Array, hex: string, offset: number): boolean => {
   return true;
 };
 
-/** Recognises a common file type from its first bytes, or returns null. */
-export const detectFileType = (bytes: Uint8Array): FileType | null => {
+/** Recognises a common file type from its first bytes, or returns undefined. */
+export const detectFileType = (bytes: Uint8Array): FileType | undefined => {
   const found = SIGNATURES.find(({ hex, offset = 0 }) =>
     matches(bytes, hex, offset),
   );
-  return found
-    ? { mime: found.mime, extension: found.extension, name: found.name }
-    : null;
+  return (
+    found && {
+      mime: found.mime,
+      extension: found.extension,
+      name: found.name,
+    }
+  );
 };

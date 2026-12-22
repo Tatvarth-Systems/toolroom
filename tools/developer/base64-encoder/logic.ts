@@ -20,7 +20,7 @@ export type DecodedBase64 = {
   /** The bytes as text, or null when they aren't UTF-8 text. */
   text: string | null;
   /** The type named by a data URI, or recognised from the first bytes. */
-  type: FileType | null;
+  type: FileType | undefined;
 };
 
 /** Encodes bytes as Base64 with the chosen alphabet, padding and line length. */
@@ -64,6 +64,6 @@ export const decodeBase64 = (input: string): Result<DecodedBase64> => {
             extension: mime === "image/svg+xml" ? "svg" : "bin",
             name: mime,
           }
-        : null),
+        : undefined),
   });
 };

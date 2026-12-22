@@ -81,8 +81,7 @@ const Claims = ({ token }: { token: DecodedJwt }) => (
       </thead>
       <tbody>
         {describeClaims(token.payload).map((claim) => {
-          const date =
-            claim.time !== undefined ? new Date(claim.time * 1000) : null;
+          const date = claim.time !== undefined && new Date(claim.time * 1000);
           return (
             <tr key={claim.name} className="border-t border-border align-top">
               <td className="px-3 py-2 font-mono text-[13px]">{claim.name}</td>
@@ -188,10 +187,10 @@ const JwtDecoder = () => {
   const [secret, setSecret] = useState("");
   const input = useDeferredValue(source.text);
   const result = useMemo(
-    () => (input.trim() ? decodeJwt(input) : null),
+    () => Boolean(input.trim()) && decodeJwt(input),
     [input],
   );
-  const token = result?.ok ? result.value : null;
+  const token = result && result.ok && result.value;
   const warnings = token ? findWarnings(token.header, token.payload) : [];
 
   /** Fills in a freshly signed example, so its expiry is always in the future. */

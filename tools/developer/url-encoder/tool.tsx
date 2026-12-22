@@ -52,7 +52,7 @@ const UrlEncoder = () => {
     [encoding, text, perLine, mode, strict],
   );
   const decoded = useMemo(
-    () => (encoding ? null : decodeUrl(text, plusAsSpace)),
+    () => !encoding && decodeUrl(text, plusAsSpace),
     [encoding, text, plusAsSpace],
   );
   const output = decoded ? decoded.output : encoded;
@@ -134,7 +134,7 @@ const UrlEncoder = () => {
         />
       </div>
 
-      {decoded?.twice && (
+      {decoded && decoded.twice && (
         <div className="flex flex-wrap items-center gap-3 rounded-lg border border-warning/40 bg-warning-soft px-4 py-3 text-sm">
           <p>
             The result still contains percent codes, so this was probably
@@ -151,7 +151,7 @@ const UrlEncoder = () => {
       )}
       <StatusLine
         error={
-          decoded?.broken.length
+          decoded && decoded.broken.length
             ? `Left as they were because they aren't valid codes: ${decoded.broken.slice(0, 5).join("  ")}${decoded.broken.length > 5 ? " …" : ""}`
             : undefined
         }

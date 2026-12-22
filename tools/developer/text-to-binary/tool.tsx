@@ -60,18 +60,18 @@ const TextToBinary = () => {
     [writing, input, format, separator],
   );
   const read = useMemo(
-    () => (!writing && input.trim() ? readBytes(input, format) : null),
+    () => !writing && Boolean(input.trim()) && readBytes(input, format),
     [writing, input, format],
   );
   const decoded = useMemo(
-    () => (read?.ok ? bytesToText(read.value) : null),
+    () => read && read.ok && bytesToText(read.value),
     [read],
   );
-  const output = writing ? written : (decoded?.text ?? "");
+  const output = writing ? written : decoded ? decoded.text : "";
   const characters = useMemo(
     () =>
       describeCharacters(
-        writing ? input : (decoded?.utf8 && decoded.text) || "",
+        writing ? input : (decoded && decoded.utf8 && decoded.text) || "",
         format,
         SHOWN_CHARACTERS,
       ),

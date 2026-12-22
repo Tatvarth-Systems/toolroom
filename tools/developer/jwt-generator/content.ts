@@ -39,7 +39,7 @@ export const content = defineContent({
       heading: "How long should the secret be?",
       paragraphs: [
         "The standard (RFC 7518) asks for a secret at least as long as the hash: 32 bytes for HS256, 48 for HS384 and 64 for HS512. Short or guessable secrets can be found by trying millions of candidates against a single captured token, without contacting your server at all. Some libraries refuse short secrets outright, which shows up as a confusing error when a tutorial's secret is `secret`.",
-        "The tool tells you when a secret is too short, and Make a test secret creates a random one of the right length.",
+        "The tool tells you when a secret is too short, and Make a test secret creates a random one of the right length. For other sizes and formats, use the [Random String and Key Generator](/tools/random-string-generator).",
       ],
     },
     {

@@ -45,13 +45,12 @@ export const withLifetime = (
   exp: now + seconds,
 });
 
-/** Warns when a secret is shorter than the standard asks for; null when it is long enough. */
+/** Warns when a secret is shorter than the standard asks for; undefined when it is long enough. */
 export const secretWarning = (
   alg: JwtAlgorithm,
   bytes: number,
-): string | null => {
+): string | undefined => {
   const needed = MIN_SECRET_BYTES[alg];
-  return needed && bytes < needed
-    ? `${alg} needs a secret of at least ${needed} bytes and this has ${bytes}. Some libraries will refuse it.`
-    : null;
+  if (needed && bytes < needed)
+    return `${alg} needs a secret of at least ${needed} bytes and this has ${bytes}. Some libraries will refuse it.`;
 };

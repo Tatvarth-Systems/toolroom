@@ -28,7 +28,7 @@ it("sets issue and expiry times, also for expired tokens", () => {
 
 it("warns about short secrets", () => {
   expect(secretWarning("HS256", 31)).toContain("at least 32 bytes");
-  expect(secretWarning("HS256", 32)).toBeNull();
+  expect(secretWarning("HS256", 32)).toBeUndefined();
   expect(secretWarning("HS512", 32)).toContain("64");
-  expect(secretWarning("RS256", 1)).toBeNull();
+  expect(secretWarning("RS256", 1)).toBeUndefined();
 });
