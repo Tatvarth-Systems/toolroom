@@ -1,3 +1,10 @@
+import {
+  countGraphemes,
+  extractWords,
+  sentences,
+  STOP_WORDS,
+} from "../_kit/segment";
+
 export type TextStats = {
   words: number;
   characters: number;
@@ -16,33 +23,14 @@ export const READING_WPM = 238;
 /** Average presentation speaking speed (words per minute). */
 export const SPEAKING_WPM = 140;
 
-const STOP_WORDS = new Set(
-  "a about after all also an and any are as at be because been but by can could did do does for from had has have he her his how i if in into is it its just me more most my no not of on one or our out over she so some such than that the their them then there these they this to up us was we were what when which who will with would you your".split(
-    " ",
-  ),
-);
-
-const wordSegmenter = new Intl.Segmenter(undefined, { granularity: "word" });
-const sentenceSegmenter = new Intl.Segmenter(undefined, {
-  granularity: "sentence",
-});
-const graphemeSegmenter = new Intl.Segmenter(undefined, {
-  granularity: "grapheme",
-});
-
 /** Returns every word in the text, using the browser's language-aware word boundaries. */
-export const extractWords = (text: string): string[] =>
-  [...wordSegmenter.segment(text)]
-    .filter((segment) => segment.isWordLike)
-    .map((segment) => segment.segment);
+export { extractWords };
 
 /** Counts user-perceived characters, so an emoji or accented letter counts as one. */
-export const countCharacters = (text: string): number =>
-  [...graphemeSegmenter.segment(text)].length;
+export const countCharacters = countGraphemes;
 
 /** Counts sentences, ignoring segments that are only whitespace. */
-export const countSentences = (text: string): number =>
-  [...sentenceSegmenter.segment(text)].filter((s) => s.segment.trim()).length;
+export const countSentences = (text: string): number => sentences(text).length;
 
 /** Counts paragraphs as blocks of text separated by one or more blank lines. */
 export const countParagraphs = (text: string): number =>

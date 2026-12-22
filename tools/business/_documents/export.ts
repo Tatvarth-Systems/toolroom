@@ -25,15 +25,18 @@ export const loadFonts = async (): Promise<PdfFonts> => {
   return { regular, bold };
 };
 
+/** Loads jsPDF in the browser only, when a PDF is made, so the server bundle never carries it. */
+const loadPdf = () =>
+  import.meta.env.SSR
+    ? Promise.reject(new Error("PDFs are made in the browser."))
+    : import("./pdf");
+
 /** Makes the PDF and saves it. The PDF code and fonts are only fetched the first time this runs. */
 export const downloadPdf = async (
   views: readonly DocumentView[],
   copies: readonly string[],
 ) => {
-  const [{ renderPdf }, fonts] = await Promise.all([
-    import("./pdf"),
-    loadFonts(),
-  ]);
+  const [{ renderPdf }, fonts] = await Promise.all([loadPdf(), loadFonts()]);
   downloadBlob(
     renderPdf(views, copies, fonts).output("blob"),
     fileName(views[0], "pdf"),

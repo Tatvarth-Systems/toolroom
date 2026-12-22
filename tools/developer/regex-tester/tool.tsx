@@ -156,7 +156,7 @@ const RegexTester = () => {
     [pattern, error, flags, text, mode, replacement],
   );
   const outcome = useRegex(task);
-  const report = outcome?.state === "done" ? outcome.report : undefined;
+  const report = outcome?.state === "done" ? outcome.result : undefined;
   const explanation = useMemo(
     () => (pattern && !error ? explainRegex(pattern, flags) : undefined),
     [pattern, flags, error],

@@ -112,7 +112,12 @@ export const audiences = [
           "No. Essays, notes and files stay in your browser while you work on them, and nothing is stored once you close the tab.",
       },
     ],
-    featured: ["word-counter"],
+    featured: [
+      "word-counter",
+      "text-to-speech",
+      "title-case-converter",
+      "readability-checker",
+    ],
   },
   {
     slug: "educators",
@@ -142,7 +147,12 @@ export const audiences = [
           "No. Essays, marks and other student data stay in the browser on the device being used.",
       },
     ],
-    featured: ["word-counter"],
+    featured: [
+      "word-counter",
+      "random-picker",
+      "kruti-dev-to-unicode",
+      "readability-checker",
+    ],
   },
   {
     slug: "writers",
@@ -169,10 +179,16 @@ export const audiences = [
       {
         question: "Can I check text against a character limit?",
         answer:
-          "Yes. The counter shows characters with and without spaces as you type, which covers how most platforms and forms count.",
+          "Yes. The character counter shows characters with and without spaces as you type, and can check your text against common limits such as an X post, a meta description or a Google Ads headline.",
       },
     ],
-    featured: ["word-counter"],
+    featured: [
+      "word-counter",
+      "readability-checker",
+      "title-case-converter",
+      "character-counter",
+      "text-cleaner",
+    ],
   },
   {
     slug: "marketers",
@@ -202,7 +218,11 @@ export const audiences = [
           "No. Everything you enter is processed in your browser, so launch plans and client copy stay private.",
       },
     ],
-    featured: ["ad-metrics-calculator", "ltv-cac-calculator", "word-counter"],
+    featured: [
+      "ad-metrics-calculator",
+      "ltv-cac-calculator",
+      "character-counter",
+    ],
   },
   {
     slug: "small-business",

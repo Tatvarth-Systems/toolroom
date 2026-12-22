@@ -29,10 +29,10 @@ export const categories = [
     name: "Text tools",
     shortName: "Text",
     description:
-      "Free text tools to count words, change case, clean up and compare text. Everything runs in your browser, so your writing stays private.",
+      "Free text tools to count words, change case, clean up, sort and extract text, convert Markdown and Kruti Dev Hindi, and more. All in your browser, kept private.",
     intro: [
-      "Count words and characters, change letter case, strip extra spaces, sort lines or compare two drafts. These text tools work on whatever you paste in and give you the result instantly.",
-      "Nothing you type is uploaded. Each tool runs entirely in your browser, which makes them safe for unpublished drafts, client documents and anything else you would rather keep to yourself.",
+      "Count words, characters and SMS segments, score how readable a draft is, fix letter case, strip extra spaces and line breaks, sort and deduplicate lists, and pull email addresses, links and amounts out of a page. Write and convert Markdown, make placeholder text and URL slugs, pick random winners, turn old Kruti Dev Hindi into Unicode that works on every phone, translate Morse code, spell names with the NATO alphabet and have text read aloud by your own device. Every tool works on whatever you paste in and gives you the result instantly.",
+      "Nothing you type is uploaded. Each tool runs entirely in your browser, which makes them safe for unpublished drafts, client documents, customer lists and anything else you would rather keep to yourself.",
     ],
     icon: Type,
     tone: "amber",
@@ -45,23 +45,33 @@ export const categories = [
       {
         question: "Do the text tools handle languages other than English?",
         answer:
-          "Yes. They are built on your browser's Unicode support, so accented letters, emoji and scripts such as Devanagari, Chinese and Arabic are treated as the characters you see rather than as raw bytes.",
+          "Yes. They are built on your browser's Unicode support, so accented letters, emoji and scripts such as Devanagari, Chinese and Arabic are treated as the characters you see rather than as raw bytes. A few tools, such as the readability checker, are for English only and say so.",
       },
       {
         question: "How much text can I paste?",
         answer:
           "ToolRoom sets no limit of its own. The work happens on your device, so the practical limit is its memory: very large pastes may feel slower on older phones, but everyday documents are handled instantly.",
       },
+      {
+        question: "Can I open a file instead of pasting?",
+        answer:
+          "Yes. Most text tools have an Open file button and accept a file dropped on the text box. The file is read on your device, and text saved in older Windows encodings is detected and shown correctly.",
+      },
+      {
+        question: "Can you build a text-processing tool for my team?",
+        answer:
+          "Yes. If your team cleans, checks or reformats the same kind of text every day, Tatvarth Systems, the company behind ToolRoom, builds custom tools and automations for that. Tell us about it through the contact page.",
+      },
     ],
     groups: [
       {
         slug: "counters",
         name: "Counters",
-        title: "Word and character counters",
+        title: "Text counters and readability checkers",
         description:
-          "Free word, character, sentence and line counters with reading time. Check essays, posts and copy against limits, privately in your browser.",
+          "Free word, character, line and SMS counters, word frequency and readability scores. Check text against any limit, privately in your browser.",
         intro: [
-          "Count words, characters, sentences, paragraphs and lines, and see how long a text takes to read. Useful for essays with word limits, meta descriptions, ad copy and anything else that has to fit.",
+          "Count words, characters, sentences and lines, see how many SMS a message takes, find the words you repeat most and score how easy a draft is to read. Useful for essays with word limits, meta descriptions, ad copy, bulk SMS and anything else that has to fit.",
         ],
         faq: [
           {
@@ -79,6 +89,11 @@ export const categories = [
             answer:
               "From the word count, at an average silent reading speed of 238 words per minute. Speaking time uses a slower 140 words per minute.",
           },
+          {
+            question: "Why does my SMS count as two messages?",
+            answer:
+              "A plain SMS holds 160 characters, but one character outside the basic GSM alphabet, such as a curly quote, ₹ or any Hindi letter, cuts that to 70. The SMS counter shows which characters did it.",
+          },
         ],
       },
       {
@@ -88,17 +103,114 @@ export const categories = [
         description:
           "Change text to upper, lower, title or sentence case, remove extra spaces and line breaks, and tidy pasted text. Free and private in your browser.",
         intro: [
-          "Fix letter case, strip double spaces, remove line breaks and clean up text pasted from PDFs, emails and spreadsheets so it is ready to use.",
+          "Fix letter case, strip double spaces, remove line breaks and clean up text pasted from PDFs, emails, web pages and AI chat tools so it is ready to use.",
+          "Each tool shows the result beside your text as you type, with a line saying what changed. Use as input passes the result back in, so you can chain steps: join the lines of a PDF, then clean it, then fix its case.",
+        ],
+        faq: [
+          {
+            question: "Which tool fixes text copied from a PDF?",
+            answer:
+              "Start with Remove Line Breaks, which joins the broken lines back into paragraphs and mends words split by a hyphen. Then run the Text Cleaner if quotes, spaces or hidden characters still look wrong.",
+          },
+          {
+            question: "How do I remove the asterisks from ChatGPT answers?",
+            answer:
+              "Paste the answer into the Text Cleaner with Remove Markdown ticked. Bold marks, heading hashes, backticks and link syntax go, and the words stay.",
+          },
+          {
+            question:
+              "What is the difference between Title Case and Capitalized Case?",
+            answer:
+              "Capitalized Case gives every word a capital. Title Case follows a style guide and keeps short words such as of, the and and in lower case, unless they start or end the title.",
+          },
         ],
       },
       {
         slug: "compare-and-sort",
         name: "Compare and sort",
-        title: "Sort and deduplicate lines of text",
+        title: "Sort, deduplicate and compare lists",
         description:
-          "Sort lines alphabetically, remove duplicate lines and put lists in order. Fast, free text utilities that run in your browser, with nothing uploaded.",
+          "Sort lines, remove duplicate lines, compare two lists and find and replace text. Fast, free text utilities that run in your browser, with nothing uploaded.",
         intro: [
-          "Put lists in order and remove repeated lines. To see what changed between two drafts, use the Diff Checker in the developer tools; it works for ordinary text too.",
+          "Put lists in order, remove repeated lines, see which entries two lists share and replace words across a whole document. To see what changed between two drafts, use the Diff Checker in the developer tools; it works for ordinary text too.",
+          "The list tools read one item per line and agree on what counts as the same item: spaces at the ends are ignored, capitals only if you say so. Sorting is natural, so item 2 comes before item 10, and Hindi and other scripts sort in their own alphabetical order.",
+        ],
+        faq: [
+          {
+            question:
+              "How do I sort a list and remove duplicates at the same time?",
+            answer:
+              "Use Sort Lines with Remove duplicates ticked. To keep the original order instead, or to see which lines repeated, use Remove Duplicate Lines.",
+          },
+          {
+            question:
+              "What is the difference between Compare Two Lists and the Diff Checker?",
+            answer:
+              "Compare Two Lists matches items wherever they appear, like sets. The Diff Checker compares two texts line by line in order and shows what was added, removed or changed.",
+          },
+          {
+            question: "Can these tools handle very long lists?",
+            answer:
+              "Yes. Lists of hundreds of thousands of lines work, because everything runs on your own device. The only limit is your browser's memory.",
+          },
+        ],
+      },
+      {
+        slug: "lines-and-lists",
+        name: "Lines and lists",
+        title: "Line and list tools",
+        description:
+          "Turn a column into a comma-separated list, add text to every line, split long text into parts and wrap or reverse lines. Free, in your browser.",
+        intro: [
+          "Reshape text one line at a time: join a column of values with commas or quotes for SQL and spreadsheets, add a prefix or suffix to every line, split a long text into chunks that fit a limit, and wrap lines to a fixed width.",
+          "Each tool keeps the line endings of your original text and passes its result straight back in with Use as input, so you can chain steps: remove bullets from a pasted list, then turn it into an SQL IN list.",
+        ],
+        faq: [
+          {
+            question:
+              "How do I turn a spreadsheet column into a comma-separated list?",
+            answer:
+              "Copy the column, paste it into the List Converter and keep Comma-separated selected. Choose SQL IN list or JSON array for quoted values.",
+          },
+          {
+            question: "How do I split a long post into a thread?",
+            answer:
+              "Use the Text Splitter with Characters and your platform's limit. Every part fits, numbering such as (1/4) included, and each has its own Copy button.",
+          },
+          {
+            question:
+              "What is the difference between the Text Wrapper and Remove Line Breaks?",
+            answer:
+              "The Text Wrapper adds line breaks so no line is longer than a set width. Remove Line Breaks does the opposite and joins short lines back into paragraphs.",
+          },
+        ],
+      },
+      {
+        slug: "extractors",
+        name: "Extractors",
+        title: "Extract emails, links and numbers from text",
+        description:
+          "Pull every email address, link or number out of a page, a document or an export, remove duplicates and download the list. Free and private.",
+        intro: [
+          "Paste a web page, an email thread, a PDF's text or a messy export and get a clean list of the email addresses, links or numbers in it, with duplicates removed and ready to copy or save as CSV.",
+          "Copy part of a web page or an email and paste it straight in: the extractors read the HTML behind it, so addresses and links hidden behind linked words are found too. Nothing you paste leaves your browser.",
+        ],
+        faq: [
+          {
+            question: "Can I extract emails or links from a whole web page?",
+            answer:
+              "Select the page content, copy it and paste it into the Email Extractor or URL Extractor. The HTML is read, so addresses behind links are found as well.",
+          },
+          {
+            question: "Can I download the results as a spreadsheet?",
+            answer:
+              "Yes. Every extractor has a CSV download that lists each item with extra detail, such as its domain or the line it was on, and how many times it appeared.",
+          },
+          {
+            question: "Is it legal to email addresses I extract?",
+            answer:
+              "Extracting an address doesn't give you permission to market to it. Only email people who agreed to hear from you, and follow the data protection rules that apply to you.",
+          },
         ],
       },
       {
@@ -106,9 +218,83 @@ export const categories = [
         name: "Generators",
         title: "Text generators",
         description:
-          "Generate placeholder text, random words and slugs for designs, tests and drafts. Free text generators that work instantly in your browser.",
+          "Generate placeholder text and URL slugs, repeat text and pick random names from a list. Free text generators that work instantly in your browser.",
         intro: [
-          "Create lorem ipsum, random words and URL slugs when you need filler content for a layout, sample data for a test or a clean URL for a page.",
+          "Create lorem ipsum for a layout, a clean URL slug for a page, repeated text to test a field's limit, or a fair random pick from a list of names for a giveaway or a classroom.",
+          "Placeholder text comes in Latin or Hindi, slugs turn Hindi and accented titles into plain English letters, and draws use your browser's cryptographic random numbers, so every name has the same chance. Lists of names you paste never leave your device.",
+        ],
+        faq: [
+          {
+            question: "Is the random name picker fair for giveaways?",
+            answer:
+              "Yes. The whole list is shuffled with your browser's cryptographic random numbers, so every entry has the same chance. Repeated names count once unless you choose otherwise.",
+          },
+          {
+            question: "Can I make URL slugs for many pages at once?",
+            answer:
+              "Yes. Paste one title per line into the Slug Generator and you get one slug per line in the same order, with repeats numbered so every address is unique.",
+          },
+          {
+            question: "Is there placeholder text in Hindi?",
+            answer:
+              "Yes. The Lorem Ipsum Generator can make placeholder sentences from everyday Hindi words in Devanagari, for testing fonts and layouts before translations arrive.",
+          },
+        ],
+      },
+      {
+        slug: "markdown",
+        name: "Markdown",
+        title: "Markdown editor and converters",
+        description:
+          "Write Markdown with a live preview, convert Markdown to HTML and HTML to Markdown. Free tools that run in your browser, with nothing uploaded.",
+        intro: [
+          "Draft README files, notes and documentation in Markdown and see the result as you type, or convert between Markdown and HTML for a blog, a CMS or an email.",
+          "The tools follow GitHub Flavored Markdown, with tables, task lists and heading anchors. HTML made from Markdown is cleaned of scripts and other unsafe code, and formatted text copied from a web page or Google Docs can be pasted straight in to become Markdown.",
+        ],
+        faq: [
+          {
+            question: "Which kind of Markdown do these tools use?",
+            answer:
+              "GitHub Flavored Markdown, the version most sites and editors use. It adds tables, task lists, strikethrough and automatic links to the original Markdown.",
+          },
+          {
+            question: "Can I turn a Google Doc into Markdown?",
+            answer:
+              "Yes. Copy the text in Google Docs and paste it into HTML to Markdown. The formatting comes from the clipboard, so headings, bold, lists, links and tables are kept.",
+          },
+          {
+            question: "Is the HTML these tools make safe?",
+            answer:
+              "By default, scripts, event handlers, javascript: links and frames written into the Markdown are removed, and the preview is always cleaned before it is shown.",
+          },
+        ],
+      },
+      {
+        slug: "codes-and-scripts",
+        name: "Codes and scripts",
+        title: "Morse code, NATO alphabet and Hindi fonts",
+        description:
+          "Translate Morse code, spell names with the NATO alphabet, convert Kruti Dev Hindi to Unicode and listen to text read aloud. Free, in your browser.",
+        intro: [
+          "Translate to and from Morse code, spell out names and booking codes clearly over the phone, convert old Kruti Dev Hindi text to Unicode that works everywhere, and hear your text read aloud by your device.",
+          "These tools deal with text written in a form other than plain letters: dots and dashes, code words for a noisy phone line, Hindi stored as English keys for an old font, or sound. Each one works both ways where that makes sense, and all of them run in your browser, including the voices, which come from your own device rather than an online service.",
+        ],
+        faq: [
+          {
+            question: "Why does my Hindi text look like Hkkjr?",
+            answer:
+              "It was typed in the Kruti Dev font, which stores English letters and only looks like Hindi with that font installed. Convert it to Unicode and it will show correctly everywhere.",
+          },
+          {
+            question: "Does the text to speech tool upload my text?",
+            answer:
+              "No. It uses only the voices built into your phone or computer and hides the browser's online voices, so the text you paste is never sent anywhere.",
+          },
+          {
+            question: "Can I hear Morse code, not just read it?",
+            answer:
+              "Yes. The Morse Code Translator plays it at the speed and tone you choose, with wider gaps for learners, and can save it as a WAV file.",
+          },
         ],
       },
     ],

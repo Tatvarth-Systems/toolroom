@@ -40,6 +40,12 @@ import {
 } from "./logic";
 import { labelPng } from "./png";
 
+/** Loads jsPDF in the browser only, when labels are saved, so the server bundle never carries it. */
+const loadPdf = () =>
+  import.meta.env.SSR
+    ? Promise.reject(new Error("PDFs are made in the browser."))
+    : import("./pdf");
+
 /** Problems listed before the rest are only counted. */
 const MAX_PROBLEMS = 5;
 
@@ -236,7 +242,7 @@ const BarcodeGenerator = () => {
     setFailed("");
     try {
       const [{ renderLabels }, fonts] = await Promise.all([
-        import("./pdf"),
+        loadPdf(),
         loadFonts(),
       ]);
       downloadBlob(

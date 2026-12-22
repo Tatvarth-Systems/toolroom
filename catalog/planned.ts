@@ -23,15 +23,6 @@ const plan = <C extends CategorySlug>(
  * pruned at leisure.
  */
 export const plannedTools: readonly PlannedTool[] = [
-  ...plan("text", "counters", ["Character Counter", "Line Counter"]),
-  ...plan("text", "case-and-cleanup", [
-    "Case Converter",
-    "Remove Extra Spaces",
-    "Remove Line Breaks",
-  ]),
-  ...plan("text", "compare-and-sort", ["Sort Lines", "Remove Duplicate Lines"]),
-  ...plan("text", "generators", ["Lorem Ipsum Generator", "Slug Generator"]),
-
   ...plan("developer", "formatters", [
     "SQL Formatter",
     "XML Formatter",

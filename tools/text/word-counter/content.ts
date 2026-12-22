@@ -20,14 +20,14 @@ export const content = defineContent({
       heading: "How reading and speaking time are estimated",
       paragraphs: [
         "Reading time assumes an average silent reading speed of 238 words per minute, a figure drawn from a large review of reading-speed research on adults reading non-fiction. Speaking time uses 140 words per minute, a comfortable pace for presentations, podcasts and speeches.",
-        "Treat both as estimates. Technical writing and dense material read slower, while light conversational text reads faster. For a talk, add time for pauses, slides and questions.",
+        "Treat both as estimates. Technical writing and dense material read slower, while light conversational text reads faster. For a talk, add time for pauses, slides and questions. To hear how a script sounds before you deliver it, have your device read it with [Text to Speech](/tools/text-to-speech), and check that it is easy to follow with the [Readability Checker](/tools/readability-checker).",
       ],
     },
     {
       heading: "Why word and character limits matter",
       paragraphs: [
-        "Essays, applications and journal submissions usually come with word limits, and going over can cost marks or get a submission rejected. Search snippets, ad copy, SMS messages and social posts are limited by characters instead, which is why the counter shows both, with and without spaces.",
-        "The top keywords list helps with a different problem: repetition. If one word dominates the list, your reader will notice it too. Common filler words such as `the` and `and` are left out so the words you actually chose stand out.",
+        "Essays, applications and journal submissions usually come with word limits, and going over can cost marks or get a submission rejected. Search snippets, ad copy, SMS messages and social posts are limited by characters instead, which is why the counter shows both, with and without spaces. To check text against a specific limit, such as a meta description, an X post or a Google Ads headline, use the [Character Counter](/tools/character-counter), which has those limits built in.",
+        "The top keywords list helps with a different problem: repetition. If one word dominates the list, your reader will notice it too. Common filler words such as `the` and `and` are left out so the words you actually chose stand out. For every word with its keyword density, plus repeated two- and three-word phrases, open the [Word Frequency Counter](/tools/word-frequency-counter).",
       ],
     },
     {

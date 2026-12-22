@@ -31,3 +31,27 @@ export const randomString = (
   }
   return output;
 };
+
+/** Returns a whole number from 0 up to, but not including, `max`, each equally likely. */
+export const randomIndex = (max: number): number => {
+  if (max <= 1) return 0;
+  // Values past the last full multiple are thrown away so no number is favoured.
+  const limit = 2 ** 32 - (2 ** 32 % max);
+  const value = new Uint32Array(1);
+  do crypto.getRandomValues(value);
+  while (value[0] >= limit);
+  return value[0] % max;
+};
+
+/** Returns the items in a random order, every order equally likely (Fisher–Yates). */
+export const shuffle = <T>(
+  items: readonly T[],
+  pick: (max: number) => number = randomIndex,
+): T[] => {
+  const result = [...items];
+  for (let i = result.length - 1; i > 0; i--) {
+    const j = pick(i + 1);
+    [result[i], result[j]] = [result[j], result[i]];
+  }
+  return result;
+};
