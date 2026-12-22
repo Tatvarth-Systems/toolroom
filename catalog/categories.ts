@@ -119,9 +119,9 @@ export const categories = [
     name: "Developer tools",
     shortName: "Developer",
     description:
-      "Free developer tools to format JSON, encode and decode data, test regex and more. Runs locally in your browser with no uploads or sign-ups.",
+      "Free developer tools to format JSON, decode JWTs, encode Base64 and URLs, escape strings and more. Runs locally in your browser with no uploads or sign-ups.",
     intro: [
-      "Format and validate JSON, encode Base64 and URLs, decode JWTs, test regular expressions and generate UUIDs. These are the small utilities developers reach for a dozen times a day.",
+      "Format and validate JSON, encode Base64 and URLs, decode and sign JWTs, and escape strings for code, SQL and the shell. These are the small utilities developers reach for a dozen times a day.",
       "Because every tool runs locally in your browser, you can paste API responses, tokens and config files without sending them to someone else's server.",
     ],
     icon: CodeXml,
@@ -141,6 +141,11 @@ export const categories = [
         question: "What happens when my input is invalid?",
         answer:
           "Tools validate input as they work and tell you what is wrong and where, such as the line and column of a JSON syntax error, instead of failing silently or guessing.",
+      },
+      {
+        question: "Can I get an internal tool built for my team?",
+        answer:
+          "Yes. ToolRoom is made by Tatvarth Systems, a software company that also builds internal tools, integrations and web apps for clients. If your team needs something these pages don't cover, tell us through the contact page.",
       },
     ],
     groups: [
@@ -179,7 +184,25 @@ export const categories = [
         description:
           "Encode and decode Base64, URLs, HTML entities and JWTs. Free developer encoders that run in your browser, so tokens and secrets stay private.",
         intro: [
-          "Convert data between encodings, inspect JSON Web Tokens and escape strings for URLs and HTML. Tokens you paste are decoded on your device and never transmitted.",
+          "Convert text and files to Base64, encode values for URLs and HTML, inspect and sign JSON Web Tokens, and escape strings for JSON, SQL, Bash and more. Tokens and keys you paste are handled on your device and never transmitted.",
+          "Each tool works in both directions, so there is no separate page to find for decoding, and each one handles Unicode properly: ₹, Hindi and emoji come back exactly as they went in.",
+        ],
+        faq: [
+          {
+            question: "What is the difference between encoding and encryption?",
+            answer:
+              "Encoding rewrites data so it fits somewhere, and anyone can reverse it. Encryption hides data and needs a key to read it. Base64, URL encoding and the contents of a JWT are all encoding, so none of them keeps a secret.",
+          },
+          {
+            question: "Which encoding do I need?",
+            answer:
+              "Use URL encoding for values in a link, HTML entities for text on a web page, Base64 for binary data inside JSON or email, and string escaping for text inside code, SQL or a shell command.",
+          },
+          {
+            question: "Is it safe to paste tokens and keys?",
+            answer:
+              "Nothing you enter is uploaded or stored; the work is done by your browser. For keys that protect a live service, still follow your team's rules and prefer test keys.",
+          },
         ],
       },
       {
