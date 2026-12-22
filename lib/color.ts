@@ -25,11 +25,11 @@ export const round = (value: number, decimals = 0): number =>
 export const normalizeHue = (hue: number): number => ((hue % 360) + 360) % 360;
 
 /** Removes the sRGB gamma curve from one channel. */
-const toLinear = (channel: number): number =>
+export const toLinear = (channel: number): number =>
   channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
 
 /** Applies the sRGB gamma curve to one linear channel. */
-const fromLinear = (channel: number): number =>
+export const fromLinear = (channel: number): number =>
   channel <= 0.0031308 ? channel * 12.92 : 1.055 * channel ** (1 / 2.4) - 0.055;
 
 /** Converts a color to OKLab, using the matrices published with the color space. */
@@ -52,7 +52,7 @@ export const toOklab = ({ r, g, b }: Color): Triple => {
 };
 
 /** Converts OKLab to sRGB channels, which fall outside 0 to 1 when a screen can't show the color. */
-const oklabToRgb = ([lightness, a, b]: Triple): Triple => {
+export const oklabToRgb = ([lightness, a, b]: Triple): Triple => {
   const l = (lightness + 0.3963377774 * a + 0.2158037573 * b) ** 3;
   const m = (lightness - 0.1055613458 * a - 0.0638541728 * b) ** 3;
   const s = (lightness - 0.0894841775 * a - 1.291485548 * b) ** 3;
