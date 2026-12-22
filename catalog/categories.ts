@@ -237,7 +237,7 @@ export const categories = [
       {
         question: "Which formats do the data tools handle?",
         answer:
-          "CSV and other delimited text such as TSV, JSON and JSON Lines, XML and YAML, with Excel workbooks and contact files on the way. The groups on this page show which tools are live and which are coming soon.",
+          "CSV and other delimited text such as TSV, Excel workbooks (.xlsx, .xls and .ods), JSON and JSON Lines, XML, YAML, HTML tables and vCard contact files. Some tools also write SQL, Markdown and HTML. The groups on this page show which tools are live and which are coming soon.",
       },
       {
         question: "How large a file can I work with?",
@@ -259,11 +259,12 @@ export const categories = [
       {
         slug: "converters",
         name: "Format converters",
-        title: "CSV, JSON, XML and YAML converters",
+        title: "CSV, Excel, JSON, SQL and contact converters",
         description:
-          "Convert data between CSV, JSON, XML, YAML and JSON Lines in your browser. Free data format converters with no uploads, so your files stay on your device.",
+          "Convert CSV, Excel, JSON, XML, YAML, SQL, HTML tables and VCF contacts in your browser. Free data converters with no uploads; files stay on your device.",
         intro: [
-          "Move data between formats for imports, APIs, configs and spreadsheets. Convert CSV to JSON and back, switch a file's separator for Excel, turn YAML into JSON, or read an XML feed as JSON.",
+          "Move data between formats for imports, APIs, configs and spreadsheets. Convert CSV to JSON and back, open an Excel workbook as CSV or build one from CSV files, switch a file's separator for Excel, turn YAML into JSON, or read an XML feed as JSON.",
+          "Some converters write data for a particular destination: SQL statements for a database, Markdown or HTML tables for documents and web pages, and vCard files for moving contacts between a spreadsheet and a phone.",
           "Files are read locally by your browser, which makes these converters safe for exports that contain personal data. Each one shows what it couldn't read instead of silently dropping it.",
         ],
         faq: [
@@ -276,7 +277,7 @@ export const categories = [
             question:
               "Can I convert a file I downloaded from Excel or Google Sheets?",
             answer:
-              "Yes. Save or download the sheet as CSV, then open it in a converter. The separator, whether comma, semicolon or tab, is detected for you.",
+              "Yes. Open an .xlsx, .xls or .ods file in Excel to CSV to get any sheet out, or download the sheet as CSV and open it in a converter. The separator, whether comma, semicolon or tab, is detected for you.",
           },
           {
             question: "Do the converters work offline?",

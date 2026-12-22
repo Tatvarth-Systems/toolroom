@@ -4,6 +4,7 @@ import {
   useCallback,
   useId,
   useState,
+  type ClipboardEvent,
   type DragEvent,
   type ReactNode,
 } from "react";
@@ -82,6 +83,8 @@ type DataInputProps = {
   controls?: ReactNode;
   /** Uses a shorter box, for tools where the result matters more than the input. */
   compact?: boolean;
+  /** Lets a tool take over pasting, e.g. to read the HTML version of copied content. */
+  onPaste?: (event: ClipboardEvent<HTMLTextAreaElement>) => void;
   className?: string;
 };
 
@@ -94,6 +97,7 @@ export const DataInput = ({
   sample,
   controls,
   compact = false,
+  onPaste,
   className,
 }: DataInputProps) => {
   const id = useId();
@@ -193,6 +197,7 @@ export const DataInput = ({
             id={id}
             value={source.text}
             onChange={(event) => source.setText(event.target.value)}
+            onPaste={onPaste}
             placeholder={placeholder}
             className={cn(
               "font-mono text-[13px] leading-5",
