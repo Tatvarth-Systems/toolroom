@@ -1186,9 +1186,9 @@ export const categories = [
     name: "Security and privacy tools",
     shortName: "Security",
     description:
-      "Free security tools to make strong passwords and passphrases, find weak ones, encrypt messages and files, and check hashes. Nothing you enter is sent or stored.",
+      "Free security tools to make strong passwords and passphrases, encrypt files, clean photos of hidden data and check hashes. Nothing you enter is sent or stored.",
     intro: [
-      "Make a strong password, a passphrase you can remember or a PIN nobody guesses. Check how long a password would last, and find the ones you have used twice. Lock messages and files before you send them, or verify a download.",
+      "Make a strong password, a passphrase you can remember or a PIN nobody guesses. Check how long a password would last, and find the ones you have used twice. Lock messages and files before you send them, and take the location out of your photos.",
       "Secrets shouldn't travel to a website to be made or checked. Here your own browser does the work with its built-in cryptography, and nothing is transmitted, logged or stored. Most tools keep working when you go offline.",
     ],
     icon: ShieldCheck,
@@ -1292,6 +1292,34 @@ export const categories = [
             question: "Is AES-256 safe?",
             answer:
               "Yes. No practical way to break it is known. The weak point is the password, because attackers can try millions of common ones. Use a long random password or a passphrase.",
+          },
+        ],
+      },
+      {
+        slug: "privacy",
+        name: "Privacy",
+        title: "Photo privacy tools",
+        description:
+          "See and remove the location hidden in your photos, and cover faces, names and numbers before you share a picture. Nothing is uploaded.",
+        intro: [
+          "A photo says more than it shows. The file may hold the exact place and time it was taken and the serial number of the camera, and the background may show a face, an address or a number plate.",
+          "Look at a photo with the metadata viewer first, clean whole batches with the remover, and cover what others shouldn't see. All of it happens on your device, so private pictures don't have to visit a website to be made safe.",
+        ],
+        faq: [
+          {
+            question: "Do photos really contain my location?",
+            answer:
+              "Often, yes. Phones store the GPS position in every photo when the camera app is allowed to use the location. Anyone who gets the original file can read it.",
+          },
+          {
+            question: "Do messaging apps remove hidden data?",
+            answer:
+              "Some do when you send a picture as a photo, and most don't when you send it as a file or by email. Since this can change with any update, clean the photo yourself when it matters.",
+          },
+          {
+            question: "Is blurring enough to hide something?",
+            answer:
+              "Not for text and numbers. Blurred and pixelated text has been recovered by researchers. A solid box leaves nothing to recover, as long as the picture is saved as a new file.",
           },
         ],
       },

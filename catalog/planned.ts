@@ -44,8 +44,6 @@ export const plannedTools: readonly PlannedTool[] = [
     "Type Scale Generator",
   ]),
 
-  ...plan("security", "encryption", ["Image Metadata Remover"]),
-
   ...plan("social", "writing", ["Social Post Character Counter"]),
   ...plan("social", "links", ["UTM Builder"]),
   ...plan("social", "previews", ["Social Image Size Guide"]),
