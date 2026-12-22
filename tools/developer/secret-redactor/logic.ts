@@ -17,7 +17,7 @@ export type Redacted = {
 };
 
 /** Returns whether digits pass the check that every card number passes. */
-const isCardNumber = (digits: string): boolean => {
+export const isCardNumber = (digits: string): boolean => {
   if (!/^[2-6]\d{12,18}$/.test(digits) || /^(\d)\1+$/.test(digits))
     return false;
   const sum = [...digits].reverse().reduce((total, char, index) => {

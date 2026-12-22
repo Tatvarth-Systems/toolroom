@@ -1298,12 +1298,12 @@ export const categories = [
       {
         slug: "privacy",
         name: "Privacy",
-        title: "Photo privacy tools",
+        title: "Privacy tools for photos, IDs and text",
         description:
-          "See and remove the location hidden in your photos, and cover faces, names and numbers before you share a picture. Nothing is uploaded.",
+          "Mask and watermark ID copies, remove the location from photos, and hide personal details in pictures, texts and links. Nothing is uploaded.",
         intro: [
-          "A photo says more than it shows. The file may hold the exact place and time it was taken and the serial number of the camera, and the background may show a face, an address or a number plate.",
-          "Look at a photo with the metadata viewer first, clean whole batches with the remover, and cover what others shouldn't see. All of it happens on your device, so private pictures don't have to visit a website to be made safe.",
+          "Every day we hand over more than we mean to. A copy of an ID goes to a hotel, a landlord and a phone shop. A photo carries the exact place it was taken. A letter pasted into an AI chat has names and account numbers in it.",
+          "These tools take out what the other side doesn't need, before you send it. Mask and watermark an ID, clean photos, black out part of a screenshot, or replace the names in a text. All of it happens on your device, so private things don't have to visit a website to be made safe.",
         ],
         faq: [
           {
@@ -1315,6 +1315,11 @@ export const categories = [
             question: "Do messaging apps remove hidden data?",
             answer:
               "Some do when you send a picture as a photo, and most don't when you send it as a file or by email. Since this can change with any update, clean the photo yourself when it matters.",
+          },
+          {
+            question: "How do I share a copy of my ID more safely?",
+            answer:
+              "Cover the numbers the other side doesn't need, write across the copy whom it is for and the date, and send that file only. For Aadhaar, a masked copy that shows the last 4 digits is often enough.",
           },
           {
             question: "Is blurring enough to hide something?",

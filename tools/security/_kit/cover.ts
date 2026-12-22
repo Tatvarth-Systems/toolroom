@@ -6,6 +6,8 @@ export type Cover = Rect & {
   id: number;
   style: CoverStyle;
   round: boolean;
+  /** Written over a black or white cover, to show what was there. */
+  text?: string;
 };
 
 /** Averages pixels into a coarse grid, so that nothing finer than one cell is left. */
@@ -99,6 +101,22 @@ export const paintCovers = (
     if (cover.style === "black" || cover.style === "white") {
       context.fillStyle = cover.style;
       context.fillRect(box.x, box.y, box.width, box.height);
+      if (cover.text) {
+        const size = Math.min(
+          box.height * 0.7,
+          (box.width * 1.4) / cover.text.length,
+        );
+        context.fillStyle = cover.style === "black" ? "white" : "black";
+        context.font = `600 ${size}px sans-serif`;
+        context.textAlign = "center";
+        context.textBaseline = "middle";
+        context.fillText(
+          cover.text,
+          box.x + box.width / 2,
+          box.y + box.height / 2,
+          box.width * 0.94,
+        );
+      }
     } else {
       const { columns, rows } = gridFor(box, cover.style);
       const pixels = context.getImageData(box.x, box.y, box.width, box.height);
