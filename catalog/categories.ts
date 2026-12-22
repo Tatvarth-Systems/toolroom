@@ -1186,10 +1186,10 @@ export const categories = [
     name: "Security and privacy tools",
     shortName: "Security",
     description:
-      "Free security tools to generate strong passwords, create hashes and check password strength. Generated locally, never sent or stored anywhere.",
+      "Free security tools to make strong passwords and passphrases, find weak and reused ones, and create or check hashes. Nothing you enter is sent or stored.",
     intro: [
-      "Generate strong passwords and passphrases, create SHA hashes and check how secure a password is. Built for people who care where their secrets go.",
-      "Passwords and hashes are generated in your browser with its built-in cryptography and are never transmitted, logged or stored.",
+      "Make a strong password, a passphrase you can remember or a PIN nobody guesses. Check how long a password would last, and find the ones you have used twice. Then verify a download or hash a text.",
+      "Secrets shouldn't travel to a website to be made or checked. Here your own browser does the work with its built-in cryptography, and nothing is transmitted, logged or stored. Most tools keep working when you go offline.",
     ],
     icon: ShieldCheck,
     tone: "violet",
@@ -1216,9 +1216,27 @@ export const categories = [
         name: "Passwords",
         title: "Password generators and checkers",
         description:
-          "Generate strong passwords and passphrases and check password strength. Free password tools that run locally and never send what you type.",
+          "Make strong passwords, passphrases and PINs, test how long a password lasts and find reused ones. Free tools that never send what you type.",
         intro: [
-          "Create random passwords and memorable passphrases with your browser's secure random generator, and see how long a password would take to crack.",
+          "Three habits stop most break-ins: a random password, a different one for every account, and a password manager to remember them. These tools help with each step.",
+          "Use the generators for new passwords, the strength checker for one you already have, and the checkup to go through everything your browser has saved.",
+        ],
+        faq: [
+          {
+            question: "Which password tool should I use?",
+            answer:
+              "Use the password generator for websites, the passphrase generator for the few passwords you must remember, and the PIN generator for cards, phones and locks.",
+          },
+          {
+            question: "Can I use these password tools offline?",
+            answer:
+              "Yes. Open the tool, wait until it has loaded, then disconnect. Passwords are made and checked by your browser, so no connection is needed after that.",
+          },
+          {
+            question: "Are the passwords I make saved anywhere?",
+            answer:
+              "No. They exist only in the open tab and are gone when you close it, so save a new password in your password manager before you leave.",
+          },
         ],
       },
       {

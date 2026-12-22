@@ -44,10 +44,6 @@ export const plannedTools: readonly PlannedTool[] = [
     "Type Scale Generator",
   ]),
 
-  ...plan("security", "passwords", [
-    "Password Generator",
-    "Password Strength Checker",
-  ]),
   ...plan("security", "encryption", [
     "Text Encryption",
     "Image Metadata Remover",
