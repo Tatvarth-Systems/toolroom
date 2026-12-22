@@ -8,6 +8,7 @@ import { renameExtension } from "@/tools/data/_table/format";
 import { OutputPanel } from "@/tools/data/_table/output-panel";
 
 import type { JsonError } from "../json-formatter/logic";
+import { NoteList } from "./note-list";
 
 type CodeToolProps = {
   source: DataSource;
@@ -60,13 +61,7 @@ export const CodeTool = ({
       />
     </div>
     <StatusLine error={error && errorText(error)} success={success} />
-    {notes.length > 0 && (
-      <ul className="space-y-1 rounded-lg border border-warning/40 bg-warning-soft px-4 py-3 text-sm">
-        {notes.map((note) => (
-          <li key={note}>{note}</li>
-        ))}
-      </ul>
-    )}
+    <NoteList notes={notes} />
     {children}
   </div>
 );

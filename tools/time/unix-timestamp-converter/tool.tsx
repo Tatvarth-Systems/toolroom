@@ -12,6 +12,7 @@ import { TextField } from "@/components/ui/text-field";
 import { useHydrated } from "@/lib/use-hydrated";
 import { useNow } from "@/tools/developer/_kit/use-now";
 import { ValueList } from "@/tools/developer/_kit/value-list";
+import { ZoneSelect } from "@/tools/developer/_kit/zone-select";
 
 import {
   describeDistance,
@@ -38,38 +39,6 @@ const NOTES = {
     "Clocks were put forward over this time, so it never happened in this zone. The result is the moment just as far after the change.",
   twice:
     "Clocks were put back, so this time happened twice in this zone. The result is the first one.",
-};
-
-/** Native list of every time zone the browser knows. */
-const ZoneSelect = ({
-  id,
-  zone,
-  onChange,
-}: {
-  id: string;
-  zone: string;
-  onChange: (zone: string) => void;
-}) => {
-  const zones = useMemo(
-    () => [...new Set(["UTC", zone, ...Intl.supportedValuesOf("timeZone")])],
-    [zone],
-  );
-  return (
-    <Field id={id} label="Time zone">
-      <Select
-        id={id}
-        value={zone}
-        onChange={(event) => onChange(event.target.value)}
-        className="h-10 w-full"
-      >
-        {zones.map((name) => (
-          <option key={name} value={name}>
-            {name.replaceAll("_", " ")}
-          </option>
-        ))}
-      </Select>
-    </Field>
-  );
 };
 
 /** Shows the current timestamp, ticking every second. */

@@ -23,7 +23,7 @@ export const meta = defineTool({
     "json comparison ignore order",
   ],
   icon: GitCompareArrows,
-  related: ["json-tree-viewer", "json-formatter", "json-flatten"],
+  related: ["json-tree-viewer", "json-formatter", "diff-checker"],
   addedAt: "2026-12-22",
   updatedAt: "2026-12-22",
   status: "stable",

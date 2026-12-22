@@ -24,7 +24,7 @@ export const meta = defineTool({
     "current unix timestamp",
   ],
   icon: Clock,
-  related: ["uuid-generator", "jwt-decoder", "number-base-converter"],
+  related: ["uuid-generator", "jwt-decoder", "cron-expression-parser"],
   addedAt: "2026-12-22",
   updatedAt: "2026-12-22",
   status: "stable",

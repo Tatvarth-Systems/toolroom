@@ -25,7 +25,7 @@ export const meta = defineTool({
     "bash escape string",
   ],
   icon: Quote,
-  related: ["json-formatter", "html-entity-encoder", "url-encoder"],
+  related: ["json-formatter", "html-entity-encoder", "regex-tester"],
   addedAt: "2026-12-22",
   updatedAt: "2026-12-22",
   status: "stable",

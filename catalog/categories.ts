@@ -94,11 +94,11 @@ export const categories = [
       {
         slug: "compare-and-sort",
         name: "Compare and sort",
-        title: "Compare, sort and deduplicate text",
+        title: "Sort and deduplicate lines of text",
         description:
-          "Compare two texts side by side, sort lines alphabetically and remove duplicate lines. Fast, free text utilities that run in your browser.",
+          "Sort lines alphabetically, remove duplicate lines and put lists in order. Fast, free text utilities that run in your browser, with nothing uploaded.",
         intro: [
-          "See exactly what changed between two drafts, put lists in order and remove repeated lines. Handy for editing, data clean-up and reviewing revisions.",
+          "Put lists in order and remove repeated lines. To see what changed between two drafts, use the Diff Checker in the developer tools; it works for ordinary text too.",
         ],
       },
       {
@@ -121,7 +121,7 @@ export const categories = [
     description:
       "Free developer tools to format JSON, decode JWTs, encode Base64 and URLs, escape strings and more. Runs locally in your browser with no uploads or sign-ups.",
     intro: [
-      "Format and validate JSON, encode Base64 and URLs, decode and sign JWTs, generate UUIDs and SSH keys, and escape strings for code, SQL and the shell. These are the small utilities developers reach for a dozen times a day.",
+      "Format and validate JSON, encode Base64 and URLs, decode and sign JWTs, generate UUIDs and SSH keys, test a regular expression, read a cron schedule and compare two files. These are the small utilities developers reach for a dozen times a day.",
       "Because every tool runs locally in your browser, you can paste API responses, tokens and config files without sending them to someone else's server.",
     ],
     icon: CodeXml,
@@ -239,9 +239,28 @@ export const categories = [
         name: "Testers and debuggers",
         title: "Regex, cron and code testers",
         description:
-          "Test regular expressions, read cron schedules and debug strings with instant feedback. Free developer testers that run locally in your browser.",
+          "Test regular expressions, read cron schedules, compare files, find invisible characters and try out HTML. Free developer testers that run in your browser.",
         intro: [
-          "Try a regular expression against sample text, translate a cron expression into plain English and inspect tricky strings, all with results that update as you type.",
+          "Try a regular expression against sample text, translate a cron expression into plain English, compare two versions of a file, or find out which versions an npm range allows.",
+          "These tools are for the moment when something almost works. They don't only say what is wrong but also why: which part of a pattern matches what, why a job ran on the wrong day, or which invisible character sits in a line that looks perfect.",
+        ],
+        faq: [
+          {
+            question: "Is my code or text uploaded for testing?",
+            answer:
+              "No. Patterns, comparisons and previews all run in your browser on your own device, so you can use real logs, private code and unpublished drafts.",
+          },
+          {
+            question: "Why does my code fail when it looks correct?",
+            answer:
+              "If you copied it from a website, PDF or chat, it may contain a no-break space, curly quotes or an invisible character. The Unicode Inspector shows them at their exact place and removes them.",
+          },
+          {
+            question:
+              "Will a regex or cron line work the same in my own system?",
+            answer:
+              "Regular expressions run as JavaScript here, and cron follows standard Linux rules. Other languages and schedulers differ in a few details. The tools point out the ones that most often cause trouble.",
+          },
         ],
       },
       {

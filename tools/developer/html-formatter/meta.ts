@@ -23,7 +23,7 @@ export const meta = defineTool({
     "html code formatter",
   ],
   icon: FileCode2,
-  related: ["css-minifier", "xml-formatter", "html-entity-encoder"],
+  related: ["css-minifier", "xml-formatter", "html-css-js-playground"],
   addedAt: "2026-12-22",
   updatedAt: "2026-12-22",
   status: "stable",
