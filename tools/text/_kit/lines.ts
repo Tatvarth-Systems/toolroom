@@ -39,3 +39,28 @@ export const mapLines = (
     .split(/(\r\n|\r|\n)/)
     .map((part, index) => (index % 2 ? part : change(part, index / 2)))
     .join("");
+
+/** How two lines are judged the same when comparing or removing repeats. */
+export type LineMatch = {
+  /** Treat "Apple" and "apple" as the same line. */
+  ignoreCase: boolean;
+  /** Ignore spaces and tabs at the start and end of a line. */
+  trim: boolean;
+};
+
+/** Returns the key a line is compared by; letters typed in different Unicode forms always count as the same. */
+export const lineKey = (line: string, match: LineMatch): string => {
+  const composed = line.normalize("NFC");
+  const trimmed = match.trim ? composed.trim() : composed;
+  return match.ignoreCase ? trimmed.toLocaleLowerCase() : trimmed;
+};
+
+/** Joins lines with the line ending the original text used, ending with a line break if the original did. */
+export const joinLinesLike = (
+  lines: readonly string[],
+  original: string,
+): string => {
+  if (!lines.length) return "";
+  const ending = detectLineEnding(original);
+  return lines.join(ending) + (/[\r\n]$/.test(original) ? ending : "");
+};

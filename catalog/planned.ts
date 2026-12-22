@@ -23,12 +23,6 @@ const plan = <C extends CategorySlug>(
  * pruned at leisure.
  */
 export const plannedTools: readonly PlannedTool[] = [
-  ...plan("text", "compare-and-sort", [
-    "Sort Lines",
-    "Remove Duplicate Lines",
-    "Compare Two Lists",
-    "Find and Replace",
-  ]),
   ...plan("text", "lines-and-lists", [
     "List Converter",
     "Add Prefix and Suffix",

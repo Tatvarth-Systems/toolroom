@@ -133,6 +133,26 @@ export const categories = [
           "Sort lines, remove duplicate lines, compare two lists and find and replace text. Fast, free text utilities that run in your browser, with nothing uploaded.",
         intro: [
           "Put lists in order, remove repeated lines, see which entries two lists share and replace words across a whole document. To see what changed between two drafts, use the Diff Checker in the developer tools; it works for ordinary text too.",
+          "The list tools read one item per line and agree on what counts as the same item: spaces at the ends are ignored, capitals only if you say so. Sorting is natural, so item 2 comes before item 10, and Hindi and other scripts sort in their own alphabetical order.",
+        ],
+        faq: [
+          {
+            question:
+              "How do I sort a list and remove duplicates at the same time?",
+            answer:
+              "Use Sort Lines with Remove duplicates ticked. To keep the original order instead, or to see which lines repeated, use Remove Duplicate Lines.",
+          },
+          {
+            question:
+              "What is the difference between Compare Two Lists and the Diff Checker?",
+            answer:
+              "Compare Two Lists matches items wherever they appear, like sets. The Diff Checker compares two texts line by line in order and shows what was added, removed or changed.",
+          },
+          {
+            question: "Can these tools handle very long lists?",
+            answer:
+              "Yes. Lists of hundreds of thousands of lines work, because everything runs on your own device. The only limit is your browser's memory.",
+          },
         ],
       },
       {

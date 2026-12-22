@@ -1,4 +1,4 @@
-import { isBlank, splitLines } from "../_kit/lines";
+import { isBlank, lineKey, splitLines, type LineMatch } from "../_kit/lines";
 import { graphemes } from "../_kit/segment";
 
 export type LineInfo = { line: number; text: string; length: number };
@@ -18,18 +18,7 @@ export type LineStats = {
   averageLength: number;
 };
 
-export type LineOptions = {
-  /** Treat "Apple" and "apple" as the same line when finding repeats. */
-  ignoreCase: boolean;
-  /** Ignore spaces at the start and end of a line when finding repeats. */
-  trim: boolean;
-};
-
-/** Returns the key a line is compared by when looking for repeats. */
-const lineKey = (line: string, options: LineOptions): string => {
-  const trimmed = options.trim ? line.trim() : line;
-  return options.ignoreCase ? trimmed.toLocaleLowerCase() : trimmed;
-};
+export type LineOptions = LineMatch;
 
 /** Counts total, blank, unique and repeated lines, and finds the longest and shortest. */
 export const lineStats = (text: string, options: LineOptions): LineStats => {

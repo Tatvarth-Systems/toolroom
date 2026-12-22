@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 
 import {
   detectLineEnding,
+  joinLinesLike,
+  lineKey,
   mapLines,
   naturalCollator,
   splitLines,
@@ -46,5 +48,27 @@ describe("mapLines", () => {
     expect(mapLines("a\r\nb\n\nc", (line, i) => `${i}${line}`)).toBe(
       "0a\r\n1b\n2\n3c",
     );
+  });
+});
+
+describe("lineKey", () => {
+  it("ignores case and outer spaces only when asked", () => {
+    expect(lineKey("  Apple ", { ignoreCase: true, trim: true })).toBe("apple");
+    expect(lineKey("  Apple ", { ignoreCase: false, trim: false })).toBe(
+      "  Apple ",
+    );
+  });
+
+  it("treats the composed and decomposed forms of a letter as the same", () => {
+    const match = { ignoreCase: false, trim: false };
+    expect(lineKey("Cafe\u0301", match)).toBe(lineKey("Caf\u00e9", match));
+  });
+});
+
+describe("joinLinesLike", () => {
+  it("keeps the original line ending and final line break", () => {
+    expect(joinLinesLike(["b", "a"], "a\r\nb\r\n")).toBe("b\r\na\r\n");
+    expect(joinLinesLike(["b", "a"], "a\nb")).toBe("b\na");
+    expect(joinLinesLike([], "a\n")).toBe("");
   });
 });
