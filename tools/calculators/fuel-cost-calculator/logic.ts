@@ -1,4 +1,3 @@
-export const KM_PER_MILE = 1.609344;
 /** Litres in a UK gallon; pumps there sell by the litre while cars are rated in mpg. */
 const LITRES_PER_UK_GALLON = 4.54609;
 

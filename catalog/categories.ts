@@ -983,13 +983,23 @@ export const categories = [
         ],
       },
       {
+        slug: "study",
+        name: "Study",
+        title: "CGPA, attendance and marks calculators",
+        description:
+          "Convert CGPA to percentage, work out SGPA, check your attendance and find the marks you need in the final exam. Free, private student calculators.",
+        intro: [
+          "Sums students do every semester: turning grades into a CGPA or a percentage, seeing how many classes can be missed, and finding the marks needed to pass.",
+        ],
+      },
+      {
         slug: "health",
         name: "Health",
         title: "Health and fitness calculators",
         description:
-          "BMI, BMR, calorie and water intake calculators with plain-language results. Free health calculators that run privately in your browser.",
+          "BMI, calorie, pregnancy due date and running pace calculators with plain-language results. Free health calculators that run privately in your browser.",
         intro: [
-          "Get quick estimates for body mass index, daily calories and more. These are general estimates, not medical advice.",
+          "Get quick estimates for body mass index, daily calories, a due date or a race pace. These are general estimates, not medical advice.",
         ],
       },
       {
