@@ -1213,13 +1213,13 @@ export const categories = [
     groups: [
       {
         slug: "passwords",
-        name: "Passwords",
+        name: "Passwords and 2FA",
         title: "Password generators and checkers",
         description:
-          "Make strong passwords, passphrases and PINs, test how long a password lasts and find reused ones. Free tools that never send what you type.",
+          "Make strong passwords, passphrases, PINs and 2FA codes, test how long a password lasts and find reused ones. Nothing you type is sent.",
         intro: [
           "Three habits stop most break-ins: a random password, a different one for every account, and a password manager to remember them. These tools help with each step.",
-          "Use the generators for new passwords, the strength checker for one you already have, and the checkup to go through everything your browser has saved.",
+          "Use the generators for new passwords, the strength checker for one you already have, and the checkup to go through everything your browser has saved. The 2FA tool shows login codes on a computer when your phone isn't at hand.",
         ],
         faq: [
           {
@@ -1244,9 +1244,27 @@ export const categories = [
         name: "Hashes and checksums",
         title: "Hash generators and checksum tools",
         description:
-          "Generate SHA-256, SHA-1 and other hashes for text and files, and verify checksums. Free hashing tools that run privately in your browser.",
+          "Hash text and files, verify checksums, create bcrypt and Argon2 password hashes or .htpasswd files, and find out what type a hash is.",
         intro: [
-          "Hash text and files to verify downloads or compare data. Files are hashed on your device and are never uploaded.",
+          "A hash is a fingerprint of data. Use the checksum tool to confirm that a download arrived intact, and the hash generator for text and signatures. Files are read on your device and never uploaded.",
+          "Passwords need a different kind of hash, one that is slow on purpose. The password hash and htpasswd tools make those, and the identifier tells you which kind you have found.",
+        ],
+        faq: [
+          {
+            question: "Which hash should I use?",
+            answer:
+              "SHA-256 for files and data. For passwords, use Argon2id, or bcrypt where Argon2id isn't available, because fast hashes such as SHA-256 let attackers try billions of guesses a second.",
+          },
+          {
+            question: "Can a hash be turned back into the original text?",
+            answer:
+              "No. A hash holds too little information for that. Sites that claim to decrypt hashes look them up in lists of known words, which works only for common or short text.",
+          },
+          {
+            question: "Are MD5 and SHA-1 still safe?",
+            answer:
+              "Only against accidental damage. Different files with the same MD5 or SHA-1 can be made on purpose, so use SHA-256 whenever somebody might want to deceive you.",
+          },
         ],
       },
       {
