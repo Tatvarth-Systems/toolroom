@@ -220,7 +220,7 @@ export const categories = [
     name: "Data tools",
     shortName: "Data",
     description:
-      "Free data tools to convert CSV, Excel, JSON, XML and YAML, clean messy exports and inspect files. Everything runs in your browser, so nothing is uploaded.",
+      "Free data tools to convert CSV, Excel, JSON, XML and YAML, clean messy exports and explore JSON. Everything runs in your browser, so nothing is uploaded.",
     intro: [
       "Turn a CSV export into JSON for an API, open an Excel sheet as CSV, tidy a customer list before you import it, or look inside a JSON file that is too big to read. These tools cover the small data jobs that come up between the real work.",
       "Your files are opened by your browser and processed on your own device. Nothing is uploaded, so customer lists, bank exports and HR sheets stay with you, and there are no file-size paywalls or sign-ups in the way.",
@@ -317,11 +317,12 @@ export const categories = [
       {
         slug: "viewers",
         name: "Viewers",
-        title: "CSV and JSON viewers",
+        title: "CSV and spreadsheet viewers",
         description:
-          "Open and explore CSV and JSON files as readable tables and trees. Free data viewers that work in your browser without uploading your files.",
+          "Open and explore CSV and TSV files as sortable, searchable tables. Free data viewers that work in your browser without uploading your files.",
         intro: [
           "Inspect large CSV files as sortable, searchable tables, so you can understand a dataset before you work with it. Files open on your device, which also means there is no wait for an upload.",
+          "For JSON, the JSON tools group has a tree viewer that opens nested data branch by branch.",
         ],
         faq: [
           {
@@ -350,6 +351,23 @@ export const categories = [
         intro: [
           "Find your way around large API responses, see exactly what changed between two payloads, flatten nested objects for a spreadsheet and write a schema from real data.",
           "Paste production responses without worry: the JSON is parsed on your device and never sent anywhere.",
+        ],
+        faq: [
+          {
+            question: "Which JSON tool should I start with?",
+            answer:
+              "Open the file in the JSON Tree Viewer to see its structure and copy paths. Then use JSONPath Tester to pull values out, JSON Diff to compare two versions, or the Schema Generator to describe it.",
+          },
+          {
+            question: "Are my JSON files uploaded?",
+            answer:
+              "No. JSON is parsed and processed by your browser on your device. That makes the tools safe for API responses that contain tokens, customer details or other production data.",
+          },
+          {
+            question: "What if my JSON has an error?",
+            answer:
+              "Each tool shows the first syntax error with its line and column. Trailing commas, single quotes and comments are the usual causes. The JSON Formatter shows the error in context.",
+          },
         ],
       },
       {
