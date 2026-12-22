@@ -156,6 +156,7 @@ These need a look on a schedule:
 
 - **Privacy is the product.** Tools must never send user input over the network. If a tool needs extra browser capabilities (`blob:`, web workers, WebAssembly), widen the Content-Security-Policy in [`next.config.ts`](../next.config.ts) for that need only.
 - **The privacy policy lives in the `tatvarthsystems-web` repo**, in `content/toolroom/privacy.tsx`, and is published at [tatvarthsystems.com/toolroom/privacy](https://tatvarthsystems.com/toolroom/privacy). It names every local storage key and says no tool uses a server. Publish the updated policy there before shipping a tool that saves something new or needs a server.
+- **Share images** are drawn before each build by `scripts/generate-share-images.mts`, from the list in `lib/share-images.ts`, and served as plain files from `public/og/`. Don't use `opengraph-image.tsx` or `next/og` in `app/`: their renderer would add about 800 KiB to the Worker. `pnpm dev` doesn't draw them; run `pnpm gen:share-images` to see them locally.
 - **Heavy libraries** (Excel, PDF, image or video processing, parsers) must stay out of the server bundle, not just out of `meta.ts` and `content.ts`. Tool components are server-rendered, so anything `tool.tsx` imports, even through `logic.ts` or a plain `import()`, ships in the Cloudflare Worker, and the Workers Free plan caps the Worker at 3 MiB gzipped. Load the library through a loader that Turbopack can drop on the server, and keep `tool.tsx` to type-only imports from that module:
 
   ```ts
