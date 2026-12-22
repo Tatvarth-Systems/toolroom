@@ -94,11 +94,11 @@ export const categories = [
       {
         slug: "compare-and-sort",
         name: "Compare and sort",
-        title: "Compare, sort and deduplicate text",
+        title: "Sort and deduplicate lines of text",
         description:
-          "Compare two texts side by side, sort lines alphabetically and remove duplicate lines. Fast, free text utilities that run in your browser.",
+          "Sort lines alphabetically, remove duplicate lines and put lists in order. Fast, free text utilities that run in your browser, with nothing uploaded.",
         intro: [
-          "See exactly what changed between two drafts, put lists in order and remove repeated lines. Handy for editing, data clean-up and reviewing revisions.",
+          "Put lists in order and remove repeated lines. To see what changed between two drafts, use the Diff Checker in the developer tools; it works for ordinary text too.",
         ],
       },
       {
@@ -119,9 +119,9 @@ export const categories = [
     name: "Developer tools",
     shortName: "Developer",
     description:
-      "Free developer tools to format JSON, encode and decode data, test regex and more. Runs locally in your browser with no uploads or sign-ups.",
+      "Free developer tools to format JSON, decode JWTs, encode Base64 and URLs, escape strings and more. Runs locally in your browser with no uploads or sign-ups.",
     intro: [
-      "Format and validate JSON, encode Base64 and URLs, decode JWTs, test regular expressions and generate UUIDs. These are the small utilities developers reach for a dozen times a day.",
+      "Format and validate JSON, encode Base64 and URLs, decode and sign JWTs, generate UUIDs and SSH keys, test a regular expression, compare two files, convert a cURL command, open a HAR file and turn a Docker command into a Compose file. These are the small utilities developers reach for a dozen times a day.",
       "Because every tool runs locally in your browser, you can paste API responses, tokens and config files without sending them to someone else's server.",
     ],
     icon: CodeXml,
@@ -142,6 +142,11 @@ export const categories = [
         answer:
           "Tools validate input as they work and tell you what is wrong and where, such as the line and column of a JSON syntax error, instead of failing silently or guessing.",
       },
+      {
+        question: "Can I get an internal tool built for my team?",
+        answer:
+          "Yes. ToolRoom is made by Tatvarth Systems, a software company that also builds internal tools, integrations and web apps for clients. If your team needs something these pages don't cover, tell us through the contact page.",
+      },
     ],
     groups: [
       {
@@ -149,9 +154,10 @@ export const categories = [
         name: "Formatters and validators",
         title: "Code formatters and validators",
         description:
-          "Format, validate and minify JSON, XML, SQL, HTML and CSS. Free code formatters that run locally, so your data and code never leave your browser.",
+          "Format, validate and minify JSON, XML, SQL, HTML and CSS, or convert TOML and SVG. Free tools that run locally, so your code never leaves your browser.",
         intro: [
           "Beautify unreadable payloads, validate syntax with errors pinned to the line, and minify code for production. Paste in API responses and config files without sending them to a server.",
+          "Two converters live here as well: TOML to JSON for config files, and SVG to JSX for icons in React.",
         ],
         faq: [
           {
@@ -163,7 +169,7 @@ export const categories = [
           {
             question: "Does formatting change my data?",
             answer:
-              "No. Formatting only changes whitespace. Values stay exactly as you pasted them; the only optional change is sorting object keys, which JSON treats as unordered.",
+              "No. Formatting changes the spacing around your code, not the values in it. A few options go further, such as sorting JSON keys or writing SQL keywords in capitals, and you can see and switch off each one.",
           },
           {
             question: "Why does my JSON fail to validate?",
@@ -179,7 +185,25 @@ export const categories = [
         description:
           "Encode and decode Base64, URLs, HTML entities and JWTs. Free developer encoders that run in your browser, so tokens and secrets stay private.",
         intro: [
-          "Convert data between encodings, inspect JSON Web Tokens and escape strings for URLs and HTML. Tokens you paste are decoded on your device and never transmitted.",
+          "Convert text and files to Base64, encode values for URLs and HTML, inspect and sign JSON Web Tokens, and escape strings for JSON, SQL, Bash and more. Tokens and keys you paste are handled on your device and never transmitted.",
+          "Each tool works in both directions, so there is no separate page to find for decoding, and each one handles Unicode properly: ₹, Hindi and emoji come back exactly as they went in.",
+        ],
+        faq: [
+          {
+            question: "What is the difference between encoding and encryption?",
+            answer:
+              "Encoding rewrites data so it fits somewhere, and anyone can reverse it. Encryption hides data and needs a key to read it. Base64, URL encoding and the contents of a JWT are all encoding, so none of them keeps a secret.",
+          },
+          {
+            question: "Which encoding do I need?",
+            answer:
+              "Use URL encoding for values in a link, HTML entities for text on a web page, Base64 for binary data inside JSON or email, and string escaping for text inside code, SQL or a shell command.",
+          },
+          {
+            question: "Is it safe to paste tokens and keys?",
+            answer:
+              "Nothing you enter is uploaded or stored; the work is done by your browser. For keys that protect a live service, still follow your team's rules and prefer test keys.",
+          },
         ],
       },
       {
@@ -187,9 +211,27 @@ export const categories = [
         name: "Generators",
         title: "Developer generators",
         description:
-          "Generate UUIDs, random strings, placeholder data and more for development and testing. Free generators using your browser's secure randomness.",
+          "Generate UUIDs, random strings, secret keys and SSH key pairs for development. Free generators that use your browser's secure randomness.",
         intro: [
-          "Create UUIDs, random strings and test data on demand. Values are generated by your browser's built-in cryptography and are not stored or sent anywhere.",
+          "Create IDs for a database, a secret for an environment file or a key pair for a server, or turn a JSON sample into TypeScript types. IDs and secrets come from your browser's built-in cryptography, and nothing is stored or sent anywhere.",
+          "For names, addresses, orders and other sample records, use the test data generators in the data tools.",
+        ],
+        faq: [
+          {
+            question: "Are the generated values really random?",
+            answer:
+              "Yes. They come from the browser's cryptographic random generator, which is seeded by your operating system. It is the same source browsers use for encryption, not the predictable Math.random.",
+          },
+          {
+            question: "Can I use a generated key or secret in production?",
+            answer:
+              "Technically yes, because it is made on your device and isn't sent anywhere. For important systems, many teams prefer to create secrets directly in their secret manager, so that nobody ever sees or copies them.",
+          },
+          {
+            question: "Are generated values saved?",
+            answer:
+              "No. They exist only on the open page and are gone when you close or reload it, so copy or download what you need first.",
+          },
         ],
       },
       {
@@ -197,9 +239,28 @@ export const categories = [
         name: "Testers and debuggers",
         title: "Regex, cron and code testers",
         description:
-          "Test regular expressions, read cron schedules and debug strings with instant feedback. Free developer testers that run locally in your browser.",
+          "Test regular expressions, read cron schedules, compare files, find invisible characters and try out HTML. Free developer testers that run in your browser.",
         intro: [
-          "Try a regular expression against sample text, translate a cron expression into plain English and inspect tricky strings, all with results that update as you type.",
+          "Try a regular expression against sample text, translate a cron expression into plain English, compare two versions of a file, or find out which versions an npm range allows.",
+          "These tools are for the moment when something almost works. They don't only say what is wrong but also why: which part of a pattern matches what, why a job ran on the wrong day, or which invisible character sits in a line that looks perfect.",
+        ],
+        faq: [
+          {
+            question: "Is my code or text uploaded for testing?",
+            answer:
+              "No. Patterns, comparisons and previews all run in your browser on your own device, so you can use real logs, private code and unpublished drafts.",
+          },
+          {
+            question: "Why does my code fail when it looks correct?",
+            answer:
+              "If you copied it from a website, PDF or chat, it may contain a no-break space, curly quotes or an invisible character. The Unicode Inspector shows them at their exact place and removes them.",
+          },
+          {
+            question:
+              "Will a regex or cron line work the same in my own system?",
+            answer:
+              "Regular expressions run as JavaScript here, and cron follows standard Linux rules. Other languages and schedulers differ in a few details. The tools point out the ones that most often cause trouble.",
+          },
         ],
       },
       {
@@ -207,9 +268,56 @@ export const categories = [
         name: "Web and HTTP",
         title: "Web and HTTP developer tools",
         description:
-          "Parse URLs, inspect user agents, look up HTTP status codes and build query strings. Free web developer utilities that run in your browser.",
+          "Parse URLs, convert cURL to code, look up status codes and MIME types, build a CSP and open HAR files. Free web tools that run in your browser.",
         intro: [
-          "Break URLs into their parts, decode query strings, look up what an HTTP status code means and understand a user-agent string, without leaving the browser tab you are debugging in.",
+          "Take a link apart, turn a cURL command into code, look up what a status code means, find out what a file really is, or see which request makes a page slow.",
+          "Requests and recordings from a real website often contain a login. These tools never send what you paste, and several of them point out cookies, tokens and passwords before you share the result.",
+        ],
+        faq: [
+          {
+            question: "Do these tools send requests to other websites?",
+            answer:
+              "No. They read and write text, such as links, commands and recordings, on your own device. A cURL command runs only when you paste it into your terminal.",
+          },
+          {
+            question:
+              "Is it safe to paste a command or file with cookies in it?",
+            answer:
+              "Nothing you enter leaves your browser. The risk begins when you share the result, so the cURL Converter names private values, and the HAR Viewer can save a copy with the ones it recognises removed.",
+          },
+          {
+            question: "How do I find out why a request fails?",
+            answer:
+              "Start with the status code: 4 at the beginning points to the request, 5 to the server. Then repeat the request with cURL and show the response headers, or record a HAR file and look at the failed entries.",
+          },
+        ],
+      },
+      {
+        slug: "devops",
+        name: "DevOps and config",
+        title: "Free DevOps and config file tools",
+        description:
+          "Convert docker run to Compose, compare .env files, calculate subnets and chmod, read certificates and clean logs. Free tools that run in your browser.",
+        intro: [
+          "The small jobs around running software: turn a Docker command into a file, find the setting that is missing on the server, plan a network, read a certificate or move a cron job to a systemd timer.",
+          "Config files and logs are where passwords live. Everything here works on your own device, and the tools warn you when a result contains something private.",
+        ],
+        faq: [
+          {
+            question: "Is it safe to paste server configuration here?",
+            answer:
+              "Nothing you paste is sent or stored. The tools work in the browser and have no connection to your servers. For production passwords, still follow the rules of your team.",
+          },
+          {
+            question: "Do these tools change anything on my server?",
+            answer:
+              "No. They write files and commands for you to copy. Nothing runs until you use them yourself, so read a result before you run it as an administrator.",
+          },
+          {
+            question: "Which tool helps before I share a log or config file?",
+            answer:
+              "The Secret Redactor hides passwords, tokens, email addresses and IP addresses. For an .env file, Env File Compare writes a copy that has the names but not the values.",
+          },
         ],
       },
     ],

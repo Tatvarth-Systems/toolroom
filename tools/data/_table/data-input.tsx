@@ -83,6 +83,8 @@ type DataInputProps = {
   controls?: ReactNode;
   /** Uses a shorter box, for tools where the result matters more than the input. */
   compact?: boolean;
+  /** Wraps long lines, for input such as a token that is one long line. */
+  wrapText?: boolean;
   /** Lets a tool take over pasting, e.g. to read the HTML version of copied content. */
   onPaste?: (event: ClipboardEvent<HTMLTextAreaElement>) => void;
   className?: string;
@@ -97,6 +99,7 @@ export const DataInput = ({
   sample,
   controls,
   compact = false,
+  wrapText = false,
   onPaste,
   className,
 }: DataInputProps) => {
@@ -202,11 +205,12 @@ export const DataInput = ({
             className={cn(
               "font-mono text-[13px] leading-5",
               compact ? "min-h-32" : "min-h-56 lg:min-h-72",
+              wrapText && "break-all",
             )}
             spellCheck={false}
             autoCapitalize="off"
             autoCorrect="off"
-            wrap="off"
+            wrap={wrapText ? "soft" : "off"}
           />
         )}
         {dragging && (

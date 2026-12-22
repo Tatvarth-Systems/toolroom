@@ -46,7 +46,14 @@ export const audiences = [
           "Yes. Use Request a tool to email us what you need. Requests help decide what gets built next.",
       },
     ],
-    featured: ["json-formatter", "json-tree-viewer", "jsonpath-tester"],
+    featured: [
+      "json-formatter",
+      "jwt-decoder",
+      "regex-tester",
+      "curl-converter",
+      "cron-expression-parser",
+      "docker-run-to-compose",
+    ],
   },
   {
     slug: "designers",

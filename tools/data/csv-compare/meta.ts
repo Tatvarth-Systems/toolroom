@@ -23,7 +23,7 @@ export const meta = defineTool({
     "what changed in csv",
   ],
   icon: GitCompareArrows,
-  related: ["csv-join", "json-diff", "remove-duplicate-rows"],
+  related: ["csv-join", "json-diff", "diff-checker"],
   addedAt: "2026-12-22",
   updatedAt: "2026-12-22",
   status: "stable",
