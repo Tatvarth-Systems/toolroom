@@ -154,9 +154,10 @@ export const categories = [
         name: "Formatters and validators",
         title: "Code formatters and validators",
         description:
-          "Format, validate and minify JSON, XML, SQL, HTML and CSS. Free code formatters that run locally, so your data and code never leave your browser.",
+          "Format, validate and minify JSON, XML, SQL, HTML and CSS, or convert TOML and SVG. Free tools that run locally, so your code never leaves your browser.",
         intro: [
           "Beautify unreadable payloads, validate syntax with errors pinned to the line, and minify code for production. Paste in API responses and config files without sending them to a server.",
+          "Two converters live here as well: TOML to JSON for config files, and SVG to JSX for icons in React.",
         ],
         faq: [
           {
@@ -168,7 +169,7 @@ export const categories = [
           {
             question: "Does formatting change my data?",
             answer:
-              "No. Formatting only changes whitespace. Values stay exactly as you pasted them; the only optional change is sorting object keys, which JSON treats as unordered.",
+              "No. Formatting changes the spacing around your code, not the values in it. A few options go further, such as sorting JSON keys or writing SQL keywords in capitals, and you can see and switch off each one.",
           },
           {
             question: "Why does my JSON fail to validate?",
@@ -212,7 +213,7 @@ export const categories = [
         description:
           "Generate UUIDs, random strings, secret keys and SSH key pairs for development. Free generators that use your browser's secure randomness.",
         intro: [
-          "Create IDs for a database, a secret for an environment file or a key pair for a server. Values come from your browser's built-in cryptography and are not stored or sent anywhere.",
+          "Create IDs for a database, a secret for an environment file or a key pair for a server, or turn a JSON sample into TypeScript types. IDs and secrets come from your browser's built-in cryptography, and nothing is stored or sent anywhere.",
           "For names, addresses, orders and other sample records, use the test data generators in the data tools.",
         ],
         faq: [
