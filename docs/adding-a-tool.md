@@ -52,6 +52,15 @@ Use the shared building blocks in `components/ui/` (`Button`, `Textarea`, `Input
 
 **Code shared by a few tools in one category** goes in a folder starting with `_`, such as `tools/business/_documents/`, which powers the invoice, quotation, receipt and salary slip tools. The catalog generator skips these folders, so they never become pages. To add another document, copy a small one such as `quotation-generator`: it is mostly a config of labels and fields. A document with its own form, such as `rent-receipt-generator`, brings a `kind.ts` instead. Two options there are easy to miss: `pages` makes several documents from one form (a receipt for each month), and `ownDetails` keeps the names in it apart from the saved business details. Set `ownDetails` whenever the person on the document isn’t the visitor’s own business.
 
+The data tools share `tools/data/_table/`. A new data tool usually needs only its own `logic.ts` and a form built from these:
+
+- Parsing and values: `csv.ts` (CSV parser and writer with separator detection), `table.ts` (headers, type detection, lenient numbers such as `₹1,25,000`, sorting), `dates.ts` (day- or month-first dates to ISO), `decode.ts` (text encoding of opened files), `json-path.ts` (JSONPath and JSON Pointer for a node) and `format.ts` (JSON helpers, byte sizes, counts, file renaming).
+- Input: `data-input.tsx` (`useDataSource` and `DataInput`: paste box, file drop, Open file and Sample), `file-drop.tsx` and `file-list.tsx` for tools that take several files.
+- Output: `output-panel.tsx` (text output with Copy and Download, previewing only the first 200,000 characters), `csv-output.tsx` (CSV result with separator and Excel-marker controls, plus `ResultPreview`), `data-grid.tsx` (windowed table that stays smooth with 100,000 rows) and `zip.ts` (ZIP of several files).
+- Controls: `controls.tsx` (`OptionBar`, `InlineSelect`, `StatusLine`), `column-picker.tsx` (choose columns; its selection is reset when the file's headers change) and `suggest.ts` (picks a sensible label and amount column to start from).
+- `use-browser-module.ts`: loads a large library in the browser only. See _Heavy libraries_ below.
+- `samples.ts`: the shared sample files. `SALES_CSV` deliberately has a blank city, an `n/a` amount and one huge order, so tools show their warnings on the sample.
+
 ## 3. Write the meta
 
 - **`description`** (50–160 characters): the meta description. Say what the tool does and that it runs in the browser.
@@ -109,7 +118,16 @@ These need a look on a schedule:
 
 - **Privacy is the product.** Tools must never send user input over the network. If a tool needs extra browser capabilities (`blob:`, web workers, WebAssembly), widen the Content-Security-Policy in [`next.config.ts`](../next.config.ts) for that need only.
 - **The privacy policy lives in the `tatvarthsystems-web` repo**, in `content/toolroom/privacy.tsx`, and is published at [tatvarthsystems.com/toolroom/privacy](https://tatvarthsystems.com/toolroom/privacy). It names every local storage key and says no tool uses a server. Publish the updated policy there before shipping a tool that saves something new or needs a server.
-- **Heavy libraries** (PDF, image or video processing) should be imported inside `tool.tsx` or lazily on first use, never from `meta.ts` or `content.ts`.
+- **Heavy libraries** (Excel, PDF, image or video processing, parsers) must stay out of the server bundle, not just out of `meta.ts` and `content.ts`. Tool components are server-rendered, so anything `tool.tsx` imports, even through `logic.ts` or a plain `import()`, ships in the Cloudflare Worker, and the Workers Free plan caps the Worker at 3 MiB gzipped. Load the library through a loader that Turbopack can drop on the server, and keep `tool.tsx` to type-only imports from that module:
+
+  ```ts
+  /** Loads the parser in the browser only, so the server bundle never carries it. */
+  const loadLogic = () => (import.meta.env.SSR ? null : import("./logic"));
+  ```
+
+  Pass it to `useBrowserModule` from `tools/data/_table/use-browser-module.ts` when the tool converts as you type (see `yaml-to-json`). When the library is needed only after a click or a file drop, call it in the handler instead and reject on the server (see `excel-to-csv` and `csv-to-excel`). Check the result with `npx opennextjs-cloudflare build` followed by `npx wrangler deploy --dry-run --outdir <folder>`, which prints the gzipped size without deploying.
+
+- **Client components must not import tool content.** `catalog/index.ts` is imported by client components, so loaders for `content.ts` live in `catalog/content.ts`, which only the tool page imports. Anything referenced from `catalog/index.ts` ends up in the server-rendering bundle for every page.
 - **Links** in components go through `next/link` for internal pages, `ExternalLink` (`components/ui/external-link.tsx`, opens in a new tab with `rel="noopener noreferrer"`) for other sites, and `MailLink` for email. ESLint rejects a raw `<a>`.
 - **New groups**: add them to the category's `groups` with full SEO copy (the tests check the lengths) and at least one live or planned tool, so the page is never empty.
 - **New categories or audiences**: add them to `catalog/categories.ts` or `catalog/audiences.ts`. Category pages exist from day one; a role page appears once it has a public tool. Their slugs are URLs too, so never rename them.

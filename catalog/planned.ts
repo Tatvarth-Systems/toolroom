@@ -51,18 +51,10 @@ export const plannedTools: readonly PlannedTool[] = [
   ...plan("developer", "generators", [
     "UUID Generator",
     "Random String Generator",
+    "JSON to TypeScript",
   ]),
   ...plan("developer", "testers", ["Regex Tester", "Cron Expression Parser"]),
   ...plan("developer", "web", ["URL Parser", "User Agent Parser"]),
-
-  ...plan("data", "converters", [
-    "CSV to JSON",
-    "JSON to CSV",
-    "YAML to JSON",
-    "XML to JSON",
-  ]),
-  ...plan("data", "cleanup", ["Remove Duplicate Rows", "CSV Column Splitter"]),
-  ...plan("data", "viewers", ["CSV Viewer", "JSON Tree Viewer"]),
 
   ...plan("image", "resize-and-crop", ["Image Resizer", "Image Cropper"]),
   ...plan("image", "compress", ["Image Compressor"]),

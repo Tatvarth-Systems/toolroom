@@ -1,6 +1,5 @@
 import { audiences } from "./audiences";
 import { categories } from "./categories";
-import { contentLoaders } from "./generated/content";
 import { toolMetas } from "./generated/metas";
 import { plannedTools } from "./planned";
 import type {
@@ -243,14 +242,6 @@ export const getFeaturedTools = (limit = 8): ToolMeta[] => {
 export const isNewTool = (tool: ToolMeta, now: Date = new Date()): boolean =>
   now.getTime() - new Date(tool.addedAt).getTime() <
   NEW_TOOL_DAYS * 24 * 60 * 60 * 1000;
-
-/** Loads a public tool's long-form copy, or undefined when the tool doesn't exist. */
-export const getToolContent = async (
-  slug: string,
-): Promise<ToolContent | undefined> => {
-  const load = getTool(slug) && contentLoaders[slug];
-  return load ? (await load()).content : undefined;
-};
 
 /** What a search result points at. */
 export type SearchKind = "tool" | "category" | "group" | "role" | "planned";

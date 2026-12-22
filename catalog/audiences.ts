@@ -46,7 +46,7 @@ export const audiences = [
           "Yes. Use Request a tool to email us what you need. Requests help decide what gets built next.",
       },
     ],
-    featured: ["json-formatter"],
+    featured: ["json-formatter", "json-tree-viewer", "jsonpath-tester"],
   },
   {
     slug: "designers",
@@ -238,6 +238,7 @@ export const audiences = [
       "Datasets are read by your browser and stay on your device, which matters when they contain customer or financial records.",
     ],
     icon: ChartColumn,
+    featured: ["excel-to-csv", "csv-join", "csv-pivot-table"],
     faq: [
       {
         question: "Are my datasets uploaded?",

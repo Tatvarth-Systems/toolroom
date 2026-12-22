@@ -7,8 +7,8 @@ import {
   getGroup,
   getRelatedTools,
   getTool,
-  getToolContent,
 } from "@/catalog";
+import { getToolContent } from "@/catalog/content";
 import { ActiveNav } from "@/components/layout/active-nav";
 import { JsonLd } from "@/components/seo/json-ld";
 import { Breadcrumbs } from "@/components/tool/breadcrumbs";
