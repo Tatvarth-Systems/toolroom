@@ -238,7 +238,7 @@ export const audiences = [
       "Datasets are read by your browser and stay on your device, which matters when they contain customer or financial records.",
     ],
     icon: ChartColumn,
-    featured: ["excel-to-csv", "csv-to-json", "csv-viewer"],
+    featured: ["excel-to-csv", "remove-duplicate-rows", "csv-viewer"],
     faq: [
       {
         question: "Are my datasets uploaded?",

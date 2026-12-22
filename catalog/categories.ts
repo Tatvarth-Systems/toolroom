@@ -289,11 +289,29 @@ export const categories = [
       {
         slug: "cleanup",
         name: "Cleanup",
-        title: "Data cleanup tools",
+        title: "CSV cleanup tools",
         description:
-          "Remove duplicate rows, trim whitespace, split and merge columns in CSV data. Free data cleanup tools that run privately in your browser.",
+          "Remove duplicates, fix spaces, dates and encoding, split, merge and reshape CSV files, and check them for errors. Free cleanup tools that run in your browser.",
         intro: [
-          "Tidy messy exports before you import them elsewhere: remove duplicates, fix spacing and reshape columns without opening a spreadsheet program.",
+          "Tidy messy exports before you import them elsewhere: remove duplicate rows, trim spaces and hidden characters, standardise dates and amounts, and fix ₹ or Hindi text that Excel garbles.",
+          "Reshape files without a spreadsheet program: split or join columns, reorder and rename them, flip rows and columns, combine many files into one or break a big one into parts. When you're done, the validator checks the file before you import it.",
+        ],
+        faq: [
+          {
+            question: "In what order should I use the cleanup tools?",
+            answer:
+              "Fix the encoding first if characters look garbled, then run the CSV Cleaner, then remove duplicates, which finds more once spaces and case are tidy. Finish with the CSV Validator before importing.",
+          },
+          {
+            question: "Do these tools change my original file?",
+            answer:
+              "No. Each tool reads your file in the browser and gives you a new version to copy or download. The original on your device stays exactly as it was.",
+          },
+          {
+            question: "Can I undo a cleanup step?",
+            answer:
+              "Yes. Every option applies live, so unticking it restores the data. Nothing is final until you download, and the original file is never touched.",
+          },
         ],
       },
       {
