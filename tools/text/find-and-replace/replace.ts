@@ -1,5 +1,9 @@
 /** Builds the search pattern and replacement for one find-and-replace rule. */
 
+import { readEscapes } from "../_kit/escapes";
+
+export { readEscapes };
+
 export type ReplaceOptions = {
   matchCase: boolean;
   /** Match only whole words, in any script: "cat" doesn't match inside "category". */
@@ -16,12 +20,6 @@ const WORD_CHAR = "[\\p{L}\\p{M}\\p{N}_]";
 /** Escapes characters that have a meaning in regular expressions. */
 const escapeRegex = (text: string): string =>
   text.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&");
-
-/** Turns \n, \t and \\ typed in a box into a line break, a tab and a backslash. */
-export const readEscapes = (text: string): string =>
-  text.replace(/\\([nt\\])/g, (_, char: string) =>
-    char === "n" ? "\n" : char === "t" ? "\t" : "\\",
-  );
 
 /** Turns plain Find text into a pattern; \n matches any kind of line break. */
 const plainPattern = (find: string): string =>

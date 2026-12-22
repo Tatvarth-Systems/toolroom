@@ -1,12 +1,7 @@
-import {
-  lineKey,
-  naturalCollator,
-  splitLines,
-  type LineMatch,
-} from "../_kit/lines";
+import { splitItems, type ItemSeparator } from "../_kit/items";
+import { lineKey, naturalCollator, type LineMatch } from "../_kit/lines";
 
-/** How items in each list are separated. */
-export type ItemSeparator = "lines" | "commas" | "any";
+export type { ItemSeparator };
 
 export type CompareOptions = LineMatch & {
   separator: ItemSeparator;
@@ -34,19 +29,6 @@ export type ListComparison = {
   repeatsA: number;
   repeatsB: number;
 };
-
-const SEPARATORS: Record<ItemSeparator, RegExp> = {
-  lines: /\r\n|\r|\n/,
-  commas: /\r\n|\r|\n|,/,
-  any: /\r\n|\r|\n|[,;\t]/,
-};
-
-/** Splits a list into items, leaving out empty ones. */
-export const splitItems = (text: string, separator: ItemSeparator): string[] =>
-  (separator === "lines"
-    ? splitLines(text)
-    : text.split(SEPARATORS[separator])
-  ).filter((item) => item.trim());
 
 /** Collects each distinct item of a list once, by its comparison key, keeping the first spelling. */
 const distinct = (items: readonly string[], options: CompareOptions) => {

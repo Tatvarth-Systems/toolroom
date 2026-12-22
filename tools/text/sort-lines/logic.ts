@@ -1,6 +1,7 @@
 import { randomIndex, shuffle } from "@/tools/developer/_kit/random";
 
 import { isBlank, joinLinesLike, lineKey, splitLines } from "../_kit/lines";
+import { findNumbers } from "../_kit/numbers";
 import { countGraphemes } from "../_kit/segment";
 
 export type SortBy = "text" | "number" | "length" | "random" | "reverse";
@@ -41,17 +42,9 @@ export type SortResult = {
   withoutNumber: number;
 };
 
-/** A number with optional thousands separators in Indian or international style, and decimals. */
-const NUMBER = /\d+(?:,\d{2,3})*(?:\.\d+)?/;
-
 /** Reads the first number in a line, such as 1,25,000 or 4.5; a minus sign counts only when it isn't joined to a word. */
-export const firstNumber = (line: string): number | undefined => {
-  const match = NUMBER.exec(line);
-  if (!match) return undefined;
-  const value = Number(match[0].replaceAll(",", ""));
-  const before = line.slice(0, match.index);
-  return /(?:^|[^\p{L}\p{N}])[-\u2212]$/u.test(before) ? -value : value;
-};
+export const firstNumber = (line: string): number | undefined =>
+  findNumbers(line)[0]?.value;
 
 /** Returns a line's last word, ignoring spaces around it. */
 const lastWordOf = (line: string): string =>

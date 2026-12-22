@@ -3,7 +3,6 @@ import { describe, expect, it } from "vitest";
 import {
   compareLists,
   DEFAULT_COMPARE_OPTIONS,
-  splitItems,
   type CompareOptions,
 } from "./logic";
 
@@ -61,13 +60,5 @@ describe("compareLists", () => {
     expect(
       compare("item 10\nitem 2\nItem 1", "", { sort: true }).onlyA,
     ).toEqual(["Item 1", "item 2", "item 10"]);
-  });
-});
-
-describe("splitItems", () => {
-  it("splits by lines, commas or any common separator, dropping empty items", () => {
-    expect(splitItems("a\n\nb\n", "lines")).toEqual(["a", "b"]);
-    expect(splitItems("a, b,,c\nd", "commas")).toEqual(["a", " b", "c", "d"]);
-    expect(splitItems("a;b\tc,d", "any")).toEqual(["a", "b", "c", "d"]);
   });
 });

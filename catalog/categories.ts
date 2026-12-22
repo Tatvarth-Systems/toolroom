@@ -163,6 +163,26 @@ export const categories = [
           "Turn a column into a comma-separated list, add text to every line, split long text into parts and wrap or reverse lines. Free, in your browser.",
         intro: [
           "Reshape text one line at a time: join a column of values with commas or quotes for SQL and spreadsheets, add a prefix or suffix to every line, split a long text into chunks that fit a limit, and wrap lines to a fixed width.",
+          "Each tool keeps the line endings of your original text and passes its result straight back in with Use as input, so you can chain steps: remove bullets from a pasted list, then turn it into an SQL IN list.",
+        ],
+        faq: [
+          {
+            question:
+              "How do I turn a spreadsheet column into a comma-separated list?",
+            answer:
+              "Copy the column, paste it into the List Converter and keep Comma-separated selected. Choose SQL IN list or JSON array for quoted values.",
+          },
+          {
+            question: "How do I split a long post into a thread?",
+            answer:
+              "Use the Text Splitter with Characters and your platform's limit. Every part fits, numbering such as (1/4) included, and each has its own Copy button.",
+          },
+          {
+            question:
+              "What is the difference between the Text Wrapper and Remove Line Breaks?",
+            answer:
+              "The Text Wrapper adds line breaks so no line is longer than a set width. Remove Line Breaks does the opposite and joins short lines back into paragraphs.",
+          },
         ],
       },
       {
@@ -173,6 +193,24 @@ export const categories = [
           "Pull every email address, link or number out of a page, a document or an export, remove duplicates and download the list. Free and private.",
         intro: [
           "Paste a web page, an email thread, a PDF's text or a messy export and get a clean list of the email addresses, links or numbers in it, with duplicates removed and ready to copy or save as CSV.",
+          "Copy part of a web page or an email and paste it straight in: the extractors read the HTML behind it, so addresses and links hidden behind linked words are found too. Nothing you paste leaves your browser.",
+        ],
+        faq: [
+          {
+            question: "Can I extract emails or links from a whole web page?",
+            answer:
+              "Select the page content, copy it and paste it into the Email Extractor or URL Extractor. The HTML is read, so addresses behind links are found as well.",
+          },
+          {
+            question: "Can I download the results as a spreadsheet?",
+            answer:
+              "Yes. Every extractor has a CSV download that lists each item with extra detail, such as its domain or the line it was on, and how many times it appeared.",
+          },
+          {
+            question: "Is it legal to email addresses I extract?",
+            answer:
+              "Extracting an address doesn't give you permission to market to it. Only email people who agreed to hear from you, and follow the data protection rules that apply to you.",
+          },
         ],
       },
       {

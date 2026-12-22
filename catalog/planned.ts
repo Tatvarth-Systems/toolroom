@@ -23,18 +23,6 @@ const plan = <C extends CategorySlug>(
  * pruned at leisure.
  */
 export const plannedTools: readonly PlannedTool[] = [
-  ...plan("text", "lines-and-lists", [
-    "List Converter",
-    "Add Prefix and Suffix",
-    "Text Splitter",
-    "Text Wrapper",
-    "Reverse Text",
-  ]),
-  ...plan("text", "extractors", [
-    "Email Extractor",
-    "URL Extractor",
-    "Number Extractor",
-  ]),
   ...plan("text", "generators", [
     "Lorem Ipsum Generator",
     "Slug Generator",
