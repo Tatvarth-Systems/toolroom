@@ -4,6 +4,7 @@ import {
   conversionRows,
   convert,
   formatQuantity,
+  midSentence,
   readMeasure,
   readPlainNumber,
   splitUnits,
@@ -154,5 +155,40 @@ describe("conversionRows", () => {
       ["10 in", "25.4 cm"],
     ]);
     expect(() => unitById(units, "mile")).toThrow();
+  });
+});
+
+describe("inverse units", () => {
+  const kmpl: Unit = {
+    id: "kmpl",
+    name: "km/L",
+    plural: "km/L",
+    symbol: "km/L",
+    factor: 1,
+    system: "Metric",
+  };
+  const per100: Unit = {
+    id: "l100",
+    name: "L/100 km",
+    plural: "L/100 km",
+    symbol: "L/100 km",
+    factor: 100,
+    inverse: true,
+    system: "Metric",
+  };
+
+  it("convert both ways", () => {
+    expect(convert(20, kmpl, per100)).toBe(5);
+    expect(convert(5, per100, kmpl)).toBe(20);
+  });
+});
+
+describe("midSentence", () => {
+  it("lowers ordinary names but not abbreviations", () => {
+    expect(["Square feet", "US gallons", "BTU"].map(midSentence)).toEqual([
+      "square feet",
+      "US gallons",
+      "BTU",
+    ]);
   });
 });

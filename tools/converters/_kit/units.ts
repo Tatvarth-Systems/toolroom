@@ -9,6 +9,8 @@ export type Unit = {
   factor: number;
   /** What to add before multiplying, for scales that don't start at zero, e.g. 273.15 for Celsius. */
   offset?: number;
+  /** True when a bigger number means less, such as L/100 km: the base amount is `factor` divided by it. */
+  inverse?: boolean;
   /** Heading the unit is listed under, e.g. "Metric". */
   system: string;
   /** Unit meant by a bare number that follows this one, so 5'8 reads as 5 feet 8 inches. */
@@ -27,11 +29,13 @@ export type MeasureResult = { measure?: Measure; error?: string };
 
 /** Turns an amount into the base unit. */
 export const toBase = (value: number, unit: Unit): number =>
-  (value + (unit.offset ?? 0)) * unit.factor;
+  unit.inverse
+    ? unit.factor / value
+    : (value + (unit.offset ?? 0)) * unit.factor;
 
 /** Turns an amount of the base unit into another unit. */
 export const fromBase = (base: number, unit: Unit): number =>
-  base / unit.factor - (unit.offset ?? 0);
+  unit.inverse ? unit.factor / base : base / unit.factor - (unit.offset ?? 0);
 
 /** Converts an amount between two units of the same kind. */
 export const convert = (value: number, from: Unit, to: Unit): number =>
@@ -43,6 +47,10 @@ export const unitById = (units: readonly Unit[], id: string): Unit => {
   if (!unit) throw new Error(`Unknown unit "${id}"`);
   return unit;
 };
+
+/** Puts a unit's name mid-sentence: "Square feet" becomes "square feet", while "US gallons" and "BTU" stay. */
+export const midSentence = (name: string): string =>
+  name.replace(/^[A-Z](?=[a-z])/, (letter) => letter.toLowerCase());
 
 const SUPERSCRIPTS = "⁰¹²³⁴⁵⁶⁷⁸⁹";
 const AUTO_DIGITS = 7;
@@ -106,6 +114,8 @@ export const readPlainNumber = (text: string): number | undefined => {
 const findTyped = (units: readonly Unit[], text: string): Unit | undefined => {
   const exact = units.find((unit) => unit.symbol === text);
   if (exact) return exact;
+  // mW is a thousandth and MW a million, so never read one as the other.
+  if (/^m[A-Z]/.test(text)) return undefined;
   const key = text.toLowerCase().replace(/\.$/, "");
   return units.find((unit) =>
     [unit.symbol, unit.name, unit.plural, ...(unit.aliases ?? [])].some(
@@ -125,15 +135,14 @@ export const readMeasure = (
 ): MeasureResult => {
   // "ft2" means ft² on pages with square or cubic units; elsewhere 5ft2 is 5 feet 2 inches.
   const hasPowers = units.some((unit) => /[²³]/.test(unit.symbol));
+  const spaced = text.trim().replace(/([a-z])-(?=[a-z])/gi, "$1 ");
   const trimmed = hasPowers
-    ? text
-        .trim()
-        .replace(
-          /([a-z])\^?([23])(?![\d.])/gi,
-          (_, letter: string, power: string) =>
-            letter + (power === "2" ? "²" : "³"),
-        )
-    : text.trim();
+    ? spaced.replace(
+        /([a-z])\^?([23])(?![\d.])/gi,
+        (_, letter: string, power: string) =>
+          letter + (power === "2" ? "²" : "³"),
+      )
+    : spaced;
   if (!trimmed) return {};
   const plain = readPlainNumber(trimmed);
   if (plain !== undefined)
@@ -166,7 +175,10 @@ export const readMeasure = (
           ? `"${name}" isn't a unit on this page`
           : `Add a unit after ${amount}`,
       };
-    if (previous && (unit.offset || unit.factor >= previous.factor))
+    if (
+      previous &&
+      (unit.offset || unit.inverse || unit.factor >= previous.factor)
+    )
       return { error: "Put the larger unit first, such as 5 ft 8 in" };
     first ??= unit;
     previous = unit;

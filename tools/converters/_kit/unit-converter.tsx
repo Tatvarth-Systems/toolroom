@@ -21,6 +21,7 @@ import {
   convert,
   formatQuantity,
   fromBase,
+  midSentence,
   readMeasure,
   toBase,
   withUnit,
@@ -56,6 +57,8 @@ export type UnitConverterProps = {
   allowNegative?: boolean;
   /** More options, shown above the amount. */
   children?: ReactNode;
+  /** Optional settings for the extra results, shown below the units. */
+  after?: ReactNode;
 };
 
 /** Menu of units, grouped by system. */
@@ -112,6 +115,7 @@ export const UnitConverter = ({
   check,
   allowNegative,
   children,
+  after,
 }: UnitConverterProps) => {
   const [text, setText] = useState(example.text);
   const [fromId, setFromId] = useState(example.from);
@@ -163,9 +167,17 @@ export const UnitConverter = ({
   /** Shows the single multiplication behind a conversion. */
   const usualWorking = (value: number): WorkingStep[] => {
     const factor = formatQuantity(convert(1, from, to), 10, locale);
+    if (Boolean(from.inverse) !== Boolean(to.inverse))
+      return [
+        {
+          label: `Divide ${factor} by the figure, because one counts distance and the other counts fuel`,
+          sum: `${factor} ÷ ${formatQuantity(value, 10, locale)}`,
+          result: show(convert(value, from, to), to),
+        },
+      ];
     return [
       {
-        label: `Multiply by the number of ${to.plural.toLowerCase()} in one ${from.name.toLowerCase()}`,
+        label: `Multiply by the number of ${midSentence(to.plural)} in one ${midSentence(from.name)}`,
         sum: `${formatQuantity(value, 10, locale)} × ${factor}`,
         result: show(convert(value, from, to), to),
       },
@@ -240,6 +252,7 @@ export const UnitConverter = ({
                 );
               })}
             </div>
+            {after}
           </>
         }
         results={
