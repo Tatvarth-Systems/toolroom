@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 
 import { Checkbox } from "@/components/ui/checkbox";
 
@@ -71,6 +71,8 @@ type CsvOutputProps = {
   suffix: string;
   placeholder: string;
   label?: string;
+  /** More controls shown before the separator choice. */
+  controls?: ReactNode;
 };
 
 /** Output box for a cleanup tool: writes rows as CSV with the chosen separator, with Copy and Download. */
@@ -83,6 +85,7 @@ export const CsvOutput = ({
   suffix,
   placeholder,
   label = "Result",
+  controls,
 }: CsvOutputProps) => {
   const delimiter = resolveDelimiter(options.delimiter, inputDelimiter);
   const output = useMemo(
@@ -101,7 +104,12 @@ export const CsvOutput = ({
       )}
       mime={delimiter === "\t" ? "text/tab-separated-values" : "text/csv"}
       placeholder={placeholder}
-      controls={<CsvWriteControls options={options} />}
+      controls={
+        <>
+          {controls}
+          <CsvWriteControls options={options} />
+        </>
+      }
     />
   );
 };

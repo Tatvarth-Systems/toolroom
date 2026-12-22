@@ -81,3 +81,56 @@ export const API_RESPONSE_JSON = `{
     }
   ]
 }`;
+
+/** Builds a month of sales rows from a fixed seed, with a blank city, an "n/a" amount and one very large order, for the analysis tools. */
+const buildSalesCsv = (): string => {
+  const cities = [
+    "Pune",
+    "Mumbai",
+    "Bengaluru",
+    "Delhi",
+    "Chennai",
+    "Hyderabad",
+  ];
+  const products = [
+    ["Stationery", "Notebook", 120],
+    ["Stationery", "Gel pen pack", 90],
+    ["Bags", "Backpack", 899],
+    ["Bags", "Laptop sleeve", 650],
+    ["Electronics", "Earphones", 1499],
+    ["Electronics", "Power bank", 1299],
+  ] as const;
+  const channels = ["Website", "Store", "Marketplace"];
+  let seed = 20261101;
+  /** Small deterministic generator so the sample is the same on every visit. */
+  const next = () => {
+    seed = (seed * 1103515245 + 12345) % 2147483648;
+    return seed / 2147483648;
+  };
+  const rows = ["date,order_id,city,category,product,qty,amount,channel,paid"];
+  for (let index = 0; index < 60; index += 1) {
+    const day = 1 + Math.floor(index / 2);
+    const [category, product, price] =
+      products[Math.floor(next() * products.length)];
+    const qty = 1 + Math.floor(next() * 4);
+    const city = index === 17 ? "" : cities[Math.floor(next() * cities.length)];
+    const amount =
+      index === 41 ? "n/a" : index === 29 ? "48500" : String(qty * price);
+    rows.push(
+      [
+        `2026-11-${String(day).padStart(2, "0")}`,
+        `ORD-${1001 + index}`,
+        city,
+        category,
+        product,
+        String(qty),
+        amount,
+        channels[Math.floor(next() * channels.length)],
+        next() < 0.85 ? "yes" : "no",
+      ].join(","),
+    );
+  }
+  return rows.join("\n");
+};
+
+export const SALES_CSV = buildSalesCsv();

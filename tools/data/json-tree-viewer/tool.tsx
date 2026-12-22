@@ -478,7 +478,7 @@ const JsonTreeViewer = () => {
                   </div>
                 }
               >
-                <div className="max-h-[560px] overflow-auto rounded-lg border border-border bg-surface-muted/30 p-2 font-mono text-[13px] leading-6">
+                <div className="max-h-140 overflow-auto rounded-lg border border-border bg-surface-muted/30 p-2 font-mono text-[13px] leading-6">
                   <ul ref={treeRef} aria-label="JSON tree">
                     <TreeNode value={root} segments={[]} tree={tree} />
                   </ul>

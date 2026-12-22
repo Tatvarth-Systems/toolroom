@@ -220,9 +220,9 @@ export const categories = [
     name: "Data tools",
     shortName: "Data",
     description:
-      "Free data tools to convert CSV, Excel, JSON, XML and YAML, clean messy exports and explore JSON. Everything runs in your browser, so nothing is uploaded.",
+      "Free data tools to convert CSV, Excel and JSON, clean exports, pivot, join, compare and chart data, and make test data. All in your browser, no uploads.",
     intro: [
-      "Turn a CSV export into JSON for an API, open an Excel sheet as CSV, tidy a customer list before you import it, or look inside a JSON file that is too big to read. These tools cover the small data jobs that come up between the real work.",
+      "Turn a CSV export into JSON for an API, open an Excel sheet as CSV, tidy a customer list before you import it, or look inside a JSON file that is too big to read. Total a sales export by city, match two lists like VLOOKUP, chart the result, or generate realistic test records. These tools cover the small data jobs that come up between the real work.",
       "Your files are opened by your browser and processed on your own device. Nothing is uploaded, so customer lists, bank exports and HR sheets stay with you, and there are no file-size paywalls or sign-ups in the way.",
       "Each tool tells you what it changed and what it couldn't read, such as a row with too many cells or a quote that was never closed, so you aren't left guessing why an import failed.",
     ],
@@ -237,7 +237,7 @@ export const categories = [
       {
         question: "Which formats do the data tools handle?",
         answer:
-          "CSV and other delimited text such as TSV, Excel workbooks (.xlsx, .xls and .ods), JSON and JSON Lines, XML, YAML, HTML tables and vCard contact files. Some tools also write SQL, Markdown and HTML. The groups on this page show which tools are live and which are coming soon.",
+          "CSV and other delimited text such as TSV, Excel workbooks (.xlsx, .xls and .ods), JSON and JSON Lines, XML, YAML, HTML tables and vCard contact files. Some tools also write SQL, Markdown and HTML, and the chart maker saves PNG and SVG images.",
       },
       {
         question: "How large a file can I work with?",
@@ -378,6 +378,25 @@ export const categories = [
           "Profile columns, build pivot tables, join two files like VLOOKUP, compare versions and chart CSV data. Free and private in your browser.",
         intro: [
           "Answer quick questions about a dataset without a spreadsheet or a database: what each column holds, totals by group, which rows changed since last month, and how two files match up.",
+          "Start with the profiler to learn a new file, then pivot, chart, join or compare it. Every tool reads amounts with rupee signs and Indian digit grouping correctly.",
+        ],
+        faq: [
+          {
+            question: "Can I do VLOOKUP and pivot tables without Excel?",
+            answer:
+              "Yes. CSV Join matches two files on a shared column the way VLOOKUP does, and the CSV Pivot Table groups rows and totals, counts or averages them. Both download the result as CSV.",
+          },
+          {
+            question:
+              "What is the difference between CSV Join and CSV Compare?",
+            answer:
+              "Join combines two different files, such as orders and customers, by a shared ID. Compare takes two versions of the same file and lists the rows and cells that changed.",
+          },
+          {
+            question: "Is it safe to analyse sales or payroll files here?",
+            answer:
+              "Yes. Files are read and analysed by your browser on your device and are never uploaded, so confidential figures stay with you.",
+          },
         ],
       },
       {
@@ -388,6 +407,23 @@ export const categories = [
           "Generate realistic fake data for testing: names, emails, phone numbers, addresses and Indian formats such as PIN, PAN and GSTIN. CSV, JSON or SQL.",
         intro: [
           "Fill a demo, a test database or a spreadsheet template with realistic records instead of real customer data. Values are random and generated in your browser.",
+        ],
+        faq: [
+          {
+            question: "Why use fake data instead of a copy of real data?",
+            answer:
+              "Copies of real customer data in test systems, demos and training files are a common cause of leaks. Generated data behaves the same in forms and imports without exposing anyone.",
+          },
+          {
+            question: "Do generated PANs and GSTINs belong to anyone?",
+            answer:
+              "They are random values in the official format, with correct check digits, and are not looked up or registered. A match with a real taxpayer would be chance, so use them only for testing.",
+          },
+          {
+            question: "Which formats can I export?",
+            answer:
+              "CSV for spreadsheets, JSON and JSON Lines for APIs and fixtures, and SQL INSERT statements for MySQL, PostgreSQL, SQLite or SQL Server.",
+          },
         ],
       },
     ],
