@@ -22,7 +22,7 @@ export const meta = defineTool({
     "json to type",
   ],
   icon: Braces,
-  related: ["json-formatter", "json-schema-generator", "mock-data-generator"],
+  related: ["json-formatter", "json-schema-generator", "curl-converter"],
   addedAt: "2026-12-22",
   updatedAt: "2026-12-22",
   status: "stable",

@@ -121,7 +121,7 @@ export const categories = [
     description:
       "Free developer tools to format JSON, decode JWTs, encode Base64 and URLs, escape strings and more. Runs locally in your browser with no uploads or sign-ups.",
     intro: [
-      "Format and validate JSON, encode Base64 and URLs, decode and sign JWTs, generate UUIDs and SSH keys, test a regular expression, read a cron schedule and compare two files. These are the small utilities developers reach for a dozen times a day.",
+      "Format and validate JSON, encode Base64 and URLs, decode and sign JWTs, generate UUIDs and SSH keys, test a regular expression, compare two files, convert a cURL command and open a HAR file. These are the small utilities developers reach for a dozen times a day.",
       "Because every tool runs locally in your browser, you can paste API responses, tokens and config files without sending them to someone else's server.",
     ],
     icon: CodeXml,
@@ -268,9 +268,28 @@ export const categories = [
         name: "Web and HTTP",
         title: "Web and HTTP developer tools",
         description:
-          "Parse URLs, inspect user agents, look up HTTP status codes and build query strings. Free web developer utilities that run in your browser.",
+          "Parse URLs, convert cURL to code, look up status codes and MIME types, build a CSP and open HAR files. Free web tools that run in your browser.",
         intro: [
-          "Break URLs into their parts, decode query strings, look up what an HTTP status code means and understand a user-agent string, without leaving the browser tab you are debugging in.",
+          "Take a link apart, turn a cURL command into code, look up what a status code means, find out what a file really is, or see which request makes a page slow.",
+          "Requests and recordings from a real website often contain a login. These tools never send what you paste, and several of them point out cookies, tokens and passwords before you share the result.",
+        ],
+        faq: [
+          {
+            question: "Do these tools send requests to other websites?",
+            answer:
+              "No. They read and write text, such as links, commands and recordings, on your own device. A cURL command runs only when you paste it into your terminal.",
+          },
+          {
+            question:
+              "Is it safe to paste a command or file with cookies in it?",
+            answer:
+              "Nothing you enter leaves your browser. The risk begins when you share the result, so the cURL Converter names private values, and the HAR Viewer can save a copy with the ones it recognises removed.",
+          },
+          {
+            question: "How do I find out why a request fails?",
+            answer:
+              "Start with the status code: 4 at the beginning points to the request, 5 to the server. Then repeat the request with cURL and show the response headers, or record a HAR file and look at the failed entries.",
+          },
         ],
       },
     ],

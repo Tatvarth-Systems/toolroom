@@ -24,7 +24,7 @@ export const meta = defineTool({
     "%20 in url",
   ],
   icon: Link2,
-  related: ["base64-encoder", "html-entity-encoder", "string-escaper"],
+  related: ["base64-encoder", "url-parser", "string-escaper"],
   addedAt: "2026-12-22",
   updatedAt: "2026-12-22",
   status: "stable",
