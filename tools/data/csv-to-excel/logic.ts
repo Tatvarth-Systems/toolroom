@@ -1,8 +1,9 @@
 import { utils, write, type CellObject, type WorkSheet } from "xlsx";
 
-import { parseCsv } from "../_table/csv";
 import { isStrictNumber } from "../_table/table";
-import { jsonToCsv } from "../json-to-csv/logic";
+import { rowsFromText } from "./rows";
+
+export { rowsFromText } from "./rows";
 
 export type SheetSource = { name: string; text: string };
 
@@ -20,25 +21,6 @@ const ISO_DATE =
 const MAX_WIDTH = 50;
 const EXCEL_EPOCH = Date.UTC(1899, 11, 30);
 const DAY = 86_400_000;
-
-/** Reads pasted or opened text as rows: JSON when it starts with [ or {, otherwise CSV with its separator detected. */
-export const rowsFromText = (
-  text: string,
-): { rows: string[][]; error?: string } => {
-  const start = text.trimStart()[0];
-  if (start === "[" || start === "{") {
-    const result = jsonToCsv(text, {
-      arrays: "join",
-      delimiter: ",",
-      header: true,
-      bom: false,
-      guardFormulas: false,
-    });
-    if (!result.ok) return { rows: [], error: result.error.message };
-    return { rows: [result.table.headers, ...result.table.rows] };
-  }
-  return { rows: parseCsv(text).rows };
-};
 
 /** Turns an ISO date or local date-time without a zone into an Excel date serial, or null. */
 export const isoToSerial = (

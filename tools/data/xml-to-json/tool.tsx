@@ -18,12 +18,11 @@ import {
 import { DataInput, useDataSource } from "../_table/data-input";
 import { renameExtension, type JsonIndent } from "../_table/format";
 import { OutputPanel } from "../_table/output-panel";
-import {
-  jsonToXml,
-  xmlToJson,
-  type AttributePrefix,
-  type Direction,
-} from "./logic";
+import { useBrowserModule } from "../_table/use-browser-module";
+import type { AttributePrefix, Direction } from "./logic";
+
+/** Loads the XML parser in the browser only, so the server bundle never carries it. */
+const loadLogic = () => (import.meta.env.SSR ? null : import("./logic"));
 
 const DIRECTIONS = [
   { value: "xml-to-json", label: "XML → JSON" },
@@ -81,24 +80,26 @@ const XmlToJson = () => {
   const [declaration, setDeclaration] = useState(true);
   const toJson = direction === "xml-to-json";
 
+  const logic = useBrowserModule(loadLogic);
   const text = useDeferredValue(source.text);
   const result = useMemo(() => {
-    if (!text.trim()) return null;
+    if (!logic || !text.trim()) return null;
     return toJson
-      ? xmlToJson(text, {
+      ? logic.xmlToJson(text, {
           attributePrefix,
           ignoreAttributes,
           typed,
           removeNamespaces,
           indent: jsonIndent,
         })
-      : jsonToXml(text, {
+      : logic.jsonToXml(text, {
           attributePrefix,
           rootName,
           declaration,
           indent: xmlIndent,
         });
   }, [
+    logic,
     text,
     toJson,
     attributePrefix,

@@ -16,7 +16,11 @@ import {
 import { DataInput, useDataSource } from "../_table/data-input";
 import { renameExtension, type JsonIndent } from "../_table/format";
 import { OutputPanel } from "../_table/output-panel";
-import { jsonToYaml, yamlToJson, type Direction } from "./logic";
+import { useBrowserModule } from "../_table/use-browser-module";
+import type { Direction } from "./logic";
+
+/** Loads the YAML library in the browser only, so the server bundle never carries it. */
+const loadLogic = () => (import.meta.env.SSR ? null : import("./logic"));
 
 const DIRECTIONS = [
   { value: "yaml-to-json", label: "YAML → JSON" },
@@ -61,15 +65,16 @@ const YamlToJson = () => {
   const [yamlIndent, setYamlIndent] = useState<"2" | "4">("2");
   const toJson = direction === "yaml-to-json";
 
+  const logic = useBrowserModule(loadLogic);
   const text = useDeferredValue(source.text);
   const result = useMemo(
     () =>
-      text.trim()
+      logic && text.trim()
         ? toJson
-          ? yamlToJson(text, jsonIndent)
-          : jsonToYaml(text, Number(yamlIndent) as 2 | 4)
+          ? logic.yamlToJson(text, jsonIndent)
+          : logic.jsonToYaml(text, Number(yamlIndent) as 2 | 4)
         : null,
-    [text, toJson, jsonIndent, yamlIndent],
+    [logic, text, toJson, jsonIndent, yamlIndent],
   );
   const output = result?.ok ? result.output : "";
 

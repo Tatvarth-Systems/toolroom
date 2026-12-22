@@ -24,6 +24,12 @@ import { toTable } from "../_table/table";
 import { createZip } from "../_table/zip";
 import type { ExportFormat, SheetRows, ValueMode } from "./logic";
 
+/** Loads SheetJS in the browser only, when a file is opened, so the server bundle never carries it. */
+const loadLogic = () =>
+  import.meta.env.SSR
+    ? Promise.reject(new Error("Workbooks are read in the browser."))
+    : import("./logic");
+
 type WorkbookModule = typeof import("./logic");
 
 const ACCEPT =
@@ -63,7 +69,7 @@ const ExcelToCsv = () => {
     setError("");
     try {
       const [module, buffer] = await Promise.all([
-        import("./logic"),
+        loadLogic(),
         chosen.arrayBuffer(),
       ]);
       setWorkbook(module);

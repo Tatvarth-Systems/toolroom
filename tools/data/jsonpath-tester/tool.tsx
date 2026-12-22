@@ -10,7 +10,10 @@ import { DataInput, useDataSource } from "../_table/data-input";
 import { formatCount, parseJson } from "../_table/format";
 import { OutputPanel } from "../_table/output-panel";
 import { API_RESPONSE_JSON } from "../_table/samples";
-import { runQuery } from "./logic";
+import { useBrowserModule } from "../_table/use-browser-module";
+
+/** Loads JSONPath Plus in the browser only, so the server bundle never carries it. */
+const loadLogic = () => (import.meta.env.SSR ? null : import("./logic"));
 
 type Show = "values" | "paths" | "pointers";
 
@@ -38,9 +41,10 @@ const JsonPathTester = () => {
   const text = useDeferredValue(source.text);
   const query = useDeferredValue(expression);
   const parsed = useMemo(() => (text.trim() ? parseJson(text) : null), [text]);
+  const logic = useBrowserModule(loadLogic);
   const result = useMemo(
-    () => (parsed?.ok ? runQuery(parsed.value, query) : null),
-    [parsed, query],
+    () => (logic && parsed?.ok ? logic.runQuery(parsed.value, query) : null),
+    [logic, parsed, query],
   );
 
   const output = useMemo(() => {

@@ -15,7 +15,13 @@ import { FileDrop } from "../_table/file-drop";
 import { FileChips, useTextFiles } from "../_table/file-list";
 import { ORDERS_CSV } from "../_table/samples";
 import { toTable } from "../_table/table";
-import { rowsFromText } from "./logic";
+import { rowsFromText } from "./rows";
+
+/** Loads SheetJS in the browser only, when a workbook is built, so the server bundle never carries it. */
+const loadLogic = () =>
+  import.meta.env.SSR
+    ? Promise.reject(new Error("Workbooks are built in the browser."))
+    : import("./logic");
 
 const ACCEPT =
   ".csv,.tsv,.txt,.json,text/csv,text/tab-separated-values,application/json,text/plain";
@@ -54,7 +60,7 @@ const CsvToExcel = () => {
     setBusy(true);
     setError("");
     try {
-      const { buildWorkbook } = await import("./logic");
+      const { buildWorkbook } = await loadLogic();
       const bytes = buildWorkbook(sources, {
         detectTypes,
         hasHeader,
