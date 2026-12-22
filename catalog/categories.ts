@@ -1186,9 +1186,9 @@ export const categories = [
     name: "Security and privacy tools",
     shortName: "Security",
     description:
-      "Free security tools to make strong passwords and passphrases, find weak and reused ones, and create or check hashes. Nothing you enter is sent or stored.",
+      "Free security tools to make strong passwords and passphrases, find weak ones, encrypt messages and files, and check hashes. Nothing you enter is sent or stored.",
     intro: [
-      "Make a strong password, a passphrase you can remember or a PIN nobody guesses. Check how long a password would last, and find the ones you have used twice. Then verify a download or hash a text.",
+      "Make a strong password, a passphrase you can remember or a PIN nobody guesses. Check how long a password would last, and find the ones you have used twice. Lock messages and files before you send them, or verify a download.",
       "Secrets shouldn't travel to a website to be made or checked. Here your own browser does the work with its built-in cryptography, and nothing is transmitted, logged or stored. Most tools keep working when you go offline.",
     ],
     icon: ShieldCheck,
@@ -1270,11 +1270,29 @@ export const categories = [
       {
         slug: "encryption",
         name: "Encryption",
-        title: "Encryption and privacy tools",
+        title: "Encryption tools for text and files",
         description:
-          "Encrypt and decrypt text with a password, and strip hidden metadata from files. Free privacy tools that do all their work in your browser.",
+          "Encrypt messages and files with a password, or split a secret into shares for people you trust. Everything is encrypted in your browser.",
         intro: [
-          "Protect text with strong encryption and remove metadata that can reveal more than you intended, without trusting a server with the original.",
+          "Encryption turns a message or file into something only a password can open. Lock an ID scan before you email it, or a backup before it goes to the cloud, and it doesn't matter who else gets a copy.",
+          "The text and file tools use AES-256, the same cipher that protects online banking. The secret splitter solves a different problem: what happens to your passwords if something happens to you. The classic ciphers are for puzzles and lessons only.",
+        ],
+        faq: [
+          {
+            question: "What happens if I forget the password?",
+            answer:
+              "The data is lost. There is no reset and no back door, because nobody else ever has the password or the file. Keep the password in a password manager.",
+          },
+          {
+            question: "How should I send the password?",
+            answer:
+              "In a different way from the encrypted data. If the file goes by email, say the password in a call. Whoever breaks into the mailbox then finds only half of what they need.",
+          },
+          {
+            question: "Is AES-256 safe?",
+            answer:
+              "Yes. No practical way to break it is known. The weak point is the password, because attackers can try millions of common ones. Use a long random password or a passphrase.",
+          },
         ],
       },
     ],
