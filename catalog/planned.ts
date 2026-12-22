@@ -23,12 +23,6 @@ const plan = <C extends CategorySlug>(
  * pruned at leisure.
  */
 export const plannedTools: readonly PlannedTool[] = [
-  ...plan("text", "generators", [
-    "Lorem Ipsum Generator",
-    "Slug Generator",
-    "Random Picker",
-    "Text Repeater",
-  ]),
   ...plan("text", "markdown", [
     "Markdown Editor",
     "Markdown to HTML",

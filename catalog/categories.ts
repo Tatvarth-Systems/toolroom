@@ -221,6 +221,24 @@ export const categories = [
           "Generate placeholder text and URL slugs, repeat text and pick random names from a list. Free text generators that work instantly in your browser.",
         intro: [
           "Create lorem ipsum for a layout, a clean URL slug for a page, repeated text to test a field's limit, or a fair random pick from a list of names for a giveaway or a classroom.",
+          "Placeholder text comes in Latin or Hindi, slugs turn Hindi and accented titles into plain English letters, and draws use your browser's cryptographic random numbers, so every name has the same chance. Lists of names you paste never leave your device.",
+        ],
+        faq: [
+          {
+            question: "Is the random name picker fair for giveaways?",
+            answer:
+              "Yes. The whole list is shuffled with your browser's cryptographic random numbers, so every entry has the same chance. Repeated names count once unless you choose otherwise.",
+          },
+          {
+            question: "Can I make URL slugs for many pages at once?",
+            answer:
+              "Yes. Paste one title per line into the Slug Generator and you get one slug per line in the same order, with repeats numbered so every address is unique.",
+          },
+          {
+            question: "Is there placeholder text in Hindi?",
+            answer:
+              "Yes. The Lorem Ipsum Generator can make placeholder sentences from everyday Hindi words in Devanagari, for testing fonts and layouts before translations arrive.",
+          },
         ],
       },
       {
