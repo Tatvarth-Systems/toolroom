@@ -220,28 +220,39 @@ export const categories = [
     name: "Data tools",
     shortName: "Data",
     description:
-      "Free data tools to convert, clean and inspect CSV, JSON, XML and YAML files directly in your browser. No uploads and no sign-up.",
+      "Free data tools to convert CSV, Excel, JSON, XML and YAML, clean messy exports and inspect files. Everything runs in your browser, so nothing is uploaded.",
     intro: [
-      "Convert between CSV, JSON, XML and YAML, preview spreadsheets, remove duplicate rows and reshape data for the next tool in your workflow.",
-      "Files are read by your browser and never leave your device, so you can work with customer lists, exports and reports without privacy worries.",
+      "Turn a CSV export into JSON for an API, open an Excel sheet as CSV, tidy a customer list before you import it, or look inside a JSON file that is too big to read. These tools cover the small data jobs that come up between the real work.",
+      "Your files are opened by your browser and processed on your own device. Nothing is uploaded, so customer lists, bank exports and HR sheets stay with you, and there are no file-size paywalls or sign-ups in the way.",
+      "Each tool tells you what it changed and what it couldn't read, such as a row with too many cells or a quote that was never closed, so you aren't left guessing why an import failed.",
     ],
     icon: Sheet,
     tone: "emerald",
     faq: [
       {
-        question: "Are my CSV, JSON or spreadsheet files uploaded?",
+        question: "Are my CSV, Excel or JSON files uploaded?",
         answer:
-          "No. Files you open are read by your browser and converted on your device. Nothing is sent to a server, which makes the tools suitable for customer lists, exports and other sensitive data.",
+          "No. Files you open are read by your browser and processed on your device. Nothing is sent to a server, so the tools are safe to use with customer lists, payroll exports and other sensitive data. You can check this in your browser's Network tab.",
       },
       {
-        question: "Which formats do the data tools cover?",
+        question: "Which formats do the data tools handle?",
         answer:
-          "Converting between CSV, JSON, XML and YAML, cleaning up rows and columns, and viewing files as a readable table or tree. The groups on this page show which tools are live and which are coming soon.",
+          "CSV and other delimited text such as TSV, JSON and JSON Lines, XML and YAML, with Excel workbooks and contact files on the way. The groups on this page show which tools are live and which are coming soon.",
       },
       {
         question: "How large a file can I work with?",
         answer:
-          "There is no upload limit, because nothing is uploaded. The practical limit is your device's memory, so very large files are best handled on a laptop or desktop rather than a phone.",
+          "There is no upload limit, because nothing is uploaded. The practical limit is your device's memory. Files of tens of megabytes are fine on a laptop; on a phone, keep to smaller files.",
+      },
+      {
+        question: "Why does my CSV look wrong when I open it in Excel?",
+        answer:
+          "Usually one of two things: Excel expected semicolons instead of commas because of your region settings, or the file isn't marked as UTF-8, so ₹ and non-English letters turn into odd symbols. The converters here can write a semicolon file or add the UTF-8 marker Excel looks for.",
+      },
+      {
+        question: "Can I get a data tool built for my own business?",
+        answer:
+          "Yes. If you repeat the same import, cleanup or report every week, Tatvarth Systems, the team behind ToolRoom, builds custom software for exactly that. Use the contact page to tell us about it.",
       },
     ],
     groups: [
@@ -250,9 +261,28 @@ export const categories = [
         name: "Format converters",
         title: "CSV, JSON, XML and YAML converters",
         description:
-          "Convert data between CSV, JSON, XML and YAML in your browser. Free data format converters with no uploads, so your files stay on your device.",
+          "Convert data between CSV, JSON, XML, YAML and JSON Lines in your browser. Free data format converters with no uploads, so your files stay on your device.",
         intro: [
-          "Move data between formats for imports, APIs and spreadsheets. Files are read locally by your browser, which makes these converters safe for exports that contain personal data.",
+          "Move data between formats for imports, APIs, configs and spreadsheets. Convert CSV to JSON and back, switch a file's separator for Excel, turn YAML into JSON, or read an XML feed as JSON.",
+          "Files are read locally by your browser, which makes these converters safe for exports that contain personal data. Each one shows what it couldn't read instead of silently dropping it.",
+        ],
+        faq: [
+          {
+            question: "Will converting change my data?",
+            answer:
+              "Only the way it is written. Values stay as they are unless you turn on an option that changes them, such as turning number-like text into JSON numbers. Codes with leading zeros, like PIN codes and phone numbers, are always kept as text.",
+          },
+          {
+            question:
+              "Can I convert a file I downloaded from Excel or Google Sheets?",
+            answer:
+              "Yes. Save or download the sheet as CSV, then open it in a converter. The separator, whether comma, semicolon or tab, is detected for you.",
+          },
+          {
+            question: "Do the converters work offline?",
+            answer:
+              "Once the page has loaded, yes. The conversion runs on your device with no round trip to a server.",
+          },
         ],
       },
       {
@@ -272,7 +302,55 @@ export const categories = [
         description:
           "Open and explore CSV and JSON files as readable tables and trees. Free data viewers that work in your browser without uploading your files.",
         intro: [
-          "Inspect large CSV and JSON files as sortable tables or collapsible trees, so you can understand a dataset before you work with it.",
+          "Inspect large CSV files as sortable, searchable tables, so you can understand a dataset before you work with it. Files open on your device, which also means there is no wait for an upload.",
+        ],
+        faq: [
+          {
+            question: "Can I open a CSV file without Excel?",
+            answer:
+              "Yes. The CSV viewer shows any CSV or TSV file as a table in your browser, with sorting and search, on any computer or phone and without installing a spreadsheet program.",
+          },
+          {
+            question: "Can the viewer change my file?",
+            answer:
+              "No. It only reads the file. If you sort or filter and want to keep the result, you download it as a new CSV; the original on your device is untouched.",
+          },
+          {
+            question: "How many rows can it show?",
+            answer:
+              "It draws only the rows on screen, so files with hundreds of thousands of rows scroll smoothly on a laptop. Reading the file is limited by your device's memory.",
+          },
+        ],
+      },
+      {
+        slug: "json",
+        name: "JSON tools",
+        title: "JSON viewer, diff and schema tools",
+        description:
+          "Explore, compare, flatten and query JSON, and generate a JSON Schema from samples. Free JSON tools that run in your browser with no uploads.",
+        intro: [
+          "Find your way around large API responses, see exactly what changed between two payloads, flatten nested objects for a spreadsheet and write a schema from real data.",
+          "Paste production responses without worry: the JSON is parsed on your device and never sent anywhere.",
+        ],
+      },
+      {
+        slug: "analysis",
+        name: "Analyse and compare",
+        title: "CSV analysis and comparison tools",
+        description:
+          "Profile columns, build pivot tables, join two files like VLOOKUP, compare versions and chart CSV data. Free and private in your browser.",
+        intro: [
+          "Answer quick questions about a dataset without a spreadsheet or a database: what each column holds, totals by group, which rows changed since last month, and how two files match up.",
+        ],
+      },
+      {
+        slug: "generators",
+        name: "Test data",
+        title: "Mock and test data generators",
+        description:
+          "Generate realistic fake data for testing: names, emails, phone numbers, addresses and Indian formats such as PIN, PAN and GSTIN. CSV, JSON or SQL.",
+        intro: [
+          "Fill a demo, a test database or a spreadsheet template with realistic records instead of real customer data. Values are random and generated in your browser.",
         ],
       },
     ],

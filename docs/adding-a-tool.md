@@ -52,6 +52,8 @@ Use the shared building blocks in `components/ui/` (`Button`, `Textarea`, `Input
 
 **Code shared by a few tools in one category** goes in a folder starting with `_`, such as `tools/business/_documents/`, which powers the invoice, quotation, receipt and salary slip tools. The catalog generator skips these folders, so they never become pages. To add another document, copy a small one such as `quotation-generator`: it is mostly a config of labels and fields. A document with its own form, such as `rent-receipt-generator`, brings a `kind.ts` instead. Two options there are easy to miss: `pages` makes several documents from one form (a receipt for each month), and `ownDetails` keeps the names in it apart from the saved business details. Set `ownDetails` whenever the person on the document isn’t the visitor’s own business.
 
+The data tools share `tools/data/_table/`: a CSV parser and writer (`csv.ts`), table helpers and type detection (`table.ts`), encoding detection for opened files (`decode.ts`), and the input box with file drop, the windowed `DataGrid` and the output panel with Copy and Download. A new data tool usually needs only its own `logic.ts` and a form built from these.
+
 ## 3. Write the meta
 
 - **`description`** (50–160 characters): the meta description. Say what the tool does and that it runs in the browser.
