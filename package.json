@@ -33,6 +33,10 @@
   "dependencies": {
     "@noble/hashes": "^2.5.1",
     "@opennextjs/cloudflare": "^1.21.1",
+    "@zxcvbn-ts/core": "^4.3.0",
+    "@zxcvbn-ts/language-common": "^4.2.0",
+    "@zxcvbn-ts/language-en": "^4.1.2",
+    "bcryptjs": "^3.0.3",
     "clsx": "^2.1.1",
     "diff": "^9.0.0",
     "dompurify": "^3.5.2",

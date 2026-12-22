@@ -1186,10 +1186,10 @@ export const categories = [
     name: "Security and privacy tools",
     shortName: "Security",
     description:
-      "Free security tools to generate strong passwords, create hashes and check password strength. Generated locally, never sent or stored anywhere.",
+      "Free security tools to make strong passwords and passphrases, encrypt files, clean photos and check suspicious links. Nothing you enter is sent.",
     intro: [
-      "Generate strong passwords and passphrases, create SHA hashes and check how secure a password is. Built for people who care where their secrets go.",
-      "Passwords and hashes are generated in your browser with its built-in cryptography and are never transmitted, logged or stored.",
+      "Make a strong password, a passphrase you can remember or a PIN nobody guesses. Check how long a password would last, and find the ones you have used twice. Lock messages and files before you send them, take the location out of your photos, and look into a link, email or file that seems wrong.",
+      "Secrets shouldn't travel to a website to be made or checked. Here your own browser does the work with its built-in cryptography, and nothing is transmitted, logged or stored. Most tools keep working when you go offline.",
     ],
     icon: ShieldCheck,
     tone: "violet",
@@ -1213,12 +1213,30 @@ export const categories = [
     groups: [
       {
         slug: "passwords",
-        name: "Passwords",
+        name: "Passwords and 2FA",
         title: "Password generators and checkers",
         description:
-          "Generate strong passwords and passphrases and check password strength. Free password tools that run locally and never send what you type.",
+          "Make strong passwords, passphrases, PINs and 2FA codes, test how long a password lasts and find reused ones. Nothing you type is sent.",
         intro: [
-          "Create random passwords and memorable passphrases with your browser's secure random generator, and see how long a password would take to crack.",
+          "Three habits stop most break-ins: a random password, a different one for every account, and a password manager to remember them. These tools help with each step.",
+          "Use the generators for new passwords, the strength checker for one you already have, and the checkup to go through everything your browser has saved. The 2FA tool shows login codes on a computer when your phone isn't at hand.",
+        ],
+        faq: [
+          {
+            question: "Which password tool should I use?",
+            answer:
+              "Use the password generator for websites, the passphrase generator for the few passwords you must remember, and the PIN generator for cards, phones and locks.",
+          },
+          {
+            question: "Can I use these password tools offline?",
+            answer:
+              "Yes. Open the tool, wait until it has loaded, then disconnect. Passwords are made and checked by your browser, so no connection is needed after that.",
+          },
+          {
+            question: "Are the passwords I make saved anywhere?",
+            answer:
+              "No. They exist only in the open tab and are gone when you close it, so save a new password in your password manager before you leave.",
+          },
         ],
       },
       {
@@ -1226,19 +1244,116 @@ export const categories = [
         name: "Hashes and checksums",
         title: "Hash generators and checksum tools",
         description:
-          "Generate SHA-256, SHA-1 and other hashes for text and files, and verify checksums. Free hashing tools that run privately in your browser.",
+          "Hash text and files, verify checksums, create bcrypt and Argon2 password hashes or .htpasswd files, and find out what type a hash is.",
         intro: [
-          "Hash text and files to verify downloads or compare data. Files are hashed on your device and are never uploaded.",
+          "A hash is a fingerprint of data. Use the checksum tool to confirm that a download arrived intact, and the hash generator for text and signatures. Files are read on your device and never uploaded.",
+          "Passwords need a different kind of hash, one that is slow on purpose. The password hash and htpasswd tools make those, and the identifier tells you which kind you have found.",
+        ],
+        faq: [
+          {
+            question: "Which hash should I use?",
+            answer:
+              "SHA-256 for files and data. For passwords, use Argon2id, or bcrypt where Argon2id isn't available, because fast hashes such as SHA-256 let attackers try billions of guesses a second.",
+          },
+          {
+            question: "Can a hash be turned back into the original text?",
+            answer:
+              "No. A hash holds too little information for that. Sites that claim to decrypt hashes look them up in lists of known words, which works only for common or short text.",
+          },
+          {
+            question: "Are MD5 and SHA-1 still safe?",
+            answer:
+              "Only against accidental damage. Different files with the same MD5 or SHA-1 can be made on purpose, so use SHA-256 whenever somebody might want to deceive you.",
+          },
         ],
       },
       {
         slug: "encryption",
         name: "Encryption",
-        title: "Encryption and privacy tools",
+        title: "Encryption tools for text and files",
         description:
-          "Encrypt and decrypt text with a password, and strip hidden metadata from files. Free privacy tools that do all their work in your browser.",
+          "Encrypt messages and files with a password, or split a secret into shares for people you trust. Everything is encrypted in your browser.",
         intro: [
-          "Protect text with strong encryption and remove metadata that can reveal more than you intended, without trusting a server with the original.",
+          "Encryption turns a message or file into something only a password can open. Lock an ID scan before you email it, or a backup before it goes to the cloud, and it doesn't matter who else gets a copy.",
+          "The text and file tools use AES-256, the same cipher that protects online banking. The secret splitter solves a different problem: what happens to your passwords if something happens to you. The classic ciphers are for puzzles and lessons only.",
+        ],
+        faq: [
+          {
+            question: "What happens if I forget the password?",
+            answer:
+              "The data is lost. There is no reset and no back door, because nobody else ever has the password or the file. Keep the password in a password manager.",
+          },
+          {
+            question: "How should I send the password?",
+            answer:
+              "In a different way from the encrypted data. If the file goes by email, say the password in a call. Whoever breaks into the mailbox then finds only half of what they need.",
+          },
+          {
+            question: "Is AES-256 safe?",
+            answer:
+              "Yes. No practical way to break it is known. The weak point is the password, because attackers can try millions of common ones. Use a long random password or a passphrase.",
+          },
+        ],
+      },
+      {
+        slug: "privacy",
+        name: "Privacy",
+        title: "Privacy tools for photos, IDs and text",
+        description:
+          "Mask and watermark ID copies, remove the location from photos, and hide personal details in pictures, texts and links. Nothing is uploaded.",
+        intro: [
+          "Every day we hand over more than we mean to. A copy of an ID goes to a hotel, a landlord and a phone shop. A photo carries the exact place it was taken. A letter pasted into an AI chat has names and account numbers in it.",
+          "These tools take out what the other side doesn't need, before you send it. Mask and watermark an ID, clean photos, black out part of a screenshot, or replace the names in a text. All of it happens on your device, so private things don't have to visit a website to be made safe.",
+        ],
+        faq: [
+          {
+            question: "Do photos really contain my location?",
+            answer:
+              "Often, yes. Phones store the GPS position in every photo when the camera app is allowed to use the location. Anyone who gets the original file can read it.",
+          },
+          {
+            question: "Do messaging apps remove hidden data?",
+            answer:
+              "Some do when you send a picture as a photo, and most don't when you send it as a file or by email. Since this can change with any update, clean the photo yourself when it matters.",
+          },
+          {
+            question: "How do I share a copy of my ID more safely?",
+            answer:
+              "Cover the numbers the other side doesn't need, write across the copy whom it is for and the date, and send that file only. For Aadhaar, a masked copy that shows the last 4 digits is often enough.",
+          },
+          {
+            question: "Is blurring enough to hide something?",
+            answer:
+              "Not for text and numbers. Blurred and pixelated text has been recovered by researchers. A solid box leaves nothing to recover, as long as the picture is saved as a new file.",
+          },
+        ],
+      },
+      {
+        slug: "safety-checks",
+        name: "Safety checks",
+        title: "Scam and safety checks",
+        description:
+          "Look into a suspicious link, email or file before you open it, and see what your browser tells every website. Nothing is uploaded or opened.",
+        intro: [
+          "Most scams start with something small: a link to update your KYC, an email from the bank, a wedding invitation that is really an app. Each of them carries signs that give it away, if you know where to look.",
+          "These tools look there for you and explain in plain words what they find. They never open the link or run the file. They also never tell you that something is safe, because no tool can know that. If a message puts you under pressure, call the company on a number you already have.",
+        ],
+        faq: [
+          {
+            question: "Can these tools tell me that something is safe?",
+            answer:
+              "No, and you should be careful with any tool that does. They list warning signs. When none are found, it only means that this kind of check found nothing.",
+          },
+          {
+            question: "Is what I check sent to a scanner?",
+            answer:
+              "No. Links, emails and files are examined by your browser on your device. That keeps them private, but it also means that no list of known scam sites or viruses is asked.",
+          },
+          {
+            question: "I have already lost money. What should I do?",
+            answer:
+              "In India, tell your bank at once, then call 1930 or report it at cybercrime.gov.in. Suspicious calls and messages that did no damage can be reported through Chakshu on sancharsaathi.gov.in.",
+          },
         ],
       },
     ],
