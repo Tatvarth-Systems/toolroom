@@ -23,13 +23,6 @@ const plan = <C extends CategorySlug>(
  * pruned at leisure.
  */
 export const plannedTools: readonly PlannedTool[] = [
-  ...plan("text", "codes-and-scripts", [
-    "Morse Code Translator",
-    "NATO Phonetic Alphabet",
-    "Kruti Dev to Unicode",
-    "Text to Speech",
-  ]),
-
   ...plan("developer", "formatters", [
     "SQL Formatter",
     "XML Formatter",

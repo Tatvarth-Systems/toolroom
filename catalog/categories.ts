@@ -277,6 +277,24 @@ export const categories = [
           "Translate Morse code, spell names with the NATO alphabet, convert Kruti Dev Hindi to Unicode and listen to text read aloud. Free, in your browser.",
         intro: [
           "Translate to and from Morse code, spell out names and booking codes clearly over the phone, convert old Kruti Dev Hindi text to Unicode that works everywhere, and hear your text read aloud by your device.",
+          "These tools deal with text written in a form other than plain letters: dots and dashes, code words for a noisy phone line, Hindi stored as English keys for an old font, or sound. Each one works both ways where that makes sense, and all of them run in your browser, including the voices, which come from your own device rather than an online service.",
+        ],
+        faq: [
+          {
+            question: "Why does my Hindi text look like Hkkjr?",
+            answer:
+              "It was typed in the Kruti Dev font, which stores English letters and only looks like Hindi with that font installed. Convert it to Unicode and it will show correctly everywhere.",
+          },
+          {
+            question: "Does the text to speech tool upload my text?",
+            answer:
+              "No. It uses only the voices built into your phone or computer and hides the browser's online voices, so the text you paste is never sent anywhere.",
+          },
+          {
+            question: "Can I hear Morse code, not just read it?",
+            answer:
+              "Yes. The Morse Code Translator plays it at the speed and tone you choose, with wider gaps for learners, and can save it as a WAV file.",
+          },
         ],
       },
     ],
