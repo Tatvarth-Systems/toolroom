@@ -23,9 +23,13 @@ export const meta = defineTool({
     "essay word count",
   ],
   icon: LetterText,
-  related: [],
+  related: [
+    "character-counter",
+    "readability-checker",
+    "word-frequency-counter",
+  ],
   addedAt: "2026-12-12",
-  updatedAt: "2026-12-12",
+  updatedAt: "2026-12-22",
   status: "stable",
   featured: true,
 });

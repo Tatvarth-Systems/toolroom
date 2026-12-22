@@ -29,9 +29,9 @@ export const categories = [
     name: "Text tools",
     shortName: "Text",
     description:
-      "Free text tools to count words, check readability, change case, clean up, sort and extract text. Everything runs in your browser, so your writing stays private.",
+      "Free text tools to count words, change case, clean up, sort and extract text, convert Markdown and Kruti Dev Hindi, and more. All in your browser, kept private.",
     intro: [
-      "Count words, characters and SMS segments, score how readable a draft is, fix letter case, strip extra spaces and line breaks, sort and deduplicate lists, pull email addresses out of a page or turn Markdown into HTML. These text tools work on whatever you paste in and give you the result instantly.",
+      "Count words, characters and SMS segments, score how readable a draft is, fix letter case, strip extra spaces and line breaks, sort and deduplicate lists, and pull email addresses, links and amounts out of a page. Write and convert Markdown, make placeholder text and URL slugs, pick random winners, turn old Kruti Dev Hindi into Unicode that works on every phone, translate Morse code, spell names with the NATO alphabet and have text read aloud by your own device. Every tool works on whatever you paste in and gives you the result instantly.",
       "Nothing you type is uploaded. Each tool runs entirely in your browser, which makes them safe for unpublished drafts, client documents, customer lists and anything else you would rather keep to yourself.",
     ],
     icon: Type,
