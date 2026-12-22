@@ -12,7 +12,7 @@ import { QrCode } from "@/components/ui/qr-code";
 import { TextField } from "@/components/ui/text-field";
 import { downloadBlob, downloadText } from "@/lib/download";
 import { formatMoney } from "@/lib/money";
-import { qrGrid, qrPath } from "@/lib/qr";
+import { qrGrid, qrSvg } from "@/lib/qr";
 import { normaliseUpiId } from "@/lib/upi";
 import { useHydrated } from "@/lib/use-hydrated";
 
@@ -27,12 +27,6 @@ const EXAMPLE: UpiForm = {
   note: "",
 };
 const BLANK: UpiForm = { id: "", name: "", amount: "", note: "" };
-
-/** Writes the QR code as a standalone SVG file. */
-const toSvg = (link: string): string => {
-  const grid = qrGrid(link);
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${grid.length} ${grid.length}" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="#fff"/><path d="${qrPath(grid)}" fill="#000"/></svg>`;
-};
 
 /** The payment card itself, always black on white. Sizes are in em so print can enlarge it. */
 const PayCard = ({
@@ -150,7 +144,11 @@ const UpiQrCodeGenerator = () => {
               <Button
                 variant="secondary"
                 onClick={() =>
-                  downloadText(toSvg(link), "upi-qr.svg", "image/svg+xml")
+                  downloadText(
+                    qrSvg(qrGrid(link)),
+                    "upi-qr.svg",
+                    "image/svg+xml",
+                  )
                 }
               >
                 <Download aria-hidden="true" />

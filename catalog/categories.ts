@@ -937,9 +937,9 @@ export const categories = [
     name: "Calculators",
     shortName: "Calculators",
     description:
-      "Free online calculators for percentages, loans, EMIs, age, BMI and everyday math. Clear results with the working shown, right in your browser.",
+      "Free online calculators for percentages, EMIs, SIPs, marks, BMI, bills and home projects. Clear results with the working shown, right in your browser.",
     intro: [
-      "Percentages, EMIs, compound interest, age, BMI and more. These calculators show how the answer is worked out, not just the final number.",
+      "Percentages, EMIs, SIPs, CGPA, attendance, BMI, shared bills and paint for a room. These calculators show how the answer is worked out, not just the final number.",
       "All calculations happen in your browser, so the figures you enter, from salaries to loan amounts, stay private.",
     ],
     icon: Calculator,
@@ -956,6 +956,11 @@ export const categories = [
           "No. Calculations happen in your browser, so salaries, loan amounts and health details are never sent to a server or stored by us.",
       },
       {
+        question: "Which currency do the money calculators use?",
+        answer:
+          "They open in rupees, with lakhs and crores. You can switch to US, Canadian or Australian dollars or British pounds. This changes how amounts are shown and doesn't convert between currencies.",
+      },
+      {
         question: "Can I use the calculators on my phone?",
         answer:
           "Yes. Every calculator works in a mobile browser, with layouts sized for touch and nothing to install.",
@@ -967,9 +972,9 @@ export const categories = [
         name: "Math",
         title: "Math calculators",
         description:
-          "Percentage, fraction, ratio and average calculators with the working shown. Free math calculators that run instantly in your browser.",
+          "Percentage, fraction, ratio, average, HCF and LCM, and scientific calculators with the working shown. Free, and they run in your browser.",
         intro: [
-          "Work out percentages, fractions, ratios and averages, with each step shown so you can check the method as well as the answer.",
+          "Work out percentages, fractions, ratios, averages, factors and longer sums, with each step shown so you can check the method as well as the answer.",
         ],
       },
       {
@@ -977,7 +982,7 @@ export const categories = [
         name: "Finance",
         title: "Loan, EMI and interest calculators",
         description:
-          "Calculate EMIs, loan repayments, compound interest and SIP returns with clear breakdowns. Free finance calculators that keep your figures private.",
+          "Calculate EMIs, loan prepayments, compound interest, FDs, RDs and SIP returns with clear breakdowns. Free, and your figures stay private.",
         intro: [
           "Plan loans and savings with repayment schedules and growth breakdowns. The numbers you enter stay in your browser.",
         ],
@@ -1007,9 +1012,9 @@ export const categories = [
         name: "Everyday",
         title: "Everyday calculators",
         description:
-          "Age, tip, discount and split-the-bill calculators for daily life. Free, fast calculators that work on any device in your browser.",
+          "Age, discount, tip, split bill, group expense, unit price and fuel cost calculators for daily life. Free and quick, on any device.",
         intro: [
-          "The small sums that come up every day, from splitting a bill to working out a sale price, answered in seconds.",
+          "The small sums that come up every day: a sale price, a shared dinner, a trip with friends, or which pack is the better buy.",
         ],
       },
       {
@@ -1022,6 +1027,16 @@ export const categories = [
           "Measure the room, enter the sizes and get a shopping list with a sensible allowance for waste. You can also see which appliances push up the electricity bill.",
         ],
       },
+      {
+        slug: "random",
+        name: "Random & chance",
+        title: "Random number, dice and coin tools",
+        description:
+          "Draw random numbers with or without repeats, roll any dice and flip a coin. Fair tools that use your browser's secure random numbers.",
+        intro: [
+          "Settle a choice, pick a roll number or play a board game when the dice are lost. Every result is drawn on your device, and each outcome has the same chance.",
+        ],
+      },
     ],
   },
   {
@@ -1032,7 +1047,7 @@ export const categories = [
     description:
       "Free unit converters for length, weight, temperature, area, speed, data size and more. Fast, accurate conversions in your browser.",
     intro: [
-      "Convert length, weight, temperature, area, volume, speed and data sizes between metric and imperial units with precise results.",
+      "Convert length, weight, temperature, area, volume, speed and data sizes between metric and imperial units. There are also converters for Indian land units such as bigha and guntha, and for cooking cups to grams.",
       "Conversions are worked out in your browser as you type, with no waiting on a server, which is handy in workshops, kitchens and classrooms.",
     ],
     icon: ArrowLeftRight,
@@ -1041,7 +1056,7 @@ export const categories = [
       {
         question: "Which units can I convert?",
         answer:
-          "Everyday units such as length, weight and temperature, science and engineering units such as pressure and energy, and digital units such as data sizes and number bases. The groups on this page show what is live and what is coming soon.",
+          "Everyday units such as length, weight and temperature, science and engineering units such as pressure and energy, and digital units such as data sizes and number bases. Land units, cooking measures and fuel economy each have their own converter.",
       },
       {
         question: "How precise are the conversions?",
@@ -1060,7 +1075,7 @@ export const categories = [
         name: "Everyday units",
         title: "Length, weight and temperature converters",
         description:
-          "Convert length, weight, volume, area and temperature between metric and imperial units. Free, precise unit converters in your browser.",
+          "Convert length, weight, volume, area, temperature, land and cooking units between metric and imperial. Free, precise and in your browser.",
         intro: [
           "Switch between centimetres and inches, kilograms and pounds, Celsius and Fahrenheit, and other everyday units.",
         ],
@@ -1070,7 +1085,7 @@ export const categories = [
         name: "Science and engineering",
         title: "Science and engineering unit converters",
         description:
-          "Convert pressure, energy, power, force and speed units with precise results. Free engineering unit converters that run in your browser.",
+          "Convert pressure, energy and power units with precise results. Free science and engineering unit converters that run in your browser.",
         intro: [
           "Precise conversions for the units used in physics, engineering and the trades, with results you can copy.",
         ],
@@ -1093,9 +1108,9 @@ export const categories = [
     name: "Date and time tools",
     shortName: "Date & time",
     description:
-      "Free date and time tools: date differences, time zone conversion, Unix timestamps, countdowns and more. Instant results in your browser.",
+      "Free date and time tools: count days and working days, convert time zones, plan meetings, and run timers. Instant results in your browser.",
     intro: [
-      "Find the days between two dates, convert time zones, turn Unix timestamps into readable dates and plan deadlines.",
+      "Find the days between two dates, count working days, add up a timesheet, convert time zones, plan a meeting across countries, or start a timer for a class or a study session.",
       "Every calculation uses your device's clock and runs locally, so results are instant and nothing is sent anywhere.",
     ],
     icon: Clock,
@@ -1105,6 +1120,11 @@ export const categories = [
         question: "Which time zone do the tools use?",
         answer:
           "By default, the one your device is set to. Time zone tools use the time zone database built into your browser, which includes daylight saving rules.",
+      },
+      {
+        question: "Do the timers ring if I switch to another tab?",
+        answer:
+          "Yes, as long as the tab stays open and your device stays awake. The alarm is booked with your browser's sound system when you start, so it isn't late in a background tab.",
       },
       {
         question: "Are my dates and times sent to a server?",
@@ -1123,7 +1143,7 @@ export const categories = [
         name: "Date calculators",
         title: "Date calculators",
         description:
-          "Count the days between dates, add or subtract days and find working days. Free date calculators that give instant results in your browser.",
+          "Count the days between dates, add or subtract days, find working days and week numbers, and total a timesheet. Free, in your browser.",
         intro: [
           "Plan deadlines, notice periods and schedules by counting days, weeks and working days between any two dates.",
         ],
@@ -1133,7 +1153,7 @@ export const categories = [
         name: "Time zones",
         title: "Time zone converters",
         description:
-          "Convert times between time zones and plan meetings across cities. Free time zone tools that use your device's clock and run in your browser.",
+          "Convert times between time zones, plan meetings across cities and see the time around the world. Free tools that run in your browser.",
         intro: [
           "Find the right time for a call across continents, and see what time it is anywhere, with daylight saving handled for you.",
         ],
@@ -1153,7 +1173,7 @@ export const categories = [
         name: "Timers",
         title: "Online timers and countdowns",
         description:
-          "Countdown timers, stopwatches and Pomodoro timers that run in your browser tab. Free, simple and with no sign-up.",
+          "Countdown timer, stopwatch, Pomodoro timer and event countdown that run in your browser tab. Free, simple and with no sign-up.",
         intro: [
           "Keep time for focus sessions, classes and presentations with simple timers that work in any browser.",
         ],
@@ -1445,11 +1465,11 @@ export const categories = [
       {
         slug: "links",
         name: "Links and tracking",
-        title: "UTM builders and link tools",
+        title: "QR code and link tools",
         description:
-          "Build UTM tracking links, clean messy URLs and generate QR codes for campaigns. Free marketing link tools that run in your browser.",
+          "Make QR codes for links, Wi-Fi and contacts, and read any QR code from a picture or your camera. Free link tools that run in your browser.",
         intro: [
-          "Tag campaign links consistently so analytics stay clean, and turn links into QR codes for print and events.",
+          "Turn links into QR codes for print and events, and check what a code says before you open it.",
         ],
       },
       {
