@@ -1255,6 +1255,23 @@ export const categories = [
           "Folders grow until nobody knows what is in them. These tools show what is there and help you tidy up: names, duplicates, sizes and lists.",
           "You always see the result before anything is saved, and the files on your disk stay as they are.",
         ],
+        faq: [
+          {
+            question: "Why does my browser ask whether to upload the folder?",
+            answer:
+              "Browsers use the word upload whenever a page may read a folder. Here the page reads it on your device and sends nothing. You can go offline first to be sure.",
+          },
+          {
+            question: "Can these tools delete or rename files on my disk?",
+            answer:
+              "No. They read the folder you choose and save a new copy or a list. You decide yourself what happens to the originals, so a mistake never costs you a file.",
+          },
+          {
+            question: "Where do I start with a messy folder?",
+            answer:
+              "Look at the sizes first, since a few large files often fill most of the space. Then search for duplicates, and give the files that remain good names.",
+          },
+        ],
       },
       {
         slug: "split-and-compare",

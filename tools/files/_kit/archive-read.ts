@@ -1,3 +1,4 @@
+import { writeFiles } from "./copy-files";
 import {
   explainProblem,
   NEEDS_PASSWORD,
@@ -53,9 +54,6 @@ const SINGLE = new Set(["gzip", "bzip2", "xz", "zstd", "Z", "lzma", "lzma86"]);
 /** Unpacked size from which on a very high ratio stops the first look into a compressed file. */
 const LARGE = 1024 ** 3;
 const HIGHEST_RATIO = 500;
-
-/** Files that are written to a folder at the same time. */
-const WRITERS = 8;
 
 type Fields = Map<string, string>;
 
@@ -454,20 +452,8 @@ export const unpackArchiveToFolder = async (
   const folder = await newFolder(target, safePath(name));
   for (const path of folders) await folderAt(folder, path.split("/"));
   const size = files.reduce((sum, { file }) => sum + file.size, 0);
-  let written = 0;
-  const waiting = [...files];
-  /** Writes files until none are left. */
-  const work = async () => {
-    for (let next = waiting.shift(); next; next = waiting.shift()) {
-      const parts = next.path.split("/");
-      const place = await folderAt(folder, parts.slice(0, -1));
-      const handle = await place.getFileHandle(parts.at(-1)!, { create: true });
-      await next.file.stream().pipeTo(await handle.createWritable());
-      written += next.file.size;
-      report?.(size + written, size * 2);
-    }
-  };
-  // Small files are mostly waiting for the disk, so several are written side by side.
-  await Promise.all(Array.from({ length: WRITERS }, work));
+  await writeFiles(folder, files, (written) =>
+    report?.(size + written, size * 2),
+  );
   return { folder: folder.name, count: files.length, failed };
 };

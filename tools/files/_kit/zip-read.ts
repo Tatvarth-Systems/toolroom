@@ -8,7 +8,12 @@ import {
 } from "@zip.js/zip.js";
 
 import { decodeName, type NameEncoding } from "./name-encoding";
-import { Problem } from "./problems";
+import {
+  DAMAGED_ENTRY,
+  DOUBTFUL_PASSWORD,
+  explainProblem,
+  Problem,
+} from "./problems";
 import { baseName, cleanPaths, safePath, uniquePaths } from "./safe-path";
 import type { Entry, MadeFile, Report } from "./types";
 
@@ -96,7 +101,7 @@ export const byteReport = (total: number, report?: Report) => {
 const isFile = (raw: ZipEntry): raw is FileEntry => !raw.directory;
 
 /** Reads the content of an entry into a stream and checks that it is undamaged. */
-export const readInto = (
+export const readInto = async (
   raw: FileEntry,
   target: WritableStream,
   password: string | undefined,
@@ -104,14 +109,21 @@ export const readInto = (
 ): Promise<unknown> => {
   if (raw.encrypted && !password)
     throw new Problem("This ZIP is locked. Enter its password.");
-  return raw.getData(target, {
-    password: raw.encrypted ? password : undefined,
-    checkCrc32: true,
-    onprogress: (done) => {
-      during?.(done);
-      return undefined;
-    },
-  });
+  try {
+    return await raw.getData(target, {
+      password: raw.encrypted ? password : undefined,
+      checkCrc32: true,
+      onprogress: (done) => {
+        during?.(done);
+        return undefined;
+      },
+    });
+  } catch (problem) {
+    // The old encryption lets 1 of 256 wrong passwords through, and the content then looks damaged.
+    if (raw.zipCrypto && explainProblem(problem) === DAMAGED_ENTRY)
+      throw new Problem(DOUBTFUL_PASSWORD);
+    throw problem;
+  }
 };
 
 /** Keeps the chosen entries that are files. */

@@ -13,7 +13,7 @@ import { afterAll, describe, expect, it } from "vitest";
 import { createZip } from "@/tools/data/_table/zip";
 
 import { splitZip } from "../zip-splitter/logic";
-import { explainProblem, WRONG_PASSWORD } from "./problems";
+import { DOUBTFUL_PASSWORD, explainProblem, WRONG_PASSWORD } from "./problems";
 import type { PlacedFile } from "./types";
 import { listZip, unpackZip } from "./zip-read";
 import { makeZip, rewriteZip, type Lock } from "./zip-write";
@@ -164,14 +164,32 @@ describe("rewriteZip", () => {
 
   it("refuses a wrong password", async () => {
     for (const lock of [AES, OLD])
-      expect(
+      expect([WRONG_PASSWORD, DOUBTFUL_PASSWORD]).toContain(
         await complaint(
           rewriteZip({
             source: { file: (await pack(lock)).data, password: "no" },
             name: "b.zip",
           }),
         ),
-      ).toBe(WRONG_PASSWORD);
+      );
+  });
+
+  it("blames the password, even when the old encryption lets a wrong one through", async () => {
+    const file = (await pack(OLD)).data;
+    const seen = new Set<string>();
+    // 1 of 256 passes the first check, so among 4,000 there is one for certain.
+    for (let tries = 0; tries < 4000 && seen.size < 2; tries += 1)
+      seen.add(
+        await complaint(
+          rewriteZip({
+            source: { file, password: `wrong ${tries}` },
+            name: "b.zip",
+          }),
+        ),
+      );
+    expect([...seen].sort()).toEqual(
+      [WRONG_PASSWORD, DOUBTFUL_PASSWORD].sort(),
+    );
   });
 });
 

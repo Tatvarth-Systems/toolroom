@@ -3,6 +3,10 @@ export class Problem extends Error {}
 
 export const WRONG_PASSWORD =
   "The password is wrong. Check capital letters and spaces.";
+export const DOUBTFUL_PASSWORD =
+  "The password is wrong. Check capital letters and spaces. If you are sure that it is right, the file is damaged.";
+export const DAMAGED_ENTRY =
+  "A file in this archive is damaged, so it can't be unpacked. Get a fresh copy.";
 export const NEEDS_PASSWORD = "This archive is locked. Enter its password.";
 
 /** What the libraries and browsers say, and what it means for the visitor. */
@@ -46,7 +50,7 @@ const MEANINGS: readonly (readonly [RegExp, string])[] = [
   ],
   [
     /data error|unexpected end|local file header|overlapping|invalid signature|crc|checksum|compressed data|uncompressed size|invalid (block|distance|literal|stored)/i,
-    "A file in this archive is damaged, so it can't be unpacked. Get a fresh copy.",
+    DAMAGED_ENTRY,
   ],
   [
     /quota/i,

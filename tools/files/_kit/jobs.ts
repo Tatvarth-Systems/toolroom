@@ -10,6 +10,9 @@ export const jobs = {
       import("./crc"),
       import("../zip-splitter/logic"),
       import("../zip-password-remover/logic"),
+      import("./copy-files"),
+      import("./photo-date"),
+      import("../duplicate-file-finder/find"),
     ]);
     return async ({ archives }: { archives: boolean }) => {
       if (archives)
@@ -34,6 +37,10 @@ export const jobs = {
   packArchive: () => import("./archive-write").then((m) => m.packArchive),
   convert: () => import("./archive-write").then((m) => m.convertArchives),
   repair: () => import("../repair-zip/logic").then((m) => m.repairZip),
+  copy: () => import("./copy-files").then((m) => m.copyFiles),
+  photoDates: () => import("./photo-date").then((m) => m.readPhotoDates),
+  duplicates: () =>
+    import("../duplicate-file-finder/find").then((m) => m.findDuplicates),
   split: () => import("../zip-splitter/logic").then((m) => m.splitZip),
 };
 
