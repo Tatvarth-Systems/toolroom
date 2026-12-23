@@ -831,9 +831,27 @@ export const categories = [
         name: "Merge and organise",
         title: "Merge, split and organise PDFs",
         description:
-          "Merge PDFs, split pages, reorder, rotate and delete pages in your browser. Free PDF organiser tools that never upload your documents.",
+          "Merge PDFs, split them, and extract, delete, reorder or rotate pages in your browser. Free page tools that never upload your documents.",
         intro: [
-          "Combine documents into one file, pull out the pages you need and put them in the right order, all without your PDF leaving your device.",
+          "Combine documents into one file, cut a long one into parts, pull out the pages you need and put the rest in the right order. You see every page while you work, so there is no guessing by number.",
+          "Pages are copied, not redrawn, so text stays sharp and searchable. Pages you leave out are really gone from the new file, and your original never changes.",
+        ],
+        faq: [
+          {
+            question: "Should I extract, delete or split?",
+            answer:
+              "Extract when you want a few pages out of many, delete when you want nearly all of them, and split when every page should end up in one of several files.",
+          },
+          {
+            question: "Do links, bookmarks and form fields survive?",
+            answer:
+              "Yes, as long as the pages they belong to are in the new file. Links to pages you left out are removed, and a digital signature ends because the document has changed.",
+          },
+          {
+            question: "Is there a limit on pages or file size?",
+            answer:
+              "The tools set none. Files are handled in your device's memory, so a computer copes with larger ones than a phone.",
+          },
         ],
       },
       {

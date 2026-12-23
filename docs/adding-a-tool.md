@@ -111,6 +111,17 @@ Tools in `tools/text/` share code in `tools/text/_kit/`. They also reuse `useDat
 - Random output (the Lorem Ipsum Generator, the Random Picker) is made only in the browser: wait for `useHydrated()` from `lib/use-hydrated.ts` or a button press, so the server-rendered page and the first browser render agree. A counter in state, read with `void round` inside `useMemo`, gives a "New text" or "Pick again" button.
 - Markdown: `markdown.ts` renders GitHub Flavored Markdown with marked and cleans HTML with DOMPurify (`sanitizeHtml`, and `sanitizeWithReport` to name what was removed). It is large and needs a DOM, so load it with `useBrowserModule`, and keep a tool's settings in a light `options.ts` so `tool.tsx` never imports the heavy module (see `markdown-to-html`). `markdown-text.ts` has the helpers that need no library (GitHub-style heading anchors, a standalone HTML page, file names), and `markdown-preview.tsx` shows cleaned HTML with readable styles, opens links in a new tab and has a Copy formatted button for pasting into email or Docs. Tests for code that needs a DOM are named `*.dom.test.ts`: they run in jsdom, after the other tests, so jsdom's slow start doesn't upset tests that time themselves.
 
+### Shared parts for PDF tools
+
+Tools in `tools/pdf/` share code in `tools/pdf/_kit/`. Two libraries do the work and never meet: pdf.js shows pages on screen, and `@cantoo/pdf-lib` writes files in a worker.
+
+- Opening files: wrap a tool that takes one PDF in `SinglePdf` (`pdf-input.tsx`). It handles choosing, the sample, passwords, files whose author set limits, and damaged files, then hands over an `OpenPdf`. Tools that take several use `usePdfs`.
+- Jobs: a tool's `logic.ts` exports a function that takes plain data and returns `OutputFile[]`. Name it in `jobs.ts` and run it with `RunBar`, which adds progress, Cancel, saving and the ZIP. Keep the `input` object the same while nothing changes (`useMemo`), because a result is shown only for the input it was made from. Import only types from `logic.ts` in `tool.tsx`; helpers that the page needs go in a file without pdf-lib, such as `split-pdf/parts.ts`.
+- Pages: `page-grid.tsx` shows page pictures to choose or drag, `page-choice.tsx` adds the box for ranges, and `page-ranges.ts` reads `1-3, 7, 10-`.
+- Building files: use `reshape` or `assemble` from `assemble.ts`, not pdf-lib's `copyPages`, which copies whole pages that a link leads to and loses form fields and bookmarks. Always save with `saveDocument`, which leaves out objects nothing uses. pdf-lib would write them, so a deleted page would still be in the file.
+- Tests: `fixtures.ts` makes small PDFs with fields, links, bookmarks and passwords. `textIn` finds text anywhere in a file, also in parts no page shows; use it to prove that something is gone.
+- `scripts/copy-pdf-assets.mts` copies the fonts, character maps and decoders of pdf.js to `public/pdfjs/`, so nothing is loaded from another site.
+
 ### Shared parts for security tools
 
 Tools in `tools/security/` share code in `tools/security/_kit/`:

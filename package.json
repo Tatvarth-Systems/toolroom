@@ -4,13 +4,14 @@
   "private": true,
   "license": "UNLICENSED",
   "scripts": {
-    "build": "pnpm gen:catalog && pnpm gen:share-images && pnpm cf-typegen && next build",
+    "build": "pnpm gen:catalog && pnpm gen:pdf-assets && pnpm gen:share-images && pnpm cf-typegen && next build",
     "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts",
     "deploy": "pnpm gen:catalog && pnpm cf-typegen && opennextjs-cloudflare build && opennextjs-cloudflare deploy",
-    "dev": "pnpm gen:catalog && next dev",
+    "dev": "pnpm gen:catalog && pnpm gen:pdf-assets && next dev",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "gen:catalog": "node scripts/generate-catalog.mts",
+    "gen:pdf-assets": "node scripts/copy-pdf-assets.mts",
     "gen:share-images": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/generate-share-images.mts",
     "postinstall": "node scripts/generate-catalog.mts",
     "lint": "pnpm gen:catalog && eslint",
@@ -31,6 +32,7 @@
     "*.{json,md,css,yml,yaml}": "prettier --write"
   },
   "dependencies": {
+    "@cantoo/pdf-lib": "^2.11.1",
     "@noble/hashes": "^2.5.1",
     "@opennextjs/cloudflare": "^1.21.1",
     "@zxcvbn-ts/core": "^4.3.0",
@@ -51,6 +53,7 @@
     "lucide-react": "^1.91.0",
     "marked": "18.4.2",
     "next": "16.5.2",
+    "pdfjs-dist": "^6.5.438",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "semver": "^7.8.6",
