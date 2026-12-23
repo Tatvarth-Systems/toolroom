@@ -74,7 +74,7 @@ export const content = defineContent({
     {
       question: "Can I crop a picture into a circle?",
       answer:
-        "Not on this page, since the area is always a rectangle. For profile pictures choose a square, because most sites round it off by themselves.",
+        "Yes, with [Circle Crop](/tools/circle-crop). It saves a PNG that is see-through around the circle. Most profile pictures only need a square from this page, because the sites round it off by themselves.",
     },
   ],
 });

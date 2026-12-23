@@ -831,12 +831,30 @@ export const categories = [
       },
       {
         slug: "edit",
-        name: "Edit",
-        title: "Simple image editing tools",
+        name: "Edit and mark",
+        title: "Edit photos and mark up images online",
         description:
-          "Rotate, flip, blur and add watermarks to images in your browser. Free, quick image edits without installing software or uploading photos.",
+          "Edit photos, add text, watermarks and borders, crop to a circle and annotate screenshots in your browser. Free, with no uploads and no account.",
         intro: [
-          "Make quick fixes such as rotating, flipping, blurring sensitive details or adding a watermark, right in the browser.",
+          "Brighten a dark photo, write on it, sign it with your logo or put a border around it. For screenshots there are arrows, numbered steps and covers for private parts.",
+          "What you see is what you save: the preview and the file are made by the same steps, at the full size of your picture.",
+        ],
+        faq: [
+          {
+            question: "Which tool do I need to hide something in a picture?",
+            answer:
+              "Blur Image if that is all you want to do. The Screenshot Annotator can cover and pixelate too, beside its arrows and steps. For text and numbers, always use a solid cover.",
+          },
+          {
+            question: "Can I edit many pictures at once?",
+            answer:
+              "Watermarks and borders work on a whole batch, which you download as a ZIP. The other tools here take one picture at a time, since each one needs its own touch.",
+          },
+          {
+            question: "Can I go on editing a saved picture later?",
+            answer:
+              "You can open it again, but text, arrows and marks have become part of the picture by then. Keep the original file if you may want to change them.",
+          },
         ],
       },
     ],

@@ -39,3 +39,10 @@ export const sameFormat = (
 /** Returns a file's name without its extension. */
 export const stemOf = (name: string): string =>
   name.replace(/\.[^.]+$/, "").trim() || "picture";
+
+/** Gives the quality for tools without a slider: exact for PNG, and high for the others. */
+export const fineQuality = (
+  format: FormatChoice,
+  source: SourceFormat,
+): number =>
+  format === "png" || (format === "same" && source === "PNG") ? 100 : 92;

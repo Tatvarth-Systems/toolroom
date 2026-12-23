@@ -6,6 +6,7 @@ import {
 } from "@/tools/security/_kit/image-parts";
 
 import { makeCanvas, shrinkInSteps } from "./canvas";
+import { dressPicture, type Dress } from "./dress";
 import { encodePicture } from "./encode";
 import { fitSize, guessScale, padJpeg } from "./fit-size";
 import {
@@ -44,6 +45,8 @@ export type Recipe = {
   quality: number;
   /** Bytes the file may have, and has to have. */
   limit?: { most: number; least?: number; keepPixels: boolean };
+  /** What is done to the look of the turned and cropped picture before it is resized. */
+  dress?: Dress;
   /** Color behind see-through parts and in added borders, or nothing to leave them see-through. */
   background?: string;
   dpi?: number;
@@ -260,5 +263,17 @@ export const makePicture = async ({
   recipe: Recipe;
 }): Promise<Made> => {
   const { bitmap, format } = await decodePicture(file, page);
-  return makeFromBitmap({ bitmap, source: format, file, recipe });
+  if (!recipe.dress)
+    return makeFromBitmap({ bitmap, source: format, file, recipe });
+  const { turn, tilt, crop, dress, ...rest } = recipe;
+  try {
+    const canvas = await dressPicture(bitmap, { turn, tilt, crop, dress });
+    return await makeFromBitmap({
+      bitmap: canvas.transferToImageBitmap(),
+      source: format,
+      recipe: rest,
+    });
+  } finally {
+    bitmap.close();
+  }
 };

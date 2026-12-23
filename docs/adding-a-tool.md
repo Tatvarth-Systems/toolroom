@@ -159,6 +159,8 @@ Tools in `tools/image/` share code in `tools/image/_kit/`. Pictures are opened, 
 - `paint.ts` turns, tilts, crops and scales in one step. Use it for previews as well, so that they match the saved file. `crop-rect.ts` and `picture-cropper.tsx` mark an area in pixels of the real picture.
 - Forms: `photo-rules.ts` holds what exams and passport offices ask for, each with its official source. Change `RULES_CHECKED` only after comparing all of them. `FittedPicture` makes a file of an exact size from a marked part, and `rule-notes.tsx` shows the source.
 - Pictures put together from several parts (`caption.ts`, `join.ts`, `ink.ts`) are drawn first and then go through `makeFromBitmap`, so size limits work for them too. `useJob` runs one such job by itself and `MadeView` shows the result.
+- Changing the look: a recipe can have a `dress` (`dress.ts`) with light and color (`tone.ts`), marks such as text and arrows (`marks.ts`, `paint-marks.ts`), a watermark, a border or a round shape. `DressedCanvas` shows the preview with the same code, so both always match. Give lengths in percent of the picture or in its real pixels, never in pixels of the preview.
+- Drawing on a picture: `useMarks` keeps the marks with undo and redo, `MarkEditor` draws, moves and resizes them by mouse, touch and keyboard, and `MarkFields` holds their settings. Covers are always painted first, so that they hide the picture and never another mark. `useHistory` in `lib/` gives undo and redo to any other value.
 - New files never carry the details of the old one, such as the place it was taken. A picture that is kept as it was goes through `cleanImage` first.
 - Show pictures on a canvas or with a `data:` address. The security policy blocks `blob:` addresses.
 

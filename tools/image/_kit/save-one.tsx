@@ -22,6 +22,7 @@ export const SaveOne = ({
   recipe,
   suffix,
   onClear,
+  onSaved,
   children,
 }: {
   picture: OpenPicture;
@@ -29,6 +30,8 @@ export const SaveOne = ({
   recipe?: Recipe;
   suffix: string;
   onClear: () => void;
+  /** Called once the file was handed over. */
+  onSaved?: () => void;
   /** Options shown beside the button. */
   children?: ReactNode;
 }) => {
@@ -49,6 +52,7 @@ export const SaveOne = ({
       });
       setState({ key, made });
       savePictures(nameFiles([{ picture, made }], suffix), "");
+      onSaved?.();
     } catch (problem) {
       setState({ key, error: (problem as Error).message });
     }
