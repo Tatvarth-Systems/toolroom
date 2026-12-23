@@ -12,7 +12,8 @@ import { createZip } from "@/tools/data/_table/zip";
 
 import type { OutputFile } from "./document";
 import type { JobInput, JobName, JobOutput } from "./jobs";
-import { useJob } from "./use-job";
+import { runJob } from "./run-job";
+import { useTask, type Task } from "./use-task";
 
 /** Most files listed one by one; the ZIP holds all of them. */
 const LISTED = 50;
@@ -140,9 +141,19 @@ export const FileResults = ({
   );
 };
 
-/** Button that runs a job, shows its progress, saves the result and lists it. */
-export const RunBar = <N extends FileJob>({
-  job,
+type BarProps = {
+  label: string;
+  busyLabel: string;
+  /** Says what is missing while the button is off, or what will happen. */
+  hint?: ReactNode;
+  error?: string;
+  zipName?: string;
+  summary?: (files: readonly OutputFile[]) => ReactNode;
+};
+
+/** Button that makes files, shows how far it is, saves them and lists them. */
+export const TaskBar = <Input,>({
+  task,
   input,
   label,
   busyLabel,
@@ -151,25 +162,17 @@ export const RunBar = <N extends FileJob>({
   zipName = "pdf-files.zip",
   summary,
 }: {
-  job: N;
+  task: Task<Input, OutputFile[]>;
   /** What to run. Keep the same object while nothing changes; null turns the button off. */
-  input: JobInput<N> | null;
-  label: string;
-  busyLabel: string;
-  /** Says what is missing while the button is off, or what will happen. */
-  hint?: ReactNode;
-  error?: string;
-  zipName?: string;
-  summary?: (files: readonly OutputFile[]) => ReactNode;
-}) => {
-  const { run, cancel, read } = useJob(job);
-  const { busy, progress, output, error: failed } = read(input);
-  const files = output as OutputFile[] | undefined;
+  input: Input | null;
+} & BarProps) => {
+  const { run, cancel, read } = useTask(task);
+  const { busy, progress, output: files, error: failed } = read(input);
 
   /** Runs the job and saves what comes out. */
   const start = async () => {
     if (!input) return;
-    const made = (await run(input)) as OutputFile[] | undefined;
+    const made = await run(input);
     if (made) saveFiles(made, zipName);
   };
 
@@ -197,3 +200,16 @@ export const RunBar = <N extends FileJob>({
     </div>
   );
 };
+
+/** The same button for work that is one worker job. */
+export const RunBar = <N extends FileJob>({
+  job,
+  ...props
+}: { job: N; input: JobInput<N> | null } & BarProps) => (
+  <TaskBar<JobInput<N>>
+    task={(input, options) =>
+      runJob(job, input, options) as Promise<OutputFile[]>
+    }
+    {...props}
+  />
+);

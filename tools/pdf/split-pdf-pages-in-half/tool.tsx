@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useState } from "react";
 import { Scissors } from "lucide-react";
 
 import { Checkbox } from "@/components/ui/checkbox";
@@ -9,15 +9,15 @@ import { pluralize } from "@/lib/utils";
 import { InlineSelect, OptionBar } from "@/tools/data/_table/controls";
 import { Slider } from "@/tools/design/_kit/slider";
 
+import type { CutInput } from "../_kit/cut-pages";
 import { stem } from "../_kit/file-name";
 import { FileNameField, pdfName } from "../_kit/file-name-field";
 import { PageGrid } from "../_kit/page-grid";
+import { PagePicture } from "../_kit/page-picture";
 import { SinglePdf } from "../_kit/pdf-input";
 import { RunBar } from "../_kit/run-bar";
 import type { OpenPdf } from "../_kit/types";
-import type { ViewerDocument } from "../_kit/viewer";
 import { planCuts, widePages, type SheetKind } from "./halves";
-import type { HalvesInput } from "./logic";
 
 const KINDS = [
   { value: "book", label: "Open book, left page first" },
@@ -29,69 +29,6 @@ const DIRECTIONS = [
   { value: "down", label: "Left and right" },
   { value: "across", label: "Top and bottom" },
 ] as const;
-
-/** Loads the viewer in the browser only. */
-const loadViewer = () =>
-  import.meta.env.SSR ? null : import("../_kit/viewer");
-
-/** One page at a readable size, with a line where it will be cut. */
-const CutPreview = ({
-  document,
-  page,
-  place,
-  across,
-}: {
-  document: ViewerDocument;
-  page: number;
-  place: number;
-  across: boolean;
-}) => {
-  const canvas = useRef<HTMLCanvasElement>(null);
-  useEffect(() => {
-    const control = new AbortController();
-    /** Draws the page. */
-    const draw = async () => {
-      const viewer = await loadViewer();
-      if (!viewer) return;
-      const proxy = await document.getPage(page + 1);
-      const { width, height } = proxy.getViewport({ scale: 1 });
-      const picture = await viewer.drawPage(
-        proxy,
-        1100 / Math.max(width, height),
-        control.signal,
-      );
-      const target = canvas.current;
-      if (!target || control.signal.aborted) return;
-      target.width = picture.width;
-      target.height = picture.height;
-      target.getContext("2d")?.drawImage(picture, 0, 0);
-      picture.width = 0;
-    };
-    draw().catch(() => undefined);
-    return () => control.abort();
-  }, [document, page]);
-  return (
-    <div className="flex justify-center rounded-lg border border-border bg-surface-muted p-3">
-      <div className="relative">
-        <canvas
-          ref={canvas}
-          role="img"
-          aria-label={`Page ${page + 1} with the cut at ${Math.round(place * 100)}%`}
-          className="max-h-80 max-w-full bg-white shadow-sm"
-        />
-        <span
-          aria-hidden="true"
-          className={
-            across
-              ? "absolute inset-x-0 border-t-2 border-dashed border-accent"
-              : "absolute inset-y-0 border-l-2 border-dashed border-accent"
-          }
-          style={{ [across ? "top" : "left"]: `${place * 100}%` }}
-        />
-      </div>
-    </div>
-  );
-};
 
 /** Settings and result for one opened file. */
 const Halver = ({ pdf }: { pdf: OpenPdf }) => {
@@ -118,7 +55,7 @@ const Halver = ({ pdf }: { pdf: OpenPdf }) => {
     [count, selected, place, across, kind],
   );
   const input = useMemo(
-    (): HalvesInput | null =>
+    (): CutInput | null =>
       selected.size
         ? {
             source: { file: pdf.file, password: pdf.password },
@@ -151,12 +88,22 @@ const Halver = ({ pdf }: { pdf: OpenPdf }) => {
           onChange={setKind}
         />
       </div>
-      <CutPreview
+      <PagePicture
         document={pdf.document}
         page={shown}
-        place={place}
-        across={across}
-      />
+        label={`Page ${shown + 1} with the cut at ${percent}%`}
+        className="max-h-80"
+      >
+        <span
+          aria-hidden="true"
+          className={
+            across
+              ? "absolute inset-x-0 border-t-2 border-dashed border-accent"
+              : "absolute inset-y-0 border-l-2 border-dashed border-accent"
+          }
+          style={{ [across ? "top" : "left"]: `${percent}%` }}
+        />
+      </PagePicture>
       <div className="max-w-md">
         <Slider
           label="Where to cut"
@@ -198,7 +145,7 @@ const Halver = ({ pdf }: { pdf: OpenPdf }) => {
         <FileNameField value={name} onChange={setName} />
       </OptionBar>
       <RunBar
-        job="halves"
+        job="cut"
         input={input}
         label="Split in half"
         busyLabel="Cutting pages"

@@ -1,18 +1,17 @@
 import { PDFArray, PDFDict } from "@cantoo/pdf-lib";
 
-import { assemble } from "../_kit/assemble";
+import { reshape } from "./assemble";
 import {
   openDocument,
   saveDocument,
   type OutputFile,
   type Source,
-} from "../_kit/document";
-import { readNumbers } from "../_kit/functions";
-import { boxFromView, type Box } from "../_kit/placement";
-import { name, readArray, readStructure } from "../_kit/structure";
-import type { Cut } from "./halves";
+} from "./document";
+import { readNumbers } from "./functions";
+import { boxFromView, type Box, type Cut } from "./placement";
+import { name, readArray, readStructure } from "./structure";
 
-export type HalvesInput = {
+export type CutInput = {
   source: Source;
   cuts: readonly Cut[];
   name: string;
@@ -27,15 +26,15 @@ const isInside = (dict: PDFDict, { x, y, width, height }: Box): boolean => {
   );
 };
 
-/** Cuts pages in two by showing one half on each new page. Nothing is drawn again, so nothing gets blurred. */
+/** Makes pages that each show a part of an old one. Nothing is drawn again, so nothing gets blurred, and the rest is hidden, not gone. */
 export const cutPages = async ({
   source,
   cuts,
   name: fileName,
-}: HalvesInput): Promise<OutputFile[]> => {
+}: CutInput): Promise<OutputFile[]> => {
   const structure = readStructure(await openDocument(source));
-  const document = await assemble(
-    [structure],
+  const document = await reshape(
+    structure,
     cuts.map(({ page }) => ({ source: 0, page })),
   );
   document.getPages().forEach((page, index) => {

@@ -4,6 +4,12 @@ export type Box = { x: number; y: number; width: number; height: number };
 /** A part of a page as people see it, in fractions from the top left corner. */
 export type View = { left: number; top: number; right: number; bottom: number };
 
+/** A page of a new file: a whole old page, or the part of it that is seen. */
+export type Cut = { page: number; view?: View };
+
+/** All of a page. */
+export const WHOLE: View = { left: 0, top: 0, right: 1, bottom: 1 };
+
 /** Finds the box on the page that belongs to a part of what is seen, for a page turned clockwise by 0, 90, 180 or 270 degrees. */
 export const boxFromView = (
   { x, y, width, height }: Box,

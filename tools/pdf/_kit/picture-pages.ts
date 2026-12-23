@@ -4,6 +4,7 @@ import {
   PDFDocument,
   PDFHexString,
   PDFRef,
+  type PDFContext,
 } from "@cantoo/pdf-lib";
 
 import {
@@ -24,6 +25,22 @@ import {
 /** A page drawn as a picture, with the size it had in points. */
 export type PicturePage = { jpeg: Uint8Array; width: number; height: number };
 
+/** Adds a JPEG to a file as it is. */
+export const registerJpeg = (context: PDFContext, jpeg: Uint8Array): PDFRef => {
+  const header = readJpegHeader(jpeg)!;
+  return context.register(
+    context.stream(jpeg, {
+      Type: "XObject",
+      Subtype: "Image",
+      Width: header.width,
+      Height: header.height,
+      BitsPerComponent: 8,
+      ColorSpace: header.components === 1 ? "DeviceGray" : "DeviceRGB",
+      Filter: "DCTDecode",
+    }),
+  );
+};
+
 /** Builds a PDF whose pages are pictures. Only the title and the bookmarks come from the old file, nothing else. */
 export const buildPicturePages = async ({
   source,
@@ -40,18 +57,7 @@ export const buildPicturePages = async ({
   const { context } = document;
 
   const refs = pages.map(({ jpeg, width, height }) => {
-    const header = readJpegHeader(jpeg)!;
-    const picture = context.register(
-      context.stream(jpeg, {
-        Type: "XObject",
-        Subtype: "Image",
-        Width: header.width,
-        Height: header.height,
-        BitsPerComponent: 8,
-        ColorSpace: header.components === 1 ? "DeviceGray" : "DeviceRGB",
-        Filter: "DCTDecode",
-      }),
-    );
+    const picture = registerJpeg(context, jpeg);
     const page = document.addPage([width, height]);
     page.node.set(name("Resources"), context.obj({ XObject: { P: picture } }));
     page.node.set(

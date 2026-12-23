@@ -887,10 +887,27 @@ export const categories = [
         name: "Print and scan",
         title: "PDF tools for scans and printing",
         description:
-          "Put two-sided scans in order, remove blank pages and split double pages into single ones. Free PDF tools for scanned papers, in your browser.",
+          "Make booklets, print several pages per sheet, crop, resize and cut labels, or put scans in order. Free PDF print tools that run in your browser.",
         intro: [
-          "Scanners do what they are told, not what you meant. These tools put the pages of a one-sided scanner in order, take out empty backs and turn scans of an open book into single pages.",
-          "Scans often hold contracts, letters and records, so everything happens in your browser and no page is sent anywhere.",
+          "Get a PDF ready for paper: fold it into a booklet, put several pages on a sheet, change the paper size, cut off margins or print labels and ID copies at the right size. You see every sheet before you waste one.",
+          "For the way back from paper, put the pages of a one-sided scanner in order, take out empty backs and turn scans of an open book into single pages. Contracts, labels and IDs are private, so no page is sent anywhere.",
+        ],
+        faq: [
+          {
+            question: "Which print setting should I use for these files?",
+            answer:
+              "Choose Actual size or 100% and the same paper as in the tool. Fit to page would shrink the sheet once more, and cards or labels would come out too small.",
+          },
+          {
+            question: "Booklet or pages per sheet: what is the difference?",
+            answer:
+              "Pages per sheet puts pages next to each other in reading order. A booklet puts them in an order that is only right once the sheets are printed on both sides, folded and put together.",
+          },
+          {
+            question: "Do pages lose quality?",
+            answer:
+              "Text and drawings don't, because pages are placed as they are and not turned into pictures. Photos of ID cards are straightened once and saved in high quality.",
+          },
         ],
       },
       {

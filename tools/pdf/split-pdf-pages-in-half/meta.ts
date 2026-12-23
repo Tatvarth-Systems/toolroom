@@ -21,7 +21,12 @@ export const meta = defineTool({
     "split double page pdf",
   ],
   icon: SquareSplitHorizontal,
-  related: ["rotate-pdf", "reorder-pdf-pages", "merge-front-and-back-scans"],
+  related: [
+    "rotate-pdf",
+    "reorder-pdf-pages",
+    "merge-front-and-back-scans",
+    "crop-pdf",
+  ],
   addedAt: "2026-12-23",
   updatedAt: "2026-12-23",
   status: "stable",

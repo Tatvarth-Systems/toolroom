@@ -212,7 +212,10 @@ const keepBookmarks = (
   });
 
 /** Sets the pages of a file to exactly this list. */
-const setPages = (document: PDFDocument, refs: readonly PDFRef[]): void => {
+export const setPages = (
+  document: PDFDocument,
+  refs: readonly PDFRef[],
+): void => {
   const { context, catalog } = document;
   const root = context.nextRef();
   // A flat list is fine for readers, and nothing can go wrong with nested counts.

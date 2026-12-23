@@ -4,15 +4,15 @@ import type { PicturePage } from "./picture-pages";
 import { toGrayPixels } from "./pixels";
 import { drawPage, type ViewerDocument } from "./viewer";
 
-export { openForViewing } from "./viewer";
+export { drawPage, openForViewing } from "./viewer";
 
 /** How pages are turned into pictures: dots per inch, JPEG quality from 0 to 1, and whether color is dropped. */
 export type RasterSettings = { dpi: number; quality: number; gray?: boolean };
 
 /** Writes a drawn page as a JPEG. */
-const encodeCanvas = async (
+export const encodeCanvas = async (
   canvas: HTMLCanvasElement,
-  { quality, gray }: RasterSettings,
+  { quality, gray }: Omit<RasterSettings, "dpi">,
 ): Promise<Uint8Array> => {
   const { width, height } = canvas;
   if (gray) {

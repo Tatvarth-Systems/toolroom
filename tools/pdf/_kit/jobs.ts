@@ -12,8 +12,11 @@ export const jobs = {
   fit: () => import("../compress-pdf-to-size/logic").then((m) => m.fitPdf),
   gray: () => import("../grayscale-pdf/logic").then((m) => m.grayPdf),
   analyze: () => import("../pdf-size-analyzer/logic").then((m) => m.analyzePdf),
-  halves: () =>
-    import("../split-pdf-pages-in-half/logic").then((m) => m.cutPages),
+  cut: () => import("./cut-pages").then((m) => m.cutPages),
+  sheets: () => import("./sheets").then((m) => m.buildSheets),
+  resize: () => import("../resize-pdf-pages/logic").then((m) => m.resizePages),
+  cards: () =>
+    import("../id-card-front-and-back/logic").then((m) => m.buildCardSheet),
   sample: () => import("./sample").then((m) => m.makeSample),
 };
 

@@ -27,7 +27,7 @@ export const content = defineContent({
       heading: "Nothing is redrawn",
       paragraphs: [
         "Both new pages use the same scan and each shows one half of it. The picture isn't compressed again, text stays searchable, and the file hardly grows although it has twice as many pages.",
-        "It also means that the other half is hidden and not deleted. That makes no difference for a book, but don't use this tool to remove something confidential from a page. Scans that lie on their side should be turned with [Rotate PDF](/tools/rotate-pdf) first, or you can cut them between top and bottom.",
+        "It also means that the other half is hidden and not deleted. That makes no difference for a book, but don't use this tool to remove something confidential from a page. Scans that lie on their side should be turned with [Rotate PDF](/tools/rotate-pdf) first, or you can cut them between top and bottom. To make a booklet yourself, use the [PDF Booklet Maker](/tools/pdf-booklet-maker).",
       ],
     },
   ],

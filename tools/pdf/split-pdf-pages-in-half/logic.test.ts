@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
 
+import { cutPages } from "../_kit/cut-pages";
 import { openDocument, saveDocument } from "../_kit/document";
 import { linkTargets, makePdf } from "../_kit/fixtures";
 import { planCuts, widePages } from "./halves";
-import { cutPages } from "./logic";
 
 const usual = { place: 0.5, across: false, kind: "book" } as const;
 

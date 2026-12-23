@@ -27,7 +27,7 @@ export const meta = defineTool({
     "id-card-watermark",
     "blur-image",
     "image-metadata-remover",
-    "text-redactor",
+    "id-card-front-and-back",
   ],
   addedAt: "2026-12-23",
   updatedAt: "2026-12-23",

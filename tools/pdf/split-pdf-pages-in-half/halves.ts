@@ -1,10 +1,7 @@
-import type { View } from "../_kit/placement";
+import type { Cut, View } from "../_kit/placement";
 
 /** What the two halves of a sheet are. */
 export type SheetKind = "book" | "right-to-left" | "booklet";
-
-/** A page of the new file: a whole old page, or the part of it that is seen. */
-export type Cut = { page: number; view?: View };
 
 export type CutOptions = {
   /** Page indexes to cut. The others stay whole. */
