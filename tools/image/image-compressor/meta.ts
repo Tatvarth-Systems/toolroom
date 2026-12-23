@@ -28,6 +28,7 @@ export const meta = defineTool({
     "image-resizer",
     "svg-optimizer",
     "compress-pdf",
+    "compress-powerpoint",
   ],
   addedAt: "2026-12-23",
   updatedAt: "2026-12-23",

@@ -28,6 +28,7 @@ export const meta = defineTool({
     "compress-image-to-size",
     "images-to-pdf",
     "image-metadata-remover",
+    "photo-organizer",
   ],
   addedAt: "2026-12-23",
   updatedAt: "2026-12-23",

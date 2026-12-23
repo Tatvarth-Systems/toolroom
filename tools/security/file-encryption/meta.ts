@@ -29,6 +29,7 @@ export const meta = defineTool({
     "file-checksum",
     "password-generator",
     "protect-pdf",
+    "password-protect-zip",
   ],
   addedAt: "2026-12-23",
   updatedAt: "2026-12-23",

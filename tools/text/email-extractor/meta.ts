@@ -24,7 +24,12 @@ export const meta = defineTool({
     "email grabber",
   ],
   icon: AtSign,
-  related: ["url-extractor", "remove-duplicate-lines", "list-converter"],
+  related: [
+    "url-extractor",
+    "remove-duplicate-lines",
+    "list-converter",
+    "mbox-viewer",
+  ],
   addedAt: "2026-12-22",
   updatedAt: "2026-12-22",
   status: "stable",

@@ -23,7 +23,12 @@ export const meta = defineTool({
     "change pdf creation date",
   ],
   icon: FileCog,
-  related: ["redact-pdf", "pdf-inspector", "image-metadata-remover"],
+  related: [
+    "redact-pdf",
+    "pdf-inspector",
+    "image-metadata-remover",
+    "office-metadata-remover",
+  ],
   addedAt: "2026-12-23",
   updatedAt: "2026-12-23",
   status: "stable",

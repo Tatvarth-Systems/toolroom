@@ -25,7 +25,7 @@ export const meta = defineTool({
     "base32 decode",
   ],
   icon: FileDigit,
-  related: ["base64-encoder", "url-encoder"],
+  related: ["base64-encoder", "url-encoder", "hex-viewer"],
   addedAt: "2026-12-22",
   updatedAt: "2026-12-22",
   status: "stable",

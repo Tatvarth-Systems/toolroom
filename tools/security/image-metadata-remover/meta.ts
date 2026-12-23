@@ -30,6 +30,7 @@ export const meta = defineTool({
     "file-encryption",
     "file-checksum",
     "pdf-metadata-editor",
+    "office-metadata-remover",
   ],
   addedAt: "2026-12-23",
   updatedAt: "2026-12-23",

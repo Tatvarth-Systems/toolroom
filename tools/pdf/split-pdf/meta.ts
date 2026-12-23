@@ -27,6 +27,7 @@ export const meta = defineTool({
     "extract-pdf-pages",
     "merge-pdf",
     "delete-pdf-pages",
+    "zip-splitter",
   ],
   addedAt: "2026-12-23",
   updatedAt: "2026-12-23",

@@ -1183,14 +1183,14 @@ export const categories = [
   },
   {
     slug: "files",
-    title: "Free file and archive tools",
+    title: "Free file, archive and email file tools",
     name: "File tools",
     shortName: "Files",
     description:
-      "Free file tools to create, open, lock and split ZIP archives and bring order to files and folders. They run in your browser, with no upload.",
+      "Free file tools: open ZIP, RAR, 7z, MSG and winmail.dat, rename and compare files, find duplicates and shrink Office files. In your browser, no upload.",
     intro: [
-      "Someone sent a ZIP and your phone won't open it. A folder is too large to email. An archive needs a password before it goes out. These are small jobs that usually end with installing a program or uploading private files to a stranger's server.",
-      "Here your browser does the work on your own device. You can drop whole folders, see what is in an archive before you unpack it, and take out only the files you want. Your originals are never changed: every tool saves a new copy.",
+      "Someone sent a RAR or a winmail.dat and nothing opens it. A folder is too large to email. A thousand photos have names like IMG_4711. These are small jobs that usually end with installing a program or uploading private files to a stranger's server.",
+      "Here your browser does the work on your own device. You can drop whole folders, look into archives, emails and unknown files, bring order to a messy disk, and check that a backup is complete. Your originals are never changed: every tool saves a new copy or a list.",
     ],
     icon: Folders,
     tone: "cyan",
@@ -1209,6 +1209,11 @@ export const categories = [
         question: "Is there a limit on size?",
         answer:
           "The tools set none. Your device does: a computer handles archives of several gigabytes, while phones close tabs that use too much memory.",
+      },
+      {
+        question: "I don't know what a file is. Where do I start?",
+        answer:
+          "With the File Metadata Viewer. It goes by the content and not by the name, and names the tool that opens the file. If you don't trust the file, use the File Type Checker first.",
       },
       {
         question: "Where are checksums, encryption and file type checks?",
@@ -1336,7 +1341,7 @@ export const categories = [
         description:
           "Open MSG, EML, MBOX and winmail.dat files without Outlook, and see the details and raw bytes of any file. Free, private and in your browser.",
         intro: [
-          "For the attachment that no program on your computer wants to open, and for looking behind a file's name.",
+          "For the attachment that no program on your computer wants to open, and for looking behind a file's name. Two tools work with any file: one shows its details in plain words, from the author to the video codec, and the other its bare bytes.",
           "Saved emails come in several formats. An MSG file is from Outlook, an EML file from almost any other program, an MBOX file is a whole mailbox, and a winmail.dat is a parcel with the real attachments in it. The viewers for single emails look at the content and not at the ending, so a file opens even if you picked the wrong one.",
         ],
         faq: [
@@ -1349,6 +1354,12 @@ export const categories = [
             question: "Can these tools open password-protected emails?",
             answer:
               "Encrypted emails need the key of the recipient, which only their mail program has. Signed emails open normally.",
+          },
+          {
+            question:
+              "What is the difference between the metadata and the hex viewer?",
+            answer:
+              "The File Metadata Viewer explains what a file says about itself, such as dates, names and formats. The Hex Viewer shows every byte as it is, which helps with unknown or damaged files.",
           },
           {
             question: "Can I look at a suspicious attachment safely?",

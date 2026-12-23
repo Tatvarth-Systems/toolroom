@@ -17,16 +17,29 @@ export const jobs = {
       import("../compare-folders/compare"),
       import("../compare-files/compare"),
       import("../dummy-file-generator/make"),
+      import("../hex-viewer/find"),
     ]);
     return async ({
       archives,
       office,
       mail,
+      details,
     }: {
       archives: boolean;
       office?: boolean;
       mail?: boolean;
+      details?: boolean;
     }) => {
+      if (details)
+        await Promise.all([
+          import("../file-metadata-viewer/read"),
+          import("../file-metadata-viewer/read-documents"),
+          import("../file-metadata-viewer/read-old-office"),
+          import("@/tools/security/_kit/image-report"),
+          import("../file-metadata-viewer/read-media").then((m) =>
+            m.loadReaders(),
+          ),
+        ]);
       if (mail)
         await Promise.all([
           import("../_mail/read-mail"),
@@ -96,6 +109,11 @@ export const jobs = {
   readMboxMail: () =>
     import("../mbox-viewer/mailbox").then((m) => m.readMboxMail),
   exportMbox: () => import("../mbox-viewer/mailbox").then((m) => m.exportMbox),
+  readDetails: () =>
+    import("../file-metadata-viewer/read").then((m) => m.readDetails),
+  listDetails: () =>
+    import("../file-metadata-viewer/read").then((m) => m.listDetails),
+  findBytes: () => import("../hex-viewer/find").then((m) => m.findBytes),
   split: () => import("../zip-splitter/logic").then((m) => m.splitZip),
 };
 

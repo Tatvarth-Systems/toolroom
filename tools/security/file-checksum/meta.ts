@@ -25,7 +25,12 @@ export const meta = defineTool({
     "md5 file hash",
   ],
   icon: FileCheck,
-  related: ["hash-generator", "mime-type-lookup"],
+  related: [
+    "hash-generator",
+    "mime-type-lookup",
+    "compare-files",
+    "duplicate-file-finder",
+  ],
   addedAt: "2026-12-22",
   updatedAt: "2026-12-22",
   status: "stable",

@@ -29,6 +29,8 @@ export const meta = defineTool({
     "email-header-analyzer",
     "file-checksum",
     "mime-type-lookup",
+    "file-metadata-viewer",
+    "hex-viewer",
   ],
   addedAt: "2026-12-23",
   updatedAt: "2026-12-23",
