@@ -21,10 +21,17 @@ export const jobs = {
     return async ({
       archives,
       office,
+      mail,
     }: {
       archives: boolean;
       office?: boolean;
+      mail?: boolean;
     }) => {
+      if (mail)
+        await Promise.all([
+          import("../_mail/read-mail"),
+          import("../mbox-viewer/mailbox"),
+        ]);
       if (office)
         await Promise.all([
           import("./shrink-office"),
@@ -83,6 +90,12 @@ export const jobs = {
     import("../unprotect-excel-sheet/unprotect").then(
       (m) => m.unprotectWorkbooks,
     ),
+  readMail: () => import("../_mail/read-mail").then((m) => m.readMail),
+  mailsToEml: () => import("../_mail/read-mail").then((m) => m.mailsToEml),
+  openMbox: () => import("../mbox-viewer/mailbox").then((m) => m.openMbox),
+  readMboxMail: () =>
+    import("../mbox-viewer/mailbox").then((m) => m.readMboxMail),
+  exportMbox: () => import("../mbox-viewer/mailbox").then((m) => m.exportMbox),
   split: () => import("../zip-splitter/logic").then((m) => m.splitZip),
 };
 

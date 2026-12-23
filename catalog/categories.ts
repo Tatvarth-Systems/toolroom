@@ -1337,6 +1337,24 @@ export const categories = [
           "Open MSG, EML, MBOX and winmail.dat files without Outlook, and see the details and raw bytes of any file. Free, private and in your browser.",
         intro: [
           "For the attachment that no program on your computer wants to open, and for looking behind a file's name.",
+          "Saved emails come in several formats. An MSG file is from Outlook, an EML file from almost any other program, an MBOX file is a whole mailbox, and a winmail.dat is a parcel with the real attachments in it. The viewers for single emails look at the content and not at the ending, so a file opens even if you picked the wrong one.",
+        ],
+        faq: [
+          {
+            question: "Does the sender find out that I opened an email here?",
+            answer:
+              "No. Pictures and other content from the internet are never loaded, and those are what reports back to senders.",
+          },
+          {
+            question: "Can these tools open password-protected emails?",
+            answer:
+              "Encrypted emails need the key of the recipient, which only their mail program has. Signed emails open normally.",
+          },
+          {
+            question: "Can I look at a suspicious attachment safely?",
+            answer:
+              "Emails, pictures and text are only shown and never run. Don't open a program or an unexpected document on your computer just because it was unpacked here.",
+          },
         ],
       },
     ],

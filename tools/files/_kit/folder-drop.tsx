@@ -24,6 +24,8 @@ type FolderDropProps = {
   archives?: boolean;
   /** Loads what Office files need ahead of time. */
   office?: boolean;
+  /** Loads what email files need ahead of time. */
+  mail?: boolean;
   /** Another button, such as one for a sample. */
   children?: ReactNode;
   className?: string;
@@ -44,6 +46,7 @@ export const FolderDrop = ({
   folders = true,
   archives = false,
   office = false,
+  mail = false,
   children,
   className,
 }: FolderDropProps) => {
@@ -58,7 +61,7 @@ export const FolderDrop = ({
       () =>
         void runJob(
           "warmUp",
-          { archives, office },
+          { archives, office, mail },
           { signal: control.signal },
         ).catch(() => undefined),
       1500,
@@ -67,7 +70,7 @@ export const FolderDrop = ({
       clearTimeout(timer);
       control.abort();
     };
-  }, [archives, office]);
+  }, [archives, office, mail]);
 
   /** Hands over files, or only the first when one is wanted. */
   const pass = (files: PlacedFile[]) => {
