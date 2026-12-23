@@ -10,14 +10,21 @@ import {
 
 import { SegmentedControl } from "@/components/ui/segmented-control";
 
+import { runJob } from "./run-job";
+
 /** Unpacks a picture and frees it again when another takes its place. */
-const useBitmap = (blob: Blob | undefined): ImageBitmap | undefined => {
+const useBitmap = (
+  blob: Blob | undefined,
+  page?: number,
+): ImageBitmap | undefined => {
   const [bitmap, setBitmap] = useState<ImageBitmap>();
   useEffect(() => {
     if (!blob) return;
     let opened: ImageBitmap | undefined;
     let isGone = false;
     createImageBitmap(blob)
+      // The worker can also read HEIC and TIFF.
+      .catch(() => runJob("open", { file: blob, page }))
       .then((made) => {
         opened = made;
         if (isGone) made.close();
@@ -29,7 +36,7 @@ const useBitmap = (blob: Blob | undefined): ImageBitmap | undefined => {
       // The canvas may still show it in this frame.
       setTimeout(() => opened?.close(), 1000);
     };
-  }, [blob]);
+  }, [blob, page]);
   return bitmap;
 };
 
@@ -58,13 +65,16 @@ const paintSquares = (
 /** Shows a picture before and after on top of each other, with a line to drag between them. */
 export const CompareView = ({
   before,
+  page,
   after,
 }: {
   before: Blob;
+  /** Page of a TIFF, counted from 0. */
+  page?: number;
   /** Keep the same object while nothing changes. */
   after?: Blob;
 }) => {
-  const first = useBitmap(before);
+  const first = useBitmap(before, page);
   const second = useBitmap(after);
   const box = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);

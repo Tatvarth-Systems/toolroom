@@ -21,10 +21,7 @@ export const makeCanvas = ({ width, height }: Size) => {
   return { canvas, context };
 };
 
-/**
- * Halves a picture until it is less than twice as large as needed. Some browsers skip
- * pixels when they shrink a picture a lot in one step, which makes fine lines jagged.
- */
+/** Halves a picture until it is less than twice as large as needed, because some browsers skip pixels in one big step. */
 export const shrinkInSteps = (
   picture: ImageBitmap,
   scale: number,

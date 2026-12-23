@@ -8,11 +8,7 @@ const BEST = 95;
 /** Lowest quality to try when the number of pixels has to stay. */
 const POOREST = 4;
 
-/**
- * Finds the best-looking file that isn't larger than a limit. It first looks for the number of
- * pixels that fits at a good quality, then raises the quality as far as there is room.
- * Gives undefined when even the poorest try is too large.
- */
+/** Finds the best-looking file that isn't larger than a limit, first by number of pixels and then by quality. */
 export const fitSize = async (
   write: (scale: number, quality: number) => Promise<Bytes>,
   limit: number,

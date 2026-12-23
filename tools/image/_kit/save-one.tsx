@@ -42,7 +42,11 @@ export const SaveOne = ({
     if (!recipe) return;
     setState({ key });
     try {
-      const made = await runJob("make", { file: picture.file, recipe });
+      const made = await runJob("make", {
+        file: picture.file,
+        page: picture.page,
+        recipe,
+      });
       setState({ key, made });
       savePictures(nameFiles([{ picture, made }], suffix), "");
     } catch (problem) {

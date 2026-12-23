@@ -1,0 +1,12 @@
+HEIC reader
+
+libheif-bundle.mjs in this folder is libheif with libde265, compiled to WebAssembly and
+published as the npm package libheif-js. It is used here unchanged, under the GNU Lesser
+General Public License, version 3. See LICENSE.txt and version.txt in this folder.
+
+Source code
+  libheif     https://github.com/strukturag/libheif
+  libde265    https://github.com/strukturag/libde265
+  libheif-js  https://github.com/catdad-experiments/libheif-js
+
+The file is loaded on its own and can be replaced with another build of the same library.

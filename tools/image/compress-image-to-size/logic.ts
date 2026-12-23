@@ -11,11 +11,7 @@ export type Limit = {
   errors: { most?: string; least?: string };
 };
 
-/**
- * Reads the largest and smallest file size. Some sites count 1000 bytes as a kilobyte and others
- * 1024, so the upper limit uses the smaller one and the lower limit the larger one. The file then
- * passes either way.
- */
+/** Reads the largest and smallest file size, counting a kilobyte so that sites using 1000 or 1024 bytes both accept the file. */
 export const readLimit = (most: string, least: string, unit: Unit): Limit => {
   const high = readDecimal(
     most,

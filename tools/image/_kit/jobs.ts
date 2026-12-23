@@ -1,9 +1,7 @@
-/**
- * Work that runs in the image worker, by name. Each entry loads its code only when it is asked for.
- * Pages may import types from here but never the module itself.
- */
+/** Work that runs in the image worker, by name; pages may import types from here but never the module itself. */
 export const jobs = {
   look: () => import("./look").then((m) => m.lookAt),
+  open: () => import("./open").then((m) => m.openPicture),
   make: () => import("./make").then((m) => m.makePicture),
 };
 

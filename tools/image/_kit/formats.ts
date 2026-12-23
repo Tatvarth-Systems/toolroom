@@ -16,6 +16,14 @@ export const FORMAT_LABELS: Record<SaveFormat, string> = {
 /** What a file was before, including formats that can only be read. */
 export type SourceFormat = ImageFormat | "GIF" | "BMP" | "TIFF" | "Other";
 
+/** Gives the format a file is in, when that is one we can write. */
+export const storedAs = (source: SourceFormat): SaveFormat | undefined =>
+  (
+    ({ JPEG: "jpg", PNG: "png", WebP: "webp", AVIF: "avif" }) as Partial<
+      Record<SourceFormat, SaveFormat>
+    >
+  )[source];
+
 /** Picks the closest format that can be written. */
 export const sameFormat = (
   source: SourceFormat,

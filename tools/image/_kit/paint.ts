@@ -17,10 +17,7 @@ export type Pose = { turn: Turn; tilt: number };
 export const posedSize = (source: Size, { turn, tilt }: Pose): Size =>
   tiltedSize(turnedSize(source, turn), tilt);
 
-/**
- * Draws a picture turned, tilted, cropped and scaled in one go, so that it is resampled only once.
- * `source` is its real size, which may differ from the size of the drawing it is given as.
- */
+/** Draws a picture turned, tilted, cropped and scaled in one go, so that it is resampled only once. */
 export const paintPicture = (
   context: Context,
   picture: Picture,

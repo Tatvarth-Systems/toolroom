@@ -151,6 +151,9 @@ Tools in `tools/image/` share code in `tools/image/_kit/`. Pictures are opened, 
 - Recipes: a tool describes what should happen as a `Recipe` (`make.ts`): turn, tilt, crop, resize, format, quality, file size limit, background and dots per inch. Most tools need only a form that returns one. Import only types from `make.ts` in `tool.tsx`.
 - Many pictures: `usePictures` opens them and `useResults` makes a new file from each by itself, again whenever the recipe changes. `PictureList` shows sizes before and after, and saves one file or a ZIP.
 - One picture: wrap the tool in `SinglePicture` and save with `SaveOne`, which works only when its button is pressed.
+- Opening files: `open.ts` reads what the browser can't. HEIC goes through `heic.ts`, and TIFF through `tiff.ts` with one picture for each page, so pass on `page` beside `file`. Elsewhere, `runJob("open", { file })` gives a HEIC photo as a bitmap, as `openPhoto` does.
+- The HEIC reader is libheif under the LGPL. It is served unchanged as its own file in `public/heic/`, with its license, by `scripts/copy-pdf-assets.mts`. Never bundle or change it.
+- Converters: `converter.tsx` is the whole page. A new pair needs only the target formats and its own copy, which has to say what is special about that pair.
 - Writing files: `encode.ts` uses the same encoders in every browser, because Safari can't write WebP and browsers silently save a PNG when they don't know a format. Import a codec by its file, not by its package, whose entry point needs headers that this site doesn't send.
 - `fit-size.ts` finds the best file below a size limit, and `palette.ts` reduces a PNG to 256 colors.
 - `paint.ts` turns, tilts, crops and scales in one step. Use it for previews as well, so that they match the saved file. `crop-rect.ts` and `picture-cropper.tsx` mark an area in pixels of the real picture.

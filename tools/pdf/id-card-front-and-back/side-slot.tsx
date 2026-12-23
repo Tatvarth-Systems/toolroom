@@ -154,10 +154,10 @@ export const SideSlot = ({
         !isWaiting && (
           <>
             <FileDrop
-              accept="image/*,application/pdf,.pdf"
+              accept="image/*,.heic,.heif,application/pdf,.pdf"
               onFiles={(files) => void open(files)}
               title="Drop a photo or scan"
-              hint="JPG, PNG, WebP or PDF. It stays on this device."
+              hint="JPG, PNG, WebP, HEIC or PDF. It stays on this device."
               className="py-6"
             />
             {error && <StatusLine error={error} />}

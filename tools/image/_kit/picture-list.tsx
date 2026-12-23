@@ -12,7 +12,13 @@ import { CHECKERBOARD } from "@/tools/design/_kit/css";
 import { FORMAT_LABELS, stemOf } from "./formats";
 import type { Made } from "./make";
 import { savePictures, type PictureFile } from "./save-pictures";
-import { isOpen, type OpenPicture, type PicturesState } from "./use-pictures";
+import {
+  bytesOf,
+  isOpen,
+  titleOf,
+  type OpenPicture,
+  type PicturesState,
+} from "./use-pictures";
 import type { Result } from "./use-results";
 
 /** Says how much smaller or larger a file became, e.g. "−72%". */
@@ -29,7 +35,7 @@ export const nameFiles = (
   const names = uniqueNames(
     results.map(
       ({ picture, made }) =>
-        `${stemOf(picture.file.name)}${suffix && `-${suffix}`}.${made.format}`,
+        `${stemOf(picture.file.name)}${picture.look.pages > 1 ? `-page-${picture.page + 1}` : ""}${suffix && `-${suffix}`}.${made.format}`,
     ),
   );
   return results.map(({ made }, index) => ({
@@ -80,7 +86,7 @@ const Outcome = ({
           </span>
         )}
         {" · "}
-        {formatBytes(picture.file.size)}
+        {formatBytes(bytesOf(picture))}
         {made && (
           <>
             <span className="font-medium text-foreground">
@@ -90,10 +96,10 @@ const Outcome = ({
             {FORMAT_LABELS[made.format]}{" "}
             <span
               className={cn(
-                made.data.length < picture.file.size && "text-success",
+                made.data.length < bytesOf(picture) && "text-success",
               )}
             >
-              ({changeText(picture.file.size, made.data.length)})
+              ({changeText(bytesOf(picture), made.data.length)})
             </span>
           </>
         )}
@@ -143,7 +149,7 @@ export const PictureList = ({
     pictures.entries.filter((entry) => !entry.look && !entry.error).length +
     (hint ? 0 : open.filter(({ id }) => !results.has(id)).length);
   const before = finished.reduce(
-    (sum, { picture }) => sum + picture.file.size,
+    (sum, { picture }) => sum + bytesOf(picture),
     0,
   );
   const after = files.reduce((sum, { data }) => sum + data.length, 0);
@@ -171,7 +177,7 @@ export const PictureList = ({
                   <button
                     type="button"
                     aria-pressed={entry.id === selected}
-                    aria-label={`Show ${entry.file.name}`}
+                    aria-label={`Show ${titleOf(entry)}`}
                     onClick={() => onSelect(entry.id)}
                     className="shrink-0 cursor-pointer rounded-md"
                   >
@@ -181,9 +187,7 @@ export const PictureList = ({
                   <Thumb picture={entry} />
                 ))}
               <div className="min-w-0 flex-1">
-                <p className="truncate text-sm font-medium">
-                  {entry.file.name}
-                </p>
+                <p className="truncate text-sm font-medium">{titleOf(entry)}</p>
                 {isOpen(entry) ? (
                   <Outcome picture={entry} result={result} note={note} />
                 ) : (
@@ -216,7 +220,7 @@ export const PictureList = ({
               <Button
                 variant="ghost"
                 size="icon"
-                aria-label={`Remove ${entry.file.name}`}
+                aria-label={`Remove ${titleOf(entry)}`}
                 onClick={() => pictures.remove(entry.id)}
               >
                 <X aria-hidden="true" />

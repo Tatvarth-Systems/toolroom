@@ -6,6 +6,7 @@ import { scaleSize, type Size } from "./size-plan";
 export type Look = Size & {
   format: SourceFormat;
   animated: boolean;
+  pages: number;
   /** A small version as a data: address. */
   thumb: string;
   /** A version for the screen. */
@@ -40,19 +41,22 @@ const toDataUrl = async (blob: Blob): Promise<string> => {
 /** Opens a picture and tells what it is, with a small version to show. */
 export const lookAt = async ({
   file,
+  page,
   preview,
 }: {
   file: Blob;
+  page?: number;
   /** Longest side of the version for the screen; leave out for none. */
   preview?: number;
 }): Promise<Look> => {
-  const { bitmap, format, animated } = await decodePicture(file);
+  const { bitmap, format, animated, pages } = await decodePicture(file, page);
   try {
     return {
       width: bitmap.width,
       height: bitmap.height,
       format,
       animated,
+      pages,
       // PNG keeps see-through parts, and at this size the file is small anyway.
       thumb: await toDataUrl(await reduce(bitmap, THUMB).convertToBlob()),
       ...(preview && {

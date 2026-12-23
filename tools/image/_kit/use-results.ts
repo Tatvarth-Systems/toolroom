@@ -11,10 +11,7 @@ export type Result = { made?: Made; error?: string };
 /** Waits a moment, so that moving a slider doesn't start work at every step. */
 const PAUSE = 180;
 
-/**
- * Makes a new file from every picture, by itself and one after another, and again when a setting
- * changes. A result counts only for the recipe it was made from, so an outdated one never shows.
- */
+/** Makes a new file from every picture by itself, one after another, and again when a setting changes. */
 export const useResults = (
   entries: readonly Entry[],
   /** Gives what to do with a picture, or nothing while a setting is missing. */
@@ -27,11 +24,18 @@ export const useResults = (
   const orders = entries.filter(isOpen).flatMap((picture) => {
     const recipe = recipeFor(picture);
     return recipe
-      ? [{ id: picture.id, file: picture.file, key: JSON.stringify(recipe) }]
+      ? [
+          {
+            id: picture.id,
+            file: picture.file,
+            page: picture.page,
+            key: JSON.stringify(recipe),
+          },
+        ]
       : [];
   });
   const next = orders.find(({ id, key }) => done.get(id)?.key !== key);
-  const [id, file, key] = [next?.id, next?.file, next?.key];
+  const [id, file, page, key] = [next?.id, next?.file, next?.page, next?.key];
 
   useEffect(() => {
     if (id === undefined || !file || !key) return;
@@ -39,7 +43,7 @@ export const useResults = (
     const timer = setTimeout(async () => {
       const result = await runJob(
         "make",
-        { file, recipe: JSON.parse(key) as Recipe },
+        { file, page, recipe: JSON.parse(key) as Recipe },
         control.signal,
       )
         .then((made): Result => ({ made }))
@@ -51,7 +55,7 @@ export const useResults = (
       clearTimeout(timer);
       control.abort();
     };
-  }, [id, file, key]);
+  }, [id, file, page, key]);
 
   return new Map(
     orders.flatMap((order) => {

@@ -13,8 +13,8 @@ import type { PicturesState } from "./use-pictures";
 export const PictureDrop = ({
   pictures,
   title,
-  hint = "JPG, PNG, WebP, AVIF, GIF and BMP. Pasting works too.",
-  accept = "image/*",
+  hint = "JPG, PNG, WebP, HEIC, AVIF, TIFF, GIF and BMP. Pasting works too.",
+  accept = "image/*,.heic,.heif,.tif,.tiff",
   multiple = true,
   compact = false,
   makeSample = makeSampleFile,
@@ -26,12 +26,14 @@ export const PictureDrop = ({
   multiple?: boolean;
   /** For adding more, once there are pictures. */
   compact?: boolean;
-  makeSample?: () => Promise<File>;
+  /** Draws the sample; `false` when the browser can't write the format. */
+  makeSample?: false | (() => Promise<File>);
 }) => {
   const [drawing, setDrawing] = useState(false);
 
   /** Draws the sample and opens it like any other picture. */
   const trySample = async () => {
+    if (!makeSample) return;
     setDrawing(true);
     pictures.add([await makeSample()]);
     setDrawing(false);
@@ -47,7 +49,7 @@ export const PictureDrop = ({
         hint={hint}
         className={compact ? "py-4" : "py-12"}
       />
-      {!compact && (
+      {!compact && makeSample && (
         <p className="flex flex-wrap items-center justify-center gap-2 text-sm text-muted">
           No picture at hand?
           <Button

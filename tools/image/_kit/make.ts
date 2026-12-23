@@ -8,7 +8,12 @@ import {
 import { makeCanvas, shrinkInSteps } from "./canvas";
 import { encodePicture } from "./encode";
 import { fitSize, guessScale, padJpeg } from "./fit-size";
-import { sameFormat, type FormatChoice, type SaveFormat } from "./formats";
+import {
+  sameFormat,
+  storedAs,
+  type FormatChoice,
+  type SaveFormat,
+} from "./formats";
 import { decodePicture } from "./open";
 import { paintPicture, posedSize } from "./paint";
 import { Problem } from "./problems";
@@ -43,6 +48,8 @@ export type Recipe = {
   dpi?: number;
   /** Keeps the compressed picture as it was when a new file would not be smaller. */
   keepSmaller?: boolean;
+  /** Keeps the compressed picture as it was when it already has the wanted format and size. */
+  keepSame?: boolean;
 };
 
 export type Made = Size & {
@@ -78,12 +85,15 @@ const withoutDetails = async (file: Blob): Promise<Bytes | undefined> => {
 /** Follows a recipe and writes the new file. */
 export const makePicture = async ({
   file,
+  page,
   recipe,
 }: {
   file: Blob;
+  /** Page of a TIFF, counted from 0. */
+  page?: number;
   recipe: Recipe;
 }): Promise<Made> => {
-  const { bitmap, format: source } = await decodePicture(file);
+  const { bitmap, format: source } = await decodePicture(file, page);
   const pose = { turn: recipe.turn ?? UPRIGHT, tilt: recipe.tilt ?? 0 };
   const posed = posedSize(bitmap, pose);
   const area = recipe.crop ?? wholeOf(posed);
@@ -150,8 +160,7 @@ export const makePicture = async ({
       size.height === bitmap.height &&
       plan.from.width === area.width &&
       plan.from.height === area.height &&
-      sameFormat(source, false) === format &&
-      ["JPEG", "PNG", "WebP"].includes(source);
+      storedAs(source) === format;
     /** Describes a finished file. */
     const done = (
       data: Bytes,
@@ -169,13 +178,18 @@ export const makePicture = async ({
       ...more,
     });
 
+    if (recipe.keepSame && isUntouched) {
+      const original = await withoutDetails(file);
+      if (original) return done(original, size, 100, { kept: true });
+    }
     if (!recipe.limit) {
-      const data = await encodePicture(
-        image,
-        format,
-        recipe.quality,
-        recipe.dpi,
-      );
+      let quality = recipe.quality;
+      let data = await encodePicture(image, format, quality, recipe.dpi);
+      if (format === "png" && quality < 100) {
+        // Smooth pictures can pack better with all their colors than with a mix of a few.
+        const exact = await encodePicture(image, format, 100, recipe.dpi);
+        if (exact.length <= data.length) [data, quality] = [exact, 100];
+      }
       if (
         recipe.keepSmaller &&
         isUntouched &&
@@ -184,7 +198,7 @@ export const makePicture = async ({
         const original = await withoutDetails(file);
         if (original) return done(original, size, 100, { kept: true });
       }
-      return done(data, size, recipe.quality);
+      return done(data, size, quality);
     }
 
     const { most, least = 0, keepPixels } = recipe.limit;

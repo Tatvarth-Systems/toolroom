@@ -83,7 +83,12 @@ const ImageCompressor = () => {
         </OptionBar>
       </div>
       {shown && (
-        <CompareView key={shown.id} before={shown.file} after={after} />
+        <CompareView
+          key={shown.id}
+          before={shown.file}
+          page={shown.page}
+          after={after}
+        />
       )}
       <PictureList
         pictures={pictures}

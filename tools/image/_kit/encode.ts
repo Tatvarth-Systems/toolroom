@@ -3,13 +3,8 @@ import { setDpi } from "@/tools/pdf/_kit/picture-dpi";
 
 import type { SaveFormat } from "./formats";
 import { writeIndexedPng } from "./indexed-png";
+import { once } from "./once";
 import { toIndexed } from "./palette";
-
-/** Keeps a codec once it is loaded. */
-const once = <T>(load: () => Promise<T>): (() => Promise<T>) => {
-  let loaded: Promise<T> | undefined;
-  return () => (loaded ??= load());
-};
 
 // The codecs are imported one by one. The entry points of the packages would also pull in
 // versions with several threads, which need headers that this site doesn't send.
@@ -70,10 +65,7 @@ export const avifQuality = (quality: number): number =>
 /** Pixels above which PNG files get a lighter packing, because the best one takes very long. */
 const LARGE = 4_000_000;
 
-/**
- * Writes pixels as a file. Quality goes from 1 to 100. A PNG has no quality, so below 100
- * it is reduced to a list of colors, and at 100 every pixel stays as it is.
- */
+/** Writes pixels as a file at a quality from 1 to 100; a PNG gets fewer colors below 100 and keeps every pixel at 100. */
 export const encodePicture = async (
   image: ImageData,
   format: SaveFormat,

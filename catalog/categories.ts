@@ -778,9 +778,27 @@ export const categories = [
         name: "Convert",
         title: "Image format converters",
         description:
-          "Convert images between PNG, JPEG, WebP and more in your browser. Free image converters with no uploads, no sign-up and no watermarks.",
+          "Convert HEIC, PNG, JPG, WebP, AVIF and TIFF pictures in your browser. Free image converters with no uploads, no sign-up and no watermarks.",
         intro: [
-          "Change an image's format for compatibility, transparency or smaller files. Convert one image or a batch without sending them to a server.",
+          "Change a picture's format because a program refuses it, because it needs see-through parts, or because it should be smaller. Convert one picture or a whole folder without sending anything to a server.",
+          "HEIC photos from an iPhone and TIFF scans with several pages open in every browser, since these tools bring their own readers.",
+        ],
+        faq: [
+          {
+            question: "Which format opens everywhere?",
+            answer:
+              "JPG for photos and PNG for graphics. Phones, office programs, print shops and web forms have accepted both for decades.",
+          },
+          {
+            question: "Do I need the page for my pair, or the Image Converter?",
+            answer:
+              "Both use the same engine. The pages for one pair start with settings that suit it. The Image Converter opens everything and lets you choose the target.",
+          },
+          {
+            question: "Are the converted pictures as good as the originals?",
+            answer:
+              "PNG keeps every pixel, and so does WebP with the lossless option. JPG, AVIF and normal WebP leave out a little, which is hard to see at the quality set here.",
+          },
         ],
       },
       {

@@ -53,6 +53,7 @@ cloudflare-env.d.ts
 # generated share images (scripts/generate-share-images.mts)
 /public/og
 
-# pdf.js and OCR files copied from node_modules (scripts/copy-pdf-assets.mts)
+# pdf.js, OCR and HEIC files copied from node_modules (scripts/copy-pdf-assets.mts)
 /public/pdfjs
 /public/ocr
+/public/heic

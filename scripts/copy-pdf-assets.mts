@@ -1,8 +1,9 @@
 /**
- * Copies files that the PDF tools fetch while they work from node_modules to public, so they come
+ * Copies files that PDF and image tools fetch while they work from node_modules to public, so they come
  * from this site and always match the installed versions: what pdf.js needs to draw a PDF
  * (character maps, standard fonts and image decoders) goes to public/pdfjs, and the text
- * recognition of Tesseract with its languages goes to public/ocr. Runs before dev and build.
+ * recognition of Tesseract with its languages goes to public/ocr. The HEIC reader goes to
+ * public/heic, unchanged and with its license, as the LGPL asks. Runs before dev and build.
  * Output is gitignored.
  * Usage: node scripts/copy-pdf-assets.mts
  */
@@ -88,3 +89,10 @@ copy(
     }),
   ],
 );
+
+const heic = join(modules, "libheif-js");
+copy("HEIC reader", "heic", versionOf(heic), [
+  [join(heic, "libheif-wasm", "libheif-bundle.mjs"), "libheif-bundle.mjs"],
+  [join(heic, "libheif-wasm", "LICENSE"), "LICENSE.txt"],
+  [join(root, "scripts", "heic-notice.txt"), "NOTICE.txt"],
+]);

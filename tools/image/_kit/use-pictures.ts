@@ -8,13 +8,19 @@ import type { Look } from "./look";
 import { runJob } from "./run-job";
 
 /** A picture the visitor added, ready to work on. */
-export type OpenPicture = { id: number; file: File; look: Look };
+export type OpenPicture = {
+  id: number;
+  file: File;
+  /** Page of a TIFF, counted from 0. */
+  page: number;
+  look: Look;
+};
 
-export type Entry = { id: number; file: File; look?: Look; error?: string };
+export type Entry = Omit<OpenPicture, "look"> & { look?: Look; error?: string };
 
 let nextId = 1;
 
-/** Keeps the pictures a tool works on, opened one after another. With `single`, a new one replaces the last. */
+/** Keeps the pictures a tool works on, opened one after another; with `single`, a new one replaces the last. */
 export const usePictures = ({
   single = false,
   preview,
@@ -32,25 +38,36 @@ export const usePictures = ({
     };
   }, []);
 
-  /** Adds files and opens them. */
+  /** Adds files and opens them. A file with several pages becomes one picture for each. */
   const add = useCallback(
     (files: readonly File[]) => {
-      const added: Entry[] = (single ? files.slice(0, 1) : files).map(
-        (file) => ({ id: nextId++, file }),
-      );
-      setEntries((current) => (single ? added : [...current, ...added]));
-      for (const { id, file } of added)
-        runJob("look", { file, preview })
+      /** Opens one picture and puts it, or what went wrong, into the list. */
+      const open = async ({ id, file, page }: Entry) => {
+        const outcome = await runJob("look", { file, page, preview })
           .then((look) => ({ look }))
-          .catch((problem: Error) => ({ error: problem.message }))
-          .then((outcome) => {
-            if (!isGone.current)
-              setEntries((current) =>
-                current.map((entry) =>
-                  entry.id === id ? { ...entry, ...outcome } : entry,
-                ),
-              );
-          });
+          .catch((problem: Error) => ({ error: problem.message }));
+        if (isGone.current) return;
+        const pages =
+          "look" in outcome && !single && page === 0 ? outcome.look.pages : 1;
+        const more = Array.from({ length: pages - 1 }, (_, index): Entry => ({
+          id: nextId++,
+          file,
+          page: index + 1,
+        }));
+        setEntries((current) =>
+          current.flatMap((entry) =>
+            entry.id === id ? [{ ...entry, ...outcome }, ...more] : [entry],
+          ),
+        );
+        more.forEach((entry) => void open(entry));
+      };
+      const added = (single ? files.slice(0, 1) : files).map((file): Entry => ({
+        id: nextId++,
+        file,
+        page: 0,
+      }));
+      setEntries((current) => (single ? added : [...current, ...added]));
+      added.forEach((entry) => void open(entry));
     },
     [single, preview],
   );
@@ -74,3 +91,13 @@ export type PicturesState = ReturnType<typeof usePictures>;
 /** Tells whether an entry was opened. */
 export const isOpen = (entry: Entry): entry is OpenPicture =>
   entry.look !== undefined;
+
+/** Gives the name to show for a picture, with its page when the file has several. */
+export const titleOf = ({ file, page, look }: Entry): string =>
+  page || (look && look.pages > 1)
+    ? `${file.name}, page ${page + 1}`
+    : file.name;
+
+/** Gives the size of a picture in its file, which pages share. */
+export const bytesOf = ({ file, look }: OpenPicture): number =>
+  Math.round(file.size / look.pages);

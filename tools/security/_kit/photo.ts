@@ -1,3 +1,5 @@
+import { runJob } from "@/tools/image/_kit/run-job";
+
 import { readFormat } from "./image-parts";
 
 export type Photo = {
@@ -50,13 +52,11 @@ export const openPhoto = async (file: File): Promise<Photo> => {
         .catch(() => new ArrayBuffer()),
     ),
   );
-  const bitmap = await createImageBitmap(file).catch(() => undefined);
-  if (!bitmap)
-    throw new Error(
-      format === "HEIC"
-        ? "This browser can't open HEIC photos. Safari can, or save the photo as JPEG first."
-        : "This file couldn't be opened as a picture.",
-    );
+  const bitmap = await createImageBitmap(file).catch(() => {
+    // Most browsers can't read the photos of iPhones, but our worker can.
+    if (format === "HEIC") return runJob("open", { file });
+    throw new Error("This file couldn't be opened as a picture.");
+  });
   try {
     for (const limit of PIXEL_LIMITS) {
       const canvas = drawAt(bitmap, limit);

@@ -190,7 +190,7 @@ const ImagesToPdf = () => {
         hint={
           pictures.length
             ? "You can also paste a screenshot."
-            : "JPG, PNG, WebP, GIF, BMP and AVIF, and HEIC in Safari. They stay on this device."
+            : "JPG, PNG, WebP, HEIC, AVIF, GIF and BMP. They stay on this device."
         }
         className={pictures.length ? "py-5" : "py-12"}
       />
