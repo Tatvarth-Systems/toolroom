@@ -33,7 +33,7 @@ tools/<category>/<slug>/
   tool.tsx            The interactive UI, code-split per tool
   logic.ts(+ .test)   Pure, tested logic
 tools/<category>/_<name>/
-                      Code shared by several tools in a category, e.g. business/_documents; never a page
+                      Code shared by several tools in a category, e.g. files/_mail; never a page
 catalog/              Categories and groups, roles, planned tools, types, getters and integrity tests
   generated/          Registry built from tools/ by scripts/generate-catalog.mts (gitignored)
 components/
@@ -61,6 +61,10 @@ Key ideas:
 Copyright (c) 2026 Tatvarth Systems LLP. All rights reserved. See [LICENSE](./LICENSE) for details.
 
 The model in `assets/models/modnet/` (MODNet, finds people in photos) is licensed under the Apache License 2.0; its folder holds the license and the source.
+
+7-Zip (opens RAR, 7z and other archives) is licensed under the GNU LGPL with the unRAR restriction. `scripts/copy-pdf-assets.mts` copies it unchanged into `public/7zip/`, together with its licenses and a notice.
+
+The Outlook samples in `tools/files/_mail/fixtures/` come from Apache POI (Apache License 2.0) and the RAR samples in `tools/files/_kit/fixtures/` from libarchive (BSD). Both are used only in tests; each folder holds the license and the source.
 
 Fonts in `assets/fonts/` (Inter, used for share images) are licensed under the SIL Open Font License 1.1; see the license file alongside them.
 

@@ -29,6 +29,7 @@ export const meta = defineTool({
     "env-file-compare",
     "unicode-inspector",
     "compare-pdf",
+    "compare-files",
   ],
   addedAt: "2026-12-22",
   updatedAt: "2026-12-22",

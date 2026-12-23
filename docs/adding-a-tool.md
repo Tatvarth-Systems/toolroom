@@ -171,6 +171,24 @@ Tools in `tools/image/` share code in `tools/image/_kit/`. Pictures are opened, 
 - New files never carry the details of the old one, such as the place it was taken. A picture that is kept as it was goes through `cleanImage` first.
 - Show pictures on a canvas or with a `data:` address. The security policy blocks `blob:` addresses.
 
+### Shared parts for file tools
+
+Tools in `tools/files/` share code in `tools/files/_kit/`. All work on files runs in one kind of web worker, `files-worker.ts`.
+
+- Jobs: name a function in `jobs.ts` and it runs in a worker of its own. `useJob` runs it on demand with progress and Cancel, and `useAutoJob` as soon as its input changes. Keep the input the same while nothing changes (`useMemo`). Pages may import types from `jobs.ts`, never the module, or the libraries end up in the page.
+- Offline: a job loads its code only when it is needed. Add it to `warmUp`, and pass the matching flag to `FolderDrop`, so that the tool still works when the connection is gone.
+- The server bundle: a page that imports a large library for itself has to leave early with `if (import.meta.env.SSR) return`. With `throw`, the import stays in the Worker. Compare its size before and after.
+- Opening files: `FolderDrop` takes files and whole folders and keeps their places (`PlacedFile`). `useFiles` and `GatheredFiles` are for tools that collect files.
+- Archives: `zip-read.ts` and `zip-write.ts` wrap zip.js. Everything else goes through 7-Zip (`archive-read.ts`, `archive-write.ts`, `engine.ts`), which is served unchanged from `public/7zip/` with its licenses. Never bundle or change it. `inspect.ts` finds programs and archives that unpack to far too much.
+- Names: clean every path that comes out of an archive, an email or a list with `safe-path.ts`. It takes out steps to other folders and names that Windows refuses.
+- Saving: `SaveCopy` offers a ZIP, or a folder where the browser can write one. `MadeFiles` shows what was saved, and `Failures` lists what couldn't be done and why. One bad file never stops the others.
+- Errors: throw a `Problem` with a sentence for the visitor. `explainProblem` turns the errors of the libraries into such sentences.
+- Office files: `openOffice` (`office.ts`) reads the parts of a file and follows their links, and copies everything unchanged that a tool doesn't touch. Any change breaks a signature, so say so when `signed` is set. `xml.ts` keeps the text of an XML part exactly as it was.
+- Emails: `tools/files/_mail/` reads EML, MSG, winmail.dat and mailboxes into one `Mail`. `clean-html.ts` cleans the text and leaves out everything from the internet, so that a sender never learns that an email was opened. Show it only in the frame of `MailBody`, which can't run scripts.
+- Details of files: `file-metadata-viewer/read.ts` picks a reader by content. A reader returns facts, and `notes` for what a person should see first.
+- Large files: read with `file.slice` in pieces. `openMbox` and `findBytes` show how to search across the border of two pieces; test every place around it.
+- Results have to open elsewhere too. Check new formats with other programs, such as `unzip -t` or Python's `email`, since our own reader forgives its own mistakes.
+
 ### Shared parts for security tools
 
 Tools in `tools/security/` share code in `tools/security/_kit/`:

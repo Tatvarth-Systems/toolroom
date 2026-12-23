@@ -1,0 +1,13 @@
+7-Zip engine
+
+7zz.es6.js and 7zz.wasm in this folder are 7-Zip 24.09 by Igor Pavlov, compiled to WebAssembly
+and published as the npm package 7z-wasm. They are used here unchanged, under the GNU Lesser
+General Public License, version 2.1 or later, with the unRAR restriction: the code that reads
+RAR archives may not be used to develop a program that creates RAR archives.
+See LICENSE.txt, UNRAR-LICENSE.txt and version.txt in this folder.
+
+Source code
+  7-Zip    https://www.7-zip.org/download.html
+  7z-wasm  https://github.com/use-strict/7z-wasm
+
+The files are loaded on their own and can be replaced with another build of the same library.

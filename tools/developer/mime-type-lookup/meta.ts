@@ -25,7 +25,12 @@ export const meta = defineTool({
     "magic number file",
   ],
   icon: FileQuestion,
-  related: ["base64-encoder", "file-checksum", "http-status-codes"],
+  related: [
+    "base64-encoder",
+    "file-checksum",
+    "http-status-codes",
+    "file-type-checker",
+  ],
   addedAt: "2026-12-22",
   updatedAt: "2026-12-22",
   status: "stable",

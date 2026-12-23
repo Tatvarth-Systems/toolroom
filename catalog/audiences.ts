@@ -53,6 +53,7 @@ export const audiences = [
       "curl-converter",
       "cron-expression-parser",
       "docker-run-to-compose",
+      "hex-viewer",
     ],
   },
   {
@@ -99,7 +100,7 @@ export const audiences = [
     description:
       "Free online tools for students: word counters, calculators, unit converters, PDF helpers and more. No sign-up needed, and they work on any device.",
     intro: [
-      "Check essay word counts, convert units, merge assignment PDFs and work through calculations with the steps shown.",
+      "Check essay word counts, convert units, merge assignment PDFs, shrink a presentation for the upload form and work through calculations with the steps shown.",
       "Everything works in the browser on a laptop or phone, with no account to create and nothing to install.",
     ],
     icon: GraduationCap,
@@ -127,6 +128,7 @@ export const audiences = [
       "attendance-calculator",
       "merge-pdf",
       "compress-pdf-to-size",
+      "compress-powerpoint",
     ],
   },
   {
@@ -136,7 +138,7 @@ export const audiences = [
     description:
       "Free browser tools for teachers: count words, prepare documents, convert units and build classroom materials. Private, quick and free to share.",
     intro: [
-      "Prepare handouts, check reading lengths, convert files and build quick classroom examples without juggling software licences.",
+      "Prepare handouts, check reading lengths, convert files, make a folder for every student and build quick classroom examples without juggling software licences.",
       "Student work you paste in is processed on your device and never uploaded.",
     ],
     icon: Presentation,
@@ -164,6 +166,7 @@ export const audiences = [
       "ocr-pdf",
       "pdf-pages-per-sheet",
       "kruti-dev-to-unicode",
+      "bulk-folder-creator",
     ],
   },
   {
@@ -173,7 +176,7 @@ export const audiences = [
     description:
       "Free writing tools: word and character counters, case converters, text cleanup and comparison. Private by design, so your drafts stay yours.",
     intro: [
-      "Hit word limits, fix letter case, clean pasted text and compare revisions. Small tools that remove friction from writing and editing.",
+      "Hit word limits, fix letter case, clean pasted text, compare revisions and take your name out of a document. Small tools that remove friction from writing and editing.",
       "Your drafts are never uploaded, which makes these tools safe for unpublished manuscripts and client copy.",
     ],
     icon: PenLine,
@@ -201,6 +204,7 @@ export const audiences = [
       "character-counter",
       "text-cleaner",
       "pdf-to-word",
+      "office-metadata-remover",
     ],
   },
   {
@@ -247,7 +251,7 @@ export const audiences = [
     description:
       "Free business tools for owners and freelancers: GST calculators, invoices, quotations, receipts and salary slips. Private, simple and free.",
     intro: [
-      "Calculate GST and margins, prepare documents, print barcode labels and handle the everyday admin of running a business without paying for another subscription.",
+      "Calculate GST and margins, prepare documents, print barcode labels, open the files that customers send and handle the everyday admin of running a business without paying for another subscription.",
       "Prices, customer details and financial figures are processed in your browser and never stored by us.",
     ],
     icon: Store,
@@ -258,6 +262,7 @@ export const audiences = [
       "qr-code-generator",
       "sign-pdf",
       "shipping-label-cropper",
+      "winmail-dat-opener",
     ],
     faq: [
       {
@@ -288,7 +293,13 @@ export const audiences = [
       "Datasets are read by your browser and stay on your device, which matters when they contain customer or financial records.",
     ],
     icon: ChartColumn,
-    featured: ["excel-to-csv", "csv-join", "csv-pivot-table", "pdf-to-excel"],
+    featured: [
+      "excel-to-csv",
+      "csv-join",
+      "csv-pivot-table",
+      "pdf-to-excel",
+      "mbox-viewer",
+    ],
     faq: [
       {
         question: "Are my datasets uploaded?",

@@ -6,6 +6,7 @@ import {
   Clock,
   CodeXml,
   FileText,
+  Folders,
   Image as ImageIcon,
   Megaphone,
   Palette,
@@ -1175,6 +1176,195 @@ export const categories = [
             question: "Can I check a digital signature here?",
             answer:
               "The report shows who a signature names and when it was made, but not whether it is valid. Open the file in Adobe Reader for that.",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "files",
+    title: "Free file, archive and email file tools",
+    name: "File tools",
+    shortName: "Files",
+    description:
+      "Free file tools: open ZIP, RAR, 7z, MSG and winmail.dat, rename and compare files, find duplicates and shrink Office files. In your browser, no upload.",
+    intro: [
+      "Someone sent a RAR or a winmail.dat and nothing opens it. A folder is too large to email. A thousand photos have names like IMG_4711. These are small jobs that usually end with installing a program or uploading private files to a stranger's server.",
+      "Here your browser does the work on your own device. You can drop whole folders, look into archives, emails and unknown files, bring order to a messy disk, and check that a backup is complete. Your originals are never changed: every tool saves a new copy or a list.",
+    ],
+    icon: Folders,
+    tone: "cyan",
+    faq: [
+      {
+        question: "Are my files uploaded?",
+        answer:
+          "No. Your browser reads and writes them on your device. Load a tool, disconnect from the internet and try it: it still works.",
+      },
+      {
+        question: "Can a website open a whole folder?",
+        answer:
+          "Only when you drop or choose it, and only that folder. The page can read those files while the tab is open. It can't look anywhere else on your disk.",
+      },
+      {
+        question: "Is there a limit on size?",
+        answer:
+          "The tools set none. Your device does: a computer handles archives of several gigabytes, while phones close tabs that use too much memory.",
+      },
+      {
+        question: "I don't know what a file is. Where do I start?",
+        answer:
+          "With the File Metadata Viewer. It goes by the content and not by the name, and names the tool that opens the file. If you don't trust the file, use the File Type Checker first.",
+      },
+      {
+        question: "Where are checksums, encryption and file type checks?",
+        answer:
+          "With the security tools, since that is what they are for: File Checksum Calculator, File Encryption and File Type Checker. They also work without uploading anything.",
+      },
+    ],
+    groups: [
+      {
+        slug: "archives",
+        name: "ZIP and archives",
+        title: "ZIP and archive tools online",
+        description:
+          "Open ZIP, RAR and 7z files, pack folders, convert or repair archives, add or remove a password, or split a ZIP for email. Free, no upload.",
+        intro: [
+          "An archive puts many files into one, usually smaller, and keeps their folders. That is handy for sending, but it raises questions: what is in it, can I get at one file, who can open it, and will it fit into an email?",
+          "Each tool here answers one of them. Some open what your computer can't, such as RAR, 7z and TAR.GZ files. New archives are standard ZIP files that Windows, macOS, Android and iPhone open without extra software, unless you choose another kind. The exception is a strong password, which needs a program such as 7-Zip on Windows.",
+        ],
+        faq: [
+          {
+            question: "Why use these instead of the ZIP support in my system?",
+            answer:
+              "For plain ZIPs your system is fine. These tools help where it stops: RAR and 7z files, passwords, single files out of a large ZIP on a phone, garbled file names, and parts that fit into an email.",
+          },
+          {
+            question: "Does a ZIP make photos and videos smaller?",
+            answer:
+              "Hardly. JPG, HEIC and MP4 files are compressed already. Text, spreadsheets and databases shrink a lot. To make photos smaller, use the Image Compressor.",
+          },
+          {
+            question: "Can you open a ZIP whose password I forgot?",
+            answer:
+              "No. The tools need the password, and there is no way around a strong one. Ask the person who sent the ZIP.",
+          },
+        ],
+      },
+      {
+        slug: "organize",
+        name: "Organise files",
+        title: "Tools to organise files and folders",
+        description:
+          "Rename many files at once, find duplicates, see what fills a folder and list its contents. Free folder tools that run in your browser.",
+        intro: [
+          "Folders grow until nobody knows what is in them. These tools show what is there and help you tidy up: names, duplicates, sizes and lists.",
+          "You always see the result before anything is saved, and the files on your disk stay as they are.",
+        ],
+        faq: [
+          {
+            question: "Why does my browser ask whether to upload the folder?",
+            answer:
+              "Browsers use the word upload whenever a page may read a folder. Here the page reads it on your device and sends nothing. You can go offline first to be sure.",
+          },
+          {
+            question: "Can these tools delete or rename files on my disk?",
+            answer:
+              "No. They read the folder you choose and save a new copy or a list. You decide yourself what happens to the originals, so a mistake never costs you a file.",
+          },
+          {
+            question: "Where do I start with a messy folder?",
+            answer:
+              "Look at the sizes first, since a few large files often fill most of the space. Then search for duplicates, and give the files that remain good names.",
+          },
+        ],
+      },
+      {
+        slug: "split-and-compare",
+        name: "Split and compare",
+        title: "Split, join and compare files",
+        description:
+          "Cut a large file into parts and put it together again, or check whether two files are the same. Free tools that work without uploading.",
+        intro: [
+          "Some files are too large for a USB stick, a mailbox or an upload form. Cut them into parts here, and put parts that you received together again. The result is checked, so you know that nothing got lost on the way.",
+          "Two more tools answer questions of their own: are these two files really the same, and does an upload form keep to its limit? All of them read files piece by piece, so size is hardly an issue.",
+        ],
+        faq: [
+          {
+            question: "Should I split a file or pack it into a ZIP?",
+            answer:
+              "Try a ZIP first if it is a document, a table or a database, because they shrink a lot. Videos, photos and archives hardly do, so splitting is the way for them.",
+          },
+          {
+            question: "Can split parts be joined without this site?",
+            answer:
+              "Yes. The parts are plain pieces of the file. A single command that every computer knows puts them together, and the File Splitter writes it for you.",
+          },
+          {
+            question: "How do I compare two folders instead of two files?",
+            answer:
+              "Use Compare Folders in the group Organise files. It lists what is missing, different or moved.",
+          },
+        ],
+      },
+      {
+        slug: "office",
+        name: "Word, Excel and PowerPoint",
+        title: "Tools for Word, Excel and PowerPoint files",
+        description:
+          "Make presentations and documents smaller, take pictures out of them and remove hidden details. Free Office file tools without uploading.",
+        intro: [
+          "Office files hold more than you see: full-size photos behind small pictures, names of authors, comments and earlier edits. These tools deal with that, and you don't need Microsoft Office for it.",
+          "They work with the formats that Office has used since 2007, such as .docx, .xlsx and .pptx. Only what has to change is changed. Everything else in the file is copied bit for bit, so it opens and looks as before.",
+        ],
+        faq: [
+          {
+            question: "Do I need Microsoft Office?",
+            answer:
+              "No. The tools read and write the files themselves, in your browser. That also works on a phone or a Chromebook.",
+          },
+          {
+            question: "My file ends in .doc, .xls or .ppt. What now?",
+            answer:
+              "These formats are from before 2007 and are built differently. Open the file in Office, LibreOffice or Google Docs, save it in the new format, and use that.",
+          },
+          {
+            question: "Can these tools open a file with a password?",
+            answer:
+              "Not if the password is needed to open it, because the content is encrypted then. Protection against changes in Excel can be removed.",
+          },
+        ],
+      },
+      {
+        slug: "open-and-inspect",
+        name: "Open and inspect",
+        title: "Open unusual files and look inside",
+        description:
+          "Open MSG, EML, MBOX and winmail.dat files without Outlook, and see the details and raw bytes of any file. Free, private and in your browser.",
+        intro: [
+          "For the attachment that no program on your computer wants to open, and for looking behind a file's name. Two tools work with any file: one shows its details in plain words, from the author to the video codec, and the other its bare bytes.",
+          "Saved emails come in several formats. An MSG file is from Outlook, an EML file from almost any other program, an MBOX file is a whole mailbox, and a winmail.dat is a parcel with the real attachments in it. The viewers for single emails look at the content and not at the ending, so a file opens even if you picked the wrong one.",
+        ],
+        faq: [
+          {
+            question: "Does the sender find out that I opened an email here?",
+            answer:
+              "No. Pictures and other content from the internet are never loaded, and those are what reports back to senders.",
+          },
+          {
+            question: "Can these tools open password-protected emails?",
+            answer:
+              "Encrypted emails need the key of the recipient, which only their mail program has. Signed emails open normally.",
+          },
+          {
+            question:
+              "What is the difference between the metadata and the hex viewer?",
+            answer:
+              "The File Metadata Viewer explains what a file says about itself, such as dates, names and formats. The Hex Viewer shows every byte as it is, which helps with unknown or damaged files.",
+          },
+          {
+            question: "Can I look at a suspicious attachment safely?",
+            answer:
+              "Emails, pictures and text are only shown and never run. Don't open a program or an unexpected document on your computer just because it was unpacked here.",
           },
         ],
       },

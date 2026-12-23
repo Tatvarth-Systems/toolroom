@@ -29,6 +29,7 @@ export const meta = defineTool({
     "file-type-checker",
     "text-redactor",
     "tracking-link-cleaner",
+    "eml-viewer",
   ],
   addedAt: "2026-12-23",
   updatedAt: "2026-12-23",

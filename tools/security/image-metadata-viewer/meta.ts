@@ -29,6 +29,7 @@ export const meta = defineTool({
     "blur-image",
     "file-checksum",
     "file-encryption",
+    "file-metadata-viewer",
   ],
   addedAt: "2026-12-23",
   updatedAt: "2026-12-23",
