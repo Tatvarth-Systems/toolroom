@@ -1,5 +1,5 @@
-import { isProgram } from "../_kit/safe-path";
-import type { Entry } from "../_kit/types";
+import { isProgram } from "./safe-path";
+import type { Entry } from "./types";
 
 /** Unpacked size from which on a very high ratio is suspicious. */
 const LARGE = 1024 ** 3;

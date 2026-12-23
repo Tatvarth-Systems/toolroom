@@ -8,6 +8,7 @@ import { downloadBlob } from "@/lib/download";
 import { StatusLine } from "@/tools/data/_table/controls";
 import { SecretField } from "@/tools/security/_kit/secret-field";
 
+import { Failures } from "../_kit/failures";
 import { FolderDrop } from "../_kit/folder-drop";
 import { GatheredFiles } from "../_kit/gathered-files";
 import { MadeFiles } from "../_kit/made-files";
@@ -101,16 +102,7 @@ const ZipPasswordRemover = () => {
             </Button>
           )}
           {error && <StatusLine error={error} />}
-          {output && output.failed.length > 0 && (
-            <ul role="alert" className="space-y-1 text-sm">
-              {output.failed.map(({ name, reason }, index) => (
-                <li key={index}>
-                  <span className="font-medium break-all">{name}:</span>{" "}
-                  <span className="text-danger">{reason}</span>
-                </li>
-              ))}
-            </ul>
-          )}
+          {output && <Failures items={output.failed} />}
           {output && output.made.length > 0 && (
             <MadeFiles
               files={output.made}

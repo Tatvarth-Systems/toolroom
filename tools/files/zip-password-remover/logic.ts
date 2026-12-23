@@ -1,5 +1,5 @@
 import { explainProblem, Problem } from "../_kit/problems";
-import type { MadeFile, Report } from "../_kit/types";
+import type { Failure, MadeFile, Report } from "../_kit/types";
 import { listZip } from "../_kit/zip-read";
 import { rewriteZip } from "../_kit/zip-write";
 
@@ -8,7 +8,7 @@ export type UnlockInput = { files: readonly File[]; password: string };
 export type UnlockResult = {
   made: MadeFile[];
   /** ZIPs that couldn't be unlocked, and why. */
-  failed: { name: string; reason: string }[];
+  failed: Failure[];
 };
 
 /** Saves ZIPs without their password. One that fails doesn't stop the others. */

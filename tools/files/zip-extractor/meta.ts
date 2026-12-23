@@ -27,8 +27,8 @@ export const meta = defineTool({
   related: [
     "zip-creator",
     "zip-password-remover",
-    "zip-splitter",
-    "file-type-checker",
+    "archive-extractor",
+    "repair-zip",
   ],
   addedAt: "2026-12-24",
   updatedAt: "2026-12-24",

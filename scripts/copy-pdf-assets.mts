@@ -1,10 +1,11 @@
 /**
- * Copies files that PDF and image tools fetch while they work from node_modules to public, so they come
+ * Copies files that PDF, image and file tools fetch while they work from node_modules to public, so they come
  * from this site and always match the installed versions: what pdf.js needs to draw a PDF
  * (character maps, standard fonts and image decoders) goes to public/pdfjs, and the text
  * recognition of Tesseract with its languages goes to public/ocr. The HEIC reader goes to
  * public/heic, unchanged and with its license, as the LGPL asks. The engine and the model that find
- * people in photos go to public/cutout. Runs before dev and build.
+ * people in photos go to public/cutout. The 7-Zip engine for archives goes to public/7zip, unchanged
+ * and with its licenses. Runs before dev and build.
  * Output is gitignored.
  * Usage: node scripts/copy-pdf-assets.mts
  */
@@ -106,4 +107,13 @@ copy("People finder", "cutout", `${versionOf(engine)} modnet-fp16`, [
   [join(model, "modnet-fp16.onnx"), "modnet.onnx"],
   [join(model, "LICENSE.txt"), "MODNET-LICENSE.txt"],
   [join(model, "SOURCE.md"), "MODNET-SOURCE.txt"],
+]);
+
+const archives = join(modules, "7z-wasm");
+copy("7-Zip engine", "7zip", versionOf(archives), [
+  [join(archives, "7zz.es6.js"), "7zz.es6.js"],
+  [join(archives, "7zz.wasm"), "7zz.wasm"],
+  [join(archives, "License.txt"), "LICENSE.txt"],
+  [join(archives, "unRarLicense.txt"), "UNRAR-LICENSE.txt"],
+  [join(root, "scripts", "7zip-notice.txt"), "NOTICE.txt"],
 ]);

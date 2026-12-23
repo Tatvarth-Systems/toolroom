@@ -3,6 +3,7 @@ export class Problem extends Error {}
 
 export const WRONG_PASSWORD =
   "The password is wrong. Check capital letters and spaces.";
+export const NEEDS_PASSWORD = "This archive is locked. Enter its password.";
 
 /** What the libraries and browsers say, and what it means for the visitor. */
 const MEANINGS: readonly (readonly [RegExp, string])[] = [
@@ -25,14 +26,26 @@ const MEANINGS: readonly (readonly [RegExp, string])[] = [
   ],
   [
     /split zip/i,
-    "This is one part of an archive in several parts. Open it with the program that made it.",
+    "This is one part of an archive in several parts. Open all parts together in the Archive Extractor.",
+  ],
+  [
+    /cannot open the file as|is not archive|unexpected end of archive/i,
+    "This isn't an archive that can be opened here, or it is damaged. The download may have been cut off, so try to get it again.",
+  ],
+  [
+    /unsupported method/i,
+    "This file is packed with a rare method that can't be opened here.",
+  ],
+  [
+    /engine missing|dynamically imported module|importing a module script/i,
+    "The archive engine couldn't be loaded. Check your connection and try again.",
   ],
   [
     /end of central directory|central directory|format is not recognized/i,
     "This isn't a complete ZIP file. The download may have been cut off, or it is another kind of file with the ending .zip.",
   ],
   [
-    /local file header|overlapping|invalid signature|crc-?32|checksum|compressed data|uncompressed size|invalid (block|distance|literal|stored)/i,
+    /data error|unexpected end|local file header|overlapping|invalid signature|crc|checksum|compressed data|uncompressed size|invalid (block|distance|literal|stored)/i,
     "A file in this archive is damaged, so it can't be unpacked. Get a fresh copy.",
   ],
   [

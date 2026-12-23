@@ -48,6 +48,8 @@ const wrap = async (zip: Blob, lock: Lock): Promise<Blob> => {
 
 export type MakeZipInput = {
   files: readonly PlacedFile[];
+  /** Folders to keep even if they are empty. */
+  folders?: readonly string[];
   /** Name of the ZIP. */
   name: string;
   /** Whether to make files smaller, or only put them together. */
@@ -57,10 +59,11 @@ export type MakeZipInput = {
 
 /** Packs files into a new ZIP, keeping their folders and dates. */
 export const makeZip = async (
-  { files, name, compress, lock }: MakeZipInput,
+  { files, folders = [], name, compress, lock }: MakeZipInput,
   report?: Report,
 ): Promise<MadeFile> => {
-  if (!files.length) throw new Problem("Add at least one file.");
+  if (!files.length && !folders.length)
+    throw new Problem("Add at least one file.");
   const inside = lock?.hideNames ? undefined : lock;
   const writer = new ZipWriter(
     new BlobWriter("application/zip"),
@@ -70,6 +73,8 @@ export const makeZip = async (
     files.reduce((sum, { file }) => sum + file.size, 0),
     report,
   );
+  for (const folder of new Set(folders))
+    await writer.add(`${folder}/`, undefined, { directory: true });
   const paths = uniquePaths(files.map(({ path }) => path));
   for (const [index, { path, file }] of files.entries()) {
     await writer.add(paths[index], new BlobReader(file), {

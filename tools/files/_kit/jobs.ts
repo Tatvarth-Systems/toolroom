@@ -11,7 +11,13 @@ export const jobs = {
       import("../zip-splitter/logic"),
       import("../zip-password-remover/logic"),
     ]);
-    return async (input: null) => input;
+    return async ({ archives }: { archives: boolean }) => {
+      if (archives)
+        await Promise.all([
+          import("./archive-write"),
+          import("./engine").then((m) => m.warmUpEngine()),
+        ]);
+    };
   },
   list: () => import("./zip-read").then((m) => m.listZip),
   unpack: () => import("./zip-read").then((m) => m.unpackZip),
@@ -20,6 +26,14 @@ export const jobs = {
   rewrite: () => import("./zip-write").then((m) => m.rewriteZip),
   unlock: () =>
     import("../zip-password-remover/logic").then((m) => m.unlockZips),
+  listArchive: () => import("./archive-read").then((m) => m.listArchive),
+  unpackArchive: () => import("./archive-read").then((m) => m.unpackArchive),
+  unpackArchiveToFolder: () =>
+    import("./archive-read").then((m) => m.unpackArchiveToFolder),
+  archiveToZip: () => import("./archive-write").then((m) => m.archiveToZip),
+  packArchive: () => import("./archive-write").then((m) => m.packArchive),
+  convert: () => import("./archive-write").then((m) => m.convertArchives),
+  repair: () => import("../repair-zip/logic").then((m) => m.repairZip),
   split: () => import("../zip-splitter/logic").then((m) => m.splitZip),
 };
 

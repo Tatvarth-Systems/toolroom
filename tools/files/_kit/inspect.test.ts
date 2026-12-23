@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
-import type { Entry } from "../_kit/types";
-import { inspectEntries } from "./logic";
+import { inspectEntries } from "./inspect";
+import type { Entry } from "./types";
 
 /** Makes an entry with only what matters for a test. */
 const entry = (change: Partial<Entry>): Entry => ({

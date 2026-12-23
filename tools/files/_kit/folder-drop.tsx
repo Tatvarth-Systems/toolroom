@@ -20,6 +20,8 @@ type FolderDropProps = {
   multiple?: boolean;
   /** Offers a button for a whole folder. */
   folders?: boolean;
+  /** Loads the engine for RAR, 7z and others ahead of time. */
+  archives?: boolean;
   /** Another button, such as one for a sample. */
   children?: ReactNode;
   className?: string;
@@ -38,6 +40,7 @@ export const FolderDrop = ({
   accept,
   multiple = true,
   folders = true,
+  archives = false,
   children,
   className,
 }: FolderDropProps) => {
@@ -50,7 +53,7 @@ export const FolderDrop = ({
     const control = new AbortController();
     const timer = setTimeout(
       () =>
-        void runJob("warmUp", null, { signal: control.signal }).catch(
+        void runJob("warmUp", { archives }, { signal: control.signal }).catch(
           () => undefined,
         ),
       1500,
@@ -59,7 +62,7 @@ export const FolderDrop = ({
       clearTimeout(timer);
       control.abort();
     };
-  }, []);
+  }, [archives]);
 
   /** Hands over files, or only the first when one is wanted. */
   const pass = (files: PlacedFile[]) => {

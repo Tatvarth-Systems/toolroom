@@ -25,3 +25,6 @@ export type Entry = {
   modified?: number;
   locked: boolean;
 };
+
+/** A file that couldn't be finished, and why. */
+export type Failure = { name: string; reason: string };

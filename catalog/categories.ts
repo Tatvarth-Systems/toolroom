@@ -1222,16 +1222,16 @@ export const categories = [
         name: "ZIP and archives",
         title: "ZIP and archive tools online",
         description:
-          "Open a ZIP and take out single files, pack folders, add or remove a password, or split a ZIP for email. Free and without uploading.",
+          "Open ZIP, RAR and 7z files, pack folders, convert or repair archives, add or remove a password, or split a ZIP for email. Free, no upload.",
         intro: [
           "An archive puts many files into one, usually smaller, and keeps their folders. That is handy for sending, but it raises questions: what is in it, can I get at one file, who can open it, and will it fit into an email?",
-          "Each tool here answers one of them. They write standard ZIP files that Windows, macOS, Android and iPhone open without extra software. The exception is a strong password, which needs a program such as 7-Zip on Windows.",
+          "Each tool here answers one of them. Some open what your computer can't, such as RAR, 7z and TAR.GZ files. New archives are standard ZIP files that Windows, macOS, Android and iPhone open without extra software, unless you choose another kind. The exception is a strong password, which needs a program such as 7-Zip on Windows.",
         ],
         faq: [
           {
             question: "Why use these instead of the ZIP support in my system?",
             answer:
-              "For plain ZIPs your system is fine. These tools help where it stops: passwords, single files out of a large ZIP on a phone, garbled file names, and parts that fit into an email.",
+              "For plain ZIPs your system is fine. These tools help where it stops: RAR and 7z files, passwords, single files out of a large ZIP on a phone, garbled file names, and parts that fit into an email.",
           },
           {
             question: "Does a ZIP make photos and videos smaller?",

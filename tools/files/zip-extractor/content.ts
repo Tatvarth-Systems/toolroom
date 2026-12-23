@@ -33,7 +33,7 @@ export const content = defineContent({
     {
       heading: "What it opens, and what it doesn't",
       paragraphs: [
-        "It opens ZIP files of any size that your device can handle, with either kind of password. Word, Excel and PowerPoint files, EPUB books and Android apps are ZIPs inside too, so you can look into them. If an archive was damaged on its way, you get a message instead of a broken file, because every file is checked against the checksum stored with it.",
+        "It opens ZIP files of any size that your device can handle, with either kind of password. Word, Excel and PowerPoint files, EPUB books and Android apps are ZIPs inside too, so you can look into them. If an archive was damaged on its way, you get a message instead of a broken file, because every file is checked against the checksum stored with it. [Repair ZIP](/tools/repair-zip) can then rescue what is still readable.",
       ],
     },
   ],
@@ -62,7 +62,7 @@ export const content = defineContent({
     {
       question: "Does it open RAR or 7z files?",
       answer:
-        "Not this one. It reads ZIP files and formats that are built on ZIP.",
+        "Not this one. It reads ZIP files and formats that are built on ZIP. For the others, use the [RAR Extractor](/tools/rar-extractor), the [7z Extractor](/tools/7z-extractor) or the [Archive Extractor](/tools/archive-extractor).",
     },
     {
       question: "Why does it say that a file can run as a program?",

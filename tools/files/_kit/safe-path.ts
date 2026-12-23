@@ -86,6 +86,17 @@ export const uniquePaths = (paths: readonly string[]): string[] => {
   });
 };
 
+/** Makes the paths in an archive safe and different from each other. */
+export const cleanPaths = (
+  entries: readonly { path: string; folder: boolean }[],
+): string[] =>
+  uniquePaths(
+    entries.map(({ path, folder }) =>
+      // Keeps a folder from taking the name of a file that is in it.
+      folder ? `${safePath(path)}/` : safePath(path),
+    ),
+  ).map((path) => path.replace(/\/( \(\d+\))?$/, ""));
+
 /** Whether a file was put there by macOS or Windows for its own use, such as .DS_Store. */
 export const isSystemFile = (path: string): boolean =>
   /(^|\/)(__MACOSX(\/|$)|\.DS_Store$|\._[^/]*$|Thumbs\.db$|ehthumbs\.db$|desktop\.ini$)/i.test(

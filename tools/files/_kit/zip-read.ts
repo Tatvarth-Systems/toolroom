@@ -9,7 +9,7 @@ import {
 
 import { decodeName, type NameEncoding } from "./name-encoding";
 import { Problem } from "./problems";
-import { baseName, safePath, uniquePaths } from "./safe-path";
+import { baseName, cleanPaths, safePath, uniquePaths } from "./safe-path";
 import type { Entry, MadeFile, Report } from "./types";
 
 // This code already runs in a worker, and the site doesn't allow the ones zip.js would start.
@@ -42,12 +42,12 @@ export const openZip = async ({
       /utf-?8/i.test(stated) ? undefined : decodeName(bytes, encoding),
   });
   const raws = await reader.getEntries();
-  const paths = uniquePaths(
-    raws.map(({ filename, directory }) =>
-      // Keeps a folder from taking the name of a file that is in it.
-      directory ? `${safePath(filename)}/` : safePath(filename),
-    ),
-  ).map((path) => path.replace(/\/( \(\d+\))?$/, ""));
+  const paths = cleanPaths(
+    raws.map(({ filename, directory }) => ({
+      path: filename,
+      folder: directory,
+    })),
+  );
   return {
     comment: new TextDecoder().decode(reader.comment),
     items: raws.map((raw, index) => ({
@@ -150,7 +150,7 @@ export const unpackZip = async (
 };
 
 /** Finds or makes the folder for a path below another one. */
-const folderAt = async (
+export const folderAt = async (
   root: FileSystemDirectoryHandle,
   parts: readonly string[],
 ): Promise<FileSystemDirectoryHandle> => {
