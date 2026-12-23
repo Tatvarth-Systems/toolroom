@@ -23,7 +23,7 @@ export const meta = defineTool({
     "pdf jodna",
   ],
   icon: Combine,
-  related: ["split-pdf", "reorder-pdf-pages", "images-to-pdf"],
+  related: ["split-pdf", "reorder-pdf-pages", "add-page-numbers-to-pdf"],
   addedAt: "2026-12-23",
   updatedAt: "2026-12-23",
   status: "stable",

@@ -20,6 +20,11 @@ export const jobs = {
   extract: () =>
     import("../extract-images-from-pdf/logic").then((m) => m.extractPictures),
   bind: () => import("../images-to-pdf/logic").then((m) => m.bindPictures),
+  stamp: () => import("../_marks/stamp").then((m) => m.stampPdf),
+  number: () =>
+    import("../add-page-numbers-to-pdf/logic").then((m) => m.numberPdf),
+  bates: () => import("../bates-numbering/logic").then((m) => m.numberFiles),
+  fill: () => import("../fill-pdf-form/logic").then((m) => m.fillForm),
   sample: () => import("./sample").then((m) => m.makeSample),
 };
 

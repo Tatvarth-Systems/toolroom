@@ -11,6 +11,7 @@ export type Piece = {
   bold?: boolean;
   italic?: boolean;
   mono?: boolean;
+  serif?: boolean;
   rtl?: boolean;
   /** Address that a click on it opens. */
   link?: string;

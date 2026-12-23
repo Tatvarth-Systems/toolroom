@@ -316,7 +316,7 @@ const makeStatement = async (): Promise<OutputFile> => {
   return { name: "sample-statement.pdf", data: await saveDocument(document) };
 };
 
-/** Which sample a tool wants: a report, a report with a letter, labels, or one of the scans. */
+/** Which sample a tool wants: a report, a report with a letter, a paper to work on, or one of the scans. */
 export type SampleKind =
   | "report"
   | "pair"
@@ -327,7 +327,10 @@ export type SampleKind =
   | "labels"
   | "article"
   | "statement"
-  | "album";
+  | "album"
+  | "plain"
+  | "agreement"
+  | "form";
 
 /** Makes sample files on the device. Scans are drawn, so they need no photo from anywhere. */
 export const makeSample = async ({
@@ -342,6 +345,11 @@ export const makeSample = async ({
     makeBookScan,
     makeSideScans,
   } = await import("./sample-scans");
+  const { makeAgreement, makeForm, makePlain } =
+    await import("./sample-papers");
+  if (kind === "plain") return [await makePlain()];
+  if (kind === "agreement") return [await makeAgreement()];
+  if (kind === "form") return [await makeForm()];
   if (kind === "album") return [await makeAlbum()];
   if (kind === "photos") return [await makePhotoScan()];
   if (kind === "blanks") return [await makeBlankScan()];

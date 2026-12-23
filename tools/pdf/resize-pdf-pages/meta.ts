@@ -22,7 +22,7 @@ export const meta = defineTool({
     "scale pdf pages",
   ],
   icon: Scaling,
-  related: ["crop-pdf", "pdf-pages-per-sheet", "pdf-booklet-maker"],
+  related: ["crop-pdf", "pdf-pages-per-sheet", "pdf-header-footer"],
   addedAt: "2026-12-23",
   updatedAt: "2026-12-23",
   status: "stable",

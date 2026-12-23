@@ -943,9 +943,32 @@ export const categories = [
         name: "Edit",
         title: "Edit PDF files online",
         description:
-          "Add page numbers, watermarks and text to PDFs, or fill in forms, in your browser. Free PDF editing tools that keep documents on your device.",
+          "Edit and sign PDFs, fill in forms, and add page numbers, headers or watermarks in your browser. Free tools that keep documents on your device.",
         intro: [
-          "Make small changes to a PDF, such as numbering pages or stamping a watermark, without paying for desktop software.",
+          "Write on a page, sign a contract, fill in a form, or put a number, a date or a watermark on every page. Each tool shows the finished page while you work, so nothing has to be guessed or printed first.",
+          "Pages aren't turned into pictures. Text stays sharp and searchable, and links, bookmarks and form fields stay where they are. What you add becomes part of the page once you save.",
+        ],
+        faq: [
+          {
+            question: "Which tool do I need to fill in a form?",
+            answer:
+              "If you can click into the fields, use Fill PDF Form. If the form is a scan or was made for printing, use the PDF Editor and place text and ticks yourself.",
+          },
+          {
+            question: "Can I change what I added after saving?",
+            answer:
+              "No. Text, signatures and numbers become part of the page. Your original file is never changed, so keep it for a new version. Form fields are the exception, unless you lock them.",
+          },
+          {
+            question: "Can I edit a PDF that is protected?",
+            answer:
+              "If it needs a password to open, you have to type it. If its author limited changes, the tool asks you to confirm that you may edit the file.",
+          },
+          {
+            question: "What happens to a digital signature in the file?",
+            answer:
+              "It becomes invalid, because any change to a signed PDF breaks it. The tools warn you before you start.",
+          },
         ],
       },
     ],

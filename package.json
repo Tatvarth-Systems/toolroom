@@ -32,6 +32,7 @@
     "*.{json,md,css,yml,yaml}": "prettier --write"
   },
   "dependencies": {
+    "@cantoo/fontkit": "^2.0.12",
     "@cantoo/pdf-lib": "^2.11.1",
     "@noble/hashes": "^2.5.1",
     "@opennextjs/cloudflare": "^1.21.1",

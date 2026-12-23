@@ -1,15 +1,15 @@
 import type { View } from "./placement";
 
-type Drawn = { data: Uint8ClampedArray; width: number; height: number };
+export type Drawn = { data: Uint8ClampedArray; width: number; height: number };
 
 /** How much darker or lighter than the paper something has to be to count, from 0 to 255. */
-const CONTRAST = 40;
+export const CONTRAST = 40;
 
 /** Dots that a row or column needs, so that single specks of dust don't count. */
 const ENOUGH = 2;
 
 /** Gives the brightness of every dot. */
-const readShades = ({ data, width, height }: Drawn): Uint8Array =>
+export const readShades = ({ data, width, height }: Drawn): Uint8Array =>
   Uint8Array.from(
     { length: width * height },
     (_, at) =>
@@ -19,7 +19,7 @@ const readShades = ({ data, width, height }: Drawn): Uint8Array =>
   );
 
 /** Finds the most common brightness, which is that of the paper. */
-const paperShade = (shades: Uint8Array): number => {
+export const paperShade = (shades: Uint8Array): number => {
   const counts = new Uint32Array(256);
   for (const shade of shades) counts[shade] += 1;
   return counts.indexOf(Math.max(...counts));

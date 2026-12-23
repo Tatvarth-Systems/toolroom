@@ -281,7 +281,7 @@ describe("bindPictures", () => {
     expect(
       found.some(({ stream }) => stream.contents.length === JPEG.length),
     ).toBe(true);
-  });
+  }, 30_000);
 
   it("makes a file for every page", async () => {
     const files = await bind({

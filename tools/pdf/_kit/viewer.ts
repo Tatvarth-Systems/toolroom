@@ -1,4 +1,5 @@
 import {
+  AnnotationMode,
   getDocument,
   GlobalWorkerOptions,
   PasswordResponses,
@@ -126,11 +127,14 @@ export const drawPage = async (
   {
     most = MOST_PIXELS,
     background,
+    withStorage = false,
   }: {
     /** Most pixels to draw, for callers that made sure the device can hold more. */
     most?: number;
     /** Color of the paper; white when left out. */
     background?: string;
+    /** Leaves out the form fields that were marked as hidden in the storage of the document. */
+    withStorage?: boolean;
   } = {},
 ): Promise<HTMLCanvasElement> => {
   const full = page.getViewport({ scale });
@@ -141,7 +145,12 @@ export const drawPage = async (
   canvas.height = Math.max(1, Math.round(viewport.height));
   // pdf.js would ask for a canvas without transparency. The first request decides.
   if (background) canvas.getContext("2d");
-  const task = page.render({ canvas, viewport, background });
+  const task = page.render({
+    canvas,
+    viewport,
+    background,
+    ...(withStorage && { annotationMode: AnnotationMode.ENABLE_STORAGE }),
+  });
   /** Stops drawing. */
   const stop = () => task.cancel();
   signal?.addEventListener("abort", stop);

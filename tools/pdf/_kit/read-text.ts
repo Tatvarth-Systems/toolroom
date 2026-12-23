@@ -144,12 +144,16 @@ export const readPageText = async (
   if (looks) await page.getOperatorList();
   const links = looks ? await readLinks(page, view) : [];
 
-  const fonts = new Map<string, Pick<Piece, "bold" | "italic" | "mono">>();
+  const fonts = new Map<
+    string,
+    Pick<Piece, "bold" | "italic" | "mono" | "serif">
+  >();
   /** Says how a font looks. */
   const lookOf = (id: string) => {
     let look = fonts.get(id);
     if (!look) {
-      look = { mono: styles[id]?.fontFamily === "monospace" };
+      const family = styles[id]?.fontFamily;
+      look = { mono: family === "monospace", serif: family === "serif" };
       if (looks && page.commonObjs.has(id)) {
         const { name = "" } = page.commonObjs.get(id) as { name?: string };
         look = {

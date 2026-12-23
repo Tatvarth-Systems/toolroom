@@ -28,8 +28,6 @@ export const plannedTools: readonly PlannedTool[] = [
   ...plan("image", "convert", ["PNG to JPG", "JPG to PNG", "WebP Converter"]),
   ...plan("image", "edit", ["Rotate Image", "Add Watermark to Image"]),
 
-  ...plan("pdf", "edit", ["Add Page Numbers to PDF"]),
-
   ...plan("social", "writing", ["Social Post Character Counter"]),
   ...plan("social", "links", ["UTM Builder"]),
   ...plan("social", "previews", ["Social Image Size Guide"]),
