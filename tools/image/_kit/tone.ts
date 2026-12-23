@@ -78,7 +78,7 @@ const curveFor = (tone: Tone, gain: number): Float32Array => {
 };
 
 /** Averages one channel over a square around each dot. */
-const blur = (
+export const blur = (
   source: Uint8ClampedArray,
   { width, height }: Size,
   radius: number,

@@ -1,6 +1,12 @@
 import { installFace } from "@/tools/pdf/_marks/fonts";
 
-import { makeCanvas } from "./canvas";
+import {
+  paintBackdrop,
+  planBackdrop,
+  roomFor,
+  type Backdrop,
+} from "./backdrop";
+import { makeCanvas, shrinkInSteps } from "./canvas";
 import { snapRect } from "./crop-rect";
 import {
   paintFrame,
@@ -12,7 +18,7 @@ import {
 import type { Mark } from "./marks";
 import { paintPicture, posedSize, scaleRect } from "./paint";
 import { paintMarks } from "./paint-marks";
-import { UPRIGHT, wholeOf, type Rect, type Turn } from "./size-plan";
+import { scaleSize, UPRIGHT, wholeOf, type Rect, type Turn } from "./size-plan";
 import { applyTone, isPlain, type Tone } from "./tone";
 import { paintWatermark, type Watermark } from "./watermark";
 
@@ -22,6 +28,8 @@ export type Dress = {
   /** Text, arrows and more, in pixels of the picture. */
   marks?: readonly Mark[];
   watermark?: Watermark;
+  /** Space that brings the picture to another shape. */
+  backdrop?: Backdrop;
   frame?: Frame;
   shape?: Shape;
 };
@@ -53,7 +61,7 @@ export const dressPicture = async (
   { turn = UPRIGHT, tilt = 0, crop, dress }: Outfit,
   scale = 1,
 ): Promise<OffscreenCanvas> => {
-  const { tone, marks, watermark, frame, shape } = dress;
+  const { tone, marks, watermark, backdrop, frame, shape } = dress;
   const posed = posedSize(bitmap, { turn, tilt });
   const from = crop ? snapRect(scaleRect(crop, scale), posed) : wholeOf(posed);
   const size = { width: from.width, height: from.height };
@@ -87,6 +95,24 @@ export const dressPicture = async (
     ({ canvas, context } = next);
     paint(last);
   };
+  if (backdrop) {
+    const room = roomFor(canvas, backdrop);
+    if (room < 1) {
+      const { width, height } = scaleSize(canvas, room);
+      swap(makeCanvas({ width, height }), (last) =>
+        context.drawImage(
+          shrinkInSteps(last.transferToImageBitmap(), room),
+          0,
+          0,
+          width,
+          height,
+        ),
+      );
+    }
+    swap(makeCanvas(planBackdrop(canvas, backdrop).size), (last) =>
+      paintBackdrop(context, last, backdrop),
+    );
+  }
   if (frame)
     swap(makeCanvas(planFrame(canvas, frame).size), (last) =>
       paintFrame(context, last, frame),

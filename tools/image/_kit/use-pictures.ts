@@ -86,7 +86,13 @@ export const usePictures = ({
   /** Starts over. */
   const clear = useCallback(() => setEntries([]), []);
 
-  return { entries, add, remove, clear };
+  /** Changes the order of the pictures, or takes some off the list. */
+  const arrange = useCallback(
+    (change: (entries: readonly Entry[]) => Entry[]) => setEntries(change),
+    [],
+  );
+
+  return { entries, add, remove, arrange, clear };
 };
 
 export type PicturesState = ReturnType<typeof usePictures>;

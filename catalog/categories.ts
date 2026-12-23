@@ -857,6 +857,34 @@ export const categories = [
           },
         ],
       },
+      {
+        slug: "combine",
+        name: "Combine and split",
+        title: "Combine, split and arrange pictures",
+        description:
+          "Join pictures and screenshots, make collages, cut one image into pieces and fit photos to any shape without cropping. Free, and nothing is uploaded.",
+        intro: [
+          "Turn several pictures into one, or one into several. Join screenshots of a long page, arrange holiday photos in a collage, or cut a panorama into slides to swipe through.",
+          "Every tool draws the preview with the same steps as the file. Pictures come out at full size, without a watermark, and never leave your device.",
+        ],
+        faq: [
+          {
+            question: "Should I combine pictures or make a collage?",
+            answer:
+              "Combine Images puts whole pictures in one row or column and cuts nothing off. The Collage Maker fills a fixed shape, such as a square or a print, and shows a part of each photo.",
+          },
+          {
+            question: "How do I bring photos of different shapes to one shape?",
+            answer:
+              "Fit Image Without Cropping adds space around each photo until the shape is right, for a whole batch at once. If the edges can go, the Image Cropper is the tool to take.",
+          },
+          {
+            question: "Is one long picture better than a PDF?",
+            answer:
+              "For a chat or a post, yes, because it opens right there. For many pages, printing or official papers, choose Images to PDF.",
+          },
+        ],
+      },
     ],
   },
   {

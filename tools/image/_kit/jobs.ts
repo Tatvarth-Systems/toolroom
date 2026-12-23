@@ -6,6 +6,9 @@ export const jobs = {
   ink: () => import("./ink").then((m) => m.makeInk),
   caption: () => import("./caption").then((m) => m.makeCaption),
   join: () => import("./join").then((m) => m.makeJoined),
+  compose: () => import("./compose").then((m) => m.composePictures),
+  split: () => import("./split").then((m) => m.splitPicture),
+  seams: () => import("./find-seams").then((m) => m.findSeams),
   sheet: () => import("../passport-photo-maker/sheet").then((m) => m.makeSheet),
 };
 

@@ -27,7 +27,7 @@ export const PictureDrop = ({
   /** For adding more, once there are pictures. */
   compact?: boolean;
   /** Draws the sample; `false` when the browser can't write the format. */
-  makeSample?: false | (() => Promise<File>);
+  makeSample?: false | (() => Promise<File | File[]>);
 }) => {
   const [drawing, setDrawing] = useState(false);
 
@@ -35,7 +35,7 @@ export const PictureDrop = ({
   const trySample = async () => {
     if (!makeSample) return;
     setDrawing(true);
-    pictures.add([await makeSample()]);
+    pictures.add([await makeSample()].flat());
     setDrawing(false);
   };
 
