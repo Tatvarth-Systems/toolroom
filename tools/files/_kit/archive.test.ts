@@ -28,7 +28,7 @@ vi.mock("./engine", async () => {
 const folder = mkdtempSync(join(tmpdir(), "toolroom-archive-"));
 afterAll(() => rmSync(folder, { recursive: true, force: true }));
 
-/** Opens a RAR sample. */
+/** Opens a sample archive. */
 const sample = (name: string) =>
   new File(
     [
@@ -162,15 +162,17 @@ describe("RAR", () => {
 
 describe("other archives", () => {
   it.each([
-    ["t.7z", ["--format", "7zip"], "7z"],
+    ["box.7z", null, "7z"],
     ["t.tar", [], "TAR"],
     ["t.tar.gz", ["-z"], "TAR.GZ"],
     ["t.tgz", ["-z"], "TAR.GZ"],
     ["t.tar.bz2", ["-j"], "TAR.BZ2"],
     ["t.tar.xz", ["-J"], "TAR.XZ"],
   ])("reads %s made by tar", async (name, options, kind) => {
-    tar(...options, "-cf", name, "box");
-    const listing = await listArchive({ files: [onDisk(name)] });
+    // Only the tar of macOS can write 7z, so that one is a sample.
+    if (options) tar(...options, "-cf", name, "box");
+    const file = options ? onDisk(name) : sample(name);
+    const listing = await listArchive({ files: [file] });
     expect(listing.kind).toBe(kind);
     expect(
       listing.entries.find(({ path }) => path === "box/void")?.folder,
@@ -236,8 +238,7 @@ describe("other archives", () => {
   });
 
   it("explains files that are damaged or no archive", async () => {
-    tar("--format", "7zip", "-cf", "cut.7z", "box");
-    const cut = new File([onDisk("cut.7z").slice(0, 100)], "cut.7z");
+    const cut = new File([sample("box.7z").slice(0, 100)], "cut.7z");
     for (const file of [
       cut,
       new File(["just text"], "a.rar"),
@@ -273,8 +274,9 @@ describe("making archives", () => {
       ).toBe(PLACED[0].file.lastModified);
       expect((await texts([file])).found).toEqual(EXPECTED);
       writeFileSync(join(folder, made.name), await made.data.bytes());
-      const names = to === "zip" ? "" : tar("-tf", made.name).toString();
-      if (to !== "zip") expect(names).toContain("Trip/notes.txt");
+      // GNU tar, the one on Linux, can't read 7z.
+      if (to === "tar.gz" || (to === "7z" && process.platform === "darwin"))
+        expect(tar("-tf", made.name).toString()).toContain("Trip/notes.txt");
     },
   );
 
