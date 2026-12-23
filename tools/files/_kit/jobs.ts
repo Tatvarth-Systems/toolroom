@@ -18,7 +18,21 @@ export const jobs = {
       import("../compare-files/compare"),
       import("../dummy-file-generator/make"),
     ]);
-    return async ({ archives }: { archives: boolean }) => {
+    return async ({
+      archives,
+      office,
+    }: {
+      archives: boolean;
+      office?: boolean;
+    }) => {
+      if (office)
+        await Promise.all([
+          import("./shrink-office"),
+          import("./reduce-picture"),
+          import("../extract-images-from-office-files/extract"),
+          import("../office-metadata-remover/clean"),
+          import("../unprotect-excel-sheet/unprotect"),
+        ]);
       if (archives)
         await Promise.all([
           import("./archive-write"),
@@ -52,6 +66,23 @@ export const jobs = {
     import("../compare-files/compare").then((m) => m.compareFiles),
   dummy: () =>
     import("../dummy-file-generator/make").then((m) => m.makeDummies),
+  shrink: () => import("./shrink-office").then((m) => m.shrinkOffices),
+  extract: () =>
+    import("../extract-images-from-office-files/extract").then(
+      (m) => m.extractPictures,
+    ),
+  inspectOffice: () =>
+    import("../office-metadata-remover/clean").then((m) => m.inspectOffices),
+  cleanOffice: () =>
+    import("../office-metadata-remover/clean").then((m) => m.cleanOffices),
+  inspectWorkbooks: () =>
+    import("../unprotect-excel-sheet/unprotect").then(
+      (m) => m.inspectWorkbooks,
+    ),
+  unprotect: () =>
+    import("../unprotect-excel-sheet/unprotect").then(
+      (m) => m.unprotectWorkbooks,
+    ),
   split: () => import("../zip-splitter/logic").then((m) => m.splitZip),
 };
 

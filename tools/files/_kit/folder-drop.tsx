@@ -22,6 +22,8 @@ type FolderDropProps = {
   folders?: boolean;
   /** Loads the engine for RAR, 7z and others ahead of time. */
   archives?: boolean;
+  /** Loads what Office files need ahead of time. */
+  office?: boolean;
   /** Another button, such as one for a sample. */
   children?: ReactNode;
   className?: string;
@@ -41,6 +43,7 @@ export const FolderDrop = ({
   multiple = true,
   folders = true,
   archives = false,
+  office = false,
   children,
   className,
 }: FolderDropProps) => {
@@ -53,16 +56,18 @@ export const FolderDrop = ({
     const control = new AbortController();
     const timer = setTimeout(
       () =>
-        void runJob("warmUp", { archives }, { signal: control.signal }).catch(
-          () => undefined,
-        ),
+        void runJob(
+          "warmUp",
+          { archives, office },
+          { signal: control.signal },
+        ).catch(() => undefined),
       1500,
     );
     return () => {
       clearTimeout(timer);
       control.abort();
     };
-  }, [archives]);
+  }, [archives, office]);
 
   /** Hands over files, or only the first when one is wanted. */
   const pass = (files: PlacedFile[]) => {

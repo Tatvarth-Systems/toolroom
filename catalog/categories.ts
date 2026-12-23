@@ -1309,6 +1309,24 @@ export const categories = [
           "Make presentations and documents smaller, take pictures out of them and remove hidden details. Free Office file tools without uploading.",
         intro: [
           "Office files hold more than you see: full-size photos behind small pictures, names of authors, comments and earlier edits. These tools deal with that, and you don't need Microsoft Office for it.",
+          "They work with the formats that Office has used since 2007, such as .docx, .xlsx and .pptx. Only what has to change is changed. Everything else in the file is copied bit for bit, so it opens and looks as before.",
+        ],
+        faq: [
+          {
+            question: "Do I need Microsoft Office?",
+            answer:
+              "No. The tools read and write the files themselves, in your browser. That also works on a phone or a Chromebook.",
+          },
+          {
+            question: "My file ends in .doc, .xls or .ppt. What now?",
+            answer:
+              "These formats are from before 2007 and are built differently. Open the file in Office, LibreOffice or Google Docs, save it in the new format, and use that.",
+          },
+          {
+            question: "Can these tools open a file with a password?",
+            answer:
+              "Not if the password is needed to open it, because the content is encrypted then. Protection against changes in Excel can be removed.",
+          },
         ],
       },
       {
