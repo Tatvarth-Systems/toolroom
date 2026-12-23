@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
 import {
   Check,
   Circle,
@@ -71,7 +72,7 @@ const TOOLS: readonly ToolChoice[] = [
 ];
 
 /** What to do with each tool. */
-const HINTS: Readonly<Record<Tool["kind"], string>> = {
+const HINTS: Readonly<Partial<Record<Tool["kind"], string>>> = {
   select: "Choose a tool above, or click something you added to change it.",
   text: "Click where the text should start.",
   retype: "Click a line on the page to write it anew.",
@@ -177,8 +178,14 @@ const PageEditor = ({ pdf }: { pdf: OpenPdf }) => {
       {isCovered && (
         <p className="text-sm text-warning">
           What you cover can&apos;t be seen any more, but it stays inside the
-          file and can be found with some effort. Don&apos;t use this for
-          secrets.
+          file and can be found with some effort. For secrets, use{" "}
+          <Link
+            href="/tools/redact-pdf"
+            className="underline underline-offset-2"
+          >
+            Redact PDF
+          </Link>
+          .
         </p>
       )}
       {isDrawn && (

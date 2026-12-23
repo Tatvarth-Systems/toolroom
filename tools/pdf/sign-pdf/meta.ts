@@ -23,7 +23,7 @@ export const meta = defineTool({
     "put signature in pdf",
   ],
   icon: Signature,
-  related: ["fill-pdf-form", "pdf-editor", "merge-pdf"],
+  related: ["fill-pdf-form", "pdf-editor", "merge-pdf", "protect-pdf"],
   addedAt: "2026-12-23",
   updatedAt: "2026-12-23",
   status: "stable",

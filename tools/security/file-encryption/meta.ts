@@ -28,6 +28,7 @@ export const meta = defineTool({
     "secret-splitter",
     "file-checksum",
     "password-generator",
+    "protect-pdf",
   ],
   addedAt: "2026-12-23",
   updatedAt: "2026-12-23",

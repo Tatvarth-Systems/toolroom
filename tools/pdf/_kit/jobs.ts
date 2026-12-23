@@ -25,6 +25,19 @@ export const jobs = {
     import("../add-page-numbers-to-pdf/logic").then((m) => m.numberPdf),
   bates: () => import("../bates-numbering/logic").then((m) => m.numberFiles),
   fill: () => import("../fill-pdf-form/logic").then((m) => m.fillForm),
+  protect: () => import("../protect-pdf/logic").then((m) => m.protectPdfs),
+  unlock: () => import("../unlock-pdf/logic").then((m) => m.unlockPdfs),
+  redact: () => import("../redact-pdf/logic").then((m) => m.redactPdf),
+  survey: () => import("../flatten-pdf/logic").then((m) => m.surveyPdf),
+  flatten: () => import("../flatten-pdf/logic").then((m) => m.flattenPdf),
+  readMeta: () =>
+    import("../pdf-metadata-editor/logic").then((m) => m.readMeta),
+  writeMeta: () =>
+    import("../pdf-metadata-editor/logic").then((m) => m.writeMeta),
+  compare: () => import("../compare-pdf/logic").then((m) => m.compareWords),
+  inspect: () => import("../pdf-inspector/logic").then((m) => m.inspectPdf),
+  detach: () =>
+    import("../pdf-inspector/logic").then((m) => m.extractAttachments),
   sample: () => import("./sample").then((m) => m.makeSample),
 };
 

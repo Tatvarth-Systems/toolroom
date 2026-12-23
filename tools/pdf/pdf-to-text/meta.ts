@@ -22,7 +22,12 @@ export const meta = defineTool({
     "pdf to md for chatgpt",
   ],
   icon: FileType,
-  related: ["pdf-to-excel", "remove-line-breaks", "kruti-dev-to-unicode"],
+  related: [
+    "pdf-to-excel",
+    "remove-line-breaks",
+    "kruti-dev-to-unicode",
+    "compare-pdf",
+  ],
   addedAt: "2026-12-23",
   updatedAt: "2026-12-23",
   status: "stable",

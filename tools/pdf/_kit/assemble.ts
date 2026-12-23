@@ -447,6 +447,13 @@ export const rearrange = (
   return document;
 };
 
+/** Gets a file ready to be saved again with all its pages. Its signatures end, since the file changes. */
+export const keepPages = (structure: Structure): PDFDocument =>
+  rearrange(
+    structure,
+    structure.pages.map((_, page) => ({ page })),
+  );
+
 /** Builds a file from pages of one other, editing it in place when no page is missing or repeated. */
 export const reshape = async (
   structure: Structure,

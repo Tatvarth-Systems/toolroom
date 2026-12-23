@@ -2,6 +2,7 @@ import {
   PDFArray,
   PDFDict,
   PDFDocument,
+  PDFHexString,
   PDFName,
   PDFRef,
   PDFString,
@@ -96,10 +97,14 @@ export const textIn = async (document: PDFDocument): Promise<string> => {
   const parts: string[] = [];
   /** Reads strings wherever they are nested. */
   const visit = (object: PDFObject | undefined): void => {
-    if (object instanceof PDFString) parts.push(object.decodeText());
+    if (object instanceof PDFString || object instanceof PDFHexString)
+      parts.push(object.decodeText());
     else if (object instanceof PDFDict) object.values().forEach(visit);
     else if (object instanceof PDFArray) object.asArray().forEach(visit);
-    else if (object instanceof PDFRawStream) {
+    else if (
+      object instanceof PDFRawStream &&
+      object.dict.lookup(name("Subtype")) !== PDFName.of("Image")
+    ) {
       const code = new TextDecoder("latin1").decode(
         decodePDFRawStream(object).decode(),
       );

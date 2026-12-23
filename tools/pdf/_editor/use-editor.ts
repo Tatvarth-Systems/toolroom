@@ -31,6 +31,8 @@ export type Tool =
   | { kind: "retype" }
   /** Drawn by dragging from one corner to the other. */
   | { kind: "box" | "oval" | "highlight" | "cover" | "line" | "arrow" }
+  /** Marks words, or an area, that will be taken out of the file. */
+  | { kind: "redact-text" | "redact-area" }
   | { kind: "pen" }
   /** Puts something ready-made where the visitor clicks. */
   | {
@@ -94,6 +96,18 @@ export const useEditor = (pdf: OpenPdf, looksAtStart?: Partial<Looks>) => {
     [change],
   );
 
+  /** Adds several items as one step. */
+  const addAll = useCallback(
+    (list: readonly Omit<Item, "id">[]) => {
+      if (list.length)
+        change((old) => [
+          ...old,
+          ...list.map((item) => ({ ...item, id: makeId() })),
+        ]);
+    },
+    [change],
+  );
+
   /** Changes one item. Changes in the same group are undone together. */
   const update = useCallback(
     (id: number, how: (item: Item) => Item, group?: string) =>
@@ -113,6 +127,13 @@ export const useEditor = (pdf: OpenPdf, looksAtStart?: Partial<Looks>) => {
     },
     [change],
   );
+
+  /** Takes everything off all pages. */
+  const clear = useCallback(() => {
+    change(() => []);
+    setChosen(undefined);
+    setEditing(undefined);
+  }, [change]);
 
   /** Moves an item, but never off its page. */
   const nudge = useCallback(
@@ -296,8 +317,10 @@ export const useEditor = (pdf: OpenPdf, looksAtStart?: Partial<Looks>) => {
       setLooks,
       setLook,
       add,
+      addAll,
       update,
       remove,
+      clear,
       nudge,
       duplicate,
       repeat,
@@ -320,8 +343,10 @@ export const useEditor = (pdf: OpenPdf, looksAtStart?: Partial<Looks>) => {
       looks,
       setLook,
       add,
+      addAll,
       update,
       remove,
+      clear,
       nudge,
       duplicate,
       repeat,

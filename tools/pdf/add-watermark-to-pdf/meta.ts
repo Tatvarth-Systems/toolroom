@@ -22,7 +22,12 @@ export const meta = defineTool({
     "stamp pdf",
   ],
   icon: Stamp,
-  related: ["id-card-watermark", "pdf-header-footer", "pdf-editor"],
+  related: [
+    "id-card-watermark",
+    "pdf-header-footer",
+    "pdf-editor",
+    "protect-pdf",
+  ],
   addedAt: "2026-12-23",
   updatedAt: "2026-12-23",
   status: "stable",

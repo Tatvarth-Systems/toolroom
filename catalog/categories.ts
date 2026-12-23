@@ -971,6 +971,62 @@ export const categories = [
           },
         ],
       },
+      {
+        slug: "security",
+        name: "Protect and redact",
+        title: "Protect, unlock and redact PDFs",
+        description:
+          "Put a password on a PDF, take off one you know, black out private details for good and remove hidden data. Free tools that run in your browser.",
+        intro: [
+          "Decide who can open a document and what it gives away. Lock it with a password before you send it, take the password off your own statements, black out names and numbers, or remove the author and other hidden details.",
+          "These are the files you least want to hand to a stranger's server, so nothing is sent to one. Documents and passwords stay in your browser, and each tool checks its result before it offers the new file.",
+        ],
+        faq: [
+          {
+            question: "Should I redact a file or protect it with a password?",
+            answer:
+              "A password keeps others out of the whole file. Redacting takes single details out for everyone. If the reader may see most of the document but not all of it, redact it. You can do both.",
+          },
+          {
+            question: "Is covering text with a black box in an editor enough?",
+            answer:
+              "No. The text stays below the box and can be copied out. Redact PDF replaces the page with a picture in which the covered part no longer exists.",
+          },
+          {
+            question: "Can you recover a forgotten password?",
+            answer:
+              "No. Unlock PDF only takes off a password that you can type. Without it, the content of an encrypted file can't be read.",
+          },
+        ],
+      },
+      {
+        slug: "inspect",
+        name: "Check and compare",
+        title: "Check and compare PDF files",
+        description:
+          "Compare two versions of a PDF word by word or by looks, and check fonts, page sizes, limits, links and attachments. Free, in your browser.",
+        intro: [
+          "Find out what a file really contains before you sign, print or pass it on. Put two versions next to each other to see every changed word, or read a full report on one file, from its fonts to the addresses behind its links.",
+          "These tools only read. Your files stay unchanged and on your device, which makes them fit for drafts and contracts that aren't public yet.",
+        ],
+        faq: [
+          {
+            question: "Which differences does a comparison find?",
+            answer:
+              "Added, removed and changed words, and in a second view everything that looks different, such as stamps, pictures and moved lines. The second view also works for scans.",
+          },
+          {
+            question: "Can I check if a PDF is dangerous?",
+            answer:
+              "You can see whether it holds scripts, attached files or links that start something, which is a good first look. It doesn't replace a virus scanner or asking the sender.",
+          },
+          {
+            question: "Can I check a digital signature here?",
+            answer:
+              "The report shows who a signature names and when it was made, but not whether it is valid. Open the file in Adobe Reader for that.",
+          },
+        ],
+      },
     ],
   },
   {

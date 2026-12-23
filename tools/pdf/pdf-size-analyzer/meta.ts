@@ -21,7 +21,12 @@ export const meta = defineTool({
     "pdf heaviest pages",
   ],
   icon: ChartPie,
-  related: ["compress-pdf", "compress-pdf-to-size", "split-pdf"],
+  related: [
+    "compress-pdf",
+    "compress-pdf-to-size",
+    "split-pdf",
+    "pdf-inspector",
+  ],
   addedAt: "2026-12-23",
   updatedAt: "2026-12-23",
   status: "stable",

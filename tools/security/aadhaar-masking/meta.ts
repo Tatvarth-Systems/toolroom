@@ -28,6 +28,7 @@ export const meta = defineTool({
     "blur-image",
     "image-metadata-remover",
     "id-card-front-and-back",
+    "redact-pdf",
   ],
   addedAt: "2026-12-23",
   updatedAt: "2026-12-23",

@@ -27,7 +27,7 @@ export const content = defineContent({
     {
       heading: "Covered is not removed",
       paragraphs: [
-        "White cover and Replace text hide what is below, but the old words stay inside the file. Someone who selects or extracts the text can still find them. That is fine for a typo and wrong for a secret, so don't black out names, prices or account numbers this way.",
+        "White cover and Replace text hide what is below, but the old words stay inside the file. Someone who selects or extracts the text can still find them. That is fine for a typo and wrong for a secret, so don't black out names, prices or account numbers this way. [Redact PDF](/tools/redact-pdf) takes them out for good.",
         "Everything else on the page stays as it was, with its links, bookmarks and form fields. If the file has real form fields, [Fill PDF Form](/tools/fill-pdf-form) is quicker than placing text by hand.",
       ],
     },

@@ -14,6 +14,16 @@ export type Item = {
   label: string;
 };
 
+/** Marks an area that will be taken out. One can look through it until then. */
+export const redaction = (box: Box): Mark => ({
+  kind: "shape",
+  shape: "box",
+  ...box,
+  thickness: 0,
+  fill: "#000000",
+  opacity: 0.7,
+});
+
 /** Smallest side of something that can be resized, in points. */
 const SMALLEST = 4;
 

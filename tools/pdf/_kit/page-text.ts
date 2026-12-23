@@ -17,6 +17,8 @@ export type Piece = {
   link?: string;
   /** Stands exactly above or below others, as the entries of a column do. */
   aligned?: boolean;
+  /** Where each letter starts and the last one ends, as shares of the width. Only known when asked for. */
+  stops?: readonly number[];
 };
 
 /** A drawn line: `at` is its place across its own direction, and it runs from `from` to `to`. */
@@ -63,8 +65,51 @@ const weigh = (letter: string): number =>
         ? 1.2
         : 1;
 
+/** Works out where each letter of a text starts, as shares of its whole width. */
+export const placeLetters = (
+  text: string,
+  widths: ReadonlyMap<string, number> | undefined,
+  whole: number,
+): number[] => {
+  const usual = 500;
+  const letters = Array.from(text, (letter) => ({
+    letter,
+    width:
+      widths?.get(letter) ?? (letter === " " ? 250 : weigh(letter) * usual),
+  }));
+  const sum = letters.reduce((total, { width }) => total + width, 0);
+  const spaces = letters.filter(({ letter }) => letter === " ").length;
+  // What is left over or missing belongs to the spaces, which is how lines are made equally long.
+  const extra = spaces ? (whole - sum) / spaces : 0;
+  // Spaces can't take up everything when letters were moved apart or closer together.
+  const share = extra > -200 && extra < 2000 ? extra : 0;
+  const total = sum + share * spaces || 1;
+  const stops = [0];
+  let at = 0;
+  for (const { letter, width } of letters) {
+    at += width + (letter === " " ? share : 0);
+    for (let unit = 0; unit < letter.length; unit += 1) stops.push(at / total);
+  }
+  return stops;
+};
+
 /** Cuts a stretch out of a piece and works out where it lies. */
 export const slicePiece = (piece: Piece, from: number, to: number): Piece => {
+  const { stops } = piece;
+  if (stops) {
+    const width = piece.right - piece.left;
+    const [start, end] = [stops[from], stops[to]];
+    return {
+      ...piece,
+      text: piece.text.slice(from, to),
+      left: piece.left + start * width,
+      right: piece.left + end * width,
+      space: to < piece.text.length || piece.space,
+      stops: stops
+        .slice(from, to + 1)
+        .map((stop) => (stop - start) / (end - start || 1)),
+    };
+  }
   const letters = Array.from(piece.text);
   const weights = letters.map((letter) => (piece.mono ? 1 : weigh(letter)));
   let [before, inside, all, at] = [0, 0, 0, 0];

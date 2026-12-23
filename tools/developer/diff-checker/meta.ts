@@ -24,7 +24,12 @@ export const meta = defineTool({
     "diff online",
   ],
   icon: FileDiff,
-  related: ["json-diff", "env-file-compare", "unicode-inspector"],
+  related: [
+    "json-diff",
+    "env-file-compare",
+    "unicode-inspector",
+    "compare-pdf",
+  ],
   addedAt: "2026-12-22",
   updatedAt: "2026-12-22",
   status: "stable",

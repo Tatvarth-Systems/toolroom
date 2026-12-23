@@ -35,7 +35,20 @@ export const drawPicturePages = async (
   document: ViewerDocument,
   pages: readonly number[],
   settings: RasterSettings,
-  { report, signal }: { report?: Report; signal?: AbortSignal } = {},
+  {
+    report,
+    signal,
+    paint,
+  }: {
+    report?: Report;
+    signal?: AbortSignal;
+    /** Paints over a page before it becomes a picture. The scale is pixels for each point. */
+    paint?: (
+      context: CanvasRenderingContext2D,
+      page: number,
+      scale: number,
+    ) => void;
+  } = {},
 ): Promise<PicturePage[]> => {
   const made: PicturePage[] = [];
   for (const [index, page] of pages.entries()) {
@@ -44,6 +57,7 @@ export const drawPicturePages = async (
     const proxy = await document.getPage(page + 1);
     const { width, height } = proxy.getViewport({ scale: 1 });
     const canvas = await drawPage(proxy, settings.dpi / 72, signal);
+    paint?.(canvas.getContext("2d")!, page, canvas.width / width);
     made.push({ jpeg: await encodeCanvas(canvas, settings), width, height });
     canvas.width = 0;
     proxy.cleanup();

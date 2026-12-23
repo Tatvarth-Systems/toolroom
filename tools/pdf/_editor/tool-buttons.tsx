@@ -15,7 +15,7 @@ const isSame = (a: Tool, b: Tool): boolean =>
   a.kind === b.kind &&
   (a.kind !== "place" || b.kind !== "place" || a.id === b.id);
 
-/** Row of tools. Pressing the one in the hand puts it down again. */
+/** Row of tools. Pressing the one in the hand puts it down again, unless there is a button for that. */
 export const ToolButtons = ({
   editor,
   tools,
@@ -37,7 +37,11 @@ export const ToolButtons = ({
           className={isOn ? "border-accent bg-accent-soft" : ""}
           onClick={() => {
             editor.choose(undefined);
-            editor.setTool(isOn ? SELECT : tool);
+            editor.setTool(
+              isOn && !tools.some((choice) => choice.tool === SELECT)
+                ? SELECT
+                : tool,
+            );
           }}
         >
           <Icon aria-hidden="true" />

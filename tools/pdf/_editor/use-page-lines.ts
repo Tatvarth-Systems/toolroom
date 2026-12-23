@@ -17,7 +17,7 @@ export const usePageLines = (
     let live = true;
     import("../_kit/read-text")
       .then(({ readPageText }) =>
-        readPageText(pdf.document, page, { looks: true }),
+        readPageText(pdf.document, page, { looks: true, letters: true }),
       )
       .then(
         (text) => live && setLines(linesOf(text)),

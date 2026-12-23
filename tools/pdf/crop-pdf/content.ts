@@ -46,7 +46,7 @@ export const content = defineContent({
     {
       question: "Can someone see the part I cropped off?",
       answer:
-        "They can with a PDF editor, because it is hidden and not deleted. Don't rely on cropping for confidential content.",
+        "They can with a PDF editor, because it is hidden and not deleted. Don't rely on cropping for confidential content. [Redact PDF](/tools/redact-pdf) removes it.",
     },
     {
       question: "Does the page size change?",

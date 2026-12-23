@@ -20,8 +20,15 @@ import {
   type TextMark,
 } from "../_marks/marks";
 import { MarkView, type PictureUrls } from "../_marks/marks-layer";
-import { boundsOf, resizeItem, setText, type Corner, type Item } from "./items";
-import { snapToLines, type PageLine } from "./page-lines";
+import {
+  boundsOf,
+  redaction,
+  resizeItem,
+  setText,
+  type Corner,
+  type Item,
+} from "./items";
+import { snapToLines, snapToWords, type PageLine } from "./page-lines";
 import { SELECT, type Editor, type Tool } from "./use-editor";
 import { usePageLines } from "./use-page-lines";
 
@@ -34,6 +41,8 @@ const DRAWN = new Set<Tool["kind"]>([
   "line",
   "arrow",
   "pen",
+  "redact-text",
+  "redact-area",
 ]);
 
 const CORNERS: readonly { corner: Corner; label: string; cursor: string }[] = [
@@ -196,7 +205,7 @@ export const EditLayer = ({
   const lines = usePageLines(
     pdf,
     page,
-    isRetyping || tool.kind === "highlight",
+    isRetyping || tool.kind === "highlight" || tool.kind === "redact-text",
   );
   /** Pixels as a length on the page. */
   const pixels = (count: number) => count / scale;
@@ -266,6 +275,9 @@ export const EditLayer = ({
           thickness: 0,
           fill: "#ffffff",
         };
+      case "redact-text":
+      case "redact-area":
+        return redaction(box);
       case "box":
       case "oval":
         return { kind: "shape", shape: tool.kind, ...box, ...looks.shape };
@@ -281,6 +293,16 @@ export const EditLayer = ({
     const isClick =
       tool.kind !== "pen" &&
       Math.hypot(to[0] - from[0], to[1] - from[1]) < pixels(5);
+    if (tool.kind === "redact-text") {
+      const area = spanBox(from, to);
+      const boxes = snapToWords(area, lines ?? []);
+      // A click marks the word below it, and on empty paper it means nothing.
+      if (!isClick || boxes[0] !== area)
+        editor.addAll(
+          boxes.map((box) => ({ page, mark: redaction(box), label: "Mark" })),
+        );
+      return;
+    }
     const isFlat = tool.kind === "line" || tool.kind === "arrow";
     const mark = drawn(
       isClick ? [from, [from[0] + 90, from[1] + (isFlat ? 0 : 40)]] : points,
@@ -297,6 +319,13 @@ export const EditLayer = ({
           { page, mark: { ...mark, ...box }, label: "Highlight" },
           { keepTool: true },
         );
+      return;
+    }
+    if (tool.kind === "redact-area") {
+      const { width, height } = spanBox(from, to);
+      // A flat box would count as a mark and hide nothing.
+      if (!isClick && Math.min(width, height) < pixels(3)) return;
+      editor.add({ page, mark, label: "Mark" }, { keepTool: true });
       return;
     }
     const label = {

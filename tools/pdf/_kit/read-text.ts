@@ -1,6 +1,7 @@
 import { OPS, Util } from "pdfjs-dist";
 
 import {
+  placeLetters,
   tidyPieces,
   type PageText,
   type Piece,
@@ -18,6 +19,8 @@ export type ReadOptions = {
   looks?: boolean;
   /** Lines and frames, which help to find tables. */
   rules?: boolean;
+  /** The exact place of every letter, to cover some of them. */
+  letters?: boolean;
 };
 
 /** Moves a point the way a matrix says. */
@@ -107,6 +110,30 @@ const readRules = async (page: Page, view: Matrix) => {
   return { across, down };
 };
 
+/** Reads how wide the letters of each font on a page are, in thousandths of their size. */
+const readWidths = async (page: Page) => {
+  const { fnArray, argsArray } = await page.getOperatorList();
+  const fonts = new Map<string, Map<string, number>>();
+  const saved: (Map<string, number> | undefined)[] = [];
+  let widths: Map<string, number> | undefined;
+  fnArray.forEach((operation, index) => {
+    const values = argsArray[index] as unknown[] | null;
+    if (operation === OPS.save) saved.push(widths);
+    else if (operation === OPS.restore) widths = saved.pop() ?? widths;
+    else if (operation === OPS.setFont) {
+      const font = String(values?.[0]);
+      widths = fonts.get(font) ?? new Map();
+      fonts.set(font, widths);
+    } else if (operation === OPS.showText)
+      for (const glyph of (values?.[0] ?? []) as (
+        { unicode?: string; width?: number } | number | null
+      )[])
+        if (glyph && typeof glyph === "object" && glyph.unicode)
+          widths?.set(glyph.unicode.normalize("NFKC"), glyph.width ?? 0);
+  });
+  return fonts;
+};
+
 /** Lists the links to other sites with the area of each. */
 const readLinks = async (page: Page, view: Matrix) =>
   (
@@ -134,7 +161,7 @@ const readLinks = async (page: Page, view: Matrix) =>
 export const readPageText = async (
   document: ViewerDocument,
   index: number,
-  { looks = false, rules = false }: ReadOptions = {},
+  { looks = false, rules = false, letters: exact = false }: ReadOptions = {},
 ): Promise<PageText> => {
   const page = await document.getPage(index + 1);
   const viewport = page.getViewport({ scale: 1 });
@@ -143,6 +170,7 @@ export const readPageText = async (
   // Names of fonts only reach this side once the page has been read as a whole.
   if (looks) await page.getOperatorList();
   const links = looks ? await readLinks(page, view) : [];
+  const widths = exact ? await readWidths(page) : undefined;
 
   const fonts = new Map<
     string,
@@ -204,6 +232,14 @@ export const readPageText = async (
       rtl: item.dir === "rtl",
       ...lookOf(item.fontName),
       ...(link && { link: link.url }),
+      ...(widths &&
+        item.dir !== "rtl" && {
+          stops: placeLetters(
+            item.str,
+            widths.get(item.fontName),
+            (item.width / size) * 1000,
+          ),
+        }),
     });
     layers.set(turn, pieces);
   }

@@ -23,7 +23,7 @@ export const meta = defineTool({
     "replace text in pdf",
   ],
   icon: FilePenLine,
-  related: ["sign-pdf", "fill-pdf-form", "add-watermark-to-pdf"],
+  related: ["sign-pdf", "fill-pdf-form", "add-watermark-to-pdf", "redact-pdf"],
   addedAt: "2026-12-23",
   updatedAt: "2026-12-23",
   status: "stable",
