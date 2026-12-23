@@ -1,6 +1,6 @@
 import { makeCanvas } from "./canvas";
-import { MAX_SIDE, type Rect, type Size } from "./size-plan";
-import { MOST_PIXELS, scaleToFit } from "./tiles";
+import type { Rect, Size } from "./size-plan";
+import { fitScale } from "./tiles";
 import { blur } from "./tone";
 
 /** Space around a picture that brings it to another shape without cutting anything off. */
@@ -44,8 +44,7 @@ export const planBackdrop = (
 
 /** Gives how much a picture has to shrink first, so that the new shape around it isn't too large for files and phones. */
 export const roomFor = (picture: Size, backdrop: Backdrop): number =>
-  // Two pixels are left for rounding.
-  scaleToFit(planBackdrop(picture, backdrop).size, MAX_SIDE - 2, MOST_PIXELS);
+  fitScale(planBackdrop(picture, backdrop).size);
 
 /** Averages the outermost dots of a picture. See-through ones count as white. */
 export const edgeColor = (

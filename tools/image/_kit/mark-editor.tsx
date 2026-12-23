@@ -10,6 +10,7 @@ import {
 import { cn } from "@/lib/utils";
 import { useFaces } from "@/tools/pdf/_marks/use-faces";
 
+import type { Dress } from "./dress";
 import { DressedCanvas } from "./dressed-canvas";
 import {
   areaBetween,
@@ -63,17 +64,22 @@ export const MarkEditor = ({
   picture,
   size,
   state,
+  dress,
 }: {
   /** A version for the screen. */
   picture: ImageBitmap;
   /** The real size. */
   size: Size;
   state: MarksState;
+  /** What else is done to the picture. A bar on top can hold marks as well. */
+  dress?: Omit<Dress, "marks">;
 }) => {
   const frame = useRef<HTMLDivElement>(null);
   const drag = useRef<Drag | null>(null);
   const { marks, selected, tool } = state;
   const unit = unitOf(size);
+  const above = dress?.bar?.height ?? 0;
+  const whole = { width: size.width, height: size.height + above };
   // Text is measured again once its font has arrived.
   useFaces(
     marks.flatMap((mark) =>
@@ -89,12 +95,18 @@ export const MarkEditor = ({
     const box = frame.current!.getBoundingClientRect();
     return {
       x: ((event.clientX - box.left) / box.width) * size.width,
-      y: ((event.clientY - box.top) / box.height) * size.height,
+      y: ((event.clientY - box.top) / box.height) * whole.height - above,
     };
   };
   /** Gives the length that a number of pixels on the screen has on the picture. */
   const onPicture = (pixels: number): number =>
     (pixels * size.width) / (frame.current?.clientWidth || size.width);
+
+  /** Keeps the middle of a mark on the picture or on the bar. */
+  const keep = (mark: Mark): Mark => {
+    const down = moveMark(mark, 0, above);
+    return moveMark(keepMark(down, area(down), whole), 0, -above);
+  };
 
   /** Starts to follow the pointer. */
   const follow = (event: PointerEvent, from: Mark, how: Drag["how"]) => {
@@ -136,8 +148,10 @@ export const MarkEditor = ({
     const { from, start, how, group } = drag.current;
     const point = pointOf(event);
     if (how === "move") {
-      const moved = moveMark(from, point.x - start.x, point.y - start.y);
-      state.put(keepMark(moved, area(moved), size), group);
+      state.put(
+        keep(moveMark(from, point.x - start.x, point.y - start.y)),
+        group,
+      );
     } else if (typeof how === "number")
       state.put(pullMark(from, how, point, area(from)), group);
     else if (from.kind === "pen") {
@@ -190,8 +204,7 @@ export const MarkEditor = ({
       const room = area(selected);
       const group = `keys ${selected.id}`;
       if (handle === undefined) {
-        const moved = moveMark(selected, across, down);
-        state.put(keepMark(moved, area(moved), size), group);
+        state.put(keep(moveMark(selected, across, down)), group);
       } else {
         const at = handlesOf(selected, room)[handle];
         const to = { x: at.x + across, y: at.y + down };
@@ -205,9 +218,9 @@ export const MarkEditor = ({
   /** Places something over an area of the picture. */
   const place = ({ x, y, width, height }: Rect): CSSProperties => ({
     left: `${(x / size.width) * 100}%`,
-    top: `${(y / size.height) * 100}%`,
+    top: `${((y + above) / whole.height) * 100}%`,
     width: `${(width / size.width) * 100}%`,
-    height: `${(height / size.height) * 100}%`,
+    height: `${(height / whole.height) * 100}%`,
   });
 
   return (
@@ -231,14 +244,14 @@ export const MarkEditor = ({
             : "cursor-crosshair touch-none",
         )}
         style={{
-          aspectRatio: `${size.width} / ${size.height}`,
-          width: `min(100%, max(calc(65vh * ${size.width / size.height}), 16rem))`,
+          aspectRatio: `${whole.width} / ${whole.height}`,
+          width: `min(100%, max(calc(65vh * ${whole.width / whole.height}), 16rem))`,
         }}
       >
         <DressedCanvas
           picture={picture}
           size={size}
-          outfit={{ dress: { marks } }}
+          outfit={{ dress: { ...dress, marks } }}
           label="The picture with everything on it"
           className="block size-full"
         />

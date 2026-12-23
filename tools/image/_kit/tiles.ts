@@ -1,4 +1,4 @@
-import type { Rect, Size } from "./size-plan";
+import { MAX_SIDE, type Rect, type Size } from "./size-plan";
 
 /** Part of a picture and where it goes on the new one. */
 export type Tile = {
@@ -59,6 +59,10 @@ export const scaleToFit = (
     longest / Math.max(width, height),
     Math.sqrt(pixels / (width * height)),
   );
+
+/** Gives how much a finished picture has to shrink for files and phones. Two pixels are left for rounding. */
+export const fitScale = (size: Size): number =>
+  scaleToFit(size, MAX_SIDE - 2, MOST_PIXELS);
 
 /** Finds the largest part of a picture that has the shape of a cell. */
 export const coverRect = (

@@ -17,7 +17,12 @@ import { TextField } from "@/components/ui/text-field";
 import { InlineSelect } from "@/tools/data/_table/controls";
 import { Slider } from "@/tools/design/_kit/slider";
 import { ColorChoice } from "@/tools/pdf/_marks/color-choice";
-import { FONTS, SCRIPTS, type FontName } from "@/tools/pdf/_marks/fonts";
+import {
+  FONTS,
+  HEADLINE,
+  SCRIPTS,
+  type FontName,
+} from "@/tools/pdf/_marks/fonts";
 import { Toggle } from "@/tools/pdf/_marks/look-fields";
 
 import { boundsOf, moveMark, unitOf, type Mark, type TextMark } from "./marks";
@@ -49,6 +54,7 @@ const GROUNDS = [
 
 const FONT_NAMES: readonly { value: FontName; label: string }[] = [
   ...FONTS,
+  HEADLINE,
   ...SCRIPTS.map(({ value, label }) => ({
     value,
     label: `Handwriting: ${label.toLowerCase()}`,
@@ -139,10 +145,12 @@ const TextFields = ({
   mark,
   state,
   size,
+  isCaption,
 }: {
   mark: TextMark;
   state: MarksState;
   size: Size;
+  isCaption?: boolean;
 }) => {
   const box = useRef<HTMLDivElement>(null);
   const unit = unitOf(size);
@@ -165,15 +173,17 @@ const TextFields = ({
 
   return (
     <div ref={box} className="space-y-4">
-      <TextField
-        label="Text"
-        rows={2}
-        value={mark.text}
-        onChange={(text) => {
-          if (isFresh) state.settle();
-          set({ text });
-        }}
-      />
+      {!isCaption && (
+        <TextField
+          label="Text"
+          rows={2}
+          value={mark.text}
+          onChange={(text) => {
+            if (isFresh) state.settle();
+            set({ text });
+          }}
+        />
+      )}
       <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
         <InlineSelect
           label="Font"
@@ -248,9 +258,12 @@ const TextFields = ({
 export const MarkFields = ({
   state,
   size,
+  isCaption,
 }: {
   state: MarksState;
   size: Size;
+  /** Leaves out the box for the text, when the tool has one of its own. */
+  isCaption?: boolean;
 }) => {
   const { selected, tool, style } = state;
   const unit = unitOf(size);
@@ -320,6 +333,7 @@ export const MarkFields = ({
           mark={selected}
           state={state}
           size={size}
+          isCaption={isCaption}
         />
       )}
     </div>

@@ -24,6 +24,7 @@ export const meta = defineTool({
   ],
   icon: MoveUpRight,
   related: [
+    "screenshot-mockup",
     "blur-image",
     "add-text-to-image",
     "image-cropper",

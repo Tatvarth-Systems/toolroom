@@ -24,6 +24,7 @@ export const meta = defineTool({
   ],
   icon: Type,
   related: [
+    "meme-generator",
     "add-watermark-to-image",
     "screenshot-annotator",
     "photo-editor",

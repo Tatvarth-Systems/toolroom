@@ -11,6 +11,10 @@ export type TextMark = Base &
   Point & {
     kind: "text";
     text: string;
+    /** What was typed, when lines were broken by the program. */
+    raw?: string;
+    /** Height of the bar above the picture that belongs to this text, in percent of the picture's width. */
+    bar?: number;
     /** Height of the letters. */
     size: number;
     font: FontName;

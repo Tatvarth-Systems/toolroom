@@ -13,8 +13,13 @@ export const SCRIPTS = [
   { value: "kalam", label: "Plain" },
 ] as const;
 
+/** Heavy, narrow letters for large texts on pictures. */
+export const HEADLINE = { value: "anton", label: "Headline" } as const;
+
 export type FontName =
-  (typeof FONTS)[number]["value"] | (typeof SCRIPTS)[number]["value"];
+  | (typeof FONTS)[number]["value"]
+  | (typeof SCRIPTS)[number]["value"]
+  | (typeof HEADLINE)["value"];
 
 /** What picks one font file. */
 export type Face = { font: FontName; bold?: boolean; italic?: boolean };
@@ -22,9 +27,9 @@ export type Face = { font: FontName; bold?: boolean; italic?: boolean };
 /** Name of a font file, such as "sans-bold". */
 export type FaceKey = string;
 
-/** Names the file that a face is in. Handwriting comes in one weight only. */
+/** Names the file that a face is in. Handwriting and headlines come in one weight only. */
 export const faceKey = ({ font, bold, italic }: Face): FaceKey =>
-  SCRIPTS.some(({ value }) => value === font)
+  font === HEADLINE.value || SCRIPTS.some(({ value }) => value === font)
     ? font
     : `${font}-${bold ? (italic ? "bold-italic" : "bold") : italic ? "italic" : "regular"}`;
 
@@ -45,6 +50,7 @@ const FILES: Readonly<Record<FaceKey, () => URL>> = {
   "mono-italic": () => new URL("./fonts/cousine-italic.ttf", import.meta.url),
   "mono-bold-italic": () =>
     new URL("./fonts/cousine-bold-italic.ttf", import.meta.url),
+  anton: () => new URL("./fonts/anton.ttf", import.meta.url),
   allura: () => new URL("./fonts/allura.ttf", import.meta.url),
   herr: () => new URL("./fonts/herr-von-muellerhoff.ttf", import.meta.url),
   caveat: () => new URL("./fonts/caveat.ttf", import.meta.url),
@@ -75,6 +81,7 @@ const FALLBACK: Readonly<Record<FontName, string>> = {
   sans: "system-ui, sans-serif",
   serif: "serif",
   mono: "monospace",
+  anton: "Impact, sans-serif",
   allura: "cursive",
   herr: "cursive",
   caveat: "cursive",

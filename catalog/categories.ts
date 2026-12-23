@@ -885,6 +885,34 @@ export const categories = [
           },
         ],
       },
+      {
+        slug: "effects",
+        name: "Effects and GIFs",
+        title: "Photo effects, memes, mockups and GIFs",
+        description:
+          "Turn photos into sketches, make memes and GIFs, take a GIF apart and put screenshots into a browser or phone. Free, no watermark and no upload.",
+        intro: [
+          "Pictures that should be noticed: a photo as a pencil sketch, a meme for the team chat, a moving GIF from a few photos, or a screenshot in a neat browser window.",
+          "You see the effect on your own picture while you choose. Results have no watermark, and your files stay on your device.",
+        ],
+        faq: [
+          {
+            question: "Do these tools use AI?",
+            answer:
+              "No. Effects are calculated from the pixels of your photo, and memes, mockups and GIFs are put together from what you add. Nothing is invented or sent to a service.",
+          },
+          {
+            question: "Which tools work on many pictures at once?",
+            answer:
+              "Photo Effects and Screenshot Mockup give a whole batch the same look and save it as a ZIP. The GIF Maker turns many pictures into one file.",
+          },
+          {
+            question: "Can I use the results for my business?",
+            answer:
+              "The tools don't limit that and add no mark of their own. What counts are the rights to the pictures you put in, so use your own photos or ones with a suitable license.",
+          },
+        ],
+      },
     ],
   },
   {

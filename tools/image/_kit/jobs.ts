@@ -9,6 +9,9 @@ export const jobs = {
   compose: () => import("./compose").then((m) => m.composePictures),
   split: () => import("./split").then((m) => m.splitPicture),
   seams: () => import("./find-seams").then((m) => m.findSeams),
+  gif: () => import("./make-gif").then((m) => m.makeGif),
+  gifLook: () => import("./gif-frames").then((m) => m.listGifFrames),
+  gifSave: () => import("./gif-frames").then((m) => m.saveGifFrames),
   sheet: () => import("../passport-photo-maker/sheet").then((m) => m.makeSheet),
 };
 

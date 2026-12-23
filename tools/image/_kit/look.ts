@@ -30,7 +30,7 @@ const reduce = (bitmap: ImageBitmap, longest: number): OffscreenCanvas => {
 };
 
 /** Writes a blob as a data: address, the only kind of picture address the site allows. */
-const toDataUrl = async (blob: Blob): Promise<string> => {
+export const toDataUrl = async (blob: Blob): Promise<string> => {
   const bytes = new Uint8Array(await blob.arrayBuffer());
   let text = "";
   for (let i = 0; i < bytes.length; i += 8192)
