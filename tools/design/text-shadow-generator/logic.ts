@@ -1,6 +1,7 @@
-import { oklabToRgb, parseColor, round, toHex, toOklab } from "@/lib/color";
+import { round } from "@/lib/color";
 
 import { fade, listProperty, px } from "../_kit/css";
+import { mix } from "../_kit/shade";
 
 export type TextLayer = {
   x: number;
@@ -23,19 +24,6 @@ export type Depth = {
 export type Outline = { width: number; color: string };
 
 export const MAX_LAYERS = 6;
-
-/** Mixes two HEX colors evenly for the eye. */
-const mix = (from: string, to: string, part: number): string => {
-  if (from === to) return from;
-  const a = toOklab(parseColor(from)!);
-  const b = toOklab(parseColor(to)!);
-  const [r, g, blue] = oklabToRgb([
-    a[0] + (b[0] - a[0]) * part,
-    a[1] + (b[1] - a[1]) * part,
-    a[2] + (b[2] - a[2]) * part,
-  ]);
-  return toHex({ r, g, b: blue, alpha: 1 });
-};
 
 /** Builds a glow from a tight, a middle and a wide layer. */
 export const glowLayers = ({ size, strength, color }: Glow): TextLayer[] =>

@@ -1,13 +1,7 @@
-import {
-  contrastRatio,
-  fromOklch,
-  luminance,
-  parseColor,
-  toHex,
-  toOklch,
-} from "@/lib/color";
+import { contrastRatio, luminance, parseColor, toOklch } from "@/lib/color";
 
 import { px } from "../_kit/css";
+import { shade } from "../_kit/shade";
 
 export type Surface = "raised" | "domed" | "hollow" | "pressed";
 export type Light = "top-left" | "top-right" | "bottom-left" | "bottom-right";
@@ -34,19 +28,13 @@ const DIRECTIONS: Record<Light, { x: number; y: number; angle: number }> = {
 /** Contrast that WCAG asks of the edges of buttons and fields. */
 const EDGE_CONTRAST = 3;
 
-/** Makes a color lighter or darker without changing its hue. */
-const shift = (hex: string, by: number): string => {
-  const base = toOklch(parseColor(hex)!);
-  return toHex(fromOklch({ ...base, l: base.l + by }));
-};
-
 /** Returns the highlight and the shadow that belong to a color. */
 export const softShades = ({
   color,
   strength,
 }: Pick<Soft, "color" | "strength">): { light: string; dark: string } => ({
-  light: shift(color, (strength / 100) * 0.2),
-  dark: shift(color, (strength / 100) * -0.35),
+  light: shade(color, (strength / 100) * 0.2),
+  dark: shade(color, (strength / 100) * -0.35),
 });
 
 /** Tells whether a color leaves room for both the highlight and the shadow. */
@@ -61,7 +49,7 @@ export const edgeColor = (color: string): string => {
   const base = parseColor(color)!;
   const step = luminance(base) > 0.18 ? -0.01 : 0.01;
   for (let by = step; Math.abs(by) <= 1; by += step) {
-    const edge = shift(color, by);
+    const edge = shade(color, by);
     if (contrastRatio(parseColor(edge)!, base) >= EDGE_CONTRAST) return edge;
   }
   return step < 0 ? "#000000" : "#ffffff";
@@ -73,7 +61,7 @@ export const softParts = (soft: Soft) => {
   const { light, dark } = softShades(soft);
   const inset = soft.surface === "pressed" ? "inset " : "";
   const bend = (soft.strength / 100) * 0.1;
-  const slope = [shift(soft.color, bend), shift(soft.color, -bend)];
+  const slope = [shade(soft.color, bend), shade(soft.color, -bend)];
   if (soft.surface === "hollow") slope.reverse();
   return {
     background:
