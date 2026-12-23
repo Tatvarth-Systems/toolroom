@@ -144,6 +144,33 @@ Tools in `tools/pdf/` share code in `tools/pdf/_kit/`. Two libraries do the work
 - Word files: `tools/pdf/_word/` lays out a DOCX as pages. `prepare.ts` mends what docx-preview doesn't support, `draw.ts` draws the document and cleans it, and `paginate.ts` cuts it into pages. `WordPagesView` shows them. Word to PDF prints these pages, and PDF to Word uses them as its preview. Leave out addresses that could load or run something, as `clean` does.
 - `scripts/copy-pdf-assets.mts` copies the fonts, character maps and decoders of pdf.js to `public/pdfjs/`, and the engine and languages for text recognition, so nothing is loaded from another site.
 
+### Shared parts for image tools
+
+Tools in `tools/image/` share code in `tools/image/_kit/`. Pictures are opened, changed and written in one web worker, so the page never freezes.
+
+- Recipes: a tool describes what should happen as a `Recipe` (`make.ts`): turn, tilt, crop, resize, format, quality, file size limit, background and dots per inch. Most tools need only a form that returns one. Import only types from `make.ts` in `tool.tsx`.
+- Many pictures: `usePictures` opens them and `useResults` makes a new file from each by itself, again whenever the recipe changes. `PictureList` shows sizes before and after, and saves one file or a ZIP.
+- One picture: wrap the tool in `SinglePicture` and save with `SaveOne`, which works only when its button is pressed.
+- Opening files: `open.ts` reads what the browser can't. HEIC goes through `heic.ts`, and TIFF through `tiff.ts` with one picture for each page, so pass on `page` beside `file`. Elsewhere, `runJob("open", { file })` gives a HEIC photo as a bitmap, as `openPhoto` does.
+- The HEIC reader is libheif under the LGPL. It is served unchanged as its own file in `public/heic/`, with its license, by `scripts/copy-pdf-assets.mts`. Never bundle or change it.
+- Converters: `converter.tsx` is the whole page. A new pair needs only the target formats and its own copy, which has to say what is special about that pair.
+- Writing files: `encode.ts` uses the same encoders in every browser, because Safari can't write WebP and browsers silently save a PNG when they don't know a format. Import a codec by its file, not by its package, whose entry point needs headers that this site doesn't send.
+- `fit-size.ts` finds the best file below a size limit, and `palette.ts` reduces a PNG to 256 colors.
+- `paint.ts` turns, tilts, crops and scales in one step. Use it for previews as well, so that they match the saved file. `crop-rect.ts` and `picture-cropper.tsx` mark an area in pixels of the real picture.
+- Forms: `photo-rules.ts` holds what exams and passport offices ask for, each with its official source. Change `RULES_CHECKED` only after comparing all of them. `FittedPicture` makes a file of an exact size from a marked part, and `rule-notes.tsx` shows the source.
+- Pictures put together from several parts (`caption.ts`, `join.ts`, `ink.ts`) are drawn first and then go through `makeFromBitmap`, so size limits work for them too. `useJob` runs one such job by itself and `MadeView` shows the result.
+- Changing the look: a recipe can have a `dress` (`dress.ts`) with light and color (`tone.ts`), marks such as text and arrows (`marks.ts`, `paint-marks.ts`), a watermark, space around the picture (`backdrop.ts`), a border or a round shape. `DressedCanvas` shows the preview with the same code, so both always match. Give lengths in percent of the picture or in its real pixels, never in pixels of the preview.
+- Effects: each one is a `Painter` in `effects.ts` that changes pixels in place. Its lengths come from `unit`, one percent of the shorter side, so that a preview looks like the file. `EFFECTS` says which settings the page shows. Device frames are in `mockup.ts`.
+- GIFs: `read-gif.ts` and `write-gif.ts` wrap the two libraries, and `palette.ts` picks the colors. Frames are unpacked one at a time and played onto one canvas, because most GIFs store only what changed.
+- Drawing on a picture: `useMarks` keeps the marks with undo and redo, `MarkEditor` draws, moves and resizes them by mouse, touch and keyboard, and `MarkFields` holds their settings. Covers are always painted first, so that they hide the picture and never another mark. `useHistory` in `lib/` gives undo and redo to any other value.
+- Putting pictures together: a `Layout` (`tiles.ts`) says which part of which picture goes where. `TilesCanvas` shows it and the job `compose` makes the file from it at full size. Plan in pixels of the real pictures and use `scaleToFit` to stay below the size limits. The job `split` does the opposite.
+- `PictureOrder` lets people sort pictures by mouse, buttons and keyboard, through `arrange` of `usePictures`. `SaveWork` is the Download button for work that starts only on demand; `SaveOne` is built on it.
+- `seam.ts` finds what two scrolled screenshots have in common. It would rather find nothing than cut a page wrongly, so keep its tests when you change a limit.
+- Taking backgrounds away: `CutWorkspace` has the preview, the brush, the new background and saving. A tool only says how to cut (`Cut` in `cut-out.ts`): by color (`cut.ts`) or by a person that the model found (`person.ts`, `matte.ts`). Preview and file go through the same steps.
+- The model is MODNet (Apache-2.0) in `assets/models/modnet/`, with its source and license. `scripts/copy-pdf-assets.mts` puts it into `public/cutout/` beside ONNX Runtime, which has to stay out of the bundles: import only its types. When you update the package, change `ENGINE_VERSION` and `ENGINE_BYTES` in `engine.ts`; a test compares them. Try another model on real portraits first, since the smaller versions of this one tore holes into faces.
+- New files never carry the details of the old one, such as the place it was taken. A picture that is kept as it was goes through `cleanImage` first.
+- Show pictures on a canvas or with a `data:` address. The security policy blocks `blob:` addresses.
+
 ### Shared parts for security tools
 
 Tools in `tools/security/` share code in `tools/security/_kit/`:
@@ -201,6 +228,8 @@ These need a look on a schedule:
 | Landlord PAN limit (HRA)  | `tools/business/rent-receipt-generator/logic.ts`                  | After the Union Budget, and every April |
 | GS1 barcode sizes         | `tools/business/barcode-generator/logic.ts`                       | Every January                           |
 | Canadian GST, HST and PST | `tools/business/canada-sales-tax-calculator/logic.ts`             | Every April                             |
+| Exam photo and signature  | `tools/image/_kit/photo-rules.ts`                                 | Every quarter, and with each new notice |
+| Passport and visa photos  | `tools/image/_kit/photo-rules.ts`                                 | Every January and July                  |
 
 ## 5. Publish
 

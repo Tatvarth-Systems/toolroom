@@ -55,7 +55,7 @@ export const content = defineContent({
     {
       question: "Which image formats work?",
       answer:
-        "JPG, PNG, WebP, GIF and AVIF work in all current browsers. HEIC photos from an iPhone open in Safari only. Save them as JPG first if you use another browser.",
+        "JPG, PNG, WebP, GIF, AVIF and HEIC, the format of iPhone photos. A HEIC photo takes a few seconds longer to open outside Safari, because the page has to unpack it itself.",
     },
     {
       question: "What do the percentages mean?",

@@ -27,7 +27,7 @@ export const meta = defineTool({
     "palette-generator",
     "color-converter",
     "color-blindness-simulator",
-    "color-scale-generator",
+    "transparent-background-maker",
   ],
   addedAt: "2026-12-23",
   updatedAt: "2026-12-23",

@@ -41,7 +41,7 @@ export const PhotoDrop = ({
 }) => (
   <div className="space-y-3">
     <FileDrop
-      accept="image/*"
+      accept="image/*,.heic,.heif"
       onFiles={([file]) => void editor.open(file)}
       title={title}
       hint="JPG, PNG, WebP and others. It stays on this device."

@@ -2,6 +2,8 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 
+import { runJob } from "@/tools/image/_kit/run-job";
+import { toBlob } from "@/tools/image/_kit/save-pictures";
 import { readFormat } from "@/tools/security/_kit/image-parts";
 
 /** A picture in the list, first without a view until it has been opened. */
@@ -19,17 +21,28 @@ export type ListedPicture = {
 /** Longest side of the small view, enough for the preview of a page. */
 const SIDE = 640;
 
-/** Opens a picture and makes its small view on white, which is how the PDF will show it. */
-const openPicture = async (file: File) => {
+/** Turns a HEIC photo into a JPG once when the browser can't read it, so that the PDF writer can. */
+const readable = async (file: File): Promise<File> => {
+  const head = new Uint8Array(await file.slice(0, 64).arrayBuffer());
+  if (readFormat(head) !== "HEIC") return file;
   const bitmap = await createImageBitmap(file).catch(() => undefined);
-  if (!bitmap) {
-    const head = await file.slice(0, 64).arrayBuffer();
-    throw new Error(
-      readFormat(new Uint8Array(head)) === "HEIC"
-        ? `${file.name}: this browser can't open HEIC photos. Safari can, or save the photo as JPEG first.`
-        : `${file.name} couldn't be opened as a picture.`,
-    );
-  }
+  bitmap?.close();
+  if (bitmap) return file;
+  const made = await runJob("make", {
+    file,
+    recipe: { format: "jpg", quality: 92 },
+  }).catch((problem: Error) => {
+    throw new Error(`${file.name}: ${problem.message}`);
+  });
+  return new File([toBlob(made)], file.name, { type: "image/jpeg" });
+};
+
+/** Opens a picture and makes its small view on white, which is how the PDF will show it. */
+const openPicture = async (chosen: File) => {
+  const file = await readable(chosen);
+  const bitmap = await createImageBitmap(file).catch(() => {
+    throw new Error(`${file.name} couldn't be opened as a picture.`);
+  });
   const { width, height } = bitmap;
   const scale = Math.min(1, SIDE / Math.max(width, height));
   const canvas = document.createElement("canvas");
@@ -43,7 +56,7 @@ const openPicture = async (file: File) => {
   bitmap.close();
   const thumb = canvas.toDataURL("image/jpeg", 0.8);
   canvas.width = 0;
-  return { width, height, thumb };
+  return { file, width, height, thumb };
 };
 
 /** Keeps the list of pictures and opens them one after the other, since large photos need a lot of memory. */

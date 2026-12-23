@@ -463,7 +463,7 @@ export const isRemovable = ({ kind }: Part): boolean =>
   kind !== "image" && kind !== "color";
 
 /** Wraps data as a PNG chunk. */
-const pngChunk = (name: string, body: Uint8Array): Uint8Array => {
+export const pngChunk = (name: string, body: Uint8Array): Uint8Array => {
   const named = concatBytes(new TextEncoder().encode(name), body);
   const frame = new Uint8Array(8);
   viewOf(frame).setUint32(0, body.length);

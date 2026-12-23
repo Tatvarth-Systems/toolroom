@@ -6,7 +6,7 @@ import type { PictureState } from "./use-picture";
 export const PictureInput = ({ picture }: { picture: PictureState }) => (
   <div className="space-y-2">
     <FileDrop
-      accept="image/*"
+      accept="image/*,.heic,.heif"
       onFiles={([file]) => void picture.open(file)}
       title={
         picture.isSample

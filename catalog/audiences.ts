@@ -63,7 +63,7 @@ export const audiences = [
       "Free browser tools for designers: colors, contrast checks, gradients, type, layouts, SVG and icons. Fast, private and no sign-up needed.",
     intro: [
       "Build palettes, check contrast, shape gradients and shadows, set type and prepare icons. You get code to copy or files to save.",
-      "Images and assets are processed in your browser, so client work stays confidential.",
+      "Cut out logos, convert images and frame screenshots too. Everything is processed in your browser, so client work stays confidential.",
     ],
     icon: PenTool,
     faq: [

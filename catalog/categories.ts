@@ -728,9 +728,9 @@ export const categories = [
     name: "Image tools",
     shortName: "Image",
     description:
-      "Free image tools to resize, compress, crop and convert photos in your browser. Your images never leave your device and there are no watermarks.",
+      "Free image tools to resize, compress, convert and edit photos, remove backgrounds and make GIFs. All in your browser, with no uploads or watermarks.",
     intro: [
-      "Resize, compress, crop and convert images between PNG, JPEG and WebP. Prepare photos for websites, forms and social media in seconds.",
+      "Bring a photo to the size a form asks for, open HEIC pictures from an iPhone, cut out a person, mark up a screenshot or join several pictures into one. Most tools take a whole batch and save it as a ZIP.",
       "Images are processed by your own browser, not uploaded to a server, so personal photos and confidential screenshots stay on your device.",
     ],
     icon: ImageIcon,
@@ -744,12 +744,23 @@ export const categories = [
       {
         question: "Will the image tools reduce quality?",
         answer:
-          "Cropping, rotating and saving as PNG keep every pixel. Compression and saving as JPG or WebP trade some quality for a smaller file, which is usually invisible at sensible settings.",
+          "A PNG file keeps every pixel when you crop or rotate it. Saving as JPG or WebP trades some quality for a smaller file, which is usually invisible at sensible settings.",
       },
       {
         question: "Which image formats are supported?",
         answer:
-          "The common web formats: JPG, PNG and WebP. Because images are decoded on your device, other formats work when your browser can open them.",
+          "You can open JPG, PNG, WebP, AVIF, HEIC, TIFF, GIF and BMP files, and save as JPG, PNG, WebP or AVIF. HEIC and TIFF work in every current browser, because these tools bring their own readers.",
+      },
+      {
+        question: "Is there a limit on size or number?",
+        answer:
+          "Nobody counts your pictures. The limit is the memory of your device, so very large photos may fail on an older phone. The tool then says so.",
+      },
+      {
+        question:
+          "Do the new files still contain the place where a photo was taken?",
+        answer:
+          "No. The new files hold the picture without the hidden details of the old one, such as place, time and camera.",
       },
     ],
     groups: [
@@ -768,7 +779,7 @@ export const categories = [
         name: "Compress",
         title: "Compress images online",
         description:
-          "Reduce JPEG, PNG and WebP file sizes while keeping quality you choose. Free image compression in your browser, with no uploads or watermarks.",
+          "Make JPG, PNG, WebP and AVIF files smaller, or get a photo below an exact limit such as 50 KB. Free image compression in your browser, with no uploads.",
         intro: [
           "Shrink images for faster web pages, email attachments and upload limits. Compression happens on your device, so private photos are never sent anywhere.",
         ],
@@ -778,19 +789,139 @@ export const categories = [
         name: "Convert",
         title: "Image format converters",
         description:
-          "Convert images between PNG, JPEG, WebP and more in your browser. Free image converters with no uploads, no sign-up and no watermarks.",
+          "Convert HEIC, PNG, JPG, WebP, AVIF and TIFF pictures in your browser. Free image converters with no uploads, no sign-up and no watermarks.",
         intro: [
-          "Change an image's format for compatibility, transparency or smaller files. Convert one image or a batch without sending them to a server.",
+          "Change a picture's format because a program refuses it, because it needs see-through parts, or because it should be smaller. Convert one picture or a whole folder without sending anything to a server.",
+          "HEIC photos from an iPhone and TIFF scans with several pages open in every browser, since these tools bring their own readers.",
+        ],
+        faq: [
+          {
+            question: "Which format opens everywhere?",
+            answer:
+              "JPG for photos and PNG for graphics. Phones, office programs, print shops and web forms have accepted both for decades.",
+          },
+          {
+            question: "Do I need the page for my pair, or the Image Converter?",
+            answer:
+              "Both use the same engine. The pages for one pair start with settings that suit it. The Image Converter opens everything and lets you choose the target.",
+          },
+          {
+            question: "Are the converted pictures as good as the originals?",
+            answer:
+              "PNG keeps every pixel, and so does WebP with the lossless option. JPG, AVIF and normal WebP leave out a little, which is hard to see at the quality set here.",
+          },
+        ],
+      },
+      {
+        slug: "forms",
+        name: "Forms and ID photos",
+        title: "Photo and signature tools for forms",
+        description:
+          "Make passport photos, fit photos and signatures to exam forms, add a name and date, and set the DPI. Free, and your documents stay on your device.",
+        intro: [
+          "Online forms are picky: a photo of 200 × 230 pixels, a signature between 10 and 20 KB, a scan at 300 DPI. These tools bring a picture from your phone to exactly those numbers.",
+          "Sizes for exams and passports come from official notices, each with a link and the day it was checked. When your form asks for something else, type its numbers yourself.",
+        ],
+        faq: [
+          {
+            question: "Is it safe to use these tools with ID photos?",
+            answer:
+              "The pictures are opened and changed by your own browser and are never sent anywhere. That also holds for signatures, which are worth protecting as much as the photo.",
+          },
+          {
+            question: "Which tool do I need for an online application?",
+            answer:
+              "Start with the Exam Photo Resizer if your exam is listed there. For any other form, use the Signature Resizer for the signature and type the size of the photo in the Exam Photo Resizer under My own sizes.",
+          },
+          {
+            question: "Will the form accept my file?",
+            answer:
+              "Its pixels, format and file size will fit the numbers you chose. Whether the face, background and light are right is decided by the authority, so read its notice as well.",
+          },
         ],
       },
       {
         slug: "edit",
-        name: "Edit",
-        title: "Simple image editing tools",
+        name: "Edit and mark",
+        title: "Edit photos and remove backgrounds online",
         description:
-          "Rotate, flip, blur and add watermarks to images in your browser. Free, quick image edits without installing software or uploading photos.",
+          "Edit photos, remove backgrounds, add text, watermarks and borders, and annotate screenshots in your browser. Free, with no uploads and no account.",
         intro: [
-          "Make quick fixes such as rotating, flipping, blurring sensitive details or adding a watermark, right in the browser.",
+          "Brighten a dark photo, cut out a person, write on it, sign it with your logo or put a border around it. For screenshots there are arrows, numbered steps and covers for private parts.",
+          "What you see is what you save: the preview and the file are made by the same steps, at the full size of your picture.",
+        ],
+        faq: [
+          {
+            question: "Which tool do I need to hide something in a picture?",
+            answer:
+              "Blur Image if that is all you want to do. The Screenshot Annotator can cover and pixelate too, beside its arrows and steps. For text and numbers, always use a solid cover.",
+          },
+          {
+            question: "Can I edit many pictures at once?",
+            answer:
+              "Watermarks, borders and removed backgrounds work on a whole batch, which you download as a ZIP. The other tools here take one picture at a time, since each one needs its own touch.",
+          },
+          {
+            question: "Can I go on editing a saved picture later?",
+            answer:
+              "You can open it again, but text, arrows and marks have become part of the picture by then. Keep the original file if you may want to change them.",
+          },
+        ],
+      },
+      {
+        slug: "combine",
+        name: "Combine and split",
+        title: "Combine, split and arrange pictures",
+        description:
+          "Join pictures and screenshots, make collages, cut one image into pieces and fit photos to any shape without cropping. Free, and nothing is uploaded.",
+        intro: [
+          "Turn several pictures into one, or one into several. Join screenshots of a long page, arrange holiday photos in a collage, or cut a panorama into slides to swipe through.",
+          "Every tool draws the preview with the same steps as the file. Pictures come out at full size, without a watermark, and never leave your device.",
+        ],
+        faq: [
+          {
+            question: "Should I combine pictures or make a collage?",
+            answer:
+              "Combine Images puts whole pictures in one row or column and cuts nothing off. The Collage Maker fills a fixed shape, such as a square or a print, and shows a part of each photo.",
+          },
+          {
+            question: "How do I bring photos of different shapes to one shape?",
+            answer:
+              "Fit Image Without Cropping adds space around each photo until the shape is right, for a whole batch at once. If the edges can go, the Image Cropper is the tool to take.",
+          },
+          {
+            question: "Is one long picture better than a PDF?",
+            answer:
+              "For a chat or a post, yes, because it opens right there. For many pages, printing or official papers, choose Images to PDF.",
+          },
+        ],
+      },
+      {
+        slug: "effects",
+        name: "Effects and GIFs",
+        title: "Photo effects, memes, mockups and GIFs",
+        description:
+          "Turn photos into sketches, make memes and GIFs, take a GIF apart and put screenshots into a browser or phone. Free, no watermark and no upload.",
+        intro: [
+          "Pictures that should be noticed: a photo as a pencil sketch, a meme for the team chat, a moving GIF from a few photos, or a screenshot in a neat browser window.",
+          "You see the effect on your own picture while you choose. Results have no watermark, and your files stay on your device.",
+        ],
+        faq: [
+          {
+            question: "Do these tools use AI?",
+            answer:
+              "No. Effects are calculated from the pixels of your photo, and memes, mockups and GIFs are put together from what you add. Nothing is invented or sent to a service.",
+          },
+          {
+            question: "Which tools work on many pictures at once?",
+            answer:
+              "Photo Effects and Screenshot Mockup give a whole batch the same look and save it as a ZIP. The GIF Maker turns many pictures into one file.",
+          },
+          {
+            question: "Can I use the results for my business?",
+            answer:
+              "The tools don't limit that and add no mark of their own. What counts are the rights to the pictures you put in, so use your own photos or ones with a suitable license.",
+          },
         ],
       },
     ],

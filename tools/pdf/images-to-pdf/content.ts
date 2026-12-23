@@ -65,9 +65,9 @@ export const content = defineContent({
         "There is no fixed number. A computer copes with a few hundred phone photos, while an older phone may run out of memory sooner. In that case make two PDFs and merge them.",
     },
     {
-      question: "Why can't I open HEIC photos from my iPhone?",
+      question: "Can I use HEIC photos from my iPhone?",
       answer:
-        "Only Safari can read HEIC. In other browsers the tool tells you so. On the iPhone, the Files app or the setting Camera, Formats, Most Compatible gives you JPG photos instead.",
+        "Yes, in every browser. Where the browser can't read HEIC itself, the photo is turned into a high-quality JPG as you add it. That happens on your device and takes a few seconds for each photo.",
     },
     {
       question: "What happens to transparent parts of a PNG?",
