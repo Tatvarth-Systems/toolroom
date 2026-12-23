@@ -27,4 +27,5 @@ export const meta = defineTool({
   addedAt: "2026-12-23",
   updatedAt: "2026-12-23",
   status: "stable",
+  featured: true,
 });

@@ -128,6 +128,7 @@ export const drawPage = async (
     most = MOST_PIXELS,
     background,
     withStorage = false,
+    bare = false,
   }: {
     /** Most pixels to draw, for callers that made sure the device can hold more. */
     most?: number;
@@ -135,6 +136,8 @@ export const drawPage = async (
     background?: string;
     /** Leaves out the form fields that were marked as hidden in the storage of the document. */
     withStorage?: boolean;
+    /** Leaves out form fields and comments, which lie above the page. */
+    bare?: boolean;
   } = {},
 ): Promise<HTMLCanvasElement> => {
   const full = page.getViewport({ scale });
@@ -150,6 +153,7 @@ export const drawPage = async (
     viewport,
     background,
     ...(withStorage && { annotationMode: AnnotationMode.ENABLE_STORAGE }),
+    ...(bare && { annotationMode: AnnotationMode.DISABLE }),
   });
   /** Stops drawing. */
   const stop = () => task.cancel();

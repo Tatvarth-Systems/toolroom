@@ -42,8 +42,9 @@ const eslintConfig = defineConfig([
     "cloudflare-env.d.ts",
     // Tool registry written by scripts/generate-catalog.mts:
     "catalog/generated/**",
-    // pdf.js files copied by scripts/copy-pdf-assets.mts:
+    // pdf.js and OCR files copied by scripts/copy-pdf-assets.mts:
     "public/pdfjs/**",
+    "public/ocr/**",
   ]),
 ]);
 

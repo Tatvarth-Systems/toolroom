@@ -58,7 +58,7 @@ export const content = defineContent({
     {
       heading: "When there is no text to take",
       paragraphs: [
-        "A scan or a photo saved as a PDF shows words but holds only a picture, so the tool finds nothing and names those pages. A quick test: if you can't select a single word in your PDF viewer, there is no text in the file.",
+        "A scan or a photo saved as a PDF shows words but holds only a picture, so the tool finds nothing and names those pages. A quick test: if you can't select a single word in your PDF viewer, there is no text in the file. [OCR PDF](/tools/ocr-pdf) reads the words from such pages.",
         "Hindi and Marathi PDFs often store letters in the order they are drawn, which turns कि into िक when you copy. The tool notices this and puts the letters back in order. Text set in old fonts such as Kruti Dev is stored as English letters and has to be converted afterwards.",
       ],
     },
@@ -78,7 +78,7 @@ export const content = defineContent({
     {
       question: "Why does the tool say that my file has no text?",
       answer:
-        "The pages are pictures, which is normal for scans and phone photos. Only text recognition (OCR) can turn a picture of words into words, and this tool doesn't do that.",
+        "The pages are pictures, which is normal for scans and phone photos. Only text recognition (OCR) can turn a picture of words into words. Run the file through OCR PDF first, then come back with the new one.",
     },
     {
       question: "Why do I get strange symbols instead of letters?",

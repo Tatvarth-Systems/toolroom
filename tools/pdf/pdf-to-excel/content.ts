@@ -48,7 +48,7 @@ export const content = defineContent({
       heading: "Before you rely on the result",
       paragraphs: [
         "Compare the number of rows and at least one total with the PDF. For a bank statement, take the opening balance, add the money in, subtract the money out and see whether you reach the closing balance. If you do, no amount was missed.",
-        "Scanned statements can't be read, because they are pictures of a table. Most banks let you download a PDF with real text from net banking, and that one works. When the file is locked with a password, type it when asked; it is used on your device only.",
+        "Scanned statements can't be read, because they are pictures of a table. Most banks let you download a PDF with real text from net banking, and that one works. For a paper statement, [OCR PDF](/tools/ocr-pdf) can add text to the scan first, but then compare every number with the original. When the file is locked with a password, type it when asked; it is used on your device only.",
       ],
     },
   ],

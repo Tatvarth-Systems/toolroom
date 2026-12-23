@@ -1,6 +1,7 @@
 ignoredBuiltDependencies:
   - core-js
   - sharp
+  - tesseract.js
   - unrs-resolver
 
 onlyBuiltDependencies:

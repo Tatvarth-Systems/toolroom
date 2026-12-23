@@ -17,16 +17,12 @@ import { usePageChoice } from "../_kit/page-choice";
 import { writeRanges } from "../_kit/page-ranges";
 import type { PageText } from "../_kit/page-text";
 import { PagesField } from "../_kit/pages-field";
+import { checkText } from "../_kit/paragraphs";
 import { SinglePdf } from "../_kit/pdf-input";
 import { readPages } from "../_kit/read-pages";
 import type { OpenPdf } from "../_kit/types";
 import type { Task } from "../_kit/use-task";
-import {
-  checkText,
-  writeText,
-  type TextOptions,
-  type TextStyle,
-} from "./logic";
+import { writeText, type TextOptions, type TextStyle } from "./logic";
 
 const STYLES = [
   {
@@ -126,7 +122,11 @@ const Result = ({
         <Note>
           {empty.length === chosen.length
             ? "There is no text in this file. It is probably a scan, which is a picture of the words, so there is nothing to copy."
-            : `No text on ${empty.length === 1 ? "page" : "pages"} ${writeRanges(empty)}. ${empty.length === 1 ? "It is" : "They are"} probably scanned or empty.`}
+            : `No text on ${empty.length === 1 ? "page" : "pages"} ${writeRanges(empty)}. ${empty.length === 1 ? "It is" : "They are"} probably scanned or empty.`}{" "}
+          <Link href="/tools/ocr-pdf" className="font-medium underline">
+            OCR PDF
+          </Link>{" "}
+          can read the words of a scan.
         </Note>
       )}
       {garbled && (

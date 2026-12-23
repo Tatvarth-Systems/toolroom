@@ -250,3 +250,150 @@ export const makeForm = async (): Promise<OutputFile> => {
   form.updateFieldAppearances(regular);
   return { name: "sample-form.pdf", data: await saveDocument(document) };
 };
+
+/** Made-up people of the sample payslips. The second value is the number of pages each one gets. */
+const PEOPLE: readonly [string, number, string][] = [
+  ["Asha Sample", 1, "Sales"],
+  ["Ravi Example", 2, "Transport"],
+  ["Meera Demo", 1, "Office"],
+  ["Joseph Test", 1, "Sales"],
+  ["Farah Model", 2, "Workshop"],
+  ["Kiran Draft", 1, "Office"],
+];
+
+/** Makes the payslips of a small company in one file, as payroll programs print them. */
+export const makePayslips = async (): Promise<OutputFile> => {
+  const { document, regular, bold } = await start("Sample payslips");
+  PEOPLE.forEach(([person, count, team], index) => {
+    for (let part = 0; part < count; part += 1) {
+      const page = document.addPage(A4);
+      /** Writes one line. */
+      const put = (
+        text: string,
+        x: number,
+        y: number,
+        size = 11,
+        font = regular,
+      ) => page.drawText(text, { x, y, size, font, color: INK });
+      put("Sample Company", 56, 780, 18, bold);
+      put(
+        "Payslip for November 2026. All names and amounts are made up.",
+        56,
+        760,
+      );
+      if (part) {
+        put("Notes to the payslip", 56, 715, 13, bold);
+        put("Overtime is paid with the salary of the next month.", 56, 690);
+        continue;
+      }
+      put("Employee ID:", 56, 715, 11, bold);
+      put(`SC-${1041 + index * 7}`, 150, 715);
+      put("Name:", 56, 697, 11, bold);
+      put(person, 150, 697);
+      put("Team:", 330, 715, 11, bold);
+      put(team, 400, 715);
+      put("Month:", 330, 697, 11, bold);
+      put("November 2026", 400, 697);
+      const pay = 32000 + index * 2750;
+      [
+        ["Basic pay", pay],
+        ["Travel allowance", 1800],
+        ["Provident fund", -Math.round(pay * 0.12)],
+        ["Net pay", pay + 1800 - Math.round(pay * 0.12)],
+      ].forEach(([text, amount], row) => {
+        const y = 650 - row * 22;
+        page.drawRectangle({
+          x: 50,
+          y: y - 7,
+          width: 495,
+          height: 22,
+          color: row % 2 ? rgb(1, 1, 1) : PALE,
+        });
+        const font = row === 3 ? bold : regular;
+        put(String(text), 56, y, 11, font);
+        const written = Number(amount).toLocaleString("en-IN");
+        put(written, 536 - font.widthOfTextAtSize(written, 11), y, 11, font);
+      });
+    }
+  });
+  return { name: "sample-payslips.pdf", data: await saveDocument(document) };
+};
+
+/** Makes a proposal of a few pages with headings, lists, a table and page numbers. */
+export const makeProposal = async (): Promise<OutputFile> => {
+  const { GOALS, PARTS, PLOTS, STEPS, SUBTITLE, TITLE } =
+    await import("../_word/proposal");
+  const { document, regular, bold } = await start("Sample proposal");
+  const [left, right] = [70, A4[0] - 70];
+  let page = document.addPage(A4);
+  let y = 760;
+  /** Goes down, and on to a new page at the end of one. */
+  const move = (space: number) => {
+    y -= space;
+    if (y > 90) return;
+    page = document.addPage(A4);
+    y = 750;
+  };
+  /** Writes a text over as many lines as it needs. */
+  const put = (text: string, size = 11, font = regular, indent = 0) =>
+    wrap(text, font, size, right - left - indent).forEach((line) => {
+      page.drawText(line, { x: left + indent, y, size, font, color: INK });
+      move(size * 1.4);
+    });
+  put(TITLE, 24, bold);
+  put(SUBTITLE);
+  PARTS.forEach(([title, text], part) => {
+    move(14);
+    if (y < 180) move(200);
+    put(title, 15, bold);
+    y -= 4;
+    put(text);
+    y -= 6;
+    /** Writes the entries of a list with their marks. */
+    const list = (entries: readonly string[], mark: (at: number) => string) =>
+      entries.forEach((entry, at) => {
+        page.drawText(mark(at), { x: left + 14, y, size: 11, font: regular });
+        put(entry, 11, regular, 32);
+      });
+    if (part === 0) list(GOALS, () => "\u2022");
+    if (part === PARTS.length - 1) list(STEPS, (at) => `${at + 1}.`);
+    if (part !== 1) return;
+    const columns = [left, left + 220, left + 330, right];
+    const top = y + 8;
+    PLOTS.forEach((cells, row) => {
+      const font = row ? regular : bold;
+      cells.forEach((cell, column) => {
+        const x =
+          column === 1
+            ? columns[2] - 6 - font.widthOfTextAtSize(cell, 11)
+            : columns[column] + 6;
+        page.drawText(cell, { x, y: top - 14 - row * 20, size: 11, font });
+      });
+    });
+    const bottom = top - PLOTS.length * 20;
+    const line = { thickness: 0.6, color: GREY };
+    PLOTS.concat([[]]).forEach((_, row) =>
+      page.drawLine({
+        start: { x: left, y: top - row * 20 },
+        end: { x: right, y: top - row * 20 },
+        ...line,
+      }),
+    );
+    for (const x of columns)
+      page.drawLine({ start: { x, y: top }, end: { x, y: bottom }, ...line });
+    y = bottom - 10;
+  });
+  document.getPages().forEach((own, index, all) => {
+    const text = `Page ${index + 1} of ${all.length}`;
+    const x = A4[0] / 2 - regular.widthOfTextAtSize(text, 9) / 2;
+    own.drawText(text, { x, y: 40, size: 9, font: regular, color: GREY });
+    own.drawText("Sample proposal, all names are made up", {
+      x: left,
+      y: 800,
+      size: 9,
+      font: regular,
+      color: GREY,
+    });
+  });
+  return { name: "sample-proposal.pdf", data: await saveDocument(document) };
+};

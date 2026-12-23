@@ -21,7 +21,7 @@ export const meta = defineTool({
     "markdown page break",
   ],
   icon: FileDown,
-  related: ["markdown-editor", "pdf-to-text", "merge-pdf"],
+  related: ["markdown-editor", "word-to-pdf", "pdf-to-text", "merge-pdf"],
   addedAt: "2026-12-23",
   updatedAt: "2026-12-23",
   status: "stable",

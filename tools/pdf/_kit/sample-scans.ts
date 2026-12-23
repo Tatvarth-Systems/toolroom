@@ -304,3 +304,92 @@ export const makeSideScans = async (): Promise<OutputFile[]> => {
     await makeSide("sample-backs.pdf", [8, 6, 4, 2]),
   ];
 };
+
+const LETTER = [
+  "Dear Ms Sample,",
+  "",
+  "Thank you for your order of 14 March 2026. Two of the three",
+  "parcels left our store this morning. The third one follows on",
+  "Friday, because the blue lamp has to come from another town.",
+  "",
+  "You don't have to pay for the second delivery. If the lamp",
+  "doesn't arrive by 27 March, please call 000 0123 and mention",
+  "order number SL-20418.",
+  "",
+  "With kind regards,",
+  "Sample Lamps",
+];
+
+const BILL = [
+  ["Item", "Quantity", "Price", "Amount"],
+  ["Desk lamp, white", "2", "1,150.00", "2,300.00"],
+  ["Desk lamp, blue", "1", "1,150.00", "1,150.00"],
+  ["Light bulb 9 W", "6", "95.50", "573.00"],
+  ["Total", "", "", "4,023.00"],
+];
+
+/** Makes a scanned letter that lies a little crooked, and a bill that went through the scanner sideways. */
+export const makeWordScan = async (): Promise<OutputFile> => {
+  const document = await PDFDocument.create({ updateMetadata: false });
+  document.setTitle("Sample scanned letter");
+  await addScan(
+    document,
+    A4,
+    (pen, width) => {
+      pen.rotate(0.008);
+      const size = width / 48;
+      pen.font = `600 ${size * 1.8}px Georgia, serif`;
+      pen.fillText("Sample Lamps", width * 0.12, width * 0.16);
+      pen.font = `${size}px Georgia, serif`;
+      LETTER.forEach((line, row) =>
+        pen.fillText(line, width * 0.12, width * 0.27 + row * size * 1.7),
+      );
+    },
+    11,
+  );
+  await addScan(
+    document,
+    [A4[1], A4[0]],
+    (pen, width, height) => {
+      // The sheet is upright, but the scanner saw it lying on its side.
+      pen.translate(0, height);
+      pen.rotate(-Math.PI / 2);
+      const size = height / 48;
+      const [left, top] = [height * 0.1, height * 0.3];
+      const [wide, row] = [height * 0.8, size * 2.6];
+      pen.font = `600 ${size * 1.8}px Arial, sans-serif`;
+      pen.fillText("Bill SL-20418", left, height * 0.16);
+      pen.font = `${size}px Arial, sans-serif`;
+      pen.fillText("For Asha Sample, 12 Example Street", left, height * 0.21);
+      pen.lineWidth = size / 12;
+      const edges = [0, 0.44, 0.6, 0.8, 1].map((share) => left + wide * share);
+      BILL.forEach((cells, index) => {
+        const y = top + index * row;
+        pen.font = `${index % 4 ? 400 : 600} ${size}px Arial, sans-serif`;
+        pen.strokeRect(left, y, wide, row);
+        cells.forEach((cell, column) => {
+          pen.textAlign = column ? "right" : "left";
+          pen.fillText(
+            cell,
+            column ? edges[column + 1] - size * 0.6 : left + size * 0.6,
+            y + row * 0.64,
+          );
+        });
+      });
+      pen.textAlign = "left";
+      for (const edge of edges.slice(1, -1)) {
+        pen.beginPath();
+        pen.moveTo(edge, top);
+        pen.lineTo(edge, top + row * BILL.length);
+        pen.stroke();
+      }
+      pen.fillText(
+        "Please pay within 15 days. All names and amounts are made up.",
+        left,
+        top + row * (BILL.length + 1.4),
+      );
+    },
+    12,
+  );
+  return { name: "sample-scan.pdf", data: await saveDocument(document) };
+};

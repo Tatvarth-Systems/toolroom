@@ -51,7 +51,7 @@ export const content = defineContent({
     {
       question: "Does it work with scanned documents?",
       answer:
-        "Yes, with boxes drawn by hand. The search only finds real text, so it can't help with a plain scan.",
+        "Yes, with boxes drawn by hand. The search only finds real text, so it can't help with a plain scan. OCR PDF can add text to one first, although it may misread a name, so check every page.",
     },
     {
       question: "Are my documents sent to a server?",

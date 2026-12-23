@@ -53,7 +53,7 @@ const SizeBar = ({ before, after }: { before: number; after: number }) => (
 );
 
 /** Runs a task that changes the whole look or size of a file, then shows the result beside the original before it is saved. */
-export const ResultPanel = <Input,>({
+export const ResultPanel = <Input, Result extends Outcome = Outcome>({
   pdf,
   input,
   task,
@@ -65,12 +65,12 @@ export const ResultPanel = <Input,>({
   pdf: OpenPdf;
   /** What to run. Keep the same object while nothing changes; null turns the button off. */
   input: Input | null;
-  task: Task<Input, Outcome>;
+  task: Task<Input, Result>;
   label: string;
   busyLabel: string;
   hint?: ReactNode;
   /** Shown with the result, for instance a way to go further. */
-  children?: (outcome: Outcome) => ReactNode;
+  children?: (outcome: Result) => ReactNode;
 }) => {
   const { run, cancel, read } = useTask(task);
   const { busy, progress, output, error } = read(input);

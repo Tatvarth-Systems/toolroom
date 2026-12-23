@@ -801,10 +801,10 @@ export const categories = [
     name: "PDF tools",
     shortName: "PDF",
     description:
-      "Free PDF tools to merge, split, compress and convert PDF files in your browser. Private by design: your documents are never uploaded.",
+      "Free PDF tools to merge, split, compress, convert, edit, sign and redact files in your browser. Your documents are never uploaded.",
     intro: [
-      "Merge, split, reorder, compress and convert PDF files without installing anything. Handy for applications, invoices, scanned documents and reports.",
-      "Your PDFs are processed locally in your browser. They are never uploaded, which matters when the document holds IDs, contracts or financial details.",
+      "Everything a PDF needs between receiving it and sending it on: put pages in order, get a file below an upload limit, fill in and sign a form, make a scan searchable, or turn a document into Word, Excel or pictures.",
+      "Many PDF sites ask you to upload the file first. Here your browser opens it and does the work on your own device, so payslips, contracts and ID copies aren't sent to anyone. You see the pages while you work and get a new file, while your original stays as it is.",
     ],
     icon: FileText,
     tone: "rose",
@@ -812,7 +812,7 @@ export const categories = [
       {
         question: "Are my PDF files uploaded to a server?",
         answer:
-          "No. PDFs are opened and edited in your browser, so contracts, statements and other private documents never leave your device.",
+          "No. PDFs are opened and edited in your browser, so contracts, statements and other private documents never leave your device. To see it for yourself, open the Network tab of your browser's developer tools: no request carries your file.",
       },
       {
         question: "Do I need Adobe Acrobat or other software?",
@@ -820,9 +820,24 @@ export const categories = [
           "No. The PDF tools work in any modern browser on Windows, macOS, Linux, Android and iOS, with nothing to install.",
       },
       {
-        question: "What can I do with the PDF tools?",
+        question: "Is there a limit on file size or the number of files?",
         answer:
-          "Merge, split and reorder pages, compress files, convert between PDFs and images, and add page numbers. The groups on this page show which tools are live and which are coming soon.",
+          "The tools set no limit and there is no daily quota. Files are handled in the memory of your device, so a computer copes with larger ones than a phone.",
+      },
+      {
+        question: "Do the tools add a watermark or change my original?",
+        answer:
+          "Neither. There is no watermark, and every tool saves a new file. Your original stays where it is, unchanged.",
+      },
+      {
+        question: "My PDF is a scan. Which tools work with it?",
+        answer:
+          "All that treat pages as a whole: merging, splitting, compressing, printing, signing and protecting. Tools that read words need text in the file, so run a scan through OCR PDF first. It reads English and Hindi.",
+      },
+      {
+        question: "Can I open files that have a password?",
+        answer:
+          "Yes, if you know it. The tool asks for the password and uses it on your device only. A password that nobody remembers can't be recovered here.",
       },
     ],
     groups: [
@@ -840,7 +855,7 @@ export const categories = [
           {
             question: "Should I extract, delete or split?",
             answer:
-              "Extract when you want a few pages out of many, delete when you want nearly all of them, and split when every page should end up in one of several files.",
+              "Extract when you want a few pages out of many, delete when you want nearly all of them, and split when every page should end up in one of several files. For a file full of payslips or invoices, Split PDF by Text finds where each one begins and names the files.",
           },
           {
             question: "Do links, bookmarks and form fields survive?",
@@ -915,10 +930,10 @@ export const categories = [
         name: "Convert",
         title: "PDF converters",
         description:
-          "Turn photos and Markdown into PDF, or get pictures, text and tables out of one. Free PDF converters that run in your browser, with no uploads.",
+          "Convert PDF to Word, Excel, text or pictures, turn Word files and photos into PDF, and make scans searchable. Free, in your browser, no uploads.",
         intro: [
-          "Turn photos, screenshots or Markdown into a PDF, or go the other way: save pages as JPG or PNG, take out the original photos, copy the text, or bring the table of a bank statement into Excel.",
-          "Each converter works from what is really in the file. Text and numbers are read, not guessed from a picture, and photos are copied without losing quality where the format allows it.",
+          "Turn Word files, photos or Markdown into a PDF, or go the other way: edit the text in Word, save pages as JPG or PNG, take out the original photos, or bring the table of a bank statement into Excel.",
+          "Most converters work from the text that is really in the file, so words and numbers are copied and not guessed. When a page is only a picture, OCR PDF reads the words from it first, in English and Hindi.",
         ],
         faq: [
           {
@@ -929,7 +944,12 @@ export const categories = [
           {
             question: "Can I get text or tables out of a scanned PDF?",
             answer:
-              "Not with these converters. A scan holds only a photo of the page, so there is no text to read. The tools tell you when that is the case.",
+              "Yes, in two steps. A scan holds only a photo of the page, so run it through OCR PDF first, which puts text behind the picture. Then open the new file in PDF to Word, Text or Excel. Check names and numbers, because text recognition makes mistakes.",
+          },
+          {
+            question: "Will a converted Word file look exactly like the PDF?",
+            answer:
+              "Close for letters, contracts and reports, less so for flyers and forms. A PDF only knows where words are printed, so headings, lists and tables have to be worked out. PDF to Word shows the result before you save it.",
           },
           {
             question: "Why does the table look different in Excel?",

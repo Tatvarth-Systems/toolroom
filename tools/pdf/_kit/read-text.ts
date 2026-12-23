@@ -3,6 +3,7 @@ import { OPS, Util } from "pdfjs-dist";
 import {
   placeLetters,
   tidyPieces,
+  type Area,
   type PageText,
   type Piece,
   type Rule,
@@ -19,6 +20,8 @@ export type ReadOptions = {
   looks?: boolean;
   /** Lines and frames, which help to find tables. */
   rules?: boolean;
+  /** Where pictures lie. */
+  pictures?: boolean;
   /** The exact place of every letter, to cover some of them. */
   letters?: boolean;
 };
@@ -30,9 +33,17 @@ const place = ([a, b, c, d, e, f]: Matrix, x: number, y: number) =>
 /** Thickest line, in points, that counts as one. Anything thicker is an area. */
 const THICKEST = 3;
 
-/** Finds straight lines among the drawing commands of a page. */
-const readRules = async (page: Page, view: Matrix) => {
+/** Drawing commands that put one picture into a square of the size 1. */
+const PICTURES: readonly number[] = [
+  OPS.paintImageXObject,
+  OPS.paintInlineImageXObject,
+  OPS.paintImageMaskXObject,
+];
+
+/** Finds straight lines and pictures among the drawing commands of a page. */
+const readDrawing = async (page: Page, view: Matrix) => {
   const { fnArray, argsArray } = await page.getOperatorList();
+  const pictures: Area[] = [];
   const across: Rule[] = [];
   const down: Rule[] = [];
   /** Notes a line if it goes straight across or down and is long enough. */
@@ -68,7 +79,23 @@ const readRules = async (page: Page, view: Matrix) => {
       if (own) matrix = Util.transform(matrix, own) as Matrix;
     } else if (operation === OPS.paintFormXObjectEnd)
       matrix = saved.pop() ?? matrix;
-    else if (operation === OPS.constructPath && values) {
+    else if (PICTURES.includes(operation)) {
+      const corners = [
+        [0, 0],
+        [1, 0],
+        [0, 1],
+        [1, 1],
+      ].map(([x, y]) => place(matrix, x, y));
+      const [across, down] = [0, 1].map((side) =>
+        corners.map((corner) => corner[side]),
+      );
+      pictures.push({
+        left: Math.min(...across),
+        right: Math.max(...across),
+        top: Math.min(...down),
+        bottom: Math.max(...down),
+      });
+    } else if (operation === OPS.constructPath && values) {
       const [how, [path], box] = values as [
         number,
         [Float32Array | undefined],
@@ -107,7 +134,7 @@ const readRules = async (page: Page, view: Matrix) => {
       }
     }
   });
-  return { across, down };
+  return { across, down, pictures };
 };
 
 /** Reads how wide the letters of each font on a page are, in thousandths of their size. */
@@ -157,11 +184,30 @@ const readLinks = async (page: Page, view: Matrix) =>
     };
   });
 
+/** Turns the letter o into the hollow dot that it stands for in lists of Word, where it has a font of its own. */
+const mendDots = (pieces: readonly Piece[]): Piece[] =>
+  pieces.map((piece, index) => {
+    const next = pieces[index + 1];
+    const isDot =
+      piece.text === "o" &&
+      piece.mono &&
+      next &&
+      !next.mono &&
+      Math.abs(next.baseline - piece.baseline) < 2 &&
+      next.left > piece.right;
+    return isDot ? { ...piece, text: "◦" } : piece;
+  });
+
 /** Reads the text of a page with the place of every piece. */
 export const readPageText = async (
   document: ViewerDocument,
   index: number,
-  { looks = false, rules = false, letters: exact = false }: ReadOptions = {},
+  {
+    looks = false,
+    rules = false,
+    pictures = false,
+    letters: exact = false,
+  }: ReadOptions = {},
 ): Promise<PageText> => {
   const page = await document.getPage(index + 1);
   const viewport = page.getViewport({ scale: 1 });
@@ -174,7 +220,7 @@ export const readPageText = async (
 
   const fonts = new Map<
     string,
-    Pick<Piece, "bold" | "italic" | "mono" | "serif">
+    Pick<Piece, "bold" | "italic" | "mono" | "serif" | "font">
   >();
   /** Says how a font looks. */
   const lookOf = (id: string) => {
@@ -188,6 +234,7 @@ export const readPageText = async (
           ...look,
           bold: /bold|black|heavy|demi/i.test(name),
           italic: /italic|oblique/i.test(name),
+          font: name,
         };
       }
       fonts.set(id, look);
@@ -243,7 +290,7 @@ export const readPageText = async (
     });
     layers.set(turn, pieces);
   }
-  const lines = rules ? await readRules(page, view) : { across: [], down: [] };
+  const drawing = rules || pictures ? await readDrawing(page, view) : undefined;
   page.cleanup();
   /** Counts the letters of a layer. */
   const letters = ({ pieces }: TextLayer) =>
@@ -252,9 +299,14 @@ export const readPageText = async (
     width: viewport.width,
     height: viewport.height,
     layers: [...layers]
-      .map(([angle, pieces]) => ({ angle, pieces: tidyPieces(pieces) }))
+      .map(([angle, pieces]) => ({
+        angle,
+        pieces: mendDots(tidyPieces(pieces)),
+      }))
       .filter(({ pieces }) => pieces.length)
       .sort((x, y) => letters(y) - letters(x)),
-    ...lines,
+    across: (rules && drawing?.across) || [],
+    down: (rules && drawing?.down) || [],
+    ...(pictures && { pictures: drawing?.pictures }),
   };
 };

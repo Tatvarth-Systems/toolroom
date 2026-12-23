@@ -13,6 +13,8 @@ export type Piece = {
   mono?: boolean;
   serif?: boolean;
   rtl?: boolean;
+  /** Name of the font as the file gives it. */
+  font?: string;
   /** Address that a click on it opens. */
   link?: string;
   /** Stands exactly above or below others, as the entries of a column do. */
@@ -23,6 +25,9 @@ export type Piece = {
 
 /** A drawn line: `at` is its place across its own direction, and it runs from `from` to `to`. */
 export type Rule = { at: number; from: number; to: number };
+
+/** The place that a picture takes up. */
+export type Area = { left: number; right: number; top: number; bottom: number };
 
 /** The text of a page that runs in one direction. */
 export type TextLayer = {
@@ -40,6 +45,8 @@ export type PageText = {
   /** Lines that go across and down, as in the frame of a table. */
   across: Rule[];
   down: Rule[];
+  /** Places of pictures. Only known when asked for. */
+  pictures?: Area[];
 };
 
 /** Pieces that stand on one line, from left to right, or the other way in Arabic and Hebrew. */
@@ -152,6 +159,9 @@ const isEcho = (a: Piece, b: Piece): boolean =>
   Math.abs(a.left - b.left) < a.size * 0.2 &&
   Math.abs(a.baseline - b.baseline) < a.size * 0.2;
 
+/** Size of raised and lowered letters against their line, at most. Browsers print them with 0.83. */
+export const RAISED = 0.85;
+
 /** Whether a piece stands on a line, or is a raised or lowered letter beside it. */
 const isOnLine = (
   line: { baseline: number; size: number },
@@ -161,7 +171,7 @@ const isOnLine = (
   const offset = small.baseline - large.baseline;
   return (
     Math.abs(offset) <= small.size * 0.3 ||
-    (small.size <= large.size * 0.8 &&
+    (small.size <= large.size * RAISED &&
       offset > -large.size * 0.6 &&
       offset < large.size * 0.3)
   );

@@ -14,8 +14,8 @@ const contentSecurityPolicy = [
   // static.cloudflareinsights.com serves the Cloudflare Web Analytics beacon, which the
   // edge injects on every tatvarthsystems.com host. It reports to same-origin
   // /cdn-cgi/rum, so connect-src 'self' already covers it.
-  // 'wasm-unsafe-eval' lets the PDF tools run their image decoders, which are WebAssembly files
-  // served from /pdfjs. It doesn't allow eval() of JavaScript.
+  // 'wasm-unsafe-eval' lets the PDF tools run their image decoders and the text recognition, which
+  // are WebAssembly files served from /pdfjs and /ocr. It doesn't allow eval() of JavaScript.
   `script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'${isDev ? " 'unsafe-eval'" : ""} https://static.cloudflareinsights.com`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data:",

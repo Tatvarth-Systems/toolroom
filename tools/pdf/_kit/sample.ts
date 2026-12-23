@@ -334,7 +334,10 @@ export type SampleKind =
   | "private"
   | "versions"
   | "draft"
-  | "locked";
+  | "locked"
+  | "payslips"
+  | "proposal"
+  | "words";
 
 /** Makes sample files on the device. Scans are drawn, so they need no photo from anywhere. */
 export const makeSample = async ({
@@ -348,8 +351,9 @@ export const makeSample = async ({
     makeBlankScan,
     makeBookScan,
     makeSideScans,
+    makeWordScan,
   } = await import("./sample-scans");
-  const { makeAgreement, makeForm, makePlain } =
+  const { makeAgreement, makeForm, makePayslips, makePlain, makeProposal } =
     await import("./sample-papers");
   const { makeDraft, makeLocked, makePrivate, makeVersions } =
     await import("./sample-checks");
@@ -357,6 +361,9 @@ export const makeSample = async ({
   if (kind === "versions") return makeVersions();
   if (kind === "draft") return [await makeDraft()];
   if (kind === "locked") return [await makeLocked()];
+  if (kind === "words") return [await makeWordScan()];
+  if (kind === "proposal") return [await makeProposal()];
+  if (kind === "payslips") return [await makePayslips()];
   if (kind === "plain") return [await makePlain()];
   if (kind === "agreement") return [await makeAgreement()];
   if (kind === "form") return [await makeForm()];

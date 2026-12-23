@@ -31,6 +31,7 @@ const mimeOf = (name: string): string =>
     png: "image/png",
     webp: "image/webp",
     csv: "text/csv",
+    docx: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
     xlsx: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
   })[name.split(".").pop()?.toLowerCase() ?? ""] ?? "application/octet-stream";
 

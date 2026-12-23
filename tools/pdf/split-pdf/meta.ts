@@ -22,7 +22,12 @@ export const meta = defineTool({
     "save each pdf page separately",
   ],
   icon: Scissors,
-  related: ["extract-pdf-pages", "merge-pdf", "delete-pdf-pages"],
+  related: [
+    "split-pdf-by-text",
+    "extract-pdf-pages",
+    "merge-pdf",
+    "delete-pdf-pages",
+  ],
   addedAt: "2026-12-23",
   updatedAt: "2026-12-23",
   status: "stable",

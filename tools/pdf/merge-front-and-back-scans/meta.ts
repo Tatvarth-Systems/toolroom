@@ -21,7 +21,7 @@ export const meta = defineTool({
     "alternate pages pdf",
   ],
   icon: Layers2,
-  related: ["remove-blank-pages", "merge-pdf", "reorder-pdf-pages"],
+  related: ["remove-blank-pages", "ocr-pdf", "merge-pdf", "reorder-pdf-pages"],
   addedAt: "2026-12-23",
   updatedAt: "2026-12-23",
   status: "stable",

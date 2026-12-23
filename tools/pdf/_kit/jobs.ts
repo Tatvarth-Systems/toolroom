@@ -38,6 +38,9 @@ export const jobs = {
   inspect: () => import("../pdf-inspector/logic").then((m) => m.inspectPdf),
   detach: () =>
     import("../pdf-inspector/logic").then((m) => m.extractAttachments),
+  letter: () => import("../ocr-pdf/logic").then((m) => m.addReadText),
+  word: () => import("../pdf-to-word/write-docx").then((m) => m.writeDocx),
+  wordSample: () => import("../_word/sample").then((m) => m.makeWordSample),
   sample: () => import("./sample").then((m) => m.makeSample),
 };
 

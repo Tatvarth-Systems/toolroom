@@ -231,9 +231,15 @@ export const getStartHereTools = (slug: string, limit = 6): ToolMeta[] => {
 export const getNewestTools = (limit = 8): ToolMeta[] =>
   [...tools].sort((a, b) => b.addedAt.localeCompare(a.addedAt)).slice(0, limit);
 
-/** Returns featured tools, topped up with the newest ones when fewer are featured. */
+/** Returns featured tools, one from each category in turn, topped up with the newest ones when fewer are featured. */
 export const getFeaturedTools = (limit = 8): ToolMeta[] => {
-  const featured = tools.filter((tool) => tool.featured);
+  const perCategory = categories.map(({ slug }) =>
+    tools.filter((tool) => tool.featured && tool.category === slug),
+  );
+  const rounds = Math.max(...perCategory.map((list) => list.length));
+  const featured = Array.from({ length: rounds }, (_, round) =>
+    perCategory.flatMap((list) => list.slice(round, round + 1)),
+  ).flat();
   const rest = getNewestTools(tools.length).filter((tool) => !tool.featured);
   return [...featured, ...rest].slice(0, limit);
 };

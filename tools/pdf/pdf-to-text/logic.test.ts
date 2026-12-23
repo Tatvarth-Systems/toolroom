@@ -1,14 +1,8 @@
 import { describe, expect, it } from "vitest";
 
 import type { PageText, Piece } from "../_kit/page-text";
-import {
-  checkText,
-  findRepeats,
-  joinLines,
-  writeMarkdownTable,
-  writeText,
-  type TextStyle,
-} from "./logic";
+import { checkText, findRepeats, joinLines } from "../_kit/paragraphs";
+import { writeMarkdownTable, writeText, type TextStyle } from "./logic";
 
 type Placed = Partial<Piece> & { text: string; at: [number, number] };
 

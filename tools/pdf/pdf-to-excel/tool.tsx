@@ -219,7 +219,7 @@ const Tables = ({
         <StatusLine
           error={
             isEmpty
-              ? "There is no text on these pages. They are probably scans, which are pictures of a table, so there is nothing to read."
+              ? "There is no text on these pages. They are probably scans, which are pictures of a table, so there is nothing to read. OCR PDF can add text to them first."
               : "No table was found on these pages. Try Whole pages, and set the column lines yourself."
           }
         />

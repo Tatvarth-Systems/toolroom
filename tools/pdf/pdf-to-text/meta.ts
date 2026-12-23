@@ -23,6 +23,8 @@ export const meta = defineTool({
   ],
   icon: FileType,
   related: [
+    "ocr-pdf",
+    "pdf-to-word",
     "pdf-to-excel",
     "remove-line-breaks",
     "kruti-dev-to-unicode",

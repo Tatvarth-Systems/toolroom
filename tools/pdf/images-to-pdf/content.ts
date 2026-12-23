@@ -43,7 +43,7 @@ export const content = defineContent({
       heading: "What isn't passed on",
       paragraphs: [
         "Photos carry notes that you don't see: the place where they were taken, the time and the phone model. These notes are left out of the PDF. The color profile is kept, because without it the colors of many phone photos would look dull.",
-        "The pages show pictures of text, not text. You can't search or select words in them, as with any scan. For both sides of an identity card at real size, use [ID Card Front and Back](/tools/id-card-front-and-back), which measures the card for you.",
+        "The pages show pictures of text, not text. You can't search or select words in them, as with any scan, until [OCR PDF](/tools/ocr-pdf) has read them. For both sides of an identity card at real size, use [ID Card Front and Back](/tools/id-card-front-and-back), which measures the card for you.",
       ],
     },
   ],

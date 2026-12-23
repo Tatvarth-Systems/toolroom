@@ -24,6 +24,7 @@ export const meta = defineTool({
   icon: Table2,
   related: [
     "excel-to-csv",
+    "ocr-pdf",
     "pdf-to-text",
     "csv-cleaner",
     "csv-pivot-table",

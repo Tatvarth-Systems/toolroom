@@ -35,7 +35,7 @@ export const content = defineContent({
     {
       heading: "Limits you should know",
       paragraphs: [
-        "The text of a scan is only a picture, so a scan can't be compared word by word with a file made on a computer. The tool tells you when a file has no text. Text that was moved shows up twice, once as removed and once as added.",
+        "The text of a scan is only a picture, so a scan can't be compared word by word with a file made on a computer. The tool tells you when a file has no text. [OCR PDF](/tools/ocr-pdf) can add it, but words it misreads then show up as changes. Text that was moved shows up twice, once as removed and once as added.",
         "Very different documents have little to compare, and the result says so. For plain text, code or tables use the [Diff Checker](/tools/diff-checker). An important contract still deserves a careful look, since a comparison shows what changed, not what it means.",
       ],
     },
