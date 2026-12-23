@@ -3,7 +3,8 @@
  * from this site and always match the installed versions: what pdf.js needs to draw a PDF
  * (character maps, standard fonts and image decoders) goes to public/pdfjs, and the text
  * recognition of Tesseract with its languages goes to public/ocr. The HEIC reader goes to
- * public/heic, unchanged and with its license, as the LGPL asks. Runs before dev and build.
+ * public/heic, unchanged and with its license, as the LGPL asks. The engine and the model that find
+ * people in photos go to public/cutout. Runs before dev and build.
  * Output is gitignored.
  * Usage: node scripts/copy-pdf-assets.mts
  */
@@ -95,4 +96,14 @@ copy("HEIC reader", "heic", versionOf(heic), [
   [join(heic, "libheif-wasm", "libheif-bundle.mjs"), "libheif-bundle.mjs"],
   [join(heic, "libheif-wasm", "LICENSE"), "LICENSE.txt"],
   [join(root, "scripts", "heic-notice.txt"), "NOTICE.txt"],
+]);
+
+const engine = join(modules, "onnxruntime-web");
+const model = join(root, "assets", "models", "modnet");
+copy("People finder", "cutout", `${versionOf(engine)} modnet-fp16`, [
+  [join(engine, "dist", "ort.wasm.bundle.min.mjs"), "ort.mjs"],
+  [join(engine, "dist", "ort-wasm-simd-threaded.wasm"), "ort.wasm"],
+  [join(model, "modnet-fp16.onnx"), "modnet.onnx"],
+  [join(model, "LICENSE.txt"), "MODNET-LICENSE.txt"],
+  [join(model, "SOURCE.md"), "MODNET-SOURCE.txt"],
 ]);

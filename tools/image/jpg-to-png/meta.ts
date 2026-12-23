@@ -21,7 +21,12 @@ export const meta = defineTool({
     "bulk jpg to png",
   ],
   icon: FileImage,
-  related: ["png-to-jpg", "webp-to-png", "image-resizer", "image-converter"],
+  related: [
+    "png-to-jpg",
+    "webp-to-png",
+    "image-resizer",
+    "transparent-background-maker",
+  ],
   addedAt: "2026-12-23",
   updatedAt: "2026-12-23",
   status: "stable",

@@ -166,6 +166,8 @@ Tools in `tools/image/` share code in `tools/image/_kit/`. Pictures are opened, 
 - Putting pictures together: a `Layout` (`tiles.ts`) says which part of which picture goes where. `TilesCanvas` shows it and the job `compose` makes the file from it at full size. Plan in pixels of the real pictures and use `scaleToFit` to stay below the size limits. The job `split` does the opposite.
 - `PictureOrder` lets people sort pictures by mouse, buttons and keyboard, through `arrange` of `usePictures`. `SaveWork` is the Download button for work that starts only on demand; `SaveOne` is built on it.
 - `seam.ts` finds what two scrolled screenshots have in common. It would rather find nothing than cut a page wrongly, so keep its tests when you change a limit.
+- Taking backgrounds away: `CutWorkspace` has the preview, the brush, the new background and saving. A tool only says how to cut (`Cut` in `cut-out.ts`): by color (`cut.ts`) or by a person that the model found (`person.ts`, `matte.ts`). Preview and file go through the same steps.
+- The model is MODNet (Apache-2.0) in `assets/models/modnet/`, with its source and license. `scripts/copy-pdf-assets.mts` puts it into `public/cutout/` beside ONNX Runtime, which has to stay out of the bundles: import only its types. When you update the package, change `ENGINE_VERSION` and `ENGINE_BYTES` in `engine.ts`; a test compares them. Try another model on real portraits first, since the smaller versions of this one tore holes into faces.
 - New files never carry the details of the old one, such as the place it was taken. A picture that is kept as it was goes through `cleanImage` first.
 - Show pictures on a canvas or with a `data:` address. The security policy blocks `blob:` addresses.
 

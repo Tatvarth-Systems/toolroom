@@ -26,7 +26,7 @@ export const meta = defineTool({
     "sign-pdf",
     "signature-resizer",
     "join-photo-and-signature",
-    "gst-invoice-generator",
+    "transparent-background-maker",
   ],
   addedAt: "2026-12-23",
   updatedAt: "2026-12-23",

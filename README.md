@@ -60,6 +60,8 @@ Key ideas:
 
 Copyright (c) 2026 Tatvarth Systems LLP. All rights reserved. See [LICENSE](./LICENSE) for details.
 
+The model in `assets/models/modnet/` (MODNet, finds people in photos) is licensed under the Apache License 2.0; its folder holds the license and the source.
+
 Fonts in `assets/fonts/` (Inter, used for share images) are licensed under the SIL Open Font License 1.1; see the license file alongside them.
 
 For licensing questions, contact [legal@tatvarthsystems.com](mailto:legal@tatvarthsystems.com).

@@ -12,6 +12,9 @@ export const jobs = {
   gif: () => import("./make-gif").then((m) => m.makeGif),
   gifLook: () => import("./gif-frames").then((m) => m.listGifFrames),
   gifSave: () => import("./gif-frames").then((m) => m.saveGifFrames),
+  person: () => import("./person").then((m) => m.findPerson),
+  cutLook: () => import("./cut-out").then((m) => m.lookAtCut),
+  cutSave: () => import("./cut-out").then((m) => m.saveCut),
   sheet: () => import("../passport-photo-maker/sheet").then((m) => m.makeSheet),
 };
 

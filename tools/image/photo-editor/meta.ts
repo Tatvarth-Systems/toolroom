@@ -28,7 +28,7 @@ export const meta = defineTool({
     "image-cropper",
     "add-text-to-image",
     "image-compressor",
-    "color-blindness-simulator",
+    "remove-background",
   ],
   addedAt: "2026-12-23",
   updatedAt: "2026-12-23",

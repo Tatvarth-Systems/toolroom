@@ -9,3 +9,5 @@
   Cache-Control: public,max-age=86400
 /heic/*
   Cache-Control: public,max-age=86400
+/cutout/*
+  Cache-Control: public,max-age=86400

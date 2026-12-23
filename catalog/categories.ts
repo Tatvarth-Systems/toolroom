@@ -728,9 +728,9 @@ export const categories = [
     name: "Image tools",
     shortName: "Image",
     description:
-      "Free image tools to resize, compress, crop and convert photos in your browser. Your images never leave your device and there are no watermarks.",
+      "Free image tools to resize, compress, convert and edit photos, remove backgrounds and make GIFs. All in your browser, with no uploads or watermarks.",
     intro: [
-      "Resize, compress, crop and convert images between PNG, JPEG and WebP. Prepare photos for websites, forms and social media in seconds.",
+      "Bring a photo to the size a form asks for, open HEIC pictures from an iPhone, cut out a person, mark up a screenshot or join several pictures into one. Most tools take a whole batch and save it as a ZIP.",
       "Images are processed by your own browser, not uploaded to a server, so personal photos and confidential screenshots stay on your device.",
     ],
     icon: ImageIcon,
@@ -749,7 +749,18 @@ export const categories = [
       {
         question: "Which image formats are supported?",
         answer:
-          "The common web formats: JPG, PNG and WebP. Because images are decoded on your device, other formats work when your browser can open them.",
+          "You can open JPG, PNG, WebP, AVIF, HEIC, TIFF, GIF and BMP files, and save as JPG, PNG, WebP or AVIF. HEIC and TIFF work in every current browser, because these tools bring their own readers.",
+      },
+      {
+        question: "Is there a limit on size or number?",
+        answer:
+          "Nobody counts your pictures. The limit is the memory of your device, so very large photos may fail on an older phone. The tool then says so.",
+      },
+      {
+        question:
+          "Do the new files still contain the place where a photo was taken?",
+        answer:
+          "No. The new files hold the picture without the hidden details of the old one, such as place, time and camera.",
       },
     ],
     groups: [
@@ -768,7 +779,7 @@ export const categories = [
         name: "Compress",
         title: "Compress images online",
         description:
-          "Reduce JPEG, PNG and WebP file sizes while keeping quality you choose. Free image compression in your browser, with no uploads or watermarks.",
+          "Make JPG, PNG, WebP and AVIF files smaller, or get a photo below an exact limit such as 50 KB. Free image compression in your browser, with no uploads.",
         intro: [
           "Shrink images for faster web pages, email attachments and upload limits. Compression happens on your device, so private photos are never sent anywhere.",
         ],
@@ -832,11 +843,11 @@ export const categories = [
       {
         slug: "edit",
         name: "Edit and mark",
-        title: "Edit photos and mark up images online",
+        title: "Edit photos and remove backgrounds online",
         description:
-          "Edit photos, add text, watermarks and borders, crop to a circle and annotate screenshots in your browser. Free, with no uploads and no account.",
+          "Edit photos, remove backgrounds, add text, watermarks and borders, and annotate screenshots in your browser. Free, with no uploads and no account.",
         intro: [
-          "Brighten a dark photo, write on it, sign it with your logo or put a border around it. For screenshots there are arrows, numbered steps and covers for private parts.",
+          "Brighten a dark photo, cut out a person, write on it, sign it with your logo or put a border around it. For screenshots there are arrows, numbered steps and covers for private parts.",
           "What you see is what you save: the preview and the file are made by the same steps, at the full size of your picture.",
         ],
         faq: [
@@ -848,7 +859,7 @@ export const categories = [
           {
             question: "Can I edit many pictures at once?",
             answer:
-              "Watermarks and borders work on a whole batch, which you download as a ZIP. The other tools here take one picture at a time, since each one needs its own touch.",
+              "Watermarks, borders and removed backgrounds work on a whole batch, which you download as a ZIP. The other tools here take one picture at a time, since each one needs its own touch.",
           },
           {
             question: "Can I go on editing a saved picture later?",

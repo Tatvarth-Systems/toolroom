@@ -27,7 +27,7 @@ export const meta = defineTool({
     "image-cropper",
     "add-border-to-image",
     "image-resizer",
-    "favicon-generator",
+    "remove-background",
   ],
   addedAt: "2026-12-23",
   updatedAt: "2026-12-23",
