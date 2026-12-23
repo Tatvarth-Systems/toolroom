@@ -13,6 +13,7 @@ import {
   storedAs,
   type FormatChoice,
   type SaveFormat,
+  type SourceFormat,
 } from "./formats";
 import { decodePicture } from "./open";
 import { paintPicture, posedSize } from "./paint";
@@ -82,18 +83,19 @@ const withoutDetails = async (file: Blob): Promise<Bytes | undefined> => {
   }
 };
 
-/** Follows a recipe and writes the new file. */
-export const makePicture = async ({
+/** Follows a recipe with a picture that is already open, and closes it. */
+export const makeFromBitmap = async ({
+  bitmap,
+  source,
   file,
-  page,
   recipe,
 }: {
-  file: Blob;
-  /** Page of a TIFF, counted from 0. */
-  page?: number;
+  bitmap: ImageBitmap;
+  source: SourceFormat;
+  /** The file it came from, unless it was put together here. */
+  file?: Blob;
   recipe: Recipe;
 }): Promise<Made> => {
-  const { bitmap, format: source } = await decodePicture(file, page);
   const pose = { turn: recipe.turn ?? UPRIGHT, tilt: recipe.tilt ?? 0 };
   const posed = posedSize(bitmap, pose);
   const area = recipe.crop ?? wholeOf(posed);
@@ -153,6 +155,7 @@ export const makePicture = async ({
       image = draw(1, background);
 
     const isUntouched =
+      file !== undefined &&
       !recipe.turn?.quarters &&
       !recipe.turn?.mirror &&
       !recipe.tilt &&
@@ -243,4 +246,19 @@ export const makePicture = async ({
   } finally {
     bitmap.close();
   }
+};
+
+/** Follows a recipe and writes the new file. */
+export const makePicture = async ({
+  file,
+  page,
+  recipe,
+}: {
+  file: Blob;
+  /** Page of a TIFF, counted from 0. */
+  page?: number;
+  recipe: Recipe;
+}): Promise<Made> => {
+  const { bitmap, format } = await decodePicture(file, page);
+  return makeFromBitmap({ bitmap, source: format, file, recipe });
 };

@@ -24,10 +24,13 @@ let nextId = 1;
 export const usePictures = ({
   single = false,
   preview,
+  paste = true,
 }: {
   single?: boolean;
   /** Longest side of a version to show on screen, when the tool needs one. */
   preview?: number;
+  /** Whether a pasted picture is meant for this list, when a tool has several. */
+  paste?: boolean;
 } = {}) => {
   const [entries, setEntries] = useState<Entry[]>([]);
   const isGone = useRef(false);
@@ -71,7 +74,7 @@ export const usePictures = ({
     },
     [single, preview],
   );
-  usePastedImage((file) => add([file]));
+  usePastedImage((file) => paste && add([file]));
 
   /** Takes one picture off the list. */
   const remove = useCallback(

@@ -157,6 +157,8 @@ Tools in `tools/image/` share code in `tools/image/_kit/`. Pictures are opened, 
 - Writing files: `encode.ts` uses the same encoders in every browser, because Safari can't write WebP and browsers silently save a PNG when they don't know a format. Import a codec by its file, not by its package, whose entry point needs headers that this site doesn't send.
 - `fit-size.ts` finds the best file below a size limit, and `palette.ts` reduces a PNG to 256 colors.
 - `paint.ts` turns, tilts, crops and scales in one step. Use it for previews as well, so that they match the saved file. `crop-rect.ts` and `picture-cropper.tsx` mark an area in pixels of the real picture.
+- Forms: `photo-rules.ts` holds what exams and passport offices ask for, each with its official source. Change `RULES_CHECKED` only after comparing all of them. `FittedPicture` makes a file of an exact size from a marked part, and `rule-notes.tsx` shows the source.
+- Pictures put together from several parts (`caption.ts`, `join.ts`, `ink.ts`) are drawn first and then go through `makeFromBitmap`, so size limits work for them too. `useJob` runs one such job by itself and `MadeView` shows the result.
 - New files never carry the details of the old one, such as the place it was taken. A picture that is kept as it was goes through `cleanImage` first.
 - Show pictures on a canvas or with a `data:` address. The security policy blocks `blob:` addresses.
 
@@ -217,6 +219,8 @@ These need a look on a schedule:
 | Landlord PAN limit (HRA)  | `tools/business/rent-receipt-generator/logic.ts`                  | After the Union Budget, and every April |
 | GS1 barcode sizes         | `tools/business/barcode-generator/logic.ts`                       | Every January                           |
 | Canadian GST, HST and PST | `tools/business/canada-sales-tax-calculator/logic.ts`             | Every April                             |
+| Exam photo and signature  | `tools/image/_kit/photo-rules.ts`                                 | Every quarter, and with each new notice |
+| Passport and visa photos  | `tools/image/_kit/photo-rules.ts`                                 | Every January and July                  |
 
 ## 5. Publish
 

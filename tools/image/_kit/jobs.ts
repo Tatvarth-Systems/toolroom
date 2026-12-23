@@ -3,6 +3,10 @@ export const jobs = {
   look: () => import("./look").then((m) => m.lookAt),
   open: () => import("./open").then((m) => m.openPicture),
   make: () => import("./make").then((m) => m.makePicture),
+  ink: () => import("./ink").then((m) => m.makeInk),
+  caption: () => import("./caption").then((m) => m.makeCaption),
+  join: () => import("./join").then((m) => m.makeJoined),
+  sheet: () => import("../passport-photo-maker/sheet").then((m) => m.makeSheet),
 };
 
 type Jobs = typeof jobs;

@@ -802,6 +802,34 @@ export const categories = [
         ],
       },
       {
+        slug: "forms",
+        name: "Forms and ID photos",
+        title: "Photo and signature tools for forms",
+        description:
+          "Make passport photos, fit photos and signatures to exam forms, add a name and date, and set the DPI. Free, and your documents stay on your device.",
+        intro: [
+          "Online forms are picky: a photo of 200 × 230 pixels, a signature between 10 and 20 KB, a scan at 300 DPI. These tools bring a picture from your phone to exactly those numbers.",
+          "Sizes for exams and passports come from official notices, each with a link and the day it was checked. When your form asks for something else, type its numbers yourself.",
+        ],
+        faq: [
+          {
+            question: "Is it safe to use these tools with ID photos?",
+            answer:
+              "The pictures are opened and changed by your own browser and are never sent anywhere. That also holds for signatures, which are worth protecting as much as the photo.",
+          },
+          {
+            question: "Which tool do I need for an online application?",
+            answer:
+              "Start with the Exam Photo Resizer if your exam is listed there. For any other form, use the Signature Resizer for the signature and type the size of the photo in the Exam Photo Resizer under My own sizes.",
+          },
+          {
+            question: "Will the form accept my file?",
+            answer:
+              "Its pixels, format and file size will fit the numbers you chose. Whether the face, background and light are right is decided by the authority, so read its notice as well.",
+          },
+        ],
+      },
+      {
         slug: "edit",
         name: "Edit",
         title: "Simple image editing tools",
