@@ -40,7 +40,7 @@ const columnWidth = (
   for (const row of rows.slice(0, WIDTH_SAMPLE)) {
     longest = Math.max(longest, (row[column] ?? "").length);
   }
-  return Math.min(Math.max(longest, 6), 36) + 2;
+  return Math.min(Math.max(longest, 6), 36) + 3;
 };
 
 /** Shows a line break inside a cell as a visible mark, since grid rows are one line high. */

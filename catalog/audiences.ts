@@ -125,8 +125,8 @@ export const audiences = [
       "percentage-calculator",
       "cgpa-to-percentage-calculator",
       "attendance-calculator",
-      "pomodoro-timer",
-      "scientific-calculator",
+      "merge-pdf",
+      "compress-pdf-to-size",
     ],
   },
   {
@@ -161,8 +161,8 @@ export const audiences = [
       "word-counter",
       "random-picker",
       "countdown-timer",
-      "average-calculator",
-      "readability-checker",
+      "ocr-pdf",
+      "pdf-pages-per-sheet",
       "kruti-dev-to-unicode",
     ],
   },
@@ -200,6 +200,7 @@ export const audiences = [
       "title-case-converter",
       "character-counter",
       "text-cleaner",
+      "pdf-to-word",
     ],
   },
   {
@@ -235,6 +236,8 @@ export const audiences = [
       "qr-code-generator",
       "ltv-cac-calculator",
       "character-counter",
+      "pdf-to-images",
+      "extract-images-from-pdf",
     ],
   },
   {
@@ -253,7 +256,8 @@ export const audiences = [
       "gst-calculator",
       "margin-calculator",
       "qr-code-generator",
-      "timesheet-calculator",
+      "sign-pdf",
+      "shipping-label-cropper",
     ],
     faq: [
       {
@@ -284,7 +288,7 @@ export const audiences = [
       "Datasets are read by your browser and stay on your device, which matters when they contain customer or financial records.",
     ],
     icon: ChartColumn,
-    featured: ["excel-to-csv", "csv-join", "csv-pivot-table"],
+    featured: ["excel-to-csv", "csv-join", "csv-pivot-table", "pdf-to-excel"],
     faq: [
       {
         question: "Are my datasets uploaded?",
@@ -318,8 +322,9 @@ export const audiences = [
       "tds-calculator",
       "gst-calculator",
       "gstin-validator",
+      "pdf-to-excel",
+      "split-pdf-by-text",
       "emi-calculator",
-      "compound-interest-calculator",
     ],
     faq: [
       {

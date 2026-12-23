@@ -801,10 +801,10 @@ export const categories = [
     name: "PDF tools",
     shortName: "PDF",
     description:
-      "Free PDF tools to merge, split, compress and convert PDF files in your browser. Private by design: your documents are never uploaded.",
+      "Free PDF tools to merge, split, compress, convert, edit, sign and redact files in your browser. Your documents are never uploaded.",
     intro: [
-      "Merge, split, reorder, compress and convert PDF files without installing anything. Handy for applications, invoices, scanned documents and reports.",
-      "Your PDFs are processed locally in your browser. They are never uploaded, which matters when the document holds IDs, contracts or financial details.",
+      "Everything a PDF needs between receiving it and sending it on: put pages in order, get a file below an upload limit, fill in and sign a form, make a scan searchable, or turn a document into Word, Excel or pictures.",
+      "Many PDF sites ask you to upload the file first. Here your browser opens it and does the work on your own device, so payslips, contracts and ID copies aren't sent to anyone. You see the pages while you work and get a new file, while your original stays as it is.",
     ],
     icon: FileText,
     tone: "rose",
@@ -812,7 +812,7 @@ export const categories = [
       {
         question: "Are my PDF files uploaded to a server?",
         answer:
-          "No. PDFs are opened and edited in your browser, so contracts, statements and other private documents never leave your device.",
+          "No. PDFs are opened and edited in your browser, so contracts, statements and other private documents never leave your device. To see it for yourself, open the Network tab of your browser's developer tools: no request carries your file.",
       },
       {
         question: "Do I need Adobe Acrobat or other software?",
@@ -820,9 +820,24 @@ export const categories = [
           "No. The PDF tools work in any modern browser on Windows, macOS, Linux, Android and iOS, with nothing to install.",
       },
       {
-        question: "What can I do with the PDF tools?",
+        question: "Is there a limit on file size or the number of files?",
         answer:
-          "Merge, split and reorder pages, compress files, convert between PDFs and images, and add page numbers. The groups on this page show which tools are live and which are coming soon.",
+          "The tools set no limit and there is no daily quota. Files are handled in the memory of your device, so a computer copes with larger ones than a phone.",
+      },
+      {
+        question: "Do the tools add a watermark or change my original?",
+        answer:
+          "Neither. There is no watermark, and every tool saves a new file. Your original stays where it is, unchanged.",
+      },
+      {
+        question: "My PDF is a scan. Which tools work with it?",
+        answer:
+          "All that treat pages as a whole: merging, splitting, compressing, printing, signing and protecting. Tools that read words need text in the file, so run a scan through OCR PDF first. It reads English and Hindi.",
+      },
+      {
+        question: "Can I open files that have a password?",
+        answer:
+          "Yes, if you know it. The tool asks for the password and uses it on your device only. A password that nobody remembers can't be recovered here.",
       },
     ],
     groups: [
@@ -831,9 +846,27 @@ export const categories = [
         name: "Merge and organise",
         title: "Merge, split and organise PDFs",
         description:
-          "Merge PDFs, split pages, reorder, rotate and delete pages in your browser. Free PDF organiser tools that never upload your documents.",
+          "Merge PDFs, split them, and extract, delete, reorder or rotate pages in your browser. Free page tools that never upload your documents.",
         intro: [
-          "Combine documents into one file, pull out the pages you need and put them in the right order, all without your PDF leaving your device.",
+          "Combine documents into one file, cut a long one into parts, pull out the pages you need and put the rest in the right order. You see every page while you work, so there is no guessing by number.",
+          "Pages are copied, not redrawn, so text stays sharp and searchable. Pages you leave out are really gone from the new file, and your original never changes.",
+        ],
+        faq: [
+          {
+            question: "Should I extract, delete or split?",
+            answer:
+              "Extract when you want a few pages out of many, delete when you want nearly all of them, and split when every page should end up in one of several files. For a file full of payslips or invoices, Split PDF by Text finds where each one begins and names the files.",
+          },
+          {
+            question: "Do links, bookmarks and form fields survive?",
+            answer:
+              "Yes, as long as the pages they belong to are in the new file. Links to pages you left out are removed, and a digital signature ends because the document has changed.",
+          },
+          {
+            question: "Is there a limit on pages or file size?",
+            answer:
+              "The tools set none. Files are handled in your device's memory, so a computer copes with larger ones than a phone.",
+          },
         ],
       },
       {
@@ -841,9 +874,55 @@ export const categories = [
         name: "Compress",
         title: "Compress PDF files online",
         description:
-          "Make PDF files smaller for email and upload limits. Free PDF compression that runs in your browser, so your documents stay private.",
+          "Make PDF files smaller for email and upload limits, or find out why they are so large. Free PDF compression that runs in your browser.",
         intro: [
-          "Reduce PDF size to get under portal and email attachment limits. Documents are processed locally and are never uploaded.",
+          "Get a PDF below the limit of a form or a mailbox. Pictures are fitted to the size they are shown at, while text stays sharp, selectable and searchable.",
+          "You see the new page beside the old one before you save anything. Documents are processed on your own device and are never uploaded.",
+        ],
+        faq: [
+          {
+            question: "Which tool should I start with?",
+            answer:
+              "If a form names a limit such as 200 KB, use Compress PDF to Size. If the file is just too heavy, use Compress PDF. If you wonder why it is so large, let the PDF Size Analyzer look inside.",
+          },
+          {
+            question: "Does compressing make text blurry?",
+            answer:
+              "Not text that you can select, because only pictures are changed. In a scan the text is part of the picture, so compare the result with the original before you save it.",
+          },
+          {
+            question: "Why can some PDFs not be made smaller?",
+            answer:
+              "Their pictures are already small, or the space goes to fonts and drawings. The tools say so when a setting saves next to nothing.",
+          },
+        ],
+      },
+      {
+        slug: "print",
+        name: "Print and scan",
+        title: "PDF tools for scans and printing",
+        description:
+          "Make booklets, print several pages per sheet, crop, resize and cut labels, or put scans in order. Free PDF print tools that run in your browser.",
+        intro: [
+          "Get a PDF ready for paper: fold it into a booklet, put several pages on a sheet, change the paper size, cut off margins or print labels and ID copies at the right size. You see every sheet before you waste one.",
+          "For the way back from paper, put the pages of a one-sided scanner in order, take out empty backs and turn scans of an open book into single pages. Contracts, labels and IDs are private, so no page is sent anywhere.",
+        ],
+        faq: [
+          {
+            question: "Which print setting should I use for these files?",
+            answer:
+              "Choose Actual size or 100% and the same paper as in the tool. Fit to page would shrink the sheet once more, and cards or labels would come out too small.",
+          },
+          {
+            question: "Booklet or pages per sheet: what is the difference?",
+            answer:
+              "Pages per sheet puts pages next to each other in reading order. A booklet puts them in an order that is only right once the sheets are printed on both sides, folded and put together.",
+          },
+          {
+            question: "Do pages lose quality?",
+            answer:
+              "Text and drawings don't, because pages are placed as they are and not turned into pictures. Photos of ID cards are straightened once and saved in high quality.",
+          },
         ],
       },
       {
@@ -851,9 +930,32 @@ export const categories = [
         name: "Convert",
         title: "PDF converters",
         description:
-          "Convert PDFs to images and images to PDF in your browser. Free PDF converters with no uploads, no sign-up and no watermarks.",
+          "Convert PDF to Word, Excel, text or pictures, turn Word files and photos into PDF, and make scans searchable. Free, in your browser, no uploads.",
         intro: [
-          "Turn scans and photos into a PDF, or export PDF pages as images, without sending your files to a conversion server.",
+          "Turn Word files, photos or Markdown into a PDF, or go the other way: edit the text in Word, save pages as JPG or PNG, take out the original photos, or bring the table of a bank statement into Excel.",
+          "Most converters work from the text that is really in the file, so words and numbers are copied and not guessed. When a page is only a picture, OCR PDF reads the words from it first, in English and Hindi.",
+        ],
+        faq: [
+          {
+            question: "PDF to Images or Extract Images: which one do I need?",
+            answer:
+              "PDF to Images saves whole pages as you see them, with text and drawings. Extract Images takes out only the photos and logos placed on the pages, in their original size.",
+          },
+          {
+            question: "Can I get text or tables out of a scanned PDF?",
+            answer:
+              "Yes, in two steps. A scan holds only a photo of the page, so run it through OCR PDF first, which puts text behind the picture. Then open the new file in PDF to Word, Text or Excel. Check names and numbers, because text recognition makes mistakes.",
+          },
+          {
+            question: "Will a converted Word file look exactly like the PDF?",
+            answer:
+              "Close for letters, contracts and reports, less so for flyers and forms. A PDF only knows where words are printed, so headings, lists and tables have to be worked out. PDF to Word shows the result before you save it.",
+          },
+          {
+            question: "Why does the table look different in Excel?",
+            answer:
+              "A PDF stores words and positions, not rows and columns. The table is worked out from the gaps between them. You can move, add or remove column lines before saving.",
+          },
         ],
       },
       {
@@ -861,9 +963,88 @@ export const categories = [
         name: "Edit",
         title: "Edit PDF files online",
         description:
-          "Add page numbers, watermarks and text to PDFs, or fill in forms, in your browser. Free PDF editing tools that keep documents on your device.",
+          "Edit and sign PDFs, fill in forms, and add page numbers, headers or watermarks in your browser. Free tools that keep documents on your device.",
         intro: [
-          "Make small changes to a PDF, such as numbering pages or stamping a watermark, without paying for desktop software.",
+          "Write on a page, sign a contract, fill in a form, or put a number, a date or a watermark on every page. Each tool shows the finished page while you work, so nothing has to be guessed or printed first.",
+          "Pages aren't turned into pictures. Text stays sharp and searchable, and links, bookmarks and form fields stay where they are. What you add becomes part of the page once you save.",
+        ],
+        faq: [
+          {
+            question: "Which tool do I need to fill in a form?",
+            answer:
+              "If you can click into the fields, use Fill PDF Form. If the form is a scan or was made for printing, use the PDF Editor and place text and ticks yourself.",
+          },
+          {
+            question: "Can I change what I added after saving?",
+            answer:
+              "No. Text, signatures and numbers become part of the page. Your original file is never changed, so keep it for a new version. Form fields are the exception, unless you lock them.",
+          },
+          {
+            question: "Can I edit a PDF that is protected?",
+            answer:
+              "If it needs a password to open, you have to type it. If its author limited changes, the tool asks you to confirm that you may edit the file.",
+          },
+          {
+            question: "What happens to a digital signature in the file?",
+            answer:
+              "It becomes invalid, because any change to a signed PDF breaks it. The tools warn you before you start.",
+          },
+        ],
+      },
+      {
+        slug: "security",
+        name: "Protect and redact",
+        title: "Protect, unlock and redact PDFs",
+        description:
+          "Put a password on a PDF, take off one you know, black out private details for good and remove hidden data. Free tools that run in your browser.",
+        intro: [
+          "Decide who can open a document and what it gives away. Lock it with a password before you send it, take the password off your own statements, black out names and numbers, or remove the author and other hidden details.",
+          "These are the files you least want to hand to a stranger's server, so nothing is sent to one. Documents and passwords stay in your browser, and each tool checks its result before it offers the new file.",
+        ],
+        faq: [
+          {
+            question: "Should I redact a file or protect it with a password?",
+            answer:
+              "A password keeps others out of the whole file. Redacting takes single details out for everyone. If the reader may see most of the document but not all of it, redact it. You can do both.",
+          },
+          {
+            question: "Is covering text with a black box in an editor enough?",
+            answer:
+              "No. The text stays below the box and can be copied out. Redact PDF replaces the page with a picture in which the covered part no longer exists.",
+          },
+          {
+            question: "Can you recover a forgotten password?",
+            answer:
+              "No. Unlock PDF only takes off a password that you can type. Without it, the content of an encrypted file can't be read.",
+          },
+        ],
+      },
+      {
+        slug: "inspect",
+        name: "Check and compare",
+        title: "Check and compare PDF files",
+        description:
+          "Compare two versions of a PDF word by word or by looks, and check fonts, page sizes, limits, links and attachments. Free, in your browser.",
+        intro: [
+          "Find out what a file really contains before you sign, print or pass it on. Put two versions next to each other to see every changed word, or read a full report on one file, from its fonts to the addresses behind its links.",
+          "These tools only read. Your files stay unchanged and on your device, which makes them fit for drafts and contracts that aren't public yet.",
+        ],
+        faq: [
+          {
+            question: "Which differences does a comparison find?",
+            answer:
+              "Added, removed and changed words, and in a second view everything that looks different, such as stamps, pictures and moved lines. The second view also works for scans.",
+          },
+          {
+            question: "Can I check if a PDF is dangerous?",
+            answer:
+              "You can see whether it holds scripts, attached files or links that start something, which is a good first look. It doesn't replace a virus scanner or asking the sender.",
+          },
+          {
+            question: "Can I check a digital signature here?",
+            answer:
+              "The report shows who a signature names and when it was made, but not whether it is valid. Open the file in Adobe Reader for that.",
+          },
         ],
       },
     ],

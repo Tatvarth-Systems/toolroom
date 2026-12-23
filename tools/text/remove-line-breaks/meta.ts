@@ -23,7 +23,7 @@ export const meta = defineTool({
     "fix pdf copy paste",
   ],
   icon: WrapText,
-  related: ["remove-extra-spaces", "text-cleaner", "html-to-text"],
+  related: ["remove-extra-spaces", "text-cleaner", "pdf-to-text"],
   addedAt: "2026-12-22",
   updatedAt: "2026-12-22",
   status: "stable",

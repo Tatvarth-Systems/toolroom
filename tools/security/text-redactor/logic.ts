@@ -172,16 +172,17 @@ const findNames = (source: string): Map<string, string> => {
   return names;
 };
 
-/** Hides personal details in a text. The same detail always gets the same placeholder. */
-export const redact = (
+/** A place with a personal detail. Places with the same key hold the same detail. */
+export type Place = { start: number; end: number; label: string; key: string };
+
+/** Finds personal details in a text, from start to end. No place overlaps another. */
+export const findPlaces = (
   source: string,
   kinds: ReadonlySet<Kind>,
-  words: readonly string[],
-  style: Style,
-): Redacted => {
+  words: readonly string[] = [],
+): Place[] => {
   const taken = new Uint8Array(source.length);
-  const found: { start: number; end: number; label: string; key: string }[] =
-    [];
+  const found: Place[] = [];
   /** Notes a place to hide, unless a part of it is hidden already. */
   const add = (start: number, value: string, label: string, key: string) => {
     const end = start + value.length;
@@ -233,7 +234,17 @@ export const redact = (
         add(match.index, match[0], "NAME", names.get(match[0]) ?? match[0]);
   }
 
-  found.sort((a, b) => a.start - b.start);
+  return found.sort((a, b) => a.start - b.start);
+};
+
+/** Hides personal details in a text. The same detail always gets the same placeholder. */
+export const redact = (
+  source: string,
+  kinds: ReadonlySet<Kind>,
+  words: readonly string[],
+  style: Style,
+): Redacted => {
+  const found = findPlaces(source, kinds, words);
   const labels = new Map<string, string>();
   const counts = new Map<string, number>();
   const originals = new Map<string, string>();

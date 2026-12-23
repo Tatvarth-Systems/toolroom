@@ -10,6 +10,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { todayIso } from "@/lib/dates";
 import { useHydrated } from "@/lib/use-hydrated";
+import { usePrintTitle } from "@/lib/use-print-title";
 import { cn } from "@/lib/utils";
 
 import { fileName, undrawable } from "./characters";
@@ -56,25 +57,7 @@ const PrintCopies = ({
   views: readonly DocumentView[];
   copies: readonly string[];
 }) => {
-  const title = fileName(views[0], "pdf").replace(/\.pdf$/, "");
-
-  useEffect(() => {
-    const pageTitle = document.title;
-    /** Browsers suggest the page title as the file name when printing to PDF. */
-    const before = () => {
-      document.title = title;
-    };
-    /** Puts the page's own title back. */
-    const after = () => {
-      document.title = pageTitle;
-    };
-    window.addEventListener("beforeprint", before);
-    window.addEventListener("afterprint", after);
-    return () => {
-      window.removeEventListener("beforeprint", before);
-      window.removeEventListener("afterprint", after);
-    };
-  }, [title]);
+  usePrintTitle(fileName(views[0], "pdf").replace(/\.pdf$/, ""));
 
   return createPortal(
     <div className="print-only text-[9pt]">

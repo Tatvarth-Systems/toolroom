@@ -74,7 +74,7 @@ export const content = defineContent({
     {
       question: "Should I also sign the copy?",
       answer:
-        "On paper, many people write the purpose and the date across the copy and sign it. That is the same idea and works well. For a file, the watermark takes its place.",
+        "On paper, many people write the purpose and the date across the copy and sign it. That is the same idea and works well. For a file, the watermark takes its place. To print both sides on one sheet, use ID Card Front and Back on One Page.",
     },
     {
       question: "Can I write in Hindi or another language?",

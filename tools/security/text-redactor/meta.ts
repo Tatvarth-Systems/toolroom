@@ -30,6 +30,7 @@ export const meta = defineTool({
     "blur-image",
     "aadhaar-masking",
     "text-encryption",
+    "redact-pdf",
   ],
   addedAt: "2026-12-23",
   updatedAt: "2026-12-23",

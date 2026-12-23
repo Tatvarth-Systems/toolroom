@@ -22,7 +22,7 @@ export const meta = defineTool({
     "markdown html online",
   ],
   icon: FileType,
-  related: ["html-to-markdown", "markdown-editor", "html-formatter"],
+  related: ["html-to-markdown", "markdown-to-pdf", "markdown-editor"],
   addedAt: "2026-12-22",
   updatedAt: "2026-12-22",
   status: "stable",

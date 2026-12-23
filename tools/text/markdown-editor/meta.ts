@@ -23,7 +23,7 @@ export const meta = defineTool({
     "write markdown online",
   ],
   icon: SquarePen,
-  related: ["markdown-to-html", "html-to-markdown", "word-counter"],
+  related: ["markdown-to-html", "markdown-to-pdf", "html-to-markdown"],
   addedAt: "2026-12-22",
   updatedAt: "2026-12-22",
   status: "stable",
