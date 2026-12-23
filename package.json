@@ -56,6 +56,7 @@
     "semver": "^7.8.6",
     "smol-toml": "^1.9.1",
     "sql-formatter": "^15.10.1",
+    "svgo": "4.1.0",
     "tailwind-merge": "^3.7.3",
     "turndown": "^7.2.5",
     "uqr": "0.1.3",

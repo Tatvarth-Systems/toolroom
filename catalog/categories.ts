@@ -874,10 +874,10 @@ export const categories = [
     name: "Design tools",
     shortName: "Design",
     description:
-      "Free design tools for colors, gradients, palettes, contrast checks and CSS snippets. Quick utilities for designers that run in your browser.",
+      "Free design tools for colors, gradients, CSS effects, type, layouts, SVG and icons. See the result, copy the code or save a file. Runs in your browser.",
     intro: [
-      "Pick and convert colors, build palettes and gradients, check contrast for accessibility and generate CSS for shadows and borders.",
-      "Each tool gives you copy-ready values, so you can move straight from exploring an idea to using it in your design file or stylesheet.",
+      "Find colors that work together and can be read, shape shadows, gradients and backgrounds, set type and layouts, and prepare SVG files, favicons and app icons.",
+      "Every tool shows the result while you change it. When it looks right, copy the code or save the file and carry on in your design program or project.",
     ],
     icon: Palette,
     tone: "fuchsia",
@@ -885,7 +885,7 @@ export const categories = [
       {
         question: "What do the design tools give me?",
         answer:
-          "Copy-ready values for stylesheets and design files: color codes in HEX, RGB and HSL, contrast ratios, gradients, shadows and type scales.",
+          "Finished code and files. You get color codes, palettes and CSS to copy, and patterns, waves, icons and placeholder pictures to save as SVG or PNG.",
       },
       {
         question: "Is my client work kept private?",
@@ -896,6 +896,16 @@ export const categories = [
         question: "Do I need a design app or a plugin?",
         answer:
           "No. Everything runs in a browser tab, so you can use the tools next to your design app or code editor without installing anything.",
+      },
+      {
+        question: "Can I use the results in client projects?",
+        answer:
+          "Yes. The code and graphics you make are yours to use, also commercially, and need no credit. Logos, photos and fonts that you bring along keep their own licenses.",
+      },
+      {
+        question: "Does the CSS work in every browser?",
+        answer:
+          "It is standard CSS for current versions of Chrome, Edge, Firefox and Safari. Where a feature is newer, the page of the tool says so.",
       },
     ],
     groups: [
@@ -914,9 +924,9 @@ export const categories = [
         name: "CSS generators",
         title: "CSS generators",
         description:
-          "Generate CSS for gradients, shadows, borders and layouts with a live preview. Free CSS generators that give you copy-ready code.",
+          "Make gradients, shadows, glass effects, buttons, shapes, easing curves and loaders with a live preview, then copy the CSS. Free and in your browser.",
         intro: [
-          "Design gradients, box shadows and rounded corners visually, then copy the CSS straight into your stylesheet.",
+          "Adjust gradients, shadows, corners, buttons and animations until they look right, then copy the CSS straight into your stylesheet.",
         ],
       },
       {

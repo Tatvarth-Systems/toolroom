@@ -86,6 +86,18 @@ Tools in `tools/developer/` share code in `tools/developer/_kit/`. Look there be
 - Commands: `shell.ts` splits a command the way a shell does and quotes words for Bash, PowerShell and Command Prompt. `curl.ts` builds on it.
 - `secrets.ts`: recognises secrets by their name or form. Add a new kind of key here, so that every tool that hides secrets learns it. In tests, join sample keys from pieces, because scanners report anything that looks real.
 
+### Shared parts for design tools
+
+Tools in `tools/design/` share code in `tools/design/_kit/`. Every design tool opens with a finished-looking result, offers presets where they help, and gives code to copy or a file to save. Color math lives in `lib/color.ts` (parsing any CSS color, OKLCH, contrast), and `components/ui/color-field.tsx` is the color input.
+
+- Controls and output: `slider.tsx`, `preset-row.tsx`, `layer-picker.tsx`, `code-output.tsx` (code with a Copy button), `color-export.tsx` with `export-colors.ts` (colors as CSS, Tailwind and more, and `tokenName` for safe names in CSS), and `image-size.tsx` (saves a drawing as PNG at a chosen size).
+- CSS helpers: `css.ts` (`px`, `fade`, `listProperty`, the `CHECKERBOARD` behind see-through pictures), `shade.ts`, `fluid.ts` (`clamp()` sizes) and `font-stacks.ts` (fonts that come with devices).
+- Pictures: `use-picture.ts` and `picture-input.tsx` open, drop or paste a picture, with a drawn sample until then. Pass `openLogo` and `drawLeaf` from `icon-canvas.ts` for tools that take logos, since those may be SVG files.
+- SVG: `svg.ts` reads the size of a visitor's SVG, adds missing namespaces and resizes it. `svg-source.tsx` is the input. In `draw-svg.ts`, use `svgUrl` only for SVG that we write, because it shortens the code, and `exactSvgUrl` for SVG from visitors.
+- Icons: `icon-canvas.ts` draws icons at any size, `icon-files.ts` writes ICO files and PNG files without transparency, and `icon-preview.tsx` shows them.
+
+**Never put a visitor's SVG into the page as markup.** It may contain scripts. Show it only as an image or a CSS background with a `data:` address, where scripts don't run.
+
 ### Shared parts for text tools
 
 Tools in `tools/text/` share code in `tools/text/_kit/`. They also reuse `useDataSource`, `DataInput`, `OutputPanel` and `OptionBar` from `tools/data/_table/`.

@@ -28,7 +28,7 @@ export const meta = defineTool({
     "css-pattern-generator",
     "mesh-gradient-generator",
     "clip-path-generator",
-    "gradient-generator",
+    "svg-optimizer",
   ],
   addedAt: "2026-12-23",
   updatedAt: "2026-12-23",

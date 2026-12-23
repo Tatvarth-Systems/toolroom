@@ -60,9 +60,9 @@ export const audiences = [
     name: "Designers",
     title: "Free tools for designers",
     description:
-      "Free browser tools for designers: colors, palettes, contrast checks, image resizing and CSS helpers. Fast, private and no sign-up needed.",
+      "Free browser tools for designers: colors, contrast checks, gradients, type, layouts, SVG and icons. Fast, private and no sign-up needed.",
     intro: [
-      "Color pickers, palette builders, contrast checkers and image helpers that give you copy-ready values for your design files and stylesheets.",
+      "Build palettes, check contrast, shape gradients and shadows, set type and prepare icons. You get code to copy or files to save.",
       "Images and assets are processed in your browser, so client work stays confidential.",
     ],
     icon: PenTool,
@@ -82,6 +82,14 @@ export const audiences = [
         answer:
           "No. The tools run in a browser tab next to whatever you design in, with nothing to install.",
       },
+    ],
+    featured: [
+      "color-converter",
+      "contrast-checker",
+      "palette-generator",
+      "gradient-generator",
+      "svg-optimizer",
+      "favicon-generator",
     ],
   },
   {

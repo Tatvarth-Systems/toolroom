@@ -22,3 +22,7 @@ export const listProperty = (
   entries.length > 1
     ? `${name}:\n  ${entries.join(",\n  ")};`
     : `${name}: ${entries[0] ?? "none"};`;
+
+/** Gray squares that stand for see-through parts of a picture. */
+export const CHECKERBOARD =
+  "repeating-conic-gradient(#d4d4d8 0 25%, #ffffff 0 50%) 0 0 / 16px 16px";

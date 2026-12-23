@@ -9,7 +9,11 @@ import { usePastedImage } from "@/tools/security/_kit/use-pasted-image";
 import { drawSample } from "./sample-picture";
 
 /** Holds the picture a tool works on. A drawn sample stands in until the visitor opens their own. */
-export const usePicture = () => {
+export const usePicture = (
+  /** Opens a file. Must be the same function on every render, like the next one. */
+  read: (file: File) => Promise<Photo> = openPhoto,
+  draw: () => HTMLCanvasElement = drawSample,
+) => {
   const [opened, setOpened] = useState<Photo>();
   const [error, setError] = useState("");
   const hydrated = useHydrated();
@@ -19,13 +23,13 @@ export const usePicture = () => {
     () =>
       hydrated
         ? {
-            canvas: drawSample(),
+            canvas: draw(),
             name: "sample",
             isPhoto: false,
             reduced: false,
           }
         : undefined,
-    [hydrated],
+    [hydrated, draw],
   );
 
   /** Opens a picture from the device, or says why that didn't work. */
@@ -33,7 +37,7 @@ export const usePicture = () => {
     const mine = ++turn.current;
     setError("");
     try {
-      const next = await openPhoto(file);
+      const next = await read(file);
       if (mine === turn.current) setOpened(next);
     } catch (problem) {
       if (mine === turn.current)
