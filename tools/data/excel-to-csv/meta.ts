@@ -24,7 +24,7 @@ export const meta = defineTool({
     "convert all sheets to csv",
   ],
   icon: FileSpreadsheet,
-  related: ["csv-to-excel", "csv-viewer", "csv-to-json"],
+  related: ["csv-to-excel", "csv-viewer", "pdf-to-excel"],
   addedAt: "2026-12-22",
   updatedAt: "2026-12-22",
   status: "stable",

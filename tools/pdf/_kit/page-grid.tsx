@@ -26,6 +26,8 @@ export type GridItem = {
   document?: ViewerDocument;
   /** Text under the sheet; the page number when left out. */
   label?: string;
+  /** Data address of a picture to show instead of a page. */
+  picture?: string;
 };
 
 /** Look of a sheet: marked to keep, marked to go, or plain. */
@@ -38,10 +40,51 @@ const TONES: Record<SheetTone, string> = {
 };
 
 /** Describes a sheet to people who can't see it. */
-const describe = (item: GridItem, index: number): string =>
-  item.page === undefined
-    ? `Empty page, place ${index + 1}`
-    : `Page ${item.page + 1}${item.turn ? `, turned ${item.turn} degrees` : ""}`;
+const describe = (item: GridItem, index: number): string => {
+  if (item.picture === undefined && item.page === undefined)
+    return `Empty page, place ${index + 1}`;
+  const what =
+    item.page === undefined
+      ? `${item.label ?? "Picture"}, place ${index + 1}`
+      : `Page ${item.page + 1}`;
+  return `${what}${item.turn ? `, turned ${item.turn} degrees` : ""}`;
+};
+
+/** What a sheet of the grid shows: a picture, a page or empty paper. */
+const Sheet = ({
+  item: { picture, page, turn = 0 },
+  document,
+}: {
+  item: GridItem;
+  document?: ViewerDocument;
+}) => {
+  if (picture !== undefined)
+    return (
+      <span className="flex aspect-square w-full items-center justify-center p-1.5">
+        {picture ? (
+          // eslint-disable-next-line @next/next/no-img-element -- a data address drawn on this device
+          <img
+            src={picture}
+            alt=""
+            draggable={false}
+            style={{ rotate: `${turn}deg` }}
+            className="max-h-full max-w-full shadow-sm transition-[rotate] motion-reduce:transition-none"
+          />
+        ) : (
+          <span className="size-3/4 animate-pulse rounded-sm bg-border motion-reduce:animate-none" />
+        )}
+      </span>
+    );
+  if (page === undefined || !document)
+    return (
+      <span className="flex aspect-square w-full items-center justify-center p-1.5">
+        <span className="flex aspect-[1/1.414] h-full items-center justify-center bg-white text-xs text-stone-500 ring-1 ring-black/10">
+          Empty
+        </span>
+      </span>
+    );
+  return <Thumbnail document={document} page={page} turn={turn} />;
+};
 
 /** Grid of page pictures to choose from or to rearrange, by mouse, touch or keyboard. */
 export const PageGrid = ({
@@ -55,7 +98,8 @@ export const PageGrid = ({
   actions,
   label,
 }: {
-  document: ViewerDocument;
+  /** The file that the pages are from; not needed for pictures. */
+  document?: ViewerDocument;
   items: readonly GridItem[];
   selected: ReadonlySet<string>;
   onSelect: (selected: Set<string>) => void;
@@ -204,19 +248,7 @@ export const PageGrid = ({
                 TONES[look],
               )}
             >
-              {item.page === undefined ? (
-                <span className="flex aspect-square w-full items-center justify-center p-1.5">
-                  <span className="flex aspect-[1/1.414] h-full items-center justify-center bg-white text-xs text-stone-500 ring-1 ring-black/10">
-                    Empty
-                  </span>
-                </span>
-              ) : (
-                <Thumbnail
-                  document={item.document ?? document}
-                  page={item.page}
-                  turn={item.turn}
-                />
-              )}
+              <Sheet item={item} document={item.document ?? document} />
               <span className="block truncate px-1 pb-1 text-xs text-muted tabular-nums">
                 {item.label ??
                   (item.page === undefined ? "New" : item.page + 1)}

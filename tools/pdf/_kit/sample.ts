@@ -206,6 +206,116 @@ const makeLabels = async (): Promise<OutputFile> => {
   return { name: "sample-labels.pdf", data: await saveDocument(document) };
 };
 
+/** Entries of the sample statement: text, reference, money out and money in. */
+const ENTRIES: [string, string, number, number][] = [
+  ["Salary for the month, Sample Company", "NEFT000412", 0, 48500],
+  [
+    "Rent, flat 12, Example Street, paid by standing order",
+    "SO-0091",
+    14000,
+    0,
+  ],
+  ["Card payment, Demo Grocery Store", "POS 7731", 1249.5, 0],
+  [
+    "Electricity bill, meter 000123, March and April, paid online",
+    "BILL-2204",
+    2318.75,
+    0,
+  ],
+  ["Refund, Sample Shop, order 1002", "RF 1002", 0, 499],
+  ["Cash withdrawal, Example Road", "ATM 0042", 5000, 0],
+  [
+    "Transfer from B. Sample, share of the trip to the coast in May",
+    "UPI 550018",
+    0,
+    3200,
+  ],
+  ["Phone and internet", "BILL-2261", 799, 0],
+];
+
+/** Makes the statement of a bank that doesn't exist, with entries that wrap and a table over several pages. */
+const makeStatement = async (): Promise<OutputFile> => {
+  const document = await PDFDocument.create({ updateMetadata: false });
+  document.setTitle("Sample statement");
+  const [regular, bold] = await Promise.all([
+    document.embedFont(StandardFonts.Helvetica),
+    document.embedFont(StandardFonts.HelveticaBold),
+  ]);
+  /** Writes an amount with two decimals and grouped digits. */
+  const money = (amount: number) =>
+    amount.toLocaleString("en-IN", { minimumFractionDigits: 2 });
+  let page = document.addPage([595.28, 841.89]);
+  /** Writes one line, against its right end if wanted. */
+  const put = (
+    text: string,
+    x: number,
+    y: number,
+    { font = regular, size = 9, isRight = false } = {},
+  ) =>
+    page.drawText(text, {
+      x: isRight ? x - font.widthOfTextAtSize(text, size) : x,
+      y,
+      size,
+      font,
+      color: INK,
+    });
+  /** Writes the header of the table. */
+  const putHead = (y: number) => {
+    page.drawRectangle({
+      x: 40,
+      y: y - 6,
+      width: 515,
+      height: 18,
+      color: rgb(0.94, 0.93, 0.92),
+    });
+    put("Date", 46, y, { font: bold });
+    put("Details", 108, y, { font: bold });
+    put("Reference", 290, y, { font: bold });
+    put("Money out", 420, y, { font: bold, isRight: true });
+    put("Money in", 484, y, { font: bold, isRight: true });
+    put("Balance", 549, y, { font: bold, isRight: true });
+  };
+  put("Sample Bank", 40, 790, { font: bold, size: 18 });
+  put("This bank doesn't exist. All names and amounts are made up.", 40, 772);
+  put("Statement for April to June 2026", 40, 740, { font: bold, size: 12 });
+  let [y, balance] = [708, 21350];
+  putHead(y);
+  for (let index = 0; index < 60; index += 1) {
+    const [text, code, out, received] = ENTRIES[index % ENTRIES.length];
+    const day = new Date(Date.UTC(2026, 3, 1 + Math.floor(index * 1.5)));
+    const words = text.split(" ");
+    const lines = [""];
+    for (const word of words)
+      if (regular.widthOfTextAtSize(`${lines.at(-1)} ${word}`, 9) > 168)
+        lines.push(word);
+      else lines[lines.length - 1] = `${lines.at(-1)} ${word}`.trim();
+    if (y < 90) {
+      page = document.addPage([595.28, 841.89]);
+      y = 780;
+      putHead(y);
+    }
+    y -= 21;
+    balance += received - out;
+    put(day.toLocaleDateString("en-GB", { timeZone: "UTC" }), 46, y);
+    lines.forEach((line, row) => put(line, 108, y - row * 11));
+    put(code, 290, y);
+    if (out) put(money(out), 420, y, { isRight: true });
+    if (received) put(money(received), 484, y, { isRight: true });
+    put(money(balance), 549, y, { isRight: true });
+    y -= (lines.length - 1) * 11;
+  }
+  document.getPages().forEach((sheet, index, all) =>
+    sheet.drawText(`Page ${index + 1} of ${all.length}`, {
+      x: 270,
+      y: 36,
+      size: 8,
+      font: regular,
+      color: GREY,
+    }),
+  );
+  return { name: "sample-statement.pdf", data: await saveDocument(document) };
+};
+
 /** Which sample a tool wants: a report, a report with a letter, labels, or one of the scans. */
 export type SampleKind =
   | "report"
@@ -215,7 +325,9 @@ export type SampleKind =
   | "book"
   | "sides"
   | "labels"
-  | "article";
+  | "article"
+  | "statement"
+  | "album";
 
 /** Makes sample files on the device. Scans are drawn, so they need no photo from anywhere. */
 export const makeSample = async ({
@@ -223,13 +335,20 @@ export const makeSample = async ({
 }: {
   kind: SampleKind;
 }): Promise<OutputFile[]> => {
-  const { makePhotoScan, makeBlankScan, makeBookScan, makeSideScans } =
-    await import("./sample-scans");
+  const {
+    makeAlbum,
+    makePhotoScan,
+    makeBlankScan,
+    makeBookScan,
+    makeSideScans,
+  } = await import("./sample-scans");
+  if (kind === "album") return [await makeAlbum()];
   if (kind === "photos") return [await makePhotoScan()];
   if (kind === "blanks") return [await makeBlankScan()];
   if (kind === "book") return [await makeBookScan()];
   if (kind === "sides") return makeSideScans();
   if (kind === "article") return [await makeArticle()];
+  if (kind === "statement") return [await makeStatement()];
   if (kind === "labels") return [await makeLabels()];
   const report = {
     name: "sample-report.pdf",

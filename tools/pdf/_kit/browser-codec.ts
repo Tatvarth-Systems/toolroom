@@ -3,7 +3,7 @@ import type { Codec } from "./pixels";
 import { Problem } from "./problems";
 
 /** Makes a canvas that works without a page, as in a worker. */
-const makeCanvas = (width: number, height: number) => {
+export const makeCanvas = (width: number, height: number) => {
   if (typeof OffscreenCanvas === "undefined")
     throw new Problem(
       "This browser is too old to change pictures. Update it, or use a recent Chrome, Edge, Firefox or Safari.",

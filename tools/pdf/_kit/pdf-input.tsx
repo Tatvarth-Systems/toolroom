@@ -103,9 +103,12 @@ const PasswordForm = ({
 export const EntryGate = ({
   entry,
   pdfs,
+  readOnly = false,
 }: {
   entry: Entry;
   pdfs: Pick<PdfsState, "unlock" | "allow">;
+  /** For tools that take something out of the file and don't save a new version of it. */
+  readOnly?: boolean;
 }) => {
   const { id, file } = entry;
   if (entry.state === "opening")
@@ -135,11 +138,13 @@ export const EntryGate = ({
       <div className="space-y-3 rounded-lg border border-warning/40 bg-warning-soft px-4 py-3 text-sm">
         <p>
           The author of <strong>{file.name}</strong> limited printing, copying
-          or changing it. The new file won&apos;t have those limits, so go on
-          only if you are allowed to change this document.
+          or changing it.{" "}
+          {readOnly
+            ? "Go on only if you are allowed to use what is in this document."
+            : "The new file won't have those limits, so go on only if you are allowed to change this document."}
         </p>
         <Button variant="secondary" size="sm" onClick={() => pdfs.allow(id)}>
-          I&apos;m allowed to change it
+          {readOnly ? "I'm allowed to use it" : "I'm allowed to change it"}
         </Button>
       </div>
     );
@@ -213,14 +218,14 @@ export const SinglePdf = ({
   if (!entry || entry.state === "failed")
     return (
       <div className="space-y-4">
-        {entry && <EntryGate entry={entry} pdfs={pdfs} />}
+        {entry && <EntryGate entry={entry} pdfs={pdfs} readOnly={!warn} />}
         <PdfDrop pdfs={pdfs} title={title} />
       </div>
     );
   if (entry.state !== "open")
     return (
       <div className="space-y-4">
-        <EntryGate entry={entry} pdfs={pdfs} />
+        <EntryGate entry={entry} pdfs={pdfs} readOnly={!warn} />
         {entry.state !== "opening" && (
           <Button variant="ghost" size="sm" onClick={pdfs.clear}>
             <RefreshCw aria-hidden="true" />

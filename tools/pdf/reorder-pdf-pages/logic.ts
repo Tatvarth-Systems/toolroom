@@ -19,13 +19,13 @@ export const startSheets = (count: number): Sheet[] =>
   }));
 
 /** Moves the chosen sheets, kept together in their order, in front of the sheet now at `before`. */
-export const moveSheets = (
-  sheets: readonly Sheet[],
+export const moveSheets = <Item extends { key: string }>(
+  sheets: readonly Item[],
   keys: ReadonlySet<string>,
   before: number,
-): Sheet[] => {
+): Item[] => {
   /** Whether a sheet is being moved. */
-  const moved = ({ key }: Sheet) => keys.has(key);
+  const moved = ({ key }: Item) => keys.has(key);
   return [
     ...sheets.slice(0, before).filter((sheet) => !moved(sheet)),
     ...sheets.filter(moved),

@@ -31,6 +31,25 @@ type MarkdownPreviewProps = {
   className?: string;
 };
 
+/** Keeps clicks on links from leaving the page: outside links open a new tab, anchors scroll the preview. */
+export const followLink = (
+  event: MouseEvent<HTMLDivElement>,
+  idPrefix = "",
+) => {
+  const link = (event.target as HTMLElement).closest("a");
+  const href = link?.getAttribute("href");
+  if (!link || !href) return;
+  event.preventDefault();
+  if (href.startsWith("#")) {
+    const target = event.currentTarget.querySelector(
+      `[id="${CSS.escape(idPrefix + decodeURIComponent(href.slice(1)))}"]`,
+    );
+    target?.scrollIntoView({ behavior: "smooth", block: "start" });
+  } else if (/^(https?:|mailto:)/i.test(href)) {
+    window.open(href, "_blank", "noopener,noreferrer");
+  }
+};
+
 /** Shows cleaned HTML from Markdown. Links open in a new tab, and #links scroll within the preview. */
 export const MarkdownPreview = ({
   html,
@@ -38,26 +57,10 @@ export const MarkdownPreview = ({
   placeholder = "The preview appears here",
   className,
 }: MarkdownPreviewProps) => {
-  /** Keeps clicks on links from leaving the page: outside links open a new tab, anchors scroll the preview. */
-  const click = (event: MouseEvent<HTMLDivElement>) => {
-    const link = (event.target as HTMLElement).closest("a");
-    const href = link?.getAttribute("href");
-    if (!link || !href) return;
-    event.preventDefault();
-    if (href.startsWith("#")) {
-      const target = event.currentTarget.querySelector(
-        `[id="${CSS.escape(idPrefix + decodeURIComponent(href.slice(1)))}"]`,
-      );
-      target?.scrollIntoView({ behavior: "smooth", block: "start" });
-    } else if (/^(https?:|mailto:)/i.test(href)) {
-      window.open(href, "_blank", "noopener,noreferrer");
-    }
-  };
-
   return html ? (
     <div
       className={cn(PREVIEW_STYLES, className)}
-      onClick={click}
+      onClick={(event) => followLink(event, idPrefix)}
       dangerouslySetInnerHTML={{ __html: html }}
     />
   ) : (

@@ -17,6 +17,9 @@ export const jobs = {
   resize: () => import("../resize-pdf-pages/logic").then((m) => m.resizePages),
   cards: () =>
     import("../id-card-front-and-back/logic").then((m) => m.buildCardSheet),
+  extract: () =>
+    import("../extract-images-from-pdf/logic").then((m) => m.extractPictures),
+  bind: () => import("../images-to-pdf/logic").then((m) => m.bindPictures),
   sample: () => import("./sample").then((m) => m.makeSample),
 };
 

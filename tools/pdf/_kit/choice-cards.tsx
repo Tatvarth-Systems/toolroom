@@ -20,7 +20,13 @@ export const ChoiceCards = <T extends string>({
   return (
     <fieldset>
       <legend className="mb-2 text-sm font-medium">{label}</legend>
-      <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+      <div
+        className={cn(
+          "grid gap-2 sm:grid-cols-2",
+          // Four cards look better in two rows of two than with one left over.
+          options.length !== 4 && "lg:grid-cols-3",
+        )}
+      >
         {options.map((option) => (
           <label
             key={option.value}

@@ -915,9 +915,27 @@ export const categories = [
         name: "Convert",
         title: "PDF converters",
         description:
-          "Convert PDFs to images and images to PDF in your browser. Free PDF converters with no uploads, no sign-up and no watermarks.",
+          "Turn photos and Markdown into PDF, or get pictures, text and tables out of one. Free PDF converters that run in your browser, with no uploads.",
         intro: [
-          "Turn scans and photos into a PDF, or export PDF pages as images, without sending your files to a conversion server.",
+          "Turn photos, screenshots or Markdown into a PDF, or go the other way: save pages as JPG or PNG, take out the original photos, copy the text, or bring the table of a bank statement into Excel.",
+          "Each converter works from what is really in the file. Text and numbers are read, not guessed from a picture, and photos are copied without losing quality where the format allows it.",
+        ],
+        faq: [
+          {
+            question: "PDF to Images or Extract Images: which one do I need?",
+            answer:
+              "PDF to Images saves whole pages as you see them, with text and drawings. Extract Images takes out only the photos and logos placed on the pages, in their original size.",
+          },
+          {
+            question: "Can I get text or tables out of a scanned PDF?",
+            answer:
+              "Not with these converters. A scan holds only a photo of the page, so there is no text to read. The tools tell you when that is the case.",
+          },
+          {
+            question: "Why does the table look different in Excel?",
+            answer:
+              "A PDF stores words and positions, not rows and columns. The table is worked out from the gaps between them. You can move, add or remove column lines before saving.",
+          },
         ],
       },
       {

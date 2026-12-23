@@ -78,6 +78,8 @@ export const openForViewing = async (
     standardFontDataUrl: "/pdfjs/standard_fonts/",
     wasmUrl: "/pdfjs/wasm/",
     iccUrl: "/pdfjs/iccs/",
+    // Gives the names of fonts, which tell bold and italic text.
+    fontExtraProperties: true,
     verbosity: 0,
   });
   try {
@@ -121,14 +123,25 @@ export const drawPage = async (
   page: PDFPageProxy,
   scale: number,
   signal?: AbortSignal,
+  {
+    most = MOST_PIXELS,
+    background,
+  }: {
+    /** Most pixels to draw, for callers that made sure the device can hold more. */
+    most?: number;
+    /** Color of the paper; white when left out. */
+    background?: string;
+  } = {},
 ): Promise<HTMLCanvasElement> => {
   const full = page.getViewport({ scale });
-  const fit = Math.min(1, Math.sqrt(MOST_PIXELS / (full.width * full.height)));
+  const fit = Math.min(1, Math.sqrt(most / (full.width * full.height)));
   const viewport = fit < 1 ? page.getViewport({ scale: scale * fit }) : full;
   const canvas = document.createElement("canvas");
   canvas.width = Math.max(1, Math.round(viewport.width));
   canvas.height = Math.max(1, Math.round(viewport.height));
-  const task = page.render({ canvas, viewport });
+  // pdf.js would ask for a canvas without transparency. The first request decides.
+  if (background) canvas.getContext("2d");
+  const task = page.render({ canvas, viewport, background });
   /** Stops drawing. */
   const stop = () => task.cancel();
   signal?.addEventListener("abort", stop);

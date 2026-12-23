@@ -22,7 +22,7 @@ export const meta = defineTool({
     "scan id card to pdf",
   ],
   icon: IdCard,
-  related: ["id-card-watermark", "aadhaar-masking", "compress-pdf-to-size"],
+  related: ["id-card-watermark", "aadhaar-masking", "images-to-pdf"],
   addedAt: "2026-12-23",
   updatedAt: "2026-12-23",
   status: "stable",

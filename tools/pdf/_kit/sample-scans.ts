@@ -148,6 +148,58 @@ export const makePhotoScan = async (): Promise<OutputFile> => {
   return finish("sample-scan.pdf", document);
 };
 
+/** Makes a leaflet with photos on its pages and a see-through logo that all pages share. */
+export const makeAlbum = async (): Promise<OutputFile> => {
+  const document = await PDFDocument.create({ updateMetadata: false });
+  /** Draws on a canvas and gives it as a file. */
+  const draw = async (
+    [width, height]: readonly [number, number],
+    type: "image/jpeg" | "image/png",
+    paint: (pen: Pen) => void,
+  ) => {
+    const canvas = new OffscreenCanvas(width, height);
+    paint(canvas.getContext("2d")!);
+    const blob = await canvas.convertToBlob({ type, quality: 0.9 });
+    return blob.arrayBuffer();
+  };
+  const logo = await document.embedPng(
+    await draw([400, 400], "image/png", (pen) => {
+      pen.fillStyle = "#ea580c";
+      pen.beginPath();
+      pen.arc(200, 200, 180, 0, 7);
+      pen.fill();
+      pen.fillStyle = "#ffffff";
+      pen.fillRect(130, 130, 140, 40);
+      pen.fillRect(180, 130, 40, 160);
+    }),
+  );
+  for (const hue of [205, 260, 320]) {
+    const page = document.addPage([595.28, 841.89]);
+    for (const [index, [width, height]] of (
+      [
+        [1200, 700],
+        [560, 560],
+      ] as const
+    ).entries()) {
+      const photo = await document.embedJpg(
+        await draw([width, height], "image/jpeg", (pen) =>
+          drawPhoto(pen, [0, 0, width, height], hue + index * 90),
+        ),
+      );
+      page.drawImage(
+        photo,
+        index
+          ? { x: 60, y: 170, width: 200, height: 200 }
+          : { x: 60, y: 420, width: 475, height: 277 },
+      );
+    }
+    page.drawText("Sample leaflet", { x: 130, y: 757, size: 24 });
+    page.drawText("Photos drawn on your device.", { x: 290, y: 330, size: 12 });
+    page.drawImage(logo, { x: 60, y: 735, width: 54, height: 54 });
+  }
+  return finish("sample-leaflet.pdf", document);
+};
+
 /** Makes a two-sided scan in which some backs are empty, one of them with specks and one with a page number. */
 export const makeBlankScan = async (): Promise<OutputFile> => {
   const document = await PDFDocument.create({ updateMetadata: false });

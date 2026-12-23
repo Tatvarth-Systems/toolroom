@@ -30,6 +30,8 @@ const mimeOf = (name: string): string =>
     jpg: "image/jpeg",
     png: "image/png",
     webp: "image/webp",
+    csv: "text/csv",
+    xlsx: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
   })[name.split(".").pop()?.toLowerCase() ?? ""] ?? "application/octet-stream";
 
 /** Saves one file as it is, or several as a ZIP. */
