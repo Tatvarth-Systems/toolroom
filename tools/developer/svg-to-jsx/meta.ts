@@ -22,7 +22,12 @@ export const meta = defineTool({
     "svg currentcolor",
   ],
   icon: Shapes,
-  related: ["html-formatter", "css-minifier", "json-to-typescript"],
+  related: [
+    "svg-optimizer",
+    "html-formatter",
+    "css-minifier",
+    "json-to-typescript",
+  ],
   addedAt: "2026-12-22",
   updatedAt: "2026-12-22",
   status: "stable",

@@ -110,6 +110,18 @@
   background-size: 18px 18px;
 }
 
+/* The grey squares that stand for transparency behind see-through colors and images. */
+@utility bg-checker {
+  background-color: #fff;
+  background-image: conic-gradient(
+    #d6d3d1 25%,
+    transparent 0 50%,
+    #d6d3d1 0 75%,
+    transparent 0
+  );
+  background-size: 16px 16px;
+}
+
 @layer base {
   html {
     color-scheme: light;

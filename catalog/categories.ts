@@ -874,10 +874,10 @@ export const categories = [
     name: "Design tools",
     shortName: "Design",
     description:
-      "Free design tools for colors, gradients, palettes, contrast checks and CSS snippets. Quick utilities for designers that run in your browser.",
+      "Free design tools for colors, gradients, CSS effects, type, layouts, SVG and icons. See the result, copy the code or save a file. Runs in your browser.",
     intro: [
-      "Pick and convert colors, build palettes and gradients, check contrast for accessibility and generate CSS for shadows and borders.",
-      "Each tool gives you copy-ready values, so you can move straight from exploring an idea to using it in your design file or stylesheet.",
+      "Find colors that work together and can be read, shape shadows, gradients and backgrounds, set type and layouts, and prepare SVG files, favicons and app icons.",
+      "Every tool shows the result while you change it. When it looks right, copy the code or save the file and carry on in your design program or project.",
     ],
     icon: Palette,
     tone: "fuchsia",
@@ -885,7 +885,7 @@ export const categories = [
       {
         question: "What do the design tools give me?",
         answer:
-          "Copy-ready values for stylesheets and design files: color codes in HEX, RGB and HSL, contrast ratios, gradients, shadows and type scales.",
+          "Finished code and files. You get color codes, palettes and CSS to copy, and patterns, waves, icons and placeholder pictures to save as SVG or PNG.",
       },
       {
         question: "Is my client work kept private?",
@@ -896,6 +896,16 @@ export const categories = [
         question: "Do I need a design app or a plugin?",
         answer:
           "No. Everything runs in a browser tab, so you can use the tools next to your design app or code editor without installing anything.",
+      },
+      {
+        question: "Can I use the results in client projects?",
+        answer:
+          "Yes. The code and graphics you make are yours to use, also commercially, and need no credit. Logos, photos and fonts that you bring along keep their own licenses.",
+      },
+      {
+        question: "Does the CSS work in every browser?",
+        answer:
+          "It is standard CSS for current versions of Chrome, Edge, Firefox and Safari. Where a feature is newer, the page of the tool says so.",
       },
     ],
     groups: [
@@ -914,9 +924,19 @@ export const categories = [
         name: "CSS generators",
         title: "CSS generators",
         description:
-          "Generate CSS for gradients, shadows, borders and layouts with a live preview. Free CSS generators that give you copy-ready code.",
+          "Make gradients, shadows, glass effects, buttons, shapes, easing curves and loaders with a live preview, then copy the CSS. Free and in your browser.",
         intro: [
-          "Design gradients, box shadows and rounded corners visually, then copy the CSS straight into your stylesheet.",
+          "Adjust gradients, shadows, corners, buttons and animations until they look right, then copy the CSS straight into your stylesheet.",
+        ],
+      },
+      {
+        slug: "backgrounds",
+        name: "Backgrounds",
+        title: "Background, pattern and texture generators",
+        description:
+          "Make mesh gradients, repeating patterns, grain textures and wave dividers for websites and slides. Copy the CSS or save an image, free.",
+        intro: [
+          "Give a flat page or slide some depth with a soft gradient, a quiet pattern, a little grain or a curved divider, then copy the code or save it as an image.",
         ],
       },
       {
@@ -927,6 +947,27 @@ export const categories = [
           "Build type scales, convert px to rem and preview font pairings. Free typography tools for designers and front-end developers.",
         intro: [
           "Set up consistent type scales, convert units for responsive CSS and try font combinations before committing to them.",
+        ],
+      },
+      {
+        slug: "layout",
+        name: "Layout and sizing",
+        title: "Layout, aspect ratio and print size tools",
+        description:
+          "Build CSS grid and flexbox layouts visually, work out aspect ratios and find the pixels a print needs. Free layout tools in your browser.",
+        intro: [
+          "Plan a layout on screen and copy the CSS, scale a picture or video without stretching it, and check that a file has enough pixels before it goes to the printer.",
+        ],
+      },
+      {
+        slug: "svg-and-icons",
+        name: "SVG and icons",
+        title: "SVG, favicon and app icon tools",
+        description:
+          "Shrink SVG files, turn SVG into PNG, and make favicons, app icons and placeholder images. Free tools that work on your files without uploading them.",
+        intro: [
+          "Prepare the small graphics that every site and app needs: lean SVG files, sharp PNG copies, and icons in the sizes that browsers and app stores ask for.",
+          "Logos and icons are read and drawn by your browser, so work that isn't public yet stays with you.",
         ],
       },
     ],

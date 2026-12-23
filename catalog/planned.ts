@@ -33,17 +33,6 @@ export const plannedTools: readonly PlannedTool[] = [
   ...plan("pdf", "convert", ["Images to PDF", "PDF to Images"]),
   ...plan("pdf", "edit", ["Add Page Numbers to PDF"]),
 
-  ...plan("design", "color", [
-    "Color Converter",
-    "Contrast Checker",
-    "Palette Generator",
-  ]),
-  ...plan("design", "css", ["Gradient Generator", "Box Shadow Generator"]),
-  ...plan("design", "typography", [
-    "PX to REM Converter",
-    "Type Scale Generator",
-  ]),
-
   ...plan("social", "writing", ["Social Post Character Counter"]),
   ...plan("social", "links", ["UTM Builder"]),
   ...plan("social", "previews", ["Social Image Size Guide"]),
