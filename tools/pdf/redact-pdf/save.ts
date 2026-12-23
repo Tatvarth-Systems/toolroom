@@ -36,6 +36,12 @@ const boxesOn = (items: readonly Item[], page: number): Box[] =>
       : [],
   );
 
+/** Loads the text reader in the browser only. */
+const loadReader = () =>
+  import.meta.env.SSR
+    ? Promise.reject(new Error("Only in the browser"))
+    : import("../_kit/read-text");
+
 /** Counts the letters of a file on some of its pages. */
 const countLetters = async (
   file: Blob,
@@ -43,7 +49,7 @@ const countLetters = async (
   signal: AbortSignal,
 ): Promise<number> => {
   const { openForViewing } = await loadRaster();
-  const { readPageText } = await import("../_kit/read-text");
+  const { readPageText } = await loadReader();
   const opened = await openForViewing(file);
   if (opened.state !== "open")
     throw new Error("The new file couldn't be opened to check it.");
@@ -72,7 +78,6 @@ export const redact: Task<Settings, Redacted> = async (
   { pdf, items, color, everyPage, keepBookmarks, name },
   { report, signal },
 ) => {
-  if (import.meta.env.SSR) throw new Error("Only in the browser");
   const count = pdf.sizes.length;
   const marked = [...new Set(items.map(({ page }) => page))].sort(
     (a, b) => a - b,

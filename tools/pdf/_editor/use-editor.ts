@@ -68,6 +68,12 @@ let nextId = 1;
 /** Gives a number that no other item has. */
 const makeId = (): number => nextId++;
 
+/** Loads the reader of page colors in the browser only. */
+const loadSampler = () =>
+  import.meta.env.SSR
+    ? Promise.reject(new Error("Only in the browser"))
+    : import("./sample-colors");
+
 /** Holds everything about editing pages: what was added, what is chosen and what the pointer does. */
 export const useEditor = (pdf: OpenPdf, looksAtStart?: Partial<Looks>) => {
   const { sizes } = pdf;
@@ -192,7 +198,7 @@ export const useEditor = (pdf: OpenPdf, looksAtStart?: Partial<Looks>) => {
   /** Covers a line that is on the page and puts a text that can be changed in its place. */
   const retype = useCallback(
     async (at: number, line: PageLine) => {
-      const { sampleColors } = await import("./sample-colors");
+      const { sampleColors } = await loadSampler();
       const { paper, ink } = await sampleColors(pdf.document, at, line);
       const { font, bold, italic, size, baseline } = line;
       const id = add({

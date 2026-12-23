@@ -20,10 +20,15 @@ import { fillRoot, WordPagesView } from "../_word/word-pages";
 const TYPES =
   ".docx,.docm,.dotx,application/vnd.openxmlformats-officedocument.wordprocessingml.document";
 
-/** Draws the document in the browser only. */
+/** Loads the layout of Word files in the browser only. */
+const loadDraw = () =>
+  import.meta.env.SSR
+    ? Promise.reject(new Error("Only in the browser"))
+    : import("../_word/draw");
+
+/** Draws the document in the browser. */
 const draw: Task<{ file: File }, WordPages> = async ({ file }, options) => {
-  if (import.meta.env.SSR) throw new Error("Only in the browser");
-  const { drawWord } = await import("../_word/draw");
+  const { drawWord } = await loadDraw();
   return drawWord(file, {
     signal: options.signal,
     // How many pages there will be isn't known before the end.

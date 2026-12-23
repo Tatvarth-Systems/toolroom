@@ -45,13 +45,18 @@ type Input = {
   keepPages: boolean;
 };
 
+/** Loads the converter in the browser only. */
+const loadConverter = () =>
+  import.meta.env.SSR
+    ? Promise.reject(new Error("Only in the browser"))
+    : import("./convert");
+
 /** Converts the chosen pages in the browser. */
 const convert: Task<Input, Converted> = async (
   { pdf, texts, pages, keepPages },
   options,
 ) => {
-  if (import.meta.env.SSR) throw new Error("Only in the browser");
-  const { convertPages } = await import("./convert");
+  const { convertPages } = await loadConverter();
   return convertPages(
     { pdf, texts, pages, keepPages, name: `${stem(pdf.name)}.docx` },
     options,
