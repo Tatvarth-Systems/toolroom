@@ -53,7 +53,7 @@ export const content = defineContent({
       heading: "Without a mouse",
       paragraphs: [
         "On a phone, hold a page for a moment and then drag it, or tap pages and use Earlier and Later. On a keyboard, the arrow keys walk through the pages, Space chooses one, and Alt with an arrow key moves it.",
-        "Pages from different files can be brought together with [Merge PDF](/tools/merge-pdf) first and put in order here afterwards.",
+        "Pages from different files can be brought together with [Merge PDF](/tools/merge-pdf) first and put in order here afterwards. If one file has all the fronts and another all the backs, [Merge Front and Back Scans](/tools/merge-front-and-back-scans) pairs them for you.",
       ],
     },
   ],

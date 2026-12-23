@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import { runJob } from "./run-job";
+import type { SampleKind } from "./sample";
 import type { OpenPdf } from "./types";
 import type { ViewerDocument } from "./viewer";
 
@@ -33,8 +34,17 @@ const release = (document: ViewerDocument | undefined) =>
 const documentOf = (entry: Entry): ViewerDocument | undefined =>
   "pdf" in entry ? entry.pdf.document : undefined;
 
+/** Makes sample files on the device. */
+export const makeSampleFiles = async (kind: SampleKind): Promise<File[]> =>
+  (await runJob("sample", { kind })).map(
+    ({ name, data }) => new File([data], name, { type: "application/pdf" }),
+  );
+
 /** Keeps the PDFs a tool works on, from choosing a file to a password and a damaged file. */
-export const usePdfs = ({ multiple = false } = {}) => {
+export const usePdfs = ({
+  multiple = false,
+  sample = multiple ? "pair" : "report",
+}: { multiple?: boolean; sample?: SampleKind } = {}) => {
   const [entries, setEntries] = useState<readonly Entry[]>([]);
   const [error, setError] = useState("");
   const latest = useRef(entries);
@@ -187,18 +197,11 @@ export const usePdfs = ({ multiple = false } = {}) => {
   /** Makes a sample file on the device and opens it. */
   const openSample = useCallback(async () => {
     try {
-      const files = await runJob("sample", { count: multiple ? 2 : 1 });
-      add(
-        files.map(
-          ({ name, data }) =>
-            new File([data], name, { type: "application/pdf" }),
-        ),
-        true,
-      );
+      add(await makeSampleFiles(sample), true);
     } catch {
       setError("The sample couldn't be made. Reload the page and try again.");
     }
-  }, [add, multiple]);
+  }, [add, sample]);
 
   return {
     entries,

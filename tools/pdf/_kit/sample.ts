@@ -95,17 +95,27 @@ const makeReport = async (title: string, parts: readonly string[]) => {
   return saveDocument(document);
 };
 
-/** Makes sample files: a six-page report, and a short cover letter when two are wanted. */
+/** Which sample a tool wants: a report, a report with a letter, or one of the scans. */
+export type SampleKind =
+  "report" | "pair" | "photos" | "blanks" | "book" | "sides";
+
+/** Makes sample files on the device. Scans are drawn, so they need no photo from anywhere. */
 export const makeSample = async ({
-  count,
+  kind,
 }: {
-  count: 1 | 2;
+  kind: SampleKind;
 }): Promise<OutputFile[]> => {
+  const { makePhotoScan, makeBlankScan, makeBookScan, makeSideScans } =
+    await import("./sample-scans");
+  if (kind === "photos") return [await makePhotoScan()];
+  if (kind === "blanks") return [await makeBlankScan()];
+  if (kind === "book") return [await makeBookScan()];
+  if (kind === "sides") return makeSideScans();
   const report = {
     name: "sample-report.pdf",
     data: await makeReport("Sample report", PARTS),
   };
-  return count === 1
+  return kind === "report"
     ? [report]
     : [
         {

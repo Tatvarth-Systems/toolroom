@@ -1,0 +1,254 @@
+import { PDFDocument } from "@cantoo/pdf-lib";
+
+import { saveDocument, type OutputFile } from "./document";
+
+/** Sizes of an A4 sheet in points. */
+const A4 = [595.28, 841.89] as const;
+
+/** Dots per inch of the sample scans, which is what office scanners use. */
+const DPI = 200;
+
+type Pen = OffscreenCanvasRenderingContext2D;
+
+/** Gives the same row of random-looking numbers every time. */
+const createNoise = (seed: number) => {
+  let state = seed;
+  return () => {
+    state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
+    return state / 2 ** 32;
+  };
+};
+
+/** Draws a sheet as a scanner would see it, with off-white paper and grain, and adds it as a page. */
+const addScan = async (
+  document: PDFDocument,
+  [width, height]: readonly [number, number],
+  draw: (pen: Pen, width: number, height: number) => void,
+  seed: number,
+): Promise<void> => {
+  const [w, h] = [width, height].map((side) => Math.round((side / 72) * DPI));
+  const canvas = new OffscreenCanvas(w, h);
+  const pen = canvas.getContext("2d", { willReadFrequently: true })!;
+  pen.fillStyle = "#f7f5ef";
+  pen.fillRect(0, 0, w, h);
+  pen.fillStyle = "#262320";
+  pen.strokeStyle = "#262320";
+  draw(pen, w, h);
+  const picture = pen.getImageData(0, 0, w, h);
+  const noise = createNoise(seed);
+  for (let at = 0; at < picture.data.length; at += 4) {
+    const grain = noise() * 10 - 5;
+    for (let channel = 0; channel < 3; channel += 1)
+      picture.data[at + channel] += grain;
+  }
+  pen.putImageData(picture, 0, 0);
+  const blob = await canvas.convertToBlob({
+    type: "image/jpeg",
+    quality: 0.92,
+  });
+  const image = await document.embedJpg(await blob.arrayBuffer());
+  document
+    .addPage([width, height])
+    .drawImage(image, { x: 0, y: 0, width, height });
+};
+
+const WORDS =
+  "the garden behind the old library opens early in spring and closes when the last leaves have fallen visitors may bring books but no dogs and are asked to leave the gate as they found it".split(
+    " ",
+  );
+
+/** Writes a heading and some lines of text into a part of a sheet. */
+const writeText = (
+  pen: Pen,
+  heading: string,
+  [left, top, width]: readonly [number, number, number],
+  lines: number,
+  seed: number,
+) => {
+  const size = width / 26;
+  pen.font = `600 ${size * 1.7}px Georgia, serif`;
+  pen.fillText(heading, left, top);
+  pen.font = `${size}px Georgia, serif`;
+  const noise = createNoise(seed);
+  for (let line = 0; line < lines; line += 1) {
+    let text = "";
+    while (
+      pen.measureText(text).width <
+      width * 0.92 - (line % 6 === 5 ? width * 0.4 : 0)
+    )
+      text += `${WORDS[Math.floor(noise() * WORDS.length)]} `;
+    pen.fillText(text.trim(), left, top + size * (2.6 + line * 1.65), width);
+  }
+};
+
+/** Draws a colorful landscape, which stands for a photo. */
+const drawPhoto = (
+  pen: Pen,
+  [left, top, width, height]: readonly [number, number, number, number],
+  hue: number,
+) => {
+  pen.save();
+  pen.beginPath();
+  pen.rect(left, top, width, height);
+  pen.clip();
+  const sky = pen.createLinearGradient(0, top, 0, top + height);
+  sky.addColorStop(0, `hsl(${hue} 70% 55%)`);
+  sky.addColorStop(1, `hsl(${hue + 150} 80% 82%)`);
+  pen.fillStyle = sky;
+  pen.fillRect(left, top, width, height);
+  pen.fillStyle = "hsl(45 95% 65%)";
+  pen.beginPath();
+  pen.arc(left + width * 0.72, top + height * 0.3, height * 0.12, 0, 7);
+  pen.fill();
+  for (let ridge = 0; ridge < 4; ridge += 1) {
+    pen.fillStyle = `hsl(${hue - 60 - ridge * 14} ${30 + ridge * 8}% ${52 - ridge * 10}%)`;
+    pen.beginPath();
+    pen.moveTo(left, top + height);
+    for (let x = 0; x <= width; x += 6)
+      pen.lineTo(
+        left + x,
+        top +
+          height * (0.5 + ridge * 0.12) +
+          Math.sin(x / (width / (9 - ridge)) + ridge * 2) * height * 0.07 +
+          Math.sin(x / 19 + ridge) * height * 0.012,
+      );
+    pen.lineTo(left + width, top + height);
+    pen.fill();
+  }
+  pen.restore();
+};
+
+/** Finishes a sample file. */
+const finish = async (
+  name: string,
+  document: PDFDocument,
+): Promise<OutputFile> => {
+  document.setTitle(name.replace(/\.pdf$/, "").replaceAll("-", " "));
+  return { name, data: await saveDocument(document) };
+};
+
+/** Makes a file of three scanned pages with color photos. */
+export const makePhotoScan = async (): Promise<OutputFile> => {
+  const document = await PDFDocument.create({ updateMetadata: false });
+  for (const [index, heading] of ["Spring", "Summer", "Autumn"].entries())
+    await addScan(
+      document,
+      A4,
+      (pen, w, h) => {
+        writeText(pen, heading, [w * 0.1, h * 0.1, w * 0.8], 4, index + 5);
+        drawPhoto(
+          pen,
+          [w * 0.1, h * 0.31, w * 0.8, h * 0.35],
+          200 + index * 45,
+        );
+        writeText(pen, "Notes", [w * 0.1, h * 0.7, w * 0.8], 8, index + 9);
+      },
+      index + 1,
+    );
+  return finish("sample-scan.pdf", document);
+};
+
+/** Makes a two-sided scan in which some backs are empty, one of them with specks and one with a page number. */
+export const makeBlankScan = async (): Promise<OutputFile> => {
+  const document = await PDFDocument.create({ updateMetadata: false });
+  const kinds = ["text", "empty", "text", "specks", "text", "number"];
+  for (const [index, kind] of kinds.entries())
+    await addScan(
+      document,
+      A4,
+      (pen, w, h) => {
+        if (kind === "text")
+          writeText(
+            pen,
+            `Letter ${index / 2 + 1}`,
+            [w * 0.1, h * 0.12, w * 0.8],
+            16,
+            index,
+          );
+        if (kind === "specks") {
+          const noise = createNoise(7);
+          for (let speck = 0; speck < 30; speck += 1)
+            pen.fillRect(noise() * w, noise() * h, 3, 3);
+        }
+        if (kind === "number") {
+          pen.font = `${w / 50}px Georgia, serif`;
+          pen.fillText(String(index + 1), w * 0.49, h * 0.94);
+        }
+      },
+      index + 20,
+    );
+  return finish("sample-two-sided-scan.pdf", document);
+};
+
+/** Makes a scan of an open book: a cover, then two book pages on every sheet. */
+export const makeBookScan = async (): Promise<OutputFile> => {
+  const document = await PDFDocument.create({ updateMetadata: false });
+  await addScan(
+    document,
+    [A4[1] / 2, A4[0]],
+    (pen, w, h) => {
+      drawPhoto(pen, [0, 0, w, h], 210);
+      pen.fillStyle = "#fff";
+      pen.font = `600 ${w / 9}px Georgia, serif`;
+      pen.fillText("The Garden", w * 0.12, h * 0.2);
+    },
+    31,
+  );
+  for (let sheet = 0; sheet < 3; sheet += 1)
+    await addScan(
+      document,
+      [A4[1], A4[0]],
+      (pen, w, h) => {
+        for (const side of [0, 1]) {
+          const left = w * (0.06 + side * 0.5);
+          const number = sheet * 2 + side + 2;
+          writeText(
+            pen,
+            `Chapter ${number - 1}`,
+            [left, h * 0.14, w * 0.38],
+            20,
+            number,
+          );
+          pen.fillText(String(number), left + w * 0.18, h * 0.95);
+        }
+        const fold = pen.createLinearGradient(w * 0.46, 0, w * 0.54, 0);
+        fold.addColorStop(0, "rgb(60 50 40 / 0)");
+        fold.addColorStop(0.5, "rgb(60 50 40 / 0.45)");
+        fold.addColorStop(1, "rgb(60 50 40 / 0)");
+        pen.fillStyle = fold;
+        pen.fillRect(w * 0.46, 0, w * 0.08, h);
+      },
+      sheet + 32,
+    );
+  return finish("sample-book-scan.pdf", document);
+};
+
+/** Makes the two files a one-sided scanner gives for a stack of four sheets: all fronts, then all backs from the last to the first. */
+export const makeSideScans = async (): Promise<OutputFile[]> => {
+  /** Makes one of the two files. */
+  const makeSide = async (name: string, numbers: readonly number[]) => {
+    const document = await PDFDocument.create({ updateMetadata: false });
+    for (const number of numbers)
+      await addScan(
+        document,
+        A4,
+        (pen, w, h) => {
+          pen.font = `600 ${w / 4}px Georgia, serif`;
+          pen.fillText(String(number), w * 0.1, h * 0.26);
+          writeText(
+            pen,
+            number % 2 ? "Front side" : "Back side",
+            [w * 0.1, h * 0.36, w * 0.8],
+            10,
+            number,
+          );
+        },
+        number + 50,
+      );
+    return finish(name, document);
+  };
+  return [
+    await makeSide("sample-fronts.pdf", [1, 3, 5, 7]),
+    await makeSide("sample-backs.pdf", [8, 6, 4, 2]),
+  ];
+};

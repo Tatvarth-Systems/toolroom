@@ -6,6 +6,14 @@ export const jobs = {
   merge: () => import("../merge-pdf/logic").then((m) => m.mergePdfs),
   split: () => import("../split-pdf/logic").then((m) => m.splitPdf),
   pages: () => import("./pages").then((m) => m.buildPages),
+  combine: () => import("./pages").then((m) => m.combinePages),
+  pictures: () => import("./picture-pages").then((m) => m.buildPicturePages),
+  compress: () => import("../compress-pdf/logic").then((m) => m.compressPdf),
+  fit: () => import("../compress-pdf-to-size/logic").then((m) => m.fitPdf),
+  gray: () => import("../grayscale-pdf/logic").then((m) => m.grayPdf),
+  analyze: () => import("../pdf-size-analyzer/logic").then((m) => m.analyzePdf),
+  halves: () =>
+    import("../split-pdf-pages-in-half/logic").then((m) => m.cutPages),
   sample: () => import("./sample").then((m) => m.makeSample),
 };
 

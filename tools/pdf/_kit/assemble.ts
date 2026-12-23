@@ -5,6 +5,7 @@ import {
   PDFHexString,
   PDFNull,
   PDFPageLeaf,
+  PDFPageTree,
   PDFRef,
   PDFStream,
   type PDFContext,
@@ -215,10 +216,10 @@ const setPages = (document: PDFDocument, refs: readonly PDFRef[]): void => {
   const { context, catalog } = document;
   const root = context.nextRef();
   // A flat list is fine for readers, and nothing can go wrong with nested counts.
-  context.assign(
-    root,
-    context.obj({ Type: "Pages", Kids: [...refs], Count: refs.length }),
-  );
+  const tree = PDFPageTree.withContext(context);
+  tree.set(name("Kids"), context.obj([...refs]));
+  tree.set(name("Count"), context.obj(refs.length));
+  context.assign(root, tree);
   for (const ref of refs)
     context.lookup(ref, PDFDict).set(name("Parent"), root);
   catalog.set(name("Pages"), root);

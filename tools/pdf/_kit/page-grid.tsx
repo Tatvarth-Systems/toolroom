@@ -22,6 +22,8 @@ export type GridItem = {
   /** Page index in the file; undefined for an empty page. */
   page?: number;
   turn?: number;
+  /** The file it is from, when that isn't the one of the grid. */
+  document?: ViewerDocument;
   /** Text under the sheet; the page number when left out. */
   label?: string;
 };
@@ -210,7 +212,7 @@ export const PageGrid = ({
                 </span>
               ) : (
                 <Thumbnail
-                  document={document}
+                  document={item.document ?? document}
                   page={item.page}
                   turn={item.turn}
                 />

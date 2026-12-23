@@ -1,4 +1,4 @@
-import { reshape, type Pick } from "./assemble";
+import { assemble, reshape, type Pick } from "./assemble";
 import {
   openDocument,
   saveDocument,
@@ -19,5 +19,22 @@ export const buildPages = async ({
 }): Promise<OutputFile[]> => {
   const structure = readStructure(await openDocument(source));
   const document = await reshape(structure, picks);
+  return [{ name, data: await saveDocument(document) }];
+};
+
+/** Builds one PDF from pages of several others, in any order. */
+export const combinePages = async ({
+  sources,
+  picks,
+  name,
+}: {
+  sources: readonly Source[];
+  picks: readonly Pick[];
+  name: string;
+}): Promise<OutputFile[]> => {
+  const structures = [];
+  for (const source of sources)
+    structures.push(readStructure(await openDocument(source)));
+  const document = await assemble(structures, picks);
   return [{ name, data: await saveDocument(document) }];
 };

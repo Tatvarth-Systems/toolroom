@@ -48,7 +48,7 @@ export const content = defineContent({
       heading: "Printing the result on both sides",
       paragraphs: [
         "If one document has three pages, two-sided printing would put the first page of the next one on the back of it. Turn on Start each file on a new sheet and an empty page is added after every file with an odd number of pages, so each document can be pulled apart after printing.",
-        "Is the merged file too large for a form? Leave out pages nobody asked for, or cut it into smaller files with [Split PDF](/tools/split-pdf).",
+        "Is the merged file too large for a form? Leave out pages nobody asked for, cut it into smaller files with [Split PDF](/tools/split-pdf), or type the limit into [Compress PDF to Size](/tools/compress-pdf-to-size).",
       ],
     },
   ],

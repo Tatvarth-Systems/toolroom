@@ -859,9 +859,38 @@ export const categories = [
         name: "Compress",
         title: "Compress PDF files online",
         description:
-          "Make PDF files smaller for email and upload limits. Free PDF compression that runs in your browser, so your documents stay private.",
+          "Make PDF files smaller for email and upload limits, or find out why they are so large. Free PDF compression that runs in your browser.",
         intro: [
-          "Reduce PDF size to get under portal and email attachment limits. Documents are processed locally and are never uploaded.",
+          "Get a PDF below the limit of a form or a mailbox. Pictures are fitted to the size they are shown at, while text stays sharp, selectable and searchable.",
+          "You see the new page beside the old one before you save anything. Documents are processed on your own device and are never uploaded.",
+        ],
+        faq: [
+          {
+            question: "Which tool should I start with?",
+            answer:
+              "If a form names a limit such as 200 KB, use Compress PDF to Size. If the file is just too heavy, use Compress PDF. If you wonder why it is so large, let the PDF Size Analyzer look inside.",
+          },
+          {
+            question: "Does compressing make text blurry?",
+            answer:
+              "Not text that you can select, because only pictures are changed. In a scan the text is part of the picture, so compare the result with the original before you save it.",
+          },
+          {
+            question: "Why can some PDFs not be made smaller?",
+            answer:
+              "Their pictures are already small, or the space goes to fonts and drawings. The tools say so when a setting saves next to nothing.",
+          },
+        ],
+      },
+      {
+        slug: "print",
+        name: "Print and scan",
+        title: "PDF tools for scans and printing",
+        description:
+          "Put two-sided scans in order, remove blank pages and split double pages into single ones. Free PDF tools for scanned papers, in your browser.",
+        intro: [
+          "Scanners do what they are told, not what you meant. These tools put the pages of a one-sided scanner in order, take out empty backs and turn scans of an open book into single pages.",
+          "Scans often hold contracts, letters and records, so everything happens in your browser and no page is sent anywhere.",
         ],
       },
       {

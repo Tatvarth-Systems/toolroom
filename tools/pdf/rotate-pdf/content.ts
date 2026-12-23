@@ -26,7 +26,7 @@ export const content = defineContent({
       heading: "Turning a page is not changing its shape",
       paragraphs: [
         "A quarter turn makes an upright page wide, together with everything on it. If a page reads correctly but you would like it on wide paper, turning won't do that. The text would simply lie on its side.",
-        "Do you want to move, copy or remove pages as well? [Reorder PDF Pages](/tools/reorder-pdf-pages) has a Rotate button too, so you can do it all in one go.",
+        "Do you want to move, copy or remove pages as well? [Reorder PDF Pages](/tools/reorder-pdf-pages) has a Rotate button too, so you can do it all in one go. Scans that show two book pages side by side can be cut with [Split PDF Pages in Half](/tools/split-pdf-pages-in-half) once they are upright.",
       ],
     },
   ],

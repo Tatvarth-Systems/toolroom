@@ -27,7 +27,7 @@ export const content = defineContent({
       heading: "Pages are not passages",
       paragraphs: [
         "Deleting works on whole pages. If a page has to stay but a name or an account number on it must go, removing pages won't help, and drawing a white box over the text in another program won't either, because the text stays underneath it.",
-        "To see at a glance what is left, open the new file and scroll through it before you send it. If you need just a few pages of a long document, marking those with [Extract PDF Pages](/tools/extract-pdf-pages) is quicker than marking everything else.",
+        "To see at a glance what is left, open the new file and scroll through it before you send it. If you need just a few pages of a long document, marking those with [Extract PDF Pages](/tools/extract-pdf-pages) is quicker than marking everything else. For a scan with many empty backs, [Remove Blank Pages](/tools/remove-blank-pages) finds them for you.",
       ],
     },
   ],

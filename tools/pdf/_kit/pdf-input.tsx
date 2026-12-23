@@ -17,6 +17,7 @@ import { FileDrop } from "@/tools/data/_table/file-drop";
 import { formatBytes } from "@/tools/data/_table/format";
 import { SecretField } from "@/tools/security/_kit/secret-field";
 
+import type { SampleKind } from "./sample";
 import type { OpenPdf } from "./types";
 import { usePdfs, type Entry, type PdfsState } from "./use-pdfs";
 
@@ -180,10 +181,10 @@ export const PdfWarnings = ({ pdfs }: { pdfs: readonly OpenPdf[] }) => {
 const PdfHeader = ({ pdf, onClose }: { pdf: OpenPdf; onClose: () => void }) => (
   <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
     <FileText className="size-5 shrink-0 text-muted" aria-hidden="true" />
-    <p className="min-w-0 flex-1 truncate text-sm">
-      <span className="font-medium">{pdf.name}</span>{" "}
-      <span className="text-muted">
-        · {pluralize(pdf.sizes.length, "page")} · {formatBytes(pdf.file.size)}
+    <p className="flex min-w-0 flex-1 flex-col text-sm sm:flex-row sm:gap-2">
+      <span className="truncate font-medium">{pdf.name}</span>
+      <span className="shrink-0 text-muted">
+        {pluralize(pdf.sizes.length, "page")} · {formatBytes(pdf.file.size)}
       </span>
     </p>
     <Button variant="ghost" size="sm" onClick={onClose}>
@@ -196,15 +197,18 @@ const PdfHeader = ({ pdf, onClose }: { pdf: OpenPdf; onClose: () => void }) => (
 /** Frame of every tool that works on one PDF: asks for it, opens it, then shows the tool. */
 export const SinglePdf = ({
   title,
+  sample,
   warn = true,
   children,
 }: {
   title: string;
+  /** The kind of sample file that shows best what the tool does. */
+  sample?: SampleKind;
   /** Turn off for tools that only read the file. */
   warn?: boolean;
   children: (pdf: OpenPdf) => ReactNode;
 }) => {
-  const pdfs = usePdfs();
+  const pdfs = usePdfs({ sample });
   const [entry] = pdfs.entries;
   if (!entry || entry.state === "failed")
     return (
