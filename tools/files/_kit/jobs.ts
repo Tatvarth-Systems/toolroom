@@ -13,6 +13,10 @@ export const jobs = {
       import("./copy-files"),
       import("./photo-date"),
       import("../duplicate-file-finder/find"),
+      import("./checksum"),
+      import("../compare-folders/compare"),
+      import("../compare-files/compare"),
+      import("../dummy-file-generator/make"),
     ]);
     return async ({ archives }: { archives: boolean }) => {
       if (archives)
@@ -41,6 +45,13 @@ export const jobs = {
   photoDates: () => import("./photo-date").then((m) => m.readPhotoDates),
   duplicates: () =>
     import("../duplicate-file-finder/find").then((m) => m.findDuplicates),
+  checksum: () => import("./checksum").then((m) => m.checksumOf),
+  compareFolders: () =>
+    import("../compare-folders/compare").then((m) => m.compareFolders),
+  compareFiles: () =>
+    import("../compare-files/compare").then((m) => m.compareFiles),
+  dummy: () =>
+    import("../dummy-file-generator/make").then((m) => m.makeDummies),
   split: () => import("../zip-splitter/logic").then((m) => m.splitZip),
 };
 

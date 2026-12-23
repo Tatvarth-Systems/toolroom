@@ -1,22 +1,10 @@
 import { explainProblem } from "../_kit/problems";
+import { CHUNK, readPart, sameBytes } from "../_kit/same-bytes";
 import type { Failure, Report } from "../_kit/types";
 import type { FoundDuplicates } from "./logic";
 
 /** Bytes compared per step. Most different files already differ at the start, so the first steps are small. */
 const STEPS = [16 * 1024, 256 * 1024];
-const STEP = 4 * 1024 * 1024;
-
-/** Compares two pieces of the same length, four bytes at a time. */
-const sameBytes = (a: Uint8Array, b: Uint8Array): boolean => {
-  const words = a.length >> 2;
-  const left = new Uint32Array(a.buffer, a.byteOffset, words);
-  const right = new Uint32Array(b.buffer, b.byteOffset, words);
-  for (let index = 0; index < words; index += 1)
-    if (left[index] !== right[index]) return false;
-  for (let index = words * 4; index < a.length; index += 1)
-    if (a[index] !== b[index]) return false;
-  return true;
-};
 
 /**
  * Finds files with exactly the same content. Files of the same size are read side by side and sorted
@@ -61,16 +49,11 @@ export const findDuplicates = async (
         groups.push(members);
         continue;
       }
-      const end = Math.min(size, start + (STEPS[step] ?? STEP));
+      const end = Math.min(size, start + (STEPS[step] ?? CHUNK));
       const heaps: { bytes: Uint8Array; members: number[] }[] = [];
       for (const index of members) {
         try {
-          const bytes = new Uint8Array(
-            await files[index].slice(start, end).arrayBuffer(),
-          );
-          // A file that shrank since it was chosen can't be judged.
-          if (bytes.length !== end - start)
-            throw new Error("The file could not be read");
+          const bytes = await readPart(files[index], start, end);
           const match = heaps.find((other) => sameBytes(other.bytes, bytes));
           if (match) match.members.push(index);
           else heaps.push({ bytes, members: [index] });

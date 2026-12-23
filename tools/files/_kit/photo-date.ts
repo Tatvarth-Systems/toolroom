@@ -5,8 +5,19 @@ import type { Report } from "./types";
 
 /** Endings of pictures that can say when they were taken. */
 const PHOTO = /\.(jpe?g|heic|heif|avif|png|webp)$/i;
+/** Unprocessed camera pictures that are built like a TIFF, with the details near the start. */
+const RAW = /\.(dng|cr2|nef|arw|orf|pef|srw|tiff?)$/i;
+const VIDEO = /\.(mp4|m4v|mov|3gp)$/i;
+/** Whether a file is a photo or a video. */
+export const isPicture = (name: string): boolean =>
+  PHOTO.test(name) ||
+  RAW.test(name) ||
+  VIDEO.test(name) ||
+  /\.(gif|bmp|cr3|raf|rw2|avi|mkv|webm|mts|m2ts|mpe?g|wmv)$/i.test(name);
+
 /** Camera details of a JPEG stand at its start, so the rest needn't be read. */
 const JPEG_HEAD = 256 * 1024;
+const RAW_HEAD = 1024 * 1024;
 /** Other pictures are read whole, up to this size. */
 const MOST_BYTES = 100 * 1024 * 1024;
 /** Photos that are read side by side. */
@@ -41,12 +52,85 @@ export const cameraTime = (text = ""): number | undefined => {
   return new Date(year, month - 1, day, hour, minute, second).getTime();
 };
 
-/** Reads when a photo was taken; undefined when it doesn't say so. */
+/** Videos count seconds from 1904, in world time. */
+const VIDEO_EPOCH = 2_082_844_800;
+/** Boxes looked at before giving up on a video. */
+const MOST_BOXES = 200;
+
+/** Finds a box of an MP4 or MOV file by its name, and returns where its content is. */
+const findBox = async (
+  file: File,
+  wanted: string,
+  from: number,
+  to: number,
+): Promise<{ start: number; end: number } | undefined> => {
+  let at = from;
+  for (let count = 0; count < MOST_BOXES && at + 8 <= to; count += 1) {
+    const view = new DataView(await file.slice(at, at + 16).arrayBuffer());
+    let size = view.getUint32(0);
+    let head = 8;
+    if (size === 1) {
+      size = Number(view.getBigUint64(8));
+      head = 16;
+    }
+    // A size of zero means that the box goes on until the end.
+    const end = size ? at + size : to;
+    if (end < at + head) return undefined;
+    const name = String.fromCharCode(
+      ...[4, 5, 6, 7].map((place) => view.getUint8(place)),
+    );
+    if (name === wanted) return { start: at + head, end: Math.min(end, to) };
+    at = end;
+  }
+  return undefined;
+};
+
+/** Reads when a video was recorded. */
+const readVideoDate = async (file: File): Promise<number | undefined> => {
+  const movie = await findBox(file, "moov", 0, file.size);
+  const header = movie && (await findBox(file, "mvhd", movie.start, movie.end));
+  if (!header) return undefined;
+  const view = new DataView(
+    await file.slice(header.start, header.start + 12).arrayBuffer(),
+  );
+  const seconds =
+    view.getUint8(0) === 1 ? Number(view.getBigUint64(4)) : view.getUint32(4);
+  // Many programs leave the date empty.
+  return seconds > VIDEO_EPOCH ? (seconds - VIDEO_EPOCH) * 1000 : undefined;
+};
+
+/** A date in a file name, such as IMG_20260309_174510 or IMG-20260309-WA0001, perhaps with a time. */
+const NAME_DATE =
+  /(?<!\d)((?:19[89]|20\d)\d)([-_.]?)(0[1-9]|1[0-2])\2(0[1-9]|[12]\d|3[01])(?:(?:[ _T-]| at )([01]\d|2[0-3])[-_.:]?([0-5]\d)[-_.:]?([0-5]\d)\d{0,3})?(?!\d)/;
+
+/** Reads the date that phones and messengers write into file names. */
+export const dateFromName = (name: string): number | undefined => {
+  const parts = NAME_DATE.exec(name);
+  if (!parts) return undefined;
+  const [, year, , month, day, hour = 0, minute = 0, second = 0] = parts;
+  const time = new Date(
+    Number(year),
+    Number(month) - 1,
+    Number(day),
+    Number(hour),
+    Number(minute),
+    Number(second),
+  ).getTime();
+  // A number that looks like a day far ahead is something else.
+  return time < Date.now() + 86_400_000 ? time : undefined;
+};
+
+/** Reads when a photo or video was taken; undefined when it doesn't say so. */
 export const readPhotoDate = async (
   file: File,
 ): Promise<number | undefined> => {
-  if (!PHOTO.test(file.name)) return undefined;
   try {
+    if (VIDEO.test(file.name)) return await readVideoDate(file);
+    if (RAW.test(file.name)) {
+      const head = await file.slice(0, RAW_HEAD).arrayBuffer();
+      return cameraTime(readExif(new Uint8Array(head)).values.Taken);
+    }
+    if (!PHOTO.test(file.name)) return undefined;
     const head = new Uint8Array(await file.slice(0, JPEG_HEAD).arrayBuffer());
     const format = readFormat(head);
     if (!format || (format !== "JPEG" && file.size > MOST_BYTES))

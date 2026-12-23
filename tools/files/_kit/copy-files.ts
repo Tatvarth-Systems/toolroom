@@ -32,16 +32,20 @@ export const writeFiles = async (
 export const copyFiles = async (
   {
     files,
+    folders = [],
     target,
     name,
   }: {
     files: readonly PlacedFile[];
+    /** Folders to make even if they stay empty. */
+    folders?: readonly string[];
     target: FileSystemDirectoryHandle;
     name: string;
   },
   report?: Report,
 ): Promise<{ folder: string; count: number }> => {
   const folder = await newFolder(target, safePath(name));
+  for (const path of folders) await folderAt(folder, path.split("/"));
   const size = files.reduce((sum, { file }) => sum + file.size, 0);
   await writeFiles(folder, files, (written) => report?.(written, size));
   return { folder: folder.name, count: files.length };

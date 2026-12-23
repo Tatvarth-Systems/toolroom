@@ -34,8 +34,13 @@ export const MadeFiles = ({
     </div>
     <ul className="max-h-72 divide-y divide-border overflow-y-auto rounded-md border border-border bg-surface text-sm">
       {files.map(({ name, data }) => (
-        <li key={name} className="flex items-center gap-3 px-3 py-2">
-          <span className="min-w-0 flex-1 font-medium break-all">{name}</span>
+        <li
+          key={name}
+          className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 px-3 py-2"
+        >
+          <span className="min-w-0 basis-full font-medium break-all sm:flex-1 sm:basis-0">
+            {name}
+          </span>
           <span className="shrink-0 text-xs text-muted tabular-nums">
             {formatBytes(data.size)}
           </span>

@@ -66,6 +66,8 @@ type FileTreeProps = {
   /** Buttons at the end of a row. */
   actions?: (row: TreeRow) => ReactNode;
   height?: number;
+  /** For lists of folders alone: leaves out sizes and numbers of files. */
+  folders?: boolean;
 };
 
 /** Files in their folders, with sizes. Draws only the rows in view, so thousands of files stay smooth. */
@@ -77,6 +79,7 @@ export const FileTree = ({
   onOpen,
   actions,
   height = 396,
+  folders = false,
 }: FileTreeProps) => {
   const tree = useMemo(() => buildTree(items), [items]);
   const [query, setQuery] = useState("");
@@ -112,7 +115,7 @@ export const FileTree = ({
 
   return (
     <div className="space-y-2">
-      {items.length >= SEARCHABLE && (
+      {items.length >= SEARCHABLE && !folders && (
         <div className="relative">
           <Search
             className="pointer-events-none absolute top-3 left-3 size-4 text-muted"
@@ -195,9 +198,11 @@ export const FileTree = ({
                       aria-hidden="true"
                     />
                     <span className="truncate">{row.name}</span>
-                    <span className="shrink-0 text-xs font-normal text-muted">
-                      {formatCount(row.count)}
-                    </span>
+                    {!folders && (
+                      <span className="shrink-0 text-xs font-normal text-muted">
+                        {formatCount(row.count)}
+                      </span>
+                    )}
                   </button>
                 ) : (
                   <span className="flex min-w-0 flex-1 items-center gap-1.5">
@@ -232,7 +237,7 @@ export const FileTree = ({
                     !actions && "min-w-16 text-right",
                   )}
                 >
-                  {formatBytes(row.size)}
+                  {!folders && formatBytes(row.size)}
                 </span>
                 {actions?.(row)}
               </li>

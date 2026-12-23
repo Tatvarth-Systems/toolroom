@@ -1280,7 +1280,25 @@ export const categories = [
         description:
           "Cut a large file into parts and put it together again, or check whether two files are the same. Free tools that work without uploading.",
         intro: [
-          "For files that are too large for a USB stick or an upload form, and for the question whether two copies are really the same.",
+          "Some files are too large for a USB stick, a mailbox or an upload form. Cut them into parts here, and put parts that you received together again. The result is checked, so you know that nothing got lost on the way.",
+          "Two more tools answer questions of their own: are these two files really the same, and does an upload form keep to its limit? All of them read files piece by piece, so size is hardly an issue.",
+        ],
+        faq: [
+          {
+            question: "Should I split a file or pack it into a ZIP?",
+            answer:
+              "Try a ZIP first if it is a document, a table or a database, because they shrink a lot. Videos, photos and archives hardly do, so splitting is the way for them.",
+          },
+          {
+            question: "Can split parts be joined without this site?",
+            answer:
+              "Yes. The parts are plain pieces of the file. A single command that every computer knows puts them together, and the File Splitter writes it for you.",
+          },
+          {
+            question: "How do I compare two folders instead of two files?",
+            answer:
+              "Use Compare Folders in the group Organise files. It lists what is missing, different or moved.",
+          },
         ],
       },
       {
