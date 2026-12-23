@@ -744,7 +744,7 @@ export const categories = [
       {
         question: "Will the image tools reduce quality?",
         answer:
-          "Cropping, rotating and saving as PNG keep every pixel. Compression and saving as JPG or WebP trade some quality for a smaller file, which is usually invisible at sensible settings.",
+          "A PNG file keeps every pixel when you crop or rotate it. Saving as JPG or WebP trades some quality for a smaller file, which is usually invisible at sensible settings.",
       },
       {
         question: "Which image formats are supported?",

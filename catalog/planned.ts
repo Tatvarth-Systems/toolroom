@@ -23,10 +23,8 @@ const plan = <C extends CategorySlug>(
  * pruned at leisure.
  */
 export const plannedTools: readonly PlannedTool[] = [
-  ...plan("image", "resize-and-crop", ["Image Resizer", "Image Cropper"]),
-  ...plan("image", "compress", ["Image Compressor"]),
   ...plan("image", "convert", ["PNG to JPG", "JPG to PNG", "WebP Converter"]),
-  ...plan("image", "edit", ["Rotate Image", "Add Watermark to Image"]),
+  ...plan("image", "edit", ["Add Watermark to Image"]),
 
   ...plan("social", "writing", ["Social Post Character Counter"]),
   ...plan("social", "links", ["UTM Builder"]),

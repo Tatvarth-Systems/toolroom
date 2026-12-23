@@ -144,6 +144,19 @@ Tools in `tools/pdf/` share code in `tools/pdf/_kit/`. Two libraries do the work
 - Word files: `tools/pdf/_word/` lays out a DOCX as pages. `prepare.ts` mends what docx-preview doesn't support, `draw.ts` draws the document and cleans it, and `paginate.ts` cuts it into pages. `WordPagesView` shows them. Word to PDF prints these pages, and PDF to Word uses them as its preview. Leave out addresses that could load or run something, as `clean` does.
 - `scripts/copy-pdf-assets.mts` copies the fonts, character maps and decoders of pdf.js to `public/pdfjs/`, and the engine and languages for text recognition, so nothing is loaded from another site.
 
+### Shared parts for image tools
+
+Tools in `tools/image/` share code in `tools/image/_kit/`. Pictures are opened, changed and written in one web worker, so the page never freezes.
+
+- Recipes: a tool describes what should happen as a `Recipe` (`make.ts`): turn, tilt, crop, resize, format, quality, file size limit, background and dots per inch. Most tools need only a form that returns one. Import only types from `make.ts` in `tool.tsx`.
+- Many pictures: `usePictures` opens them and `useResults` makes a new file from each by itself, again whenever the recipe changes. `PictureList` shows sizes before and after, and saves one file or a ZIP.
+- One picture: wrap the tool in `SinglePicture` and save with `SaveOne`, which works only when its button is pressed.
+- Writing files: `encode.ts` uses the same encoders in every browser, because Safari can't write WebP and browsers silently save a PNG when they don't know a format. Import a codec by its file, not by its package, whose entry point needs headers that this site doesn't send.
+- `fit-size.ts` finds the best file below a size limit, and `palette.ts` reduces a PNG to 256 colors.
+- `paint.ts` turns, tilts, crops and scales in one step. Use it for previews as well, so that they match the saved file. `crop-rect.ts` and `picture-cropper.tsx` mark an area in pixels of the real picture.
+- New files never carry the details of the old one, such as the place it was taken. A picture that is kept as it was goes through `cleanImage` first.
+- Show pictures on a canvas or with a `data:` address. The security policy blocks `blob:` addresses.
+
 ### Shared parts for security tools
 
 Tools in `tools/security/` share code in `tools/security/_kit/`:
