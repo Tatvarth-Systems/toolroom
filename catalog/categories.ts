@@ -6,6 +6,7 @@ import {
   Clock,
   CodeXml,
   FileText,
+  Folders,
   Image as ImageIcon,
   Megaphone,
   Palette,
@@ -1176,6 +1177,113 @@ export const categories = [
             answer:
               "The report shows who a signature names and when it was made, but not whether it is valid. Open the file in Adobe Reader for that.",
           },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "files",
+    title: "Free file and archive tools",
+    name: "File tools",
+    shortName: "Files",
+    description:
+      "Free file tools to create, open, lock and split ZIP archives and bring order to files and folders. They run in your browser, with no upload.",
+    intro: [
+      "Someone sent a ZIP and your phone won't open it. A folder is too large to email. An archive needs a password before it goes out. These are small jobs that usually end with installing a program or uploading private files to a stranger's server.",
+      "Here your browser does the work on your own device. You can drop whole folders, see what is in an archive before you unpack it, and take out only the files you want. Your originals are never changed: every tool saves a new copy.",
+    ],
+    icon: Folders,
+    tone: "cyan",
+    faq: [
+      {
+        question: "Are my files uploaded?",
+        answer:
+          "No. Your browser reads and writes them on your device. Load a tool, disconnect from the internet and try it: it still works.",
+      },
+      {
+        question: "Can a website open a whole folder?",
+        answer:
+          "Only when you drop or choose it, and only that folder. The page can read those files while the tab is open. It can't look anywhere else on your disk.",
+      },
+      {
+        question: "Is there a limit on size?",
+        answer:
+          "The tools set none. Your device does: a computer handles archives of several gigabytes, while phones close tabs that use too much memory.",
+      },
+      {
+        question: "Where are checksums, encryption and file type checks?",
+        answer:
+          "With the security tools, since that is what they are for: File Checksum Calculator, File Encryption and File Type Checker. They also work without uploading anything.",
+      },
+    ],
+    groups: [
+      {
+        slug: "archives",
+        name: "ZIP and archives",
+        title: "ZIP and archive tools online",
+        description:
+          "Open a ZIP and take out single files, pack folders, add or remove a password, or split a ZIP for email. Free and without uploading.",
+        intro: [
+          "An archive puts many files into one, usually smaller, and keeps their folders. That is handy for sending, but it raises questions: what is in it, can I get at one file, who can open it, and will it fit into an email?",
+          "Each tool here answers one of them. They write standard ZIP files that Windows, macOS, Android and iPhone open without extra software. The exception is a strong password, which needs a program such as 7-Zip on Windows.",
+        ],
+        faq: [
+          {
+            question: "Why use these instead of the ZIP support in my system?",
+            answer:
+              "For plain ZIPs your system is fine. These tools help where it stops: passwords, single files out of a large ZIP on a phone, garbled file names, and parts that fit into an email.",
+          },
+          {
+            question: "Does a ZIP make photos and videos smaller?",
+            answer:
+              "Hardly. JPG, HEIC and MP4 files are compressed already. Text, spreadsheets and databases shrink a lot. To make photos smaller, use the Image Compressor.",
+          },
+          {
+            question: "Can you open a ZIP whose password I forgot?",
+            answer:
+              "No. The tools need the password, and there is no way around a strong one. Ask the person who sent the ZIP.",
+          },
+        ],
+      },
+      {
+        slug: "organize",
+        name: "Organise files",
+        title: "Tools to organise files and folders",
+        description:
+          "Rename many files at once, find duplicates, see what fills a folder and list its contents. Free folder tools that run in your browser.",
+        intro: [
+          "Folders grow until nobody knows what is in them. These tools show what is there and help you tidy up: names, duplicates, sizes and lists.",
+          "You always see the result before anything is saved, and the files on your disk stay as they are.",
+        ],
+      },
+      {
+        slug: "split-and-compare",
+        name: "Split and compare",
+        title: "Split, join and compare files",
+        description:
+          "Cut a large file into parts and put it together again, or check whether two files are the same. Free tools that work without uploading.",
+        intro: [
+          "For files that are too large for a USB stick or an upload form, and for the question whether two copies are really the same.",
+        ],
+      },
+      {
+        slug: "office",
+        name: "Word, Excel and PowerPoint",
+        title: "Tools for Word, Excel and PowerPoint files",
+        description:
+          "Make presentations and documents smaller, take pictures out of them and remove hidden details. Free Office file tools without uploading.",
+        intro: [
+          "Office files hold more than you see: full-size photos behind small pictures, names of authors, comments and earlier edits. These tools deal with that, and you don't need Microsoft Office for it.",
+        ],
+      },
+      {
+        slug: "open-and-inspect",
+        name: "Open and inspect",
+        title: "Open unusual files and look inside",
+        description:
+          "Open MSG, EML, MBOX and winmail.dat files without Outlook, and see the details and raw bytes of any file. Free, private and in your browser.",
+        intro: [
+          "For the attachment that no program on your computer wants to open, and for looking behind a file's name.",
         ],
       },
     ],

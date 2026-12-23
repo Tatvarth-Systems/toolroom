@@ -1,0 +1,35 @@
+/**
+ * Work that runs in the files worker, by name. Each entry loads its code only when it is asked for.
+ * Pages may import types from here but never the module itself, or the ZIP library would end up in them.
+ */
+export const jobs = {
+  /** Loads the ZIP code ahead of time, so that the tools also work when the connection is gone. */
+  warmUp: async () => {
+    await Promise.all([
+      import("./zip-write"),
+      import("./crc"),
+      import("../zip-splitter/logic"),
+      import("../zip-password-remover/logic"),
+    ]);
+    return async (input: null) => input;
+  },
+  list: () => import("./zip-read").then((m) => m.listZip),
+  unpack: () => import("./zip-read").then((m) => m.unpackZip),
+  unpackToFolder: () => import("./zip-read").then((m) => m.unpackZipToFolder),
+  zip: () => import("./zip-write").then((m) => m.makeZip),
+  rewrite: () => import("./zip-write").then((m) => m.rewriteZip),
+  unlock: () =>
+    import("../zip-password-remover/logic").then((m) => m.unlockZips),
+  split: () => import("../zip-splitter/logic").then((m) => m.splitZip),
+};
+
+type Jobs = typeof jobs;
+export type JobName = keyof Jobs;
+type JobRun<N extends JobName> = Awaited<ReturnType<Jobs[N]>>;
+export type JobInput<N extends JobName> = Parameters<JobRun<N>>[0];
+export type JobOutput<N extends JobName> = Awaited<ReturnType<JobRun<N>>>;
+
+export type JobReply<Output = unknown> =
+  | { state: "progress"; done: number; total: number }
+  | { state: "done"; output: Output }
+  | { state: "failed"; message: string };

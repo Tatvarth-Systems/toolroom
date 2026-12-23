@@ -23,6 +23,46 @@ const plan = <C extends CategorySlug>(
  * pruned at leisure.
  */
 export const plannedTools: readonly PlannedTool[] = [
+  ...plan("files", "archives", [
+    "Archive Extractor",
+    "RAR Extractor",
+    "7z Extractor",
+    "RAR to ZIP",
+    "Archive Converter",
+    "Repair ZIP",
+  ]),
+  ...plan("files", "organize", [
+    "Batch Rename Files",
+    "Duplicate File Finder",
+    "Folder Size Analyzer",
+    "Folder to File List",
+    "File Name Checker",
+    "Compare Folders",
+    "Photo Organizer",
+    "Bulk Folder Creator",
+  ]),
+  ...plan("files", "split-and-compare", [
+    "File Splitter",
+    "File Joiner",
+    "Compare Files",
+    "Dummy File Generator",
+  ]),
+  ...plan("files", "office", [
+    "Compress PowerPoint",
+    "Compress Word Document",
+    "Extract Images from Office Files",
+    "Office Metadata Remover",
+    "Unprotect Excel Sheet",
+  ]),
+  ...plan("files", "open-and-inspect", [
+    "EML Viewer",
+    "MSG Viewer",
+    "Winmail.dat Opener",
+    "MBOX Viewer",
+    "File Metadata Viewer",
+    "Hex Viewer",
+  ]),
+
   ...plan("social", "writing", ["Social Post Character Counter"]),
   ...plan("social", "links", ["UTM Builder"]),
   ...plan("social", "previews", ["Social Image Size Guide"]),
