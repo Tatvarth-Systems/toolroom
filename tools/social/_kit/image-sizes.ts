@@ -418,3 +418,7 @@ export const fitTo = (picture: Size, wanted: Size): Fitting => {
     ),
   };
 };
+
+/** Finds sizes by their ids, in the order that is asked for. */
+export const sizesOf = (...ids: readonly string[]): ImageSize[] =>
+  ids.map((id) => IMAGE_SIZES.find((size) => size.id === id)!);

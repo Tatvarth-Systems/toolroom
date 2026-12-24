@@ -28,7 +28,7 @@ export const meta = defineTool({
     "youtube-chapters-generator",
     "social-image-size-guide",
     "youtube-link-generator",
-    "add-text-to-image",
+    "youtube-thumbnail-maker",
   ],
   addedAt: "2026-12-24",
   updatedAt: "2026-12-24",

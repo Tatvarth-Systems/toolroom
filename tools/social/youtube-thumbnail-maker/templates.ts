@@ -1,0 +1,156 @@
+import type { Template } from "../_maker/templates";
+
+/** Starting points for a thumbnail. Most leave one side free for a person or thing. Texts are examples to be replaced. */
+export const TEMPLATES: readonly Template[] = [
+  {
+    id: "left",
+    name: "Words left",
+    ground: { kind: "gradient", from: "#0c4a6e", to: "#0ea5e9", angle: 120 },
+    texts: [
+      {
+        text: "3 KNOTS",
+        size: 27,
+        font: "anton",
+        color: "#ffffff",
+        down: -14,
+        across: -20,
+      },
+      {
+        text: "YOU NEED",
+        size: 27,
+        font: "anton",
+        color: "#fde047",
+        down: 19,
+        across: -20,
+      },
+    ],
+  },
+  {
+    id: "right",
+    name: "Words right",
+    ground: { kind: "gradient", from: "#7f1d1d", to: "#ef4444", angle: 250 },
+    texts: [
+      {
+        text: "DON'T",
+        size: 30,
+        font: "anton",
+        color: "#ffffff",
+        down: -17,
+        across: 22,
+      },
+      {
+        text: "BUY THIS",
+        size: 24,
+        font: "anton",
+        color: "#ffffff",
+        down: 16,
+        across: 22,
+        ground: "plate",
+        groundColor: "#111827",
+      },
+    ],
+  },
+  {
+    id: "number",
+    name: "Big number",
+    ground: { kind: "color", color: "#fde047" },
+    texts: [
+      {
+        text: "7",
+        size: 62,
+        font: "anton",
+        color: "#111827",
+        down: 0,
+        across: -30,
+      },
+      {
+        text: "DAYS OF\nBREAD",
+        size: 20,
+        font: "anton",
+        color: "#111827",
+        down: 0,
+        across: 10,
+      },
+    ],
+  },
+  {
+    id: "versus",
+    name: "Versus",
+    ground: { kind: "gradient", from: "#1e3a8a", to: "#be123c", angle: 90 },
+    texts: [
+      {
+        text: "BUS",
+        size: 26,
+        font: "anton",
+        color: "#ffffff",
+        down: 0,
+        across: -26,
+      },
+      {
+        text: "VS",
+        size: 15,
+        font: "anton",
+        color: "#111827",
+        down: 0,
+        ground: "plate",
+        groundColor: "#fde047",
+      },
+      {
+        text: "BIKE",
+        size: 26,
+        font: "anton",
+        color: "#ffffff",
+        down: 0,
+        across: 26,
+      },
+    ],
+  },
+  {
+    id: "calm",
+    name: "Calm",
+    ground: { kind: "color", color: "#f5f0e6" },
+    texts: [
+      {
+        text: "A slow\nmorning",
+        size: 20,
+        font: "serif",
+        color: "#1c1917",
+        down: -10,
+        across: -14,
+      },
+      {
+        text: "in the mountains",
+        size: 11,
+        font: "serif",
+        color: "#0f766e",
+        down: 24,
+        across: -14,
+      },
+    ],
+  },
+  {
+    id: "part",
+    name: "Episode",
+    ground: { kind: "color", color: "#111827" },
+    texts: [
+      {
+        text: "PART 4",
+        size: 9,
+        font: "sans",
+        color: "#111827",
+        down: -28,
+        across: -24,
+        ground: "plate",
+        groundColor: "#34d399",
+      },
+      {
+        text: "THE LAST\nMILE",
+        size: 24,
+        font: "anton",
+        color: "#ffffff",
+        down: 10,
+        across: -24,
+      },
+    ],
+  },
+];

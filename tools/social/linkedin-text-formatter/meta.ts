@@ -29,7 +29,7 @@ export const meta = defineTool({
     "social-post-character-counter",
     "thread-splitter",
     "readability-checker",
-    "case-converter",
+    "linkedin-carousel-maker",
   ],
   addedAt: "2026-12-24",
   updatedAt: "2026-12-24",

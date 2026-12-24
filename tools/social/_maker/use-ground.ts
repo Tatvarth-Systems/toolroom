@@ -8,7 +8,7 @@ import type { OpenPicture } from "@/tools/image/_kit/use-pictures";
 
 import { paintGround, type Ground } from "./ground";
 
-/** Longest side of the version for the screen. */
+/** Usual longest side of the version for the screen. */
 const LONGEST = 1400;
 
 /** Draws the background for the screen, and again whenever it changes. */
@@ -16,6 +16,7 @@ export const useGround = (
   { width, height }: Size,
   ground: Ground,
   photo?: OpenPicture,
+  longest = LONGEST,
 ): ImageBitmap | undefined => {
   const [bitmap, setBitmap] = useState<ImageBitmap>();
   const key = JSON.stringify(ground);
@@ -23,7 +24,7 @@ export const useGround = (
   useEffect(() => {
     // One drawing for each frame is enough while a slider moves.
     const frame = requestAnimationFrame(() => {
-      const scale = Math.min(1, LONGEST / Math.max(width, height));
+      const scale = Math.min(1, longest / Math.max(width, height));
       const { canvas, context } = makeCanvas(
         scaleSize({ width, height }, scale),
       );
@@ -36,6 +37,6 @@ export const useGround = (
       setBitmap(canvas.transferToImageBitmap());
     });
     return () => cancelAnimationFrame(frame);
-  }, [width, height, key, look]);
+  }, [width, height, key, look, longest]);
   return bitmap;
 };

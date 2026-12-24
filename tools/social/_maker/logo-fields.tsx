@@ -24,18 +24,29 @@ export type Logo = {
 export const LogoFields = ({
   logo,
   onChange,
+  isLarge = false,
+  firstPlace = "bottom-right",
 }: {
   logo?: Logo;
   onChange: (logo?: Logo) => void;
+  /** For a person or thing that was cut out, which may fill the picture. */
+  isLarge?: boolean;
+  firstPlace?: Spot;
 }) => {
+  const what = isLarge ? "cut-out" : "logo";
   const [error, setError] = useState<string>();
 
   /** Takes a new logo and keeps its place. */
   const open = (file: File) =>
-    readLogo(file).then(
+    readLogo(file, isLarge ? 1400 : undefined).then(
       (data) => {
         setError(undefined);
-        onChange({ place: "bottom-right", size: 18, ...logo, data });
+        onChange({
+          place: firstPlace,
+          size: isLarge ? 45 : 18,
+          ...logo,
+          data,
+        });
       },
       (problem: Error) => setError(problem.message),
     );
@@ -44,25 +55,27 @@ export const LogoFields = ({
     <div className="space-y-3">
       <div className="flex flex-wrap items-center gap-3">
         <PictureButton onFile={(file) => void open(file)}>
-          {logo ? "Another logo" : "Add a logo"}
+          {logo ? `Another ${what}` : `Add a ${what}`}
         </PictureButton>
         {logo ? (
           <>
             {/* eslint-disable-next-line @next/next/no-img-element -- a data: address needs no loader */}
             <img
               src={logo.data}
-              alt="Your logo"
+              alt={`Your ${what}`}
               className="h-10 max-w-32 rounded border border-border object-contain p-1"
               style={{ background: CHECKERBOARD }}
             />
             <Button variant="ghost" size="sm" onClick={() => onChange()}>
               <Trash2 aria-hidden="true" />
-              Remove logo
+              Remove {what}
             </Button>
           </>
         ) : (
           <span className="text-sm text-muted">
-            A PNG with a see-through background looks best.
+            {isLarge
+              ? "A person, product or logo as a PNG with a see-through background."
+              : "A PNG with a see-through background looks best."}
           </span>
         )}
       </div>
@@ -70,16 +83,16 @@ export const LogoFields = ({
       {logo && (
         <div className="flex flex-wrap items-start gap-6">
           <SpotGrid
-            label="Place of the logo"
+            label={`Place of the ${what}`}
             value={logo.place}
             onChange={(place) => onChange({ ...logo, place })}
           />
           <div className="w-56">
             <Slider
-              label="Size of the logo"
+              label={`Size of the ${what}`}
               unit="%"
               min={4}
-              max={60}
+              max={isLarge ? 100 : 60}
               value={logo.size}
               onChange={(size) => onChange({ ...logo, size })}
             />

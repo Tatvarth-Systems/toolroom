@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useState, type ComponentType, type ReactNode } from "react";
 import { Type } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -31,6 +31,7 @@ import { FIRST_GROUNDS, GroundFields, type Grounds } from "./ground-fields";
 import { Guides, guideText } from "./guides";
 import { LogoFields, type Logo } from "./logo-fields";
 import { placeTexts, refitTexts, textArea, type Template } from "./templates";
+import { useFinished } from "./use-finished";
 import { useGround } from "./use-ground";
 
 const FORMATS = [
@@ -75,6 +76,8 @@ const Editor = ({
   sizeField,
   onSize,
   onClear,
+  isCutOut,
+  Preview,
   children,
 }: {
   size: ImageSize;
@@ -88,6 +91,8 @@ const Editor = ({
   sizeField: (onChange: (id: string) => void) => ReactNode;
   onSize: (id: string, marks: readonly Mark[]) => void;
   onClear: () => void;
+  isCutOut?: boolean;
+  Preview?: MakerProps["Preview"];
   /** Settings of the background and the logo. */
   children: ReactNode;
 }) => {
@@ -101,10 +106,13 @@ const Editor = ({
     place: logo.place,
     size: logo.size,
     angle: 0,
-    space: 4,
+    // A person who was cut out stands on the lower edge.
+    space: isCutOut ? 0 : 4,
     opacity: 100,
     content: { kind: "logo", data: logo.data },
   };
+  const dress = { marks: state.marks, watermark };
+  const finished = useFinished(Preview && bitmap, dress, size);
   const work = JSON.stringify([
     size.id,
     ground,
@@ -122,7 +130,7 @@ const Editor = ({
       size: { width: size.width, height: size.height },
       ground,
       photo: photo && { file: photo.file, page: photo.page },
-      dress: { marks: state.marks, watermark },
+      dress,
       recipe: { format, quality: format === "png" ? 100 : 92 },
     };
     let made = await runJob("design", order);
@@ -203,6 +211,7 @@ const Editor = ({
       )}
       <MarkFields state={state} size={size} />
       {children}
+      {Preview && finished && <Preview picture={finished} size={size} />}
       <SaveWork
         work={work}
         run={run}
@@ -227,12 +236,18 @@ const Editor = ({
 type MakerProps = {
   sizes: readonly ImageSize[];
   templates: readonly Template[];
+  /** Takes a person or thing that was cut out instead of a logo. */
+  isCutOut?: boolean;
+  /** Shows the finished picture where people will meet it. */
+  Preview?: ComponentType<{ picture: ImageBitmap; size: ImageSize }>;
 };
 
 /** Everything that is kept while the size changes. */
 const Workshop = ({
   sizes,
   templates,
+  isCutOut,
+  Preview,
   onClear,
 }: MakerProps & { onClear: () => void }) => {
   const [{ size, start }, setBoard] = useState(() => ({
@@ -280,9 +295,11 @@ const Workshop = ({
         });
       }}
       onClear={onClear}
+      isCutOut={isCutOut}
+      Preview={Preview}
     >
       <GroundFields grounds={grounds} onChange={setGrounds} photos={photos} />
-      <LogoFields logo={logo} onChange={setLogo} />
+      <LogoFields logo={logo} onChange={setLogo} isLarge={isCutOut} />
     </Editor>
   );
 };

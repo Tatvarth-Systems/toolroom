@@ -2207,11 +2207,11 @@ export const categories = [
       {
         slug: "images",
         name: "Social image makers",
-        title: "Social image, grid and carousel makers",
+        title: "Social image, banner and carousel makers",
         description:
-          "Make post images in the size of any platform, spread a picture over a profile grid, cut seamless carousels and plan a feed. Free, with no watermark.",
+          "Make posts, YouTube thumbnails, banners, quote pictures and LinkedIn carousels, split pictures into grids and plan a feed. Free, with no watermark.",
         intro: [
-          "Design a post, cut a wide picture into slides or put your next posts in order, then save files that are ready to publish.",
+          "Design a post, a thumbnail or a banner, turn a text into slides or quote pictures, or put your next posts in order. The files are ready to publish.",
           "Everything is saved without a watermark. Your unpublished pictures stay on your device, since no account is connected.",
         ],
         faq: [

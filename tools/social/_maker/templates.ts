@@ -4,12 +4,15 @@ import { wholeOf, type Rect } from "@/tools/image/_kit/size-plan";
 import type { ImageSize } from "../_kit/image-sizes";
 import { SCREEN } from "../_kit/safe-zones";
 import type { Ground } from "./ground";
+import { SIZE_GUIDES } from "./size-guides";
 
 /** One text of a template. Lengths are in percent of the shorter side, counted from the middle, so that it fits every shape. */
 export type TemplateText = Pick<TextMark, "text" | "size" | "font" | "color"> &
   Partial<Pick<TextMark, "bold" | "ground" | "groundColor">> & {
     /** Distance from the middle downwards. */
     down: number;
+    /** Distance from the middle to the right in percent of the width. Upright pictures have no room for it. */
+    across?: number;
   };
 
 export type Template = {
@@ -26,7 +29,8 @@ const ROUND = { x: 0.147, y: 0.147, width: 0.706, height: 0.706 };
 
 /** Finds the part of a picture in which texts can be seen everywhere. */
 export const textArea = (size: ImageSize): Rect => {
-  if (size.safe) return size.safe;
+  const own = SIZE_GUIDES[size.id]?.texts ?? size.safe;
+  if (own) return own;
   const isUpright =
     size.kind === "story" &&
     size.width / size.height === SCREEN.width / SCREEN.height;
@@ -46,7 +50,7 @@ export const placeTexts = (
   area: Rect,
 ): TextMark[] => {
   const unit = unitOf(area);
-  return texts.map(({ down, ...text }, index) => ({
+  return texts.map(({ down, across = 0, ...text }, index) => ({
     bold: true,
     ground: "none",
     groundColor: "#000000",
@@ -56,7 +60,9 @@ export const placeTexts = (
     align: "center",
     angle: 0,
     size: text.size * unit,
-    x: area.x + area.width / 2,
+    x:
+      area.x +
+      area.width * (0.5 + (area.width > area.height ? across / 100 : 0)),
     y: area.y + area.height / 2 + down * unit,
   }));
 };
