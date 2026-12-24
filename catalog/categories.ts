@@ -2085,10 +2085,10 @@ export const categories = [
     name: "Social media tools",
     shortName: "Social",
     description:
-      "Free social media tools to count characters, format posts, plan hashtags and preview content. Write better posts with quick in-browser helpers.",
+      "Free social media tools: count characters, style text, build tracked links, size images and make thumbnails, banners and carousels. No account needed.",
     intro: [
-      "Check post lengths against each platform's limits, format text, plan hashtags and preview how your content will look before you publish.",
-      "The tools run in your browser with no account to connect, so drafts stay private until you choose to post them.",
+      "Everything around a post: write it within the limits, style it, make the picture in the right size, add a link you can measure and see how it will look before you publish.",
+      "The tools run in your browser with no account to connect, so drafts stay private until you choose to post them. Limits and sizes name their official source, or say that there is none.",
     ],
     icon: Megaphone,
     tone: "rose",
@@ -2108,6 +2108,11 @@ export const categories = [
         answer:
           "No. Drafts, links and images stay in your browser while you work on them.",
       },
+      {
+        question: "Do these tools promise more reach?",
+        answer:
+          "No, and nobody honestly can. They help you avoid cut-off text, wrong sizes and broken links. What people think of a post is up to them.",
+      },
     ],
     groups: [
       {
@@ -2118,6 +2123,23 @@ export const categories = [
           "Check character limits for every platform, add line breaks and format posts before publishing. Free social writing helpers in your browser.",
         intro: [
           "Draft posts that fit each platform's limits and formatting rules, and see exactly how much room you have left.",
+        ],
+        faq: [
+          {
+            question: "Why does a platform count more characters than I typed?",
+            answer:
+              "Each one counts in its own way. On X, a link always takes 23 characters and an emoji takes two. The counters here follow the rules of each platform.",
+          },
+          {
+            question: "Will my line breaks and formatting survive?",
+            answer:
+              "The formatters write text that is ready to paste. Apps change now and then, so look at the post once more before you publish it.",
+          },
+          {
+            question: "Are my drafts saved?",
+            answer:
+              "No. They stay in the open page and are gone when you close it, so copy a draft that you want to keep.",
+          },
         ],
       },
       {
@@ -2229,6 +2251,34 @@ export const categories = [
             question: "Is my work kept when I close the page?",
             answer:
               "No. Nothing is stored, so save your files first. The planner and the image maker ask before you leave with unsaved work.",
+          },
+        ],
+      },
+      {
+        slug: "creators",
+        name: "Creator tools",
+        title: "Engagement calculator and giveaway picker",
+        description:
+          "Work out engagement rates by views, reach or followers, and draw giveaway winners from comments with rules and a code that others can check.",
+        intro: [
+          "Find out how your posts really do, and thank the people who follow you with a draw that is fair.",
+          "You type or paste the figures and comments yourself. No account is connected, and nobody else sees them.",
+        ],
+        faq: [
+          {
+            question: "Why don't these tools load my statistics?",
+            answer:
+              "That would need access to your account and a server in between. Typing a few figures takes a minute and keeps your account to yourself.",
+          },
+          {
+            question: "Which engagement rate should I report?",
+            answer:
+              "Use reach or views for your own posts, and followers when you compare public accounts. Name the basis beside the number, since the results differ a lot.",
+          },
+          {
+            question: "Can people check a giveaway draw?",
+            answer:
+              "Yes. Each draw has a code. Anybody who enters the same code, list and rules gets the same winners.",
           },
         ],
       },
