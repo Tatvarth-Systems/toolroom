@@ -27,7 +27,7 @@ export const meta = defineTool({
   related: [
     "share-link-generator",
     "html-formatter",
-    "image-resizer",
+    "social-image-size-guide",
     "url-parser",
   ],
   addedAt: "2026-12-24",

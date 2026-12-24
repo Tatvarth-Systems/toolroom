@@ -28,6 +28,7 @@ export const meta = defineTool({
     "image-cropper",
     "print-size-calculator",
     "aspect-ratio-calculator",
+    "social-image-resizer",
   ],
   addedAt: "2026-12-23",
   updatedAt: "2026-12-23",

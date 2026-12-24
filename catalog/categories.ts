@@ -2179,11 +2179,29 @@ export const categories = [
       {
         slug: "previews",
         name: "Previews and sizes",
-        title: "Social image sizes and link previews",
+        title: "Social image sizes, crops and previews",
         description:
-          "Check the right image sizes for each platform and preview how links will look when shared. Free social media preview tools.",
+          "Look up image sizes for each platform, make them all from one photo, check safe zones for upright video and preview shared links and thumbnails.",
         intro: [
-          "Get image dimensions right for every platform and check a page's share preview before you post it.",
+          "See a post the way others will: cropped by the platform, covered by buttons, or as small as a stamp in a list.",
+          "Sizes link to the help page they come from. Where a platform publishes none, the page says that the figure is only commonly used.",
+        ],
+        faq: [
+          {
+            question: "Where do the sizes come from?",
+            answer:
+              "From the help pages of the platforms wherever they name a size, with a link to each. Sizes that are only common practice are marked as such.",
+          },
+          {
+            question: "Are my pictures and videos uploaded?",
+            answer:
+              "No. They are opened, measured and cropped by your browser. Drafts and unpublished videos stay on your device.",
+          },
+          {
+            question: "Will my post look exactly like the preview?",
+            answer:
+              "Not to the pixel. Apps differ between phones and change often. The previews show what is cut or covered, so that you can leave enough room.",
+          },
         ],
       },
     ],

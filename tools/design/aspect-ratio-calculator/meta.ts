@@ -29,6 +29,7 @@ export const meta = defineTool({
     "css-grid-generator",
     "clip-path-generator",
     "image-color-extractor",
+    "social-image-size-guide",
   ],
   addedAt: "2026-12-23",
   updatedAt: "2026-12-23",

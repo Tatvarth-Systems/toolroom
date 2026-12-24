@@ -26,7 +26,7 @@ export const meta = defineTool({
   related: [
     "youtube-link-generator",
     "social-post-character-counter",
-    "text-cleaner",
+    "youtube-thumbnail-preview",
     "qr-code-generator",
     "stopwatch",
   ],
