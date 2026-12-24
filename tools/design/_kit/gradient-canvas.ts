@@ -4,9 +4,11 @@ export type CanvasStop = { color: string; at: number };
 const addStops = (gradient: CanvasGradient, stops: readonly CanvasStop[]) =>
   stops.forEach(({ color, at }) => gradient.addColorStop(at / 100, color));
 
+type AnyContext = CanvasRenderingContext2D | OffscreenCanvasRenderingContext2D;
+
 /** Fills the canvas like CSS `linear-gradient`, where 0° points up and the corners get the end colors. */
 export const fillLinear = (
-  context: CanvasRenderingContext2D,
+  context: AnyContext,
   width: number,
   height: number,
   angle: number,

@@ -5,6 +5,7 @@ import {
   type CSSProperties,
   type KeyboardEvent,
   type PointerEvent,
+  type ReactNode,
 } from "react";
 
 import { cn } from "@/lib/utils";
@@ -65,6 +66,7 @@ export const MarkEditor = ({
   size,
   state,
   dress,
+  children,
 }: {
   /** A version for the screen. */
   picture: ImageBitmap;
@@ -73,6 +75,8 @@ export const MarkEditor = ({
   state: MarksState;
   /** What else is done to the picture. A bar on top can hold marks as well. */
   dress?: Omit<Dress, "marks">;
+  /** Guides that lie over the picture and aren't saved. */
+  children?: ReactNode;
 }) => {
   const frame = useRef<HTMLDivElement>(null);
   const drag = useRef<Drag | null>(null);
@@ -255,6 +259,7 @@ export const MarkEditor = ({
           label="The picture with everything on it"
           className="block size-full"
         />
+        {children}
         {marks.map((mark) => {
           const isChosen = mark.id === selected?.id;
           const room = area(mark);

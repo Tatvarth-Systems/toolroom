@@ -164,6 +164,12 @@ export const useMarks = ({
     if (mark.kind === "text") setFresh(mark.id);
   };
 
+  /** Swaps everything on the picture for something else, which can be undone. */
+  const replace = (next: readonly Mark[]) => {
+    change(() => next);
+    setChosen(next[0]?.id);
+  };
+
   /** Takes the chosen mark off. */
   const remove = () => {
     if (!selected) return;
@@ -199,6 +205,7 @@ export const useMarks = ({
     setColor,
     make,
     put,
+    replace,
     add,
     fresh,
     /** Says that the new text has the focus. */

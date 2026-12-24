@@ -1,4 +1,4 @@
-import type { Size } from "@/tools/image/_kit/size-plan";
+import type { Rect, Size } from "@/tools/image/_kit/size-plan";
 
 import type { Basis } from "./platforms";
 
@@ -17,6 +17,8 @@ export type ImageSize = Size & {
   most?: number;
   /** The platform cuts it to a circle. */
   isRound?: boolean;
+  /** Area that is seen everywhere, when some devices cut the rest off. */
+  safe?: Rect;
   /** Something the size alone doesn't tell. */
   note?: string;
 };
@@ -276,6 +278,7 @@ export const IMAGE_SIZES: readonly ImageSize[] = [
     most: 6 * MB,
     basis: "official",
     source: "https://support.google.com/youtube/answer/10456525",
+    safe: { x: 508, y: 509, width: 1544, height: 422 },
     note: "Only TVs show all of it. Keep text in the middle 1544 × 422 pixels.",
   },
   {

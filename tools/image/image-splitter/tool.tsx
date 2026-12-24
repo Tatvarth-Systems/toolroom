@@ -11,6 +11,7 @@ import { reshapeRect, snapRect } from "../_kit/crop-rect";
 import { FormatSelect } from "../_kit/format-options";
 import { fineQuality, stemOf, type FormatChoice } from "../_kit/formats";
 import { PictureCropper } from "../_kit/picture-cropper";
+import { PieceLines } from "../_kit/piece-lines";
 import { runJob } from "../_kit/run-job";
 import { SaveWork } from "../_kit/save-work";
 import { SinglePicture } from "../_kit/single-picture";
@@ -42,38 +43,6 @@ const GRIDS = [
   { name: "2 × 1", columns: 2, rows: 1 },
   { name: "1 × 2", columns: 1, rows: 2 },
 ] as const;
-
-/** Draws the lines and numbers of the pieces over the marked area. */
-const Pieces = ({
-  area,
-  pieces,
-  isReversed,
-}: {
-  area: Rect;
-  pieces: readonly Rect[];
-  isReversed: boolean;
-}) => (
-  <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-    {pieces.map((piece, index) => (
-      <span
-        key={`${piece.x} ${piece.y}`}
-        className="absolute flex items-center justify-center outline-1 -outline-offset-1 outline-white/90"
-        style={{
-          left: `${((piece.x - area.x) / area.width) * 100}%`,
-          top: `${((piece.y - area.y) / area.height) * 100}%`,
-          width: `${(piece.width / area.width) * 100}%`,
-          height: `${(piece.height / area.height) * 100}%`,
-        }}
-      >
-        {pieces.length <= 40 && (
-          <span className="rounded-full bg-black/60 px-1.5 text-xs font-medium text-white tabular-nums">
-            {isReversed ? pieces.length - index : index + 1}
-          </span>
-        )}
-      </span>
-    ))}
-  </div>
-);
 
 /** Cuts one opened picture into pieces. */
 const Splitter = ({
@@ -251,7 +220,7 @@ const Splitter = ({
         ratio={ratio}
         onChange={setRect}
       >
-        <Pieces
+        <PieceLines
           area={area}
           pieces={isTooMany ? [] : pieces}
           isReversed={isReversed}

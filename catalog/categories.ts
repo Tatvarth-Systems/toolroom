@@ -2204,6 +2204,34 @@ export const categories = [
           },
         ],
       },
+      {
+        slug: "images",
+        name: "Social image makers",
+        title: "Social image, grid and carousel makers",
+        description:
+          "Make post images in the size of any platform, spread a picture over a profile grid, cut seamless carousels and plan a feed. Free, with no watermark.",
+        intro: [
+          "Design a post, cut a wide picture into slides or put your next posts in order, then save files that are ready to publish.",
+          "Everything is saved without a watermark. Your unpublished pictures stay on your device, since no account is connected.",
+        ],
+        faq: [
+          {
+            question: "Do the pictures get a watermark?",
+            answer:
+              "No. They contain only what you put on them, and you can use them privately and for business.",
+          },
+          {
+            question: "Grid or carousel: which should I use?",
+            answer:
+              "A grid covers your profile page with several posts. A carousel is one post that people swipe through. The carousel is less work and doesn't shift when you post again.",
+          },
+          {
+            question: "Is my work kept when I close the page?",
+            answer:
+              "No. Nothing is stored, so save your files first. The planner and the image maker ask before you leave with unsaved work.",
+          },
+        ],
+      },
     ],
   },
   {

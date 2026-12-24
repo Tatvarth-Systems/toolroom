@@ -25,6 +25,7 @@ import { isOpen, usePictures } from "@/tools/image/_kit/use-pictures";
 import { shapeText } from "../_kit/image-sizes";
 import { paintZones } from "../_kit/paint-zones";
 import { SAFE_ZONES, SCREEN, type SafeZone } from "../_kit/safe-zones";
+import { ZoneCanvas } from "../_kit/zone-canvas";
 import { checkArea, clock, placeOn, shareText, type Placing } from "./logic";
 import { makeUprightSample } from "./sample";
 
@@ -67,27 +68,6 @@ const paintScreen = (
     to.y * scale,
     to.width * scale,
     to.height * scale,
-  );
-};
-
-/** Shades what an app covers, over whatever lies below. */
-const ZoneCanvas = ({ zone }: { zone: SafeZone }) => {
-  const canvas = useRef<HTMLCanvasElement>(null);
-  useEffect(() => {
-    const context = canvas.current?.getContext("2d");
-    if (!context) return;
-    context.clearRect(0, 0, SCREEN.width, SCREEN.height);
-    paintZones(context, zone.parts);
-  }, [zone]);
-  return (
-    <canvas
-      ref={canvas}
-      width={SCREEN.width}
-      height={SCREEN.height}
-      role="img"
-      aria-label={`Covered areas: ${zone.name}`}
-      className="pointer-events-none absolute inset-0 size-full"
-    />
   );
 };
 

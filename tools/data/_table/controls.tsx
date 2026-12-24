@@ -22,9 +22,10 @@ export const InlineSelect = <T extends string>({
   options: readonly { value: T; label: string }[];
   onChange: (value: T) => void;
 }) => (
-  <label className="flex items-center gap-2 text-sm">
+  <label className="flex max-w-full items-center gap-2 text-sm">
     <span className="text-muted">{label}</span>
     <Select
+      className="min-w-0"
       value={value}
       onChange={(event) => onChange(event.target.value as T)}
     >
