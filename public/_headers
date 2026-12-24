@@ -13,3 +13,5 @@
   Cache-Control: public,max-age=86400
 /7zip/*
   Cache-Control: public,max-age=86400
+/media/*
+  Cache-Control: public,max-age=86400

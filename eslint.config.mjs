@@ -48,6 +48,7 @@ const eslintConfig = defineConfig([
     "public/heic/**",
     "public/cutout/**",
     "public/7zip/**",
+    "public/media/**",
   ]),
 ]);
 

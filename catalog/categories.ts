@@ -2316,6 +2316,34 @@ export const categories = [
     ],
     groups: [
       {
+        slug: "convert",
+        name: "Convert",
+        title: "Audio and video converters",
+        description:
+          "Convert video to MP4, WebM, MOV or MKV and audio to MP3, M4A, WAV, FLAC or Opus in your browser. Several files at once, no upload and no watermark.",
+        intro: [
+          "For the clip that won't open on the other computer, and for the recording that has to be an MP3. Drop the files, choose a format and save them. Before the work starts, each file shows what will happen to it.",
+          "A video is often only wrapped the wrong way. In that case its picture is moved into the new file as it is, which takes seconds and costs no quality.",
+        ],
+        faq: [
+          {
+            question: "Which files can I open?",
+            answer:
+              "MP4, MOV, WebM, MKV and TS videos, and MP3, M4A, AAC, WAV, FLAC and OGG audio. AVI, WMV, FLV and WMA are older formats that browsers can't read, so they don't work here.",
+          },
+          {
+            question: "Does converting make a file better?",
+            answer:
+              "No. What was lost when a file was made small stays lost, even in a large format such as WAV. Choose a new format because something needs it, not to improve the sound or the picture.",
+          },
+          {
+            question: "Is there a size limit?",
+            answer:
+              "No fixed one. Files are read in pieces. Results above about 700 MB are written straight to your disk in Chrome and Edge on a computer; elsewhere the memory of the device sets the limit.",
+          },
+        ],
+      },
+      {
         slug: "audio",
         name: "Audio",
         title: "Audio tools",
