@@ -2151,11 +2151,29 @@ export const categories = [
       {
         slug: "links",
         name: "Links and tracking",
-        title: "QR code and link tools",
+        title: "UTM, WhatsApp, share and QR link tools",
         description:
-          "Make QR codes for links, Wi-Fi and contacts, and read any QR code from a picture or your camera. Free link tools that run in your browser.",
+          "Build UTM links, WhatsApp chat links, YouTube links with a start time and share links, or turn any link into a QR code. Free and made in your browser.",
         intro: [
-          "Turn links into QR codes for print and events, and check what a code says before you open it.",
+          "Make links that do more: open a chat, start a video at the right second, fill in a post or tell your statistics where a visitor came from.",
+          "Every link leads straight to its target. There is no shortener in between that could count clicks, show ads or stop working one day.",
+        ],
+        faq: [
+          {
+            question: "Do links made here expire?",
+            answer:
+              "No. They are ordinary addresses that lead straight to your page, chat or video, so they work for as long as the target exists.",
+          },
+          {
+            question: "Can I see how often a link was clicked?",
+            answer:
+              "Not here, since nothing sits between the link and its target. Add UTM tags to links that lead to your own site, and your statistics program shows the visits.",
+          },
+          {
+            question: "Are my links or phone numbers stored?",
+            answer:
+              "No. Links and QR codes are put together in your browser. What you type isn't sent to us.",
+          },
         ],
       },
       {

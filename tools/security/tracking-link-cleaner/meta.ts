@@ -26,12 +26,13 @@ export const meta = defineTool({
   ],
   icon: Unlink,
   related: [
+    "utm-builder",
     "url-parser",
     "url-extractor",
     "text-redactor",
     "image-metadata-remover",
   ],
   addedAt: "2026-12-23",
-  updatedAt: "2026-12-23",
+  updatedAt: "2026-12-24",
   status: "stable",
 });

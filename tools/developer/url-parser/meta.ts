@@ -25,8 +25,8 @@ export const meta = defineTool({
     "query string to json",
   ],
   icon: Link,
-  related: ["url-encoder", "curl-builder", "http-status-codes"],
+  related: ["utm-builder", "url-encoder", "curl-builder", "http-status-codes"],
   addedAt: "2026-12-22",
-  updatedAt: "2026-12-22",
+  updatedAt: "2026-12-24",
   status: "stable",
 });

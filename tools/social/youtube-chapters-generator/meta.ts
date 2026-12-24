@@ -24,6 +24,7 @@ export const meta = defineTool({
   ],
   icon: ListVideo,
   related: [
+    "youtube-link-generator",
     "social-post-character-counter",
     "text-cleaner",
     "qr-code-generator",
