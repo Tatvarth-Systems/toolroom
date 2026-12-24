@@ -38,7 +38,7 @@ export const content = defineContent({
       heading: "Splitting by words, lines or sentences",
       paragraphs: [
         "Not every job is about characters. Split by Words to break an article into chunks of a few hundred words, for example to paste into an AI chat tool or a translation service that accepts limited input. Split by Lines to divide a long list or a CSV-style export into batches, such as 100 email addresses per group. Split by Sentences to keep every part made of complete sentences, which reads more naturally for scripts, subtitles and slides. Word splits keep the original spacing and line breaks inside each part; line splits leave out blank lines.",
-        "A single SMS in Hindi or with emoji holds only 70 characters, not 160, so check messages in the [SMS Character Counter](/tools/sms-character-counter) before sending. To check a single post against many platform limits at once, use the [Character Counter](/tools/character-counter), and to wrap text at a fixed width instead of splitting it, use the [Text Wrapper](/tools/text-wrapper).",
+        "A single SMS in Hindi or with emoji holds only 70 characters, not 160, so check messages in the [SMS Character Counter](/tools/sms-character-counter) before sending. For a thread whose posts end at full sentences, use the [Thread Splitter](/tools/thread-splitter), and to check a single post against many platform limits at once, the [Social Post Character Counter](/tools/social-post-character-counter), and to wrap text at a fixed width instead of splitting it, use the [Text Wrapper](/tools/text-wrapper).",
       ],
     },
   ],

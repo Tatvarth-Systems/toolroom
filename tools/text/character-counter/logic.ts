@@ -1,3 +1,5 @@
+import { textLimit } from "@/tools/social/_kit/platforms";
+
 import { splitLines } from "../_kit/lines";
 import { extractWords, graphemes, utf8Bytes } from "../_kit/segment";
 
@@ -60,9 +62,9 @@ export const characterStats = (text: string): CharacterStats => {
 /** A character limit someone commonly writes to. */
 export type LimitPreset = { id: string; label: string; limit: number };
 
-// Limits as each platform publishes them (Google Ads, Google Play and App Store
-// help, social scheduling references), checked December 2026; review each
-// January. Google cuts titles and descriptions by pixel width, so those two are guides.
+// Limits of social platforms come from the social kit. The others are as Google
+// Ads, Google Play and App Store help publish them, checked December 2026;
+// review each January. Google cuts titles and descriptions by pixel width, so those two are guides.
 export const LIMIT_PRESETS = [
   { id: "seo-title", label: "Page title for Google (about 60)", limit: 60 },
   {
@@ -70,16 +72,36 @@ export const LIMIT_PRESETS = [
     label: "Meta description (about 155)",
     limit: 155,
   },
-  { id: "x", label: "X post (280)", limit: 280 },
-  { id: "bluesky", label: "Bluesky post (300)", limit: 300 },
-  { id: "threads", label: "Threads post (500)", limit: 500 },
-  { id: "instagram", label: "Instagram caption (2,200)", limit: 2200 },
-  { id: "linkedin", label: "LinkedIn post (3,000)", limit: 3000 },
-  { id: "youtube-title", label: "YouTube title (100)", limit: 100 },
+  { id: "x", label: "X post (280)", limit: textLimit("x").limit },
+  {
+    id: "bluesky",
+    label: "Bluesky post (300)",
+    limit: textLimit("bluesky").limit,
+  },
+  {
+    id: "threads",
+    label: "Threads post (500)",
+    limit: textLimit("threads").limit,
+  },
+  {
+    id: "instagram",
+    label: "Instagram caption (2,200)",
+    limit: textLimit("instagram").limit,
+  },
+  {
+    id: "linkedin",
+    label: "LinkedIn post (3,000)",
+    limit: textLimit("linkedin").limit,
+  },
+  {
+    id: "youtube-title",
+    label: "YouTube title (100)",
+    limit: textLimit("youtube-title").limit,
+  },
   {
     id: "youtube-description",
     label: "YouTube description (5,000)",
-    limit: 5000,
+    limit: textLimit("youtube-description").limit,
   },
   { id: "ads-headline", label: "Google Ads headline (30)", limit: 30 },
   { id: "ads-description", label: "Google Ads description (90)", limit: 90 },
