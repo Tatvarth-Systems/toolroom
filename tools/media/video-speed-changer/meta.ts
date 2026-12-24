@@ -23,7 +23,12 @@ export const meta = defineTool({
     "change video speed",
   ],
   icon: Gauge,
-  related: ["video-trimmer", "mute-video", "video-compressor", "video-to-mp3"],
+  related: [
+    "audio-speed-changer",
+    "video-trimmer",
+    "mute-video",
+    "video-compressor",
+  ],
   addedAt: "2026-12-24",
   updatedAt: "2026-12-24",
   status: "stable",

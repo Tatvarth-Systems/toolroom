@@ -23,7 +23,12 @@ export const meta = defineTool({
     "change sound of video",
   ],
   icon: AudioLines,
-  related: ["mute-video", "audio-trimmer", "video-to-mp3", "merge-videos"],
+  related: [
+    "mute-video",
+    "audio-trimmer",
+    "audio-volume-changer",
+    "merge-videos",
+  ],
   addedAt: "2026-12-24",
   updatedAt: "2026-12-24",
   status: "stable",

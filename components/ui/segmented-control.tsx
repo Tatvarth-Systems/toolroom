@@ -35,7 +35,7 @@ export const SegmentedControl = <T extends string>({
           aria-pressed={active}
           onClick={() => onChange(option.value)}
           className={cn(
-            "h-8 cursor-pointer rounded-md px-3 text-sm font-medium transition-colors",
+            "min-h-8 cursor-pointer rounded-md px-3 py-1 text-sm font-medium transition-colors",
             active
               ? "bg-surface text-foreground shadow-[0_1px_0_var(--border-strong),0_1px_2px_rgb(0_0_0/0.06)]"
               : "text-muted hover:text-foreground",

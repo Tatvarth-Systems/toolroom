@@ -118,6 +118,7 @@ export const MediaConverter = ({
   work,
   zipName,
   action = "Convert",
+  actionLink = "",
   icon: Icon = ArrowRightLeft,
 }: {
   need: Need;
@@ -134,6 +135,8 @@ export const MediaConverter = ({
   zipName: string;
   /** Text and picture of the button. */
   action?: string;
+  /** Goes between the text of the button and the number of files, such as " of". */
+  actionLink?: string;
   icon?: LucideIcon;
 }) => {
   const media = useMedia(need);
@@ -200,7 +203,7 @@ export const MediaConverter = ({
             >
               <Icon aria-hidden="true" />
               {action}
-              {ready.length > 1 && ` ${ready.length} files`}
+              {ready.length > 1 && `${actionLink} ${ready.length} files`}
             </Button>
           )}
           {!batch.isBusy && isSingle && finished.length === 1 && (

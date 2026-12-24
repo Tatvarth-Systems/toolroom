@@ -17,6 +17,7 @@ export const TrimControls = ({
   isPlaying,
   canPlay = true,
   length,
+  playLabel = "Play result",
   onRange,
   onSeek,
   onPlay,
@@ -29,6 +30,7 @@ export const TrimControls = ({
   canPlay?: boolean;
   /** Length of the result in seconds. */
   length: number;
+  playLabel?: string;
   onRange: (range: Range) => void;
   onSeek: (time: number) => void;
   onPlay: () => void;
@@ -38,7 +40,7 @@ export const TrimControls = ({
     {canPlay && (
       <Button variant="secondary" onClick={isPlaying ? onPause : onPlay}>
         {isPlaying ? <Pause aria-hidden="true" /> : <Play aria-hidden="true" />}
-        {isPlaying ? "Pause" : "Play result"}
+        {isPlaying ? "Pause" : playLabel}
       </Button>
     )}
     {(["start", "end"] as const).map((end) => (

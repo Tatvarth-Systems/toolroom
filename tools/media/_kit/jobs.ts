@@ -24,6 +24,13 @@ const work = {
   makeSheet: () =>
     import("../video-frame-extractor/take").then((m) => m.makeSheet),
   cutAudio: () => import("../audio-trimmer/cut").then((m) => m.cutAudio),
+  joinAudio: () => import("../audio-joiner/join").then((m) => m.joinAudio),
+  measureLevels: () => import("./level-sound").then((m) => m.measureLevels),
+  changeVolume: () =>
+    import("../audio-volume-changer/change").then((m) => m.changeVolume),
+  findLevels: () =>
+    import("../silence-remover/levels").then((m) => m.findLevels),
+  editSound: () => import("./edit-sound").then((m) => m.editSound),
 };
 
 /**

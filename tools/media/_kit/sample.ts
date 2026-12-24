@@ -13,8 +13,10 @@ import {
 } from "mediabunny";
 
 const RATE = 44100;
-/** Hertz of a short tune, one note for each half second. */
-const TUNE = [262, 330, 392, 523, 440, 392, 330, 294, 349, 440, 392, 330];
+/** Hertz of a short tune, one note for each half second. The last one fades into a pause. */
+const TUNE = [262, 330, 392, 523, 440, 392, 330, 294, 262];
+/** Half seconds from one start of the tune to the next. */
+const PHRASE = 12;
 const NOTE = 0.5;
 const FRAMES = 30;
 
@@ -22,9 +24,10 @@ const FRAMES = 30;
 const playTune = (seconds: number): Float32Array =>
   Float32Array.from({ length: Math.round(seconds * RATE) }, (_, index) => {
     const time = index / RATE;
-    const note = Math.floor(time / NOTE);
-    const since = time - note * NOTE;
-    const angle = 2 * Math.PI * TUNE[note % TUNE.length] * since;
+    const inPhrase = time % (PHRASE * NOTE);
+    const note = Math.min(Math.floor(inPhrase / NOTE), TUNE.length - 1);
+    const since = inPhrase - note * NOTE;
+    const angle = 2 * Math.PI * TUNE[note] * since;
     const loud = Math.min(1, since / 0.01) * Math.exp(-since * 5);
     return 0.4 * loud * (Math.sin(angle) + 0.3 * Math.sin(2 * angle));
   });

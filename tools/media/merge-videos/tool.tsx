@@ -12,6 +12,7 @@ import {
 } from "@/tools/data/_table/controls";
 import { Progress } from "@/tools/files/_kit/progress";
 
+import { ClipList } from "../_kit/clip-list";
 import { writeTime } from "../_kit/clock";
 import { stemOf } from "../_kit/describe";
 import type { JobInput } from "../_kit/jobs";
@@ -26,7 +27,6 @@ import { useJob } from "../_kit/use-job";
 import { isOpen, useMedia } from "../_kit/use-media";
 import { homeKind, type VideoKind } from "../_kit/video-formats";
 import { VIDEO_QUALITIES, type VideoQuality } from "../_kit/video-quality";
-import { ClipList } from "./clip-list";
 
 const SIZES = [
   { value: "first", label: "Like the first clip" },
@@ -153,6 +153,7 @@ const MergeVideos = () => {
         <>
           <ClipList
             entries={media.entries}
+            hasPictures
             disabled={busy}
             onMove={media.move}
             onRemove={media.remove}

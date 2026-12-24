@@ -25,10 +25,10 @@ export const meta = defineTool({
   ],
   icon: AudioLines,
   related: [
+    "audio-joiner",
+    "silence-remover",
+    "audio-volume-changer",
     "audio-converter",
-    "video-to-mp3",
-    "video-trimmer",
-    "file-metadata-viewer",
   ],
   addedAt: "2026-12-24",
   updatedAt: "2026-12-24",

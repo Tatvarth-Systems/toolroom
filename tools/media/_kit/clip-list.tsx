@@ -5,10 +5,10 @@ import { ArrowDown, ArrowUp, X } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 
-import { describeMedia } from "../_kit/describe";
-import { FilmStrip } from "../_kit/timeline";
-import { useAutoJob } from "../_kit/use-auto-job";
-import { isOpen, type MediaEntry } from "../_kit/use-media";
+import { describeMedia } from "./describe";
+import { FilmStrip } from "./timeline";
+import { useAutoJob } from "./use-auto-job";
+import { isOpen, type MediaEntry } from "./use-media";
 
 /** Shows a small picture from the start of a clip. */
 const Thumb = ({ file }: { file: File }) => {
@@ -19,14 +19,17 @@ const Thumb = ({ file }: { file: File }) => {
   return output && <FilmStrip pictures={output} />;
 };
 
-/** Lists clips in their order, with buttons to move them. */
+/** Lists clips or recordings in their order, with buttons to move them. */
 export const ClipList = ({
   entries,
+  hasPictures = false,
   disabled,
   onMove,
   onRemove,
 }: {
   entries: readonly MediaEntry[];
+  /** Shows a picture of each clip. */
+  hasPictures?: boolean;
   disabled: boolean;
   onMove: (id: number, by: -1 | 1) => void;
   onRemove: (id: number) => void;
@@ -39,9 +42,11 @@ export const ClipList = ({
           <span className="w-5 shrink-0 text-right text-sm text-muted tabular-nums">
             {index + 1}
           </span>
-          <div className="h-12 w-16 shrink-0 overflow-hidden rounded bg-surface-muted">
-            {isOpen(entry) && <Thumb file={file} />}
-          </div>
+          {hasPictures && (
+            <div className="h-12 w-16 shrink-0 overflow-hidden rounded bg-surface-muted">
+              {isOpen(entry) && <Thumb file={file} />}
+            </div>
+          )}
           <div className="min-w-40 flex-1 space-y-0.5">
             <p className="text-sm font-medium break-all">{file.name}</p>
             {error ? (
