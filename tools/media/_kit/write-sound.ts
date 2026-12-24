@@ -72,6 +72,34 @@ async function* fitBlocks(
   yield resampler.finish();
 }
 
+/** Hands sound to a track of a new file, from the first sample to the last. Gives the number of samples. */
+export const pumpSound = async (
+  source: AudioSampleSource,
+  sound: Sound,
+  { sides, rate, report }: { sides: number; rate: number; report?: Report },
+): Promise<number> => {
+  const total = Math.max(1, Math.round(sound.duration * rate));
+  let position = 0;
+  for await (const block of fitBlocks(sound, sides, rate)) {
+    const [{ length }] = block;
+    if (!length) continue;
+    const data = new Float32Array(length * sides);
+    block.forEach((samples, channel) => data.set(samples, channel * length));
+    const sample = new AudioSample({
+      data,
+      format: "f32-planar",
+      numberOfChannels: sides,
+      sampleRate: rate,
+      timestamp: position / rate,
+    });
+    await source.add(sample);
+    sample.close();
+    position += length;
+    report?.(Math.min(position, total), total);
+  }
+  return position;
+};
+
 /** Writes sound into a new file. */
 export const writeSound = async (
   sound: Sound,
@@ -109,25 +137,7 @@ export const writeSound = async (
   output.addAudioTrack(source);
   if (tags) output.setMetadataTags(tags);
   await output.start();
-  const total = Math.max(1, Math.round(sound.duration * rate));
-  let position = 0;
-  for await (const block of fitBlocks(sound, sides, rate)) {
-    const [{ length }] = block;
-    if (!length) continue;
-    const data = new Float32Array(length * sides);
-    block.forEach((samples, channel) => data.set(samples, channel * length));
-    const sample = new AudioSample({
-      data,
-      format: "f32-planar",
-      numberOfChannels: sides,
-      sampleRate: rate,
-      timestamp: position / rate,
-    });
-    await source.add(sample);
-    sample.close();
-    position += length;
-    report(Math.min(position, total), total);
-  }
+  const position = await pumpSound(source, sound, { sides, rate, report });
   if (!position) throw new Problem(NO_SOUND);
   await output.finalize();
   const data = new Blob([target.buffer!], { type: mime });

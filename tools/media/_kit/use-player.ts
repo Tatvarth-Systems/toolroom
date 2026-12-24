@@ -8,6 +8,8 @@ import type { Range } from "./types";
 export const usePlayer = (
   /** Loudness from 0 to 1 for a moment, to preview fades. */
   gainAt?: (time: number) => number,
+  /** Speed, and whether voices keep their pitch at it. */
+  { speed, keepPitch } = { speed: 1, keepPitch: true },
 ) => {
   const element = useRef<HTMLMediaElement>(null);
   const parts = useRef<readonly Range[]>([]);
@@ -17,6 +19,15 @@ export const usePlayer = (
   useEffect(() => {
     gain.current = gainAt;
   });
+
+  useEffect(() => {
+    const player = element.current;
+    if (!player) return;
+    // Loading a file sets the speed back to the default one, so both are needed.
+    player.defaultPlaybackRate = speed;
+    player.playbackRate = speed;
+    player.preservesPitch = keepPitch;
+  }, [speed, keepPitch]);
 
   // Elements tell the time only four times a second, too rarely to stop at a mark.
   useEffect(() => {
@@ -73,6 +84,8 @@ export const usePlayer = (
     onSeeked: () => element.current && setNow(element.current.currentTime),
   };
   return {
+    /** The element itself, for tools that draw from it. */
+    element: element as React.RefObject<HTMLVideoElement | null>,
     props,
     now,
     isPlaying,

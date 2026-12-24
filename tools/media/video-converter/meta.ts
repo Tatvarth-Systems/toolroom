@@ -28,7 +28,7 @@ export const meta = defineTool({
   related: [
     "video-trimmer",
     "video-to-mp3",
-    "audio-converter",
+    "video-compressor",
     "file-metadata-viewer",
   ],
   addedAt: "2026-12-24",

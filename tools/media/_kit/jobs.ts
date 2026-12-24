@@ -10,6 +10,9 @@ const work = {
     import("../audio-converter/convert").then((m) => m.convertAudio),
   extractSound: () =>
     import("../video-to-mp3/extract").then((m) => m.extractSound),
+  compressVideo: () =>
+    import("../video-compressor/compress").then((m) => m.compressVideo),
+  findBars: () => import("../video-cropper/find-bars").then((m) => m.findBars),
   cutAudio: () => import("../audio-trimmer/cut").then((m) => m.cutAudio),
 };
 

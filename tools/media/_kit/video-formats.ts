@@ -82,6 +82,10 @@ const AUDIO_CONTAINERS: Record<string, string> = { WAVE: "WAV", ADTS: "AAC" };
 export const containerName = (kind: string): string =>
   CONTAINERS[kind]?.name ?? AUDIO_CONTAINERS[kind] ?? kind;
 
+/** Chooses what a changed video is saved as: WebM stays WebM, all others become MP4. */
+export const changedKind = (kind: string): VideoKind =>
+  CONTAINERS[kind]?.home === "webm" ? "webm" : "mp4";
+
 /** Finds the kind of file that can take over everything from a container unchanged. */
 export const homeKind = (kind: string): VideoKind =>
   CONTAINERS[kind]?.home ?? "mkv";

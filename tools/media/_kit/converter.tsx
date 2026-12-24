@@ -1,7 +1,13 @@
 "use client";
 
 import { useMemo, type ReactNode } from "react";
-import { ArrowRightLeft, Download, LoaderCircle, X } from "lucide-react";
+import {
+  ArrowRightLeft,
+  Download,
+  LoaderCircle,
+  X,
+  type LucideIcon,
+} from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { downloadBlob } from "@/lib/download";
@@ -111,6 +117,8 @@ export const MediaConverter = ({
   describe,
   work,
   zipName,
+  action = "Convert",
+  icon: Icon = ArrowRightLeft,
 }: {
   need: Need;
   /** The options; gets the files that are ready. */
@@ -124,6 +132,9 @@ export const MediaConverter = ({
     options: { report: Report; signal: AbortSignal; isSingle: boolean },
   ) => Promise<MadeMedia>;
   zipName: string;
+  /** Text and picture of the button. */
+  action?: string;
+  icon?: LucideIcon;
 }) => {
   const media = useMedia(need);
   const ready = media.entries.filter(isOpen);
@@ -187,8 +198,9 @@ export const MediaConverter = ({
               disabled={!ready.length || isOpening}
               onClick={() => void batch.start(ready)}
             >
-              <ArrowRightLeft aria-hidden="true" />
-              Convert{ready.length > 1 && ` ${ready.length} files`}
+              <Icon aria-hidden="true" />
+              {action}
+              {ready.length > 1 && ` ${ready.length} files`}
             </Button>
           )}
           {!batch.isBusy && isSingle && finished.length === 1 && (

@@ -9,6 +9,9 @@ import {
 import { CUT_OFF, NOT_MEDIA, Problem } from "./problems";
 import type { MediaInfo } from "./types";
 
+/** How many frames are enough to tell the frame rate. */
+export const FRAMES = 120;
+
 /** Opens a file for reading, piece by piece, however large it is. */
 export const openInput = async (file: Blob): Promise<Input> => {
   const input = new Input({
@@ -65,6 +68,7 @@ const inspect = async (file: File): Promise<MediaInfo> => {
     input.computeDuration(tracks),
   ]);
   const { name: kind } = await input.getFormat();
+  const pace = (await video?.computePacketStats(FRAMES))?.averagePacketRate;
   return {
     kind,
     duration: Math.max(0, end - Math.max(0, start)),
@@ -74,6 +78,7 @@ const inspect = async (file: File): Promise<MediaInfo> => {
           width: await video.getDisplayWidth(),
           height: await video.getDisplayHeight(),
           readable: await video.canDecode(),
+          frameRate: pace && Number.isFinite(pace) ? pace : undefined,
           hdr: await video.hasHighDynamicRange(),
         }
       : undefined,

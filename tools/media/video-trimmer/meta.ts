@@ -26,7 +26,7 @@ export const meta = defineTool({
   related: [
     "video-converter",
     "video-to-mp3",
-    "audio-trimmer",
+    "mute-video",
     "safe-zone-checker",
   ],
   addedAt: "2026-12-24",

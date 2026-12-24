@@ -71,6 +71,7 @@ const readArrow = (key: string): [number, number] | undefined =>
 /** Shows a picture on which an area is marked by mouse, touch or keyboard. Everything is measured in pixels of the real picture. */
 export const PictureCropper = ({
   picture,
+  media,
   size,
   rect,
   ratio,
@@ -78,7 +79,9 @@ export const PictureCropper = ({
   children,
 }: {
   /** A version for the screen. */
-  picture: ImageBitmap;
+  picture?: ImageBitmap;
+  /** Shown instead of a picture, such as a playing video. It has to fill its parent. */
+  media?: ReactNode;
   /** The real size. */
   size: Size;
   rect: Rect;
@@ -99,7 +102,7 @@ export const PictureCropper = ({
 
   useEffect(() => {
     const target = canvas.current;
-    if (!target) return;
+    if (!target || !picture) return;
     target.width = picture.width;
     target.height = picture.height;
     target.getContext("2d")?.drawImage(picture, 0, 0);
@@ -168,11 +171,13 @@ export const PictureCropper = ({
           width: `min(100%, calc(60vh * ${size.width / size.height}))`,
         }}
       >
-        <canvas
-          ref={canvas}
-          className="block size-full"
-          style={{ background: CHECKERBOARD }}
-        />
+        {media ?? (
+          <canvas
+            ref={canvas}
+            className="block size-full"
+            style={{ background: CHECKERBOARD }}
+          />
+        )}
         <div className="pointer-events-none absolute inset-0 overflow-hidden">
           <div
             className="absolute shadow-[0_0_0_9999px_rgb(0_0_0/0.5)]"

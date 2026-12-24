@@ -10,6 +10,8 @@ export type VideoInfo = {
   height: number;
   /** Whether this browser can read it. */
   readable: boolean;
+  /** Pictures a second, measured at the start of the video. */
+  frameRate?: number;
   /** Extra bright colors, as phones record them. */
   hdr: boolean;
 };
