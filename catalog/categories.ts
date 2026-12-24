@@ -2358,7 +2358,7 @@ export const categories = [
         name: "Video",
         title: "Video tools",
         description:
-          "Compress, trim, crop, resize, rotate, speed up or mute videos in your browser. Free video tools with no uploads and no watermarks.",
+          "Compress, trim, merge, split, crop, resize, rotate or mute videos in your browser. Free video tools with no uploads and no watermarks.",
         intro: [
           "For the small jobs that need no editing program: a clip that is too large, too long, sideways or in the wrong shape. Each tool does one thing, shows it before you save and leaves the original alone.",
           "Where possible, picture and sound are copied instead of written anew. Then the work takes seconds and costs no quality.",
@@ -2372,7 +2372,7 @@ export const categories = [
           {
             question: "Why does some work take seconds and some much longer?",
             answer:
-              "Cutting at key frames, muting and turning by a note only copy the video. Changing the size, the shape or the speed means unpacking and writing every frame, which depends on your device.",
+              "Cutting at key frames, muting, adding music and joining clips that are alike only copy the picture. Changing the size, the shape or the speed means unpacking and writing every frame, which depends on your device.",
           },
           {
             question: "In which order should I use several tools?",

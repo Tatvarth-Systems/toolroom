@@ -1,23 +1,13 @@
 import {
   AudioSampleSource,
-  BufferTarget,
-  canEncodeAudio,
-  canEncodeVideo,
   Conversion,
-  MkvOutputFormat,
-  MovOutputFormat,
-  Mp4OutputFormat,
   Output,
   Quality,
-  StreamTarget,
   VideoSample,
-  WebMOutputFormat,
-  type AudioCodec,
   type ConversionAudioOptions,
   type ConversionOptions,
   type ConversionVideoOptions,
   type InputAudioTrack,
-  type OutputFormat,
   type QualityLevel,
 } from "mediabunny";
 
@@ -25,6 +15,7 @@ import type { Rect, Size } from "@/tools/image/_kit/size-plan";
 
 import type { Sound } from "./blocks";
 import { changeSpeed } from "./change-speed";
+import { mixMusic, type Music } from "./mix-music";
 import { addMp3Encoder } from "./mp3-encoder";
 import { FRAMES, mainTracks, openInput } from "./open";
 import { createFramer } from "./paint-frame";
@@ -35,6 +26,12 @@ import { evenSize } from "./sizes";
 import type { MadeMedia, Pcm, Range, Report } from "./types";
 import { keeps, videoFormat, type VideoKind } from "./video-formats";
 import { pumpSound } from "./write-sound";
+import {
+  openVideoTarget,
+  pickPicture,
+  pickSound,
+  videoContainer,
+} from "./write-video";
 
 /** What should become different. All of it is plain data, so that a page can compare it. */
 export type VideoChange = {
@@ -71,23 +68,14 @@ export type VideoJob = VideoChange & {
   stem: string;
   /** Unpacked sound, for browsers in which the engine can't read it. */
   pcm?: Pcm;
+  /** Sound to add, or to put in the place of what is there. */
+  music?: Music;
   /** Where to write on disk, for results that are too large for memory. */
   handle?: FileSystemFileHandle;
 };
 
 /** Frames a second that no fast-forward needs to exceed. */
 const ENOUGH_FRAMES = 30;
-
-/** Makes the wrapper for a kind of file. */
-const container = (kind: VideoKind, toDisk: boolean): OutputFormat => {
-  if (kind === "webm") return new WebMOutputFormat();
-  if (kind === "mkv") return new MkvOutputFormat();
-  // With the index in front, a website can play the video before it is loaded completely.
-  const fastStart = toDisk ? false : "in-memory";
-  return kind === "mov"
-    ? new MovOutputFormat({ fastStart })
-    : new Mp4OutputFormat({ fastStart });
-};
 
 /** Draws every frame onto a canvas. That turns extra bright colors into normal ones, and leaves room for a frame around it. */
 const createPainter = (size?: Size, fill?: string) => {
@@ -107,28 +95,6 @@ const createPainter = (size?: Size, fill?: string) => {
   };
 };
 
-/** Finds the first sound format that this browser can write, with a rate it accepts. */
-const pickSound = async (
-  codecs: readonly AudioCodec[],
-  shape: { numberOfChannels: number; sampleRate: number },
-  wanted: number,
-): Promise<{ codec: AudioCodec; bitrate: number }> => {
-  // Some browsers accept only a few rates for AAC, so the next higher ones are tried as well.
-  const rates = [wanted, 64_000, 96_000, 128_000, 192_000].filter(
-    (rate) => rate >= wanted,
-  );
-  for (const codec of codecs)
-    for (const bitrate of rates)
-      if (
-        await canEncodeAudio(codec, {
-          ...shape,
-          quality: new Quality({ bitrate }),
-        })
-      )
-        return { codec, bitrate };
-  return { codec: codecs[0], bitrate: rates.at(-1) ?? wanted };
-};
-
 /** Tells whether the sound can stay without breaking the wanted rate. */
 const isLean = async (audio: InputAudioTrack, most?: number) =>
   !most ||
@@ -139,7 +105,7 @@ export const convertVideo = async (
   job: VideoJob,
   report: Report,
 ): Promise<MadeMedia> => {
-  const { file, pcm, kind, stem, handle } = job;
+  const { file, pcm, music, kind, stem, handle } = job;
   const { quality, asIs, trim, turn, crop, fit, rates, speed, cover } = job;
   addMp3Encoder();
   const input = await openInput(file);
@@ -169,12 +135,7 @@ export const convertVideo = async (
         crop ??
         (isTurned ? { width: shown.height, height: shown.width } : shown),
     );
-    let codec = format.pictures[0];
-    for (const candidate of format.pictures)
-      if (await canEncodeVideo(candidate, size)) {
-        codec = candidate;
-        break;
-      }
+    const codec = await pickPicture(kind, size);
     const fill = typeof fit === "object" ? fit.fill : undefined;
     const paint =
       fill || (await video.hasHighDynamicRange())
@@ -231,18 +192,33 @@ export const convertVideo = async (
   }
 
   const shape = {
-    numberOfChannels: Math.min(2, (await audio?.getNumberOfChannels()) ?? 2),
+    numberOfChannels: music
+      ? 2
+      : Math.min(2, (await audio?.getNumberOfChannels()) ?? 2),
     sampleRate: 48000,
   };
   // Sound with other samples in it is made here; the engine takes care of the rest.
-  const isReworked = Boolean(audio && !job.mute && (speed || cover));
+  const isReworked = Boolean(
+    !job.mute && (music || (audio && (speed || cover))),
+  );
   const audioOptions: ConversionAudioOptions = {};
   let sound: Sound | undefined;
   if (isReworked) {
-    const source = await readSound({ file, pcm });
-    sound = cover
-      ? { ...source, blocks: coverSound(source, cover.ranges, cover.beep) }
-      : changeSpeed(source, speed!.factor, speed!.keepPitch);
+    const source =
+      audio && (!music || music.plan.original > 0)
+        ? await readSound({ file, pcm })
+        : undefined;
+    if (music)
+      sound = await mixMusic(
+        source,
+        music,
+        await video.computeDuration(),
+        shape.sampleRate,
+      );
+    else if (source)
+      sound = cover
+        ? { ...source, blocks: coverSound(source, cover.ranges, cover.beep) }
+        : changeSpeed(source, speed!.factor, speed!.keepPitch);
   }
   const rewritesSound =
     audio && !asIs && !(stays.sound && (await isLean(audio, rates?.sound)));
@@ -257,12 +233,10 @@ export const convertVideo = async (
       quality: new Quality({ bitrate: written.bitrate }),
     });
 
-  const memory = new BufferTarget();
+  const { target, finish } = await openVideoTarget(kind, stem, handle);
   const output = new Output({
-    format: container(kind, Boolean(handle)),
-    target: handle
-      ? new StreamTarget(await handle.createWritable(), { chunked: true })
-      : memory,
+    format: videoContainer(kind, Boolean(handle)),
+    target,
   });
   const options: ConversionOptions = {
     input,
@@ -316,17 +290,8 @@ export const convertVideo = async (
     await output.finalize();
   } else await conversion.execute();
 
-  const data = handle
-    ? undefined
-    : new Blob([memory.buffer!], { type: format.mime });
   const length = trim
     ? trim.end - trim.start
     : (await video.computeDuration()) / (speed?.factor ?? 1);
-  return {
-    name: handle?.name ?? `${stem}.${kind}`,
-    size: data?.size ?? (await handle!.getFile()).size,
-    data,
-    duration: length,
-    notes,
-  };
+  return finish(length, notes);
 };

@@ -13,6 +13,16 @@ const work = {
   compressVideo: () =>
     import("../video-compressor/compress").then((m) => m.compressVideo),
   findBars: () => import("../video-cropper/find-bars").then((m) => m.findBars),
+  matchClips: () => import("../merge-videos/merge").then((m) => m.matchClips),
+  mergeVideos: () => import("../merge-videos/merge").then((m) => m.mergeVideos),
+  splitVideo: () => import("../video-splitter/split").then((m) => m.splitVideo),
+  makeGif: () => import("../video-to-gif/make").then((m) => m.makeGif),
+  inspectGif: () => import("../gif-to-mp4/make").then((m) => m.inspectGif),
+  gifToVideo: () => import("../gif-to-mp4/make").then((m) => m.gifToVideo),
+  takeFrames: () =>
+    import("../video-frame-extractor/take").then((m) => m.takeFrames),
+  makeSheet: () =>
+    import("../video-frame-extractor/take").then((m) => m.makeSheet),
   cutAudio: () => import("../audio-trimmer/cut").then((m) => m.cutAudio),
 };
 

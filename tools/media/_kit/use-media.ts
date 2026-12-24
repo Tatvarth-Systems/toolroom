@@ -117,5 +117,17 @@ export const useMedia = (need: Need) => {
     setEntries([]);
   }, []);
 
-  return { entries, add, remove, clear };
+  /** Moves a file to another place in the list. */
+  const move = useCallback(
+    (id: number, by: -1 | 1) =>
+      setEntries((before) => {
+        const from = before.findIndex((entry) => entry.id === id);
+        const to = from + by;
+        if (from < 0 || to < 0 || to >= before.length) return before;
+        return before.with(from, before[to]).with(to, before[from]);
+      }),
+    [],
+  );
+
+  return { entries, add, move, remove, clear };
 };

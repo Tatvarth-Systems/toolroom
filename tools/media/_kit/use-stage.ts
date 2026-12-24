@@ -11,9 +11,11 @@ export const useStage = (
   { file }: OpenMedia,
   /** Speed and pitch of the preview. */
   pace?: { speed: number; keepPitch: boolean },
+  /** Loudness of the preview at a moment, from 0 to 1. */
+  gainAt?: (time: number) => number,
 ) => {
   const url = useFileUrl(file);
-  const player = usePlayer(undefined, pace);
+  const player = usePlayer(gainAt, pace);
   const [canPlay, setCanPlay] = useState(true);
   return {
     player,

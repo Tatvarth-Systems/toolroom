@@ -21,11 +21,11 @@ import {
   mostKbps,
   type AudioKind,
 } from "./audio-formats";
-import { mix, type Block, type Sound } from "./blocks";
+import type { Sound } from "./blocks";
 import { addFlacEncoder } from "./flac-encoder";
 import { addMp3Encoder } from "./mp3-encoder";
 import { NO_SOUND, Problem } from "./problems";
-import { createResampler } from "./resample";
+import { fitBlocks } from "./sound-tools";
 import type { MadeMedia, Report } from "./types";
 
 /** How a new audio file should be written. */
@@ -55,22 +55,6 @@ const codecOf = (kind: AudioKind, bits: 16 | 24): AudioCodec => {
   if (kind === "wav") return bits === 24 ? "pcm-s24" : "pcm-s16";
   return kind;
 };
-
-/** Changes the channels and the rate of sound to what a format takes. */
-async function* fitBlocks(
-  sound: Sound,
-  channels: number,
-  sampleRate: number,
-): AsyncGenerator<Block> {
-  if (sound.sampleRate === sampleRate) {
-    for await (const block of sound.blocks) yield mix(block, channels);
-    return;
-  }
-  const resampler = createResampler(sound.sampleRate, sampleRate, channels);
-  for await (const block of sound.blocks)
-    yield resampler.push(mix(block, channels));
-  yield resampler.finish();
-}
 
 /** Hands sound to a track of a new file, from the first sample to the last. Gives the number of samples. */
 export const pumpSound = async (

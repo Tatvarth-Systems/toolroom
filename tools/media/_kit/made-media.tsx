@@ -7,6 +7,7 @@ import { downloadBlob } from "@/lib/download";
 import { formatBytes } from "@/tools/data/_table/format";
 
 import { writeTime } from "./clock";
+import { MovingPicture } from "./moving-picture";
 import type { MadeMedia } from "./types";
 import { useFileUrl } from "./use-file-url";
 
@@ -29,6 +30,7 @@ export const MadeMediaPanel = ({
 }) => {
   const url = useFileUrl(made.data);
   const isVideo = made.data?.type.startsWith("video/");
+  const isPicture = made.data?.type.startsWith("image/");
   return (
     <div className="space-y-3 rounded-lg border border-success/40 bg-success-soft px-4 py-3">
       <div role="status" className="space-y-1 text-sm">
@@ -37,7 +39,8 @@ export const MadeMediaPanel = ({
         </p>
         <p className="break-all text-foreground">{made.name}</p>
         <p className="text-muted">
-          {writeTime(made.duration)} · {formatBytes(made.size)}
+          {writeTime(made.duration, made.duration < 10 ? 1 : 0)} ·{" "}
+          {formatBytes(made.size)}
           {before !== undefined && `, ${compareSizes(before, made.size)}`}
         </p>
         {made.notes.map((note) => (
@@ -46,7 +49,9 @@ export const MadeMediaPanel = ({
           </p>
         ))}
       </div>
+      {made.data && isPicture && <MovingPicture data={made.data} />}
       {url &&
+        !isPicture &&
         (isVideo ? (
           <video
             src={url}

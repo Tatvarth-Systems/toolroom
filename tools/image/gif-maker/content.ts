@@ -67,7 +67,7 @@ export const content = defineContent({
     {
       question: "Can I make a GIF from a video?",
       answer:
-        "Not here. This tool works with pictures. If your video program can save single frames, drop those.",
+        "Yes, with [Video to GIF](/tools/video-to-gif). There you mark a part of the video and get the finished GIF. This tool works with pictures.",
     },
     {
       question: "Does it move everywhere?",

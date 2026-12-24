@@ -11,12 +11,10 @@ import {
   StatusLine,
 } from "@/tools/data/_table/controls";
 import { PageGrid } from "@/tools/pdf/_kit/page-grid";
-import { makeSamplePictures } from "@/tools/pdf/images-to-pdf/sample";
 
 import { FormatSelect } from "../_kit/format-options";
 import { fineQuality, stemOf, type FormatChoice } from "../_kit/formats";
 import type { GifLook } from "../_kit/gif-frames";
-import { planShots } from "../_kit/gif-plan";
 import { runJob } from "../_kit/run-job";
 import { SaveWork } from "../_kit/save-work";
 import { SinglePicture } from "../_kit/single-picture";
@@ -24,6 +22,7 @@ import { useJob } from "../_kit/use-job";
 import type { OpenPicture } from "../_kit/use-pictures";
 import { readWhole } from "../_kit/whole-number";
 import { everyNth, nameFrame, suggestColumns } from "./logic";
+import { makeSampleGif } from "./sample";
 
 const STEPS = [
   { value: "1", label: "All frames" },
@@ -38,26 +37,6 @@ const KINDS = [
   { value: "files", label: "Single pictures" },
   { value: "sheet", label: "All on one sheet" },
 ] as const;
-
-/** Makes a short GIF to try the tool with. */
-const makeSampleGif = async (): Promise<File> => {
-  const sources = (await makeSamplePictures()).map((file) => ({ file }));
-  const { data } = await runJob("gif", {
-    sources,
-    size: { width: 480, height: 360 },
-    fit: "contain",
-    background: "#ffffff",
-    colors: 128,
-    shots: planShots(sources.length, {
-      delay: 400,
-      hold: 0,
-      isBounce: true,
-      isReversed: false,
-    }),
-    plays: 0,
-  });
-  return new File([data], "sample.gif", { type: "image/gif" });
-};
 
 /** Lists the frames of an opened GIF and saves the chosen ones. */
 const Frames = ({

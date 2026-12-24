@@ -62,30 +62,37 @@ export const readSound = async (
       if (position && Math.abs(place - position) < JITTER * sampleRate)
         place = position;
       const skip = Math.max(0, position - place);
+      // Handed on only after the sample is closed, since the reader may stop at any piece.
+      const pieces: Block[] = [];
       const count = Math.min(sample.numberOfFrames - skip, total - position);
       // The rate can change inside a file; such rare pieces are left out rather than played too fast.
       if (count > 0 && sample.sampleRate === sampleRate) {
         if (place > position) {
           const pause = Math.min(place, total) - position;
-          yield Array.from({ length: channels }, () => new Float32Array(pause));
+          pieces.push(
+            Array.from({ length: channels }, () => new Float32Array(pause)),
+          );
           position += pause;
         }
         const length = Math.min(count, total - position);
         if (length > 0) {
-          yield Array.from({ length: channels }, (_, channel) => {
-            const samples = new Float32Array(length);
-            sample.copyTo(samples, {
-              format: "f32-planar",
-              planeIndex: Math.min(channel, sample.numberOfChannels - 1),
-              frameOffset: skip,
-              frameCount: length,
-            });
-            return samples;
-          });
+          pieces.push(
+            Array.from({ length: channels }, (_, channel) => {
+              const samples = new Float32Array(length);
+              sample.copyTo(samples, {
+                format: "f32-planar",
+                planeIndex: Math.min(channel, sample.numberOfChannels - 1),
+                frameOffset: skip,
+                frameCount: length,
+              });
+              return samples;
+            }),
+          );
           position += length;
         }
       }
       sample.close();
+      yield* pieces;
       if (position >= total) break;
     }
     input.dispose();

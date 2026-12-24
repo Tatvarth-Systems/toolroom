@@ -2,8 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import {
-  FlipHorizontal2,
-  FlipVertical2,
+  CaretsToAxisDashedHorizontal,
+  CaretsToAxisDashedVertical,
   RotateCcw,
   RotateCw,
   Undo2,
@@ -135,14 +135,14 @@ const RotateImage = () => {
           variant="secondary"
           onClick={() => turn((now) => flip(now, "across"))}
         >
-          <FlipHorizontal2 aria-hidden="true" />
+          <CaretsToAxisDashedVertical aria-hidden="true" />
           Mirror
         </Button>
         <Button
           variant="secondary"
           onClick={() => turn((now) => flip(now, "down"))}
         >
-          <FlipVertical2 aria-hidden="true" />
+          <CaretsToAxisDashedHorizontal aria-hidden="true" />
           Upside down
         </Button>
         <Button variant="ghost" onClick={() => change(() => START)}>
