@@ -15,6 +15,8 @@ export const jobs = {
   person: () => import("./person").then((m) => m.findPerson),
   cutLook: () => import("./cut-out").then((m) => m.lookAtCut),
   cutSave: () => import("./cut-out").then((m) => m.saveCut),
+  design: () =>
+    import("@/tools/social/_maker/design").then((m) => m.makeDesign),
   sheet: () => import("../passport-photo-maker/sheet").then((m) => m.makeSheet),
 };
 

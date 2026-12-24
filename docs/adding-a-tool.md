@@ -111,6 +111,20 @@ Tools in `tools/text/` share code in `tools/text/_kit/`. They also reuse `useDat
 - Random output (the Lorem Ipsum Generator, the Random Picker) is made only in the browser: wait for `useHydrated()` from `lib/use-hydrated.ts` or a button press, so the server-rendered page and the first browser render agree. A counter in state, read with `void round` inside `useMemo`, gives a "New text" or "Pick again" button.
 - Markdown: `markdown.ts` renders GitHub Flavored Markdown with marked and cleans HTML with DOMPurify (`sanitizeHtml`, and `sanitizeWithReport` to name what was removed). It is large and needs a DOM, so load it with `useBrowserModule`, and keep a tool's settings in a light `options.ts` so `tool.tsx` never imports the heavy module (see `markdown-to-html`). `markdown-text.ts` has the helpers that need no library (GitHub-style heading anchors, a standalone HTML page, file names), and `markdown-preview.tsx` shows cleaned HTML with readable styles, opens links in a new tab and has a Copy formatted button for pasting into email or Docs. Tests for code that needs a DOM are named `*.dom.test.ts`: they run in jsdom, after the other tests, so jsdom's slow start doesn't upset tests that time themselves.
 
+### Shared parts for social tools
+
+Tools in `tools/social/` share code in `tools/social/_kit/` and `tools/social/_maker/`. No tool connects to an account or a platform. A page named after a platform says that it isn't connected to it, and uses no logo.
+
+- Limits: `platforms.ts` holds the text limits of every platform with their sources, and `count.ts` counts as each platform does. The general Character Counter reads them too, so the pages can't disagree.
+- Sizes: `image-sizes.ts` holds the picture sizes and `safe-zones.ts` the parts of upright videos that apps cover. A figure that the platform doesn't publish is marked `reported` or called approximate on the page. Never copy a size from a blog without that mark.
+- Styled text: `letter-styles.ts` and `fancy-styles.ts` map letters to Unicode styles and back, `flip.ts` and `glitch.ts` do the rest, and `style-page.tsx` is the page for a single style.
+- Text and links: `writing-box.tsx`, `limit-bar.tsx`, `post-preview.tsx`, `tags.ts` (hashtags and mentions), `link-row.tsx` and `link-qr.tsx`.
+- Image maker: `_maker/maker.tsx` is the whole editor. A new page for one job is a list of sizes, a list of templates (`templates.ts`), and perhaps a preview. Guides come from `size-guides.ts`. The tests check that the words of every template stay where the platform shows them.
+- Many pictures from one text: `_maker/deck.tsx` with `blocks.ts`, used for quotes and slides. It saves a ZIP or a PDF.
+- Promise nothing about reach or ranking.
+
+**Before adding a page for one more platform or style**, check that the job differs. A page that only swaps the name of the platform belongs into the existing tool.
+
 ### Shared parts for PDF tools
 
 Tools in `tools/pdf/` share code in `tools/pdf/_kit/`. Two libraries do the work and never meet: pdf.js shows pages on screen, and `@cantoo/pdf-lib` writes files in a worker.
@@ -236,18 +250,24 @@ Be accurate. Don't claim speeds, limits or behaviour you haven't checked. Write 
 
 These need a look on a schedule:
 
-| What                      | Where                                                             | When                                    |
-| ------------------------- | ----------------------------------------------------------------- | --------------------------------------- |
-| Bank of England rate      | `tools/business/uk-late-payment-interest-calculator/bank-rate.ts` | Just after 30 June and 31 December      |
-| RBI Bank Rate             | `tools/business/msme-interest-calculator/bank-rates.ts`           | After each RBI policy meeting           |
-| US Social Security limit  | `tools/business/us-self-employment-tax-calculator/logic.ts`       | Every October                           |
-| TDS rates and limits      | `tools/business/tds-calculator/rules.ts`                          | After the Union Budget, and every April |
-| GST rates                 | `lib/gst.ts`                                                      | After each GST Council meeting          |
-| Landlord PAN limit (HRA)  | `tools/business/rent-receipt-generator/logic.ts`                  | After the Union Budget, and every April |
-| GS1 barcode sizes         | `tools/business/barcode-generator/logic.ts`                       | Every January                           |
-| Canadian GST, HST and PST | `tools/business/canada-sales-tax-calculator/logic.ts`             | Every April                             |
-| Exam photo and signature  | `tools/image/_kit/photo-rules.ts`                                 | Every quarter, and with each new notice |
-| Passport and visa photos  | `tools/image/_kit/photo-rules.ts`                                 | Every January and July                  |
+| What                               | Where                                                                                             | When                                    |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------- | --------------------------------------- |
+| Bank of England rate               | `tools/business/uk-late-payment-interest-calculator/bank-rate.ts`                                 | Just after 30 June and 31 December      |
+| RBI Bank Rate                      | `tools/business/msme-interest-calculator/bank-rates.ts`                                           | After each RBI policy meeting           |
+| US Social Security limit           | `tools/business/us-self-employment-tax-calculator/logic.ts`                                       | Every October                           |
+| TDS rates and limits               | `tools/business/tds-calculator/rules.ts`                                                          | After the Union Budget, and every April |
+| GST rates                          | `lib/gst.ts`                                                                                      | After each GST Council meeting          |
+| Landlord PAN limit (HRA)           | `tools/business/rent-receipt-generator/logic.ts`                                                  | After the Union Budget, and every April |
+| GS1 barcode sizes                  | `tools/business/barcode-generator/logic.ts`                                                       | Every January                           |
+| Canadian GST, HST and PST          | `tools/business/canada-sales-tax-calculator/logic.ts`                                             | Every April                             |
+| Exam photo and signature           | `tools/image/_kit/photo-rules.ts`                                                                 | Every quarter, and with each new notice |
+| Passport and visa photos           | `tools/image/_kit/photo-rules.ts`                                                                 | Every January and July                  |
+| Social text limits                 | `tools/social/_kit/platforms.ts`                                                                  | Every January and July                  |
+| Social picture sizes               | `tools/social/_kit/image-sizes.ts` and `tools/social/_maker/size-guides.ts`                       | Every January and July                  |
+| Covered areas on videos            | `tools/social/_kit/safe-zones.ts`                                                                 | Every January and July                  |
+| Google Analytics channels          | `tools/social/utm-builder/channel-sources.ts`                                                     | Every January and July                  |
+| Share, chat and video link formats | `share-link-generator`, `whatsapp-link-generator` and `youtube-link-generator` in `tools/social/` | Every January and July                  |
+| Giveaway rules of platforms        | `tools/social/giveaway-picker/content.ts` and the Facebook note in its `tool.tsx`                 | Every January and July                  |
 
 ## 5. Publish
 

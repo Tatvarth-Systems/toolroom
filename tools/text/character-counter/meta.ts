@@ -25,8 +25,13 @@ export const meta = defineTool({
     "google ads character counter",
   ],
   icon: CaseSensitive,
-  related: ["word-counter", "sms-character-counter", "unicode-inspector"],
+  related: [
+    "social-post-character-counter",
+    "word-counter",
+    "sms-character-counter",
+    "unicode-inspector",
+  ],
   addedAt: "2026-12-22",
-  updatedAt: "2026-12-22",
+  updatedAt: "2026-12-24",
   status: "stable",
 });

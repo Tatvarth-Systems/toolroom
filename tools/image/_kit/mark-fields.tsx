@@ -52,7 +52,8 @@ const GROUNDS = [
   { value: "plate", label: "Box" },
 ] as const satisfies readonly { value: TextMark["ground"]; label: string }[];
 
-const FONT_NAMES: readonly { value: FontName; label: string }[] = [
+/** Every font, with a name to choose it by. */
+export const FONT_NAMES: readonly { value: FontName; label: string }[] = [
   ...FONTS,
   HEADLINE,
   ...SCRIPTS.map(({ value, label }) => ({

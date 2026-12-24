@@ -28,6 +28,7 @@ export const meta = defineTool({
     "add-border-to-image",
     "image-resizer",
     "collage-maker",
+    "social-image-resizer",
   ],
   addedAt: "2026-12-23",
   updatedAt: "2026-12-23",

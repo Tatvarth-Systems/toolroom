@@ -2085,10 +2085,10 @@ export const categories = [
     name: "Social media tools",
     shortName: "Social",
     description:
-      "Free social media tools to count characters, format posts, plan hashtags and preview content. Write better posts with quick in-browser helpers.",
+      "Free social media tools: count characters, style text, build tracked links, size images and make thumbnails, banners and carousels. No account needed.",
     intro: [
-      "Check post lengths against each platform's limits, format text, plan hashtags and preview how your content will look before you publish.",
-      "The tools run in your browser with no account to connect, so drafts stay private until you choose to post them.",
+      "Everything around a post: write it within the limits, style it, make the picture in the right size, add a link you can measure and see how it will look before you publish.",
+      "The tools run in your browser with no account to connect, so drafts stay private until you choose to post them. Limits and sizes name their official source, or say that there is none.",
     ],
     icon: Megaphone,
     tone: "rose",
@@ -2108,6 +2108,11 @@ export const categories = [
         answer:
           "No. Drafts, links and images stay in your browser while you work on them.",
       },
+      {
+        question: "Do these tools promise more reach?",
+        answer:
+          "No, and nobody honestly can. They help you avoid cut-off text, wrong sizes and broken links. What people think of a post is up to them.",
+      },
     ],
     groups: [
       {
@@ -2119,25 +2124,162 @@ export const categories = [
         intro: [
           "Draft posts that fit each platform's limits and formatting rules, and see exactly how much room you have left.",
         ],
+        faq: [
+          {
+            question: "Why does a platform count more characters than I typed?",
+            answer:
+              "Each one counts in its own way. On X, a link always takes 23 characters and an emoji takes two. The counters here follow the rules of each platform.",
+          },
+          {
+            question: "Will my line breaks and formatting survive?",
+            answer:
+              "The formatters write text that is ready to paste. Apps change now and then, so look at the post once more before you publish it.",
+          },
+          {
+            question: "Are my drafts saved?",
+            answer:
+              "No. They stay in the open page and are gone when you close it, so copy a draft that you want to keep.",
+          },
+        ],
+      },
+      {
+        slug: "fancy-text",
+        name: "Fancy text",
+        title: "Fancy text and font generators",
+        description:
+          "Write bold, italic, cursive, small, crossed-out or upside-down text to copy and paste into bios and posts, or turn fancy letters back into plain ones.",
+        intro: [
+          "Give a name, a heading or a price a different look in apps that have no formatting of their own. Every style is made of Unicode characters, so it stays when you paste it.",
+          "Use styles for a few words only. Search and screen readers handle them badly, and the pages here say where each style falls short.",
+        ],
+        faq: [
+          {
+            question: "Are these real fonts?",
+            answer:
+              "No. They are other characters of Unicode that look like styled letters. That is why they keep their look when you paste them into an app.",
+          },
+          {
+            question: "Where can I paste fancy text?",
+            answer:
+              "Almost anywhere that takes text: bios, posts, comments, chats and many games. Usernames and some name fields accept only plain letters.",
+          },
+          {
+            question: "Can I get my normal text back?",
+            answer:
+              "Yes. The Fancy Text Remover turns styled letters back into plain ones and keeps accents, emoji and other alphabets.",
+          },
+        ],
       },
       {
         slug: "links",
         name: "Links and tracking",
-        title: "QR code and link tools",
+        title: "UTM, WhatsApp, share and QR link tools",
         description:
-          "Make QR codes for links, Wi-Fi and contacts, and read any QR code from a picture or your camera. Free link tools that run in your browser.",
+          "Build UTM links, WhatsApp chat links, YouTube links with a start time and share links, or turn any link into a QR code. Free and made in your browser.",
         intro: [
-          "Turn links into QR codes for print and events, and check what a code says before you open it.",
+          "Make links that do more: open a chat, start a video at the right second, fill in a post or tell your statistics where a visitor came from.",
+          "Every link leads straight to its target. There is no shortener in between that could count clicks, show ads or stop working one day.",
+        ],
+        faq: [
+          {
+            question: "Do links made here expire?",
+            answer:
+              "No. They are ordinary addresses that lead straight to your page, chat or video, so they work for as long as the target exists.",
+          },
+          {
+            question: "Can I see how often a link was clicked?",
+            answer:
+              "Not here, since nothing sits between the link and its target. Add UTM tags to links that lead to your own site, and your statistics program shows the visits.",
+          },
+          {
+            question: "Are my links or phone numbers stored?",
+            answer:
+              "No. Links and QR codes are put together in your browser. What you type isn't sent to us.",
+          },
         ],
       },
       {
         slug: "previews",
         name: "Previews and sizes",
-        title: "Social image sizes and link previews",
+        title: "Social image sizes, crops and previews",
         description:
-          "Check the right image sizes for each platform and preview how links will look when shared. Free social media preview tools.",
+          "Look up image sizes for each platform, make them all from one photo, check safe zones for upright video and preview shared links and thumbnails.",
         intro: [
-          "Get image dimensions right for every platform and check a page's share preview before you post it.",
+          "See a post the way others will: cropped by the platform, covered by buttons, or as small as a stamp in a list.",
+          "Sizes link to the help page they come from. Where a platform publishes none, the page says that the figure is only commonly used.",
+        ],
+        faq: [
+          {
+            question: "Where do the sizes come from?",
+            answer:
+              "From the help pages of the platforms wherever they name a size, with a link to each. Sizes that are only common practice are marked as such.",
+          },
+          {
+            question: "Are my pictures and videos uploaded?",
+            answer:
+              "No. They are opened, measured and cropped by your browser. Drafts and unpublished videos stay on your device.",
+          },
+          {
+            question: "Will my post look exactly like the preview?",
+            answer:
+              "Not to the pixel. Apps differ between phones and change often. The previews show what is cut or covered, so that you can leave enough room.",
+          },
+        ],
+      },
+      {
+        slug: "images",
+        name: "Social image makers",
+        title: "Social image, banner and carousel makers",
+        description:
+          "Make posts, YouTube thumbnails, banners, quote pictures and LinkedIn carousels, split pictures into grids and plan a feed. Free, with no watermark.",
+        intro: [
+          "Design a post, a thumbnail or a banner, turn a text into slides or quote pictures, or put your next posts in order. The files are ready to publish.",
+          "Everything is saved without a watermark. Your unpublished pictures stay on your device, since no account is connected.",
+        ],
+        faq: [
+          {
+            question: "Do the pictures get a watermark?",
+            answer:
+              "No. They contain only what you put on them, and you can use them privately and for business.",
+          },
+          {
+            question: "Grid or carousel: which should I use?",
+            answer:
+              "A grid covers your profile page with several posts. A carousel is one post that people swipe through. The carousel is less work and doesn't shift when you post again.",
+          },
+          {
+            question: "Is my work kept when I close the page?",
+            answer:
+              "No. Nothing is stored, so save your files first. The planner and the image maker ask before you leave with unsaved work.",
+          },
+        ],
+      },
+      {
+        slug: "creators",
+        name: "Creator tools",
+        title: "Engagement calculator and giveaway picker",
+        description:
+          "Work out engagement rates by views, reach or followers, and draw giveaway winners from comments with rules and a code that others can check.",
+        intro: [
+          "Find out how your posts really do, and thank the people who follow you with a draw that is fair.",
+          "You type or paste the figures and comments yourself. No account is connected, and nobody else sees them.",
+        ],
+        faq: [
+          {
+            question: "Why don't these tools load my statistics?",
+            answer:
+              "That would need access to your account and a server in between. Typing a few figures takes a minute and keeps your account to yourself.",
+          },
+          {
+            question: "Which engagement rate should I report?",
+            answer:
+              "Use reach or views for your own posts, and followers when you compare public accounts. Name the basis beside the number, since the results differ a lot.",
+          },
+          {
+            question: "Can people check a giveaway draw?",
+            answer:
+              "Yes. Each draw has a code. Anybody who enters the same code, list and rules gets the same winners.",
+          },
         ],
       },
     ],

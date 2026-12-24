@@ -19,7 +19,7 @@ export const content = defineContent({
       heading: "Running a giveaway or a lucky draw",
       paragraphs: [
         "Export the comments, form responses or entries, put one per line, and remove anyone who doesn't qualify before you draw. To see repeated entries first, or to tidy the list, use [Remove Duplicate Lines](/tools/remove-duplicate-lines). Set Backups to a few names, in order, so if a winner doesn't reply or turns out not to qualify you can move to the next person without drawing again and inviting accusations of a redo.",
-        "Copy result gives you the winners, backups, the number of entries and the date and time of the draw, ready to post. For a giveaway with a lot of attention, record your screen while you paste the list and draw, which is the simplest way to show followers it was fair. Check the rules of the platform you run the giveaway on, and in India any contest that charges for entry and is won by chance may count as a lottery under state law.",
+        "If people enter by commenting, the [Giveaway Picker](/tools/giveaway-picker) reads the comments and applies your rules. Copy result gives you the winners, backups, the number of entries and the date and time of the draw, ready to post. For a giveaway with a lot of attention, record your screen while you paste the list and draw, which is the simplest way to show followers it was fair. Check the rules of the platform you run the giveaway on, and in India any contest that charges for entry and is won by chance may count as a lottery under state law.",
       ],
     },
     {

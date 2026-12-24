@@ -27,7 +27,7 @@ export const meta = defineTool({
   related: [
     "ltv-cac-calculator",
     "online-seller-profit-calculator",
-    "margin-calculator",
+    "engagement-rate-calculator",
   ],
   addedAt: "2026-12-17",
   updatedAt: "2026-12-17",

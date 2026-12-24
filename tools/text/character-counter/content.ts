@@ -37,7 +37,7 @@ export const content = defineContent({
       heading: "Character limits you can check against",
       paragraphs: [
         "The limit list covers the places people most often write to a fixed length: page titles and meta descriptions for Google, posts on X, Bluesky, Threads, Instagram and LinkedIn, YouTube titles and descriptions, Google Ads headlines and descriptions, and app store listings. Choose one and the counter shows how much room is left, or how far over you are, with the overflowing words highlighted.",
-        "Google does not cut search titles and descriptions at a fixed number of characters. It cuts them by width on the screen, so a title full of wide letters such as `W` is cut sooner than one with narrow letters. Treat 60 and 155 as safe targets rather than hard rules. X also counts some characters as two, such as emoji and Chinese or Japanese letters, and every link as 23, so stay a little under 280 when your post has those.",
+        "Google does not cut search titles and descriptions at a fixed number of characters. It cuts them by width on the screen, so a title full of wide letters such as `W` is cut sooner than one with narrow letters. Treat 60 and 155 as safe targets rather than hard rules. X also counts some characters as two, such as emoji and Chinese or Japanese letters, and every link as 23, so check such posts in the [Social Post Character Counter](/tools/social-post-character-counter), which counts the way each platform does.",
         "For text messages, where the encoding changes the limit, use the [SMS Character Counter](/tools/sms-character-counter). For word limits on essays and articles, the [Word Counter](/tools/word-counter) adds reading time and sentence counts.",
       ],
     },

@@ -54,7 +54,7 @@ Key ideas:
 - **Drafts.** `status: "draft"` tools are visible in `pnpm dev` only.
 - **Privacy.** Tools must never send user input over the network. Saving on the device is opt-in and off by default.
 - **India first.** Business tools use rupees and Indian rules. Tools for another country are separate pages with their own copy, marked with `country` in their meta.
-- **Rates that change.** Tax rates and limits carry their source and the date checked. [docs/adding-a-tool.md](./docs/adding-a-tool.md#rates-and-rules) lists which to review and when.
+- **Figures that change.** Tax rates, legal limits and the limits and picture sizes of social platforms carry their source and the date checked. [docs/adding-a-tool.md](./docs/adding-a-tool.md#rates-and-rules) lists which to review and when.
 
 ## License
 

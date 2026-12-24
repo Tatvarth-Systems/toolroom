@@ -12,7 +12,7 @@ export const content = defineContent({
     {
       heading: "A panorama to swipe through",
       paragraphs: [
-        "A wide photo looks tiny in a feed. Cut into three pieces that people swipe through, it fills the screen three times and flows from one slide to the next. Choose 3 × 1 and set each piece to 4:5 or 1:1. The marked area takes the right shape by itself, and all pieces get exactly the same size, so nothing jumps at the seams.",
+        "A wide photo looks tiny in a feed. Cut into three pieces that people swipe through, it fills the screen three times and flows from one slide to the next. Choose 3 × 1 and set each piece to 4:5 or 1:1. The marked area takes the right shape by itself, and all pieces get exactly the same size, so nothing jumps at the seams. The [Carousel Splitter](/tools/carousel-splitter) does this in fewer steps and lets you swipe through the result.",
         "Look at the lines before you save. A face that is split between two slides looks odd. Move the marked area a little until the cut runs through sky, wall or water.",
       ],
     },
@@ -20,7 +20,7 @@ export const content = defineContent({
       heading: "A large picture across a profile page",
       paragraphs: [
         "Nine posts can form one big picture on a profile. As the newest post goes to the top left, you have to publish the bottom right piece first. Tick Number from the end and the files are numbered in the order of posting, starting with 1.",
-        "Networks change how their profile pages crop posts, so check there which shape is shown at the moment. Keep in mind that each later post moves the whole picture on by one place, unless you add three at a time.",
+        "Networks change how their profile pages crop posts, so check there which shape is shown at the moment. For Instagram, the [Instagram Grid Maker](/tools/instagram-grid-maker) knows the shape and shows a preview. Keep in mind that each later post moves the whole picture on by one place, unless you add three at a time.",
       ],
     },
     {

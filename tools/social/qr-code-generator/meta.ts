@@ -23,8 +23,13 @@ export const meta = defineTool({
     "create qr code",
   ],
   icon: QrCode,
-  related: ["qr-code-scanner", "upi-qr-code-generator", "barcode-generator"],
+  related: [
+    "whatsapp-link-generator",
+    "qr-code-scanner",
+    "upi-qr-code-generator",
+    "barcode-generator",
+  ],
   addedAt: "2026-12-22",
-  updatedAt: "2026-12-22",
+  updatedAt: "2026-12-24",
   status: "stable",
 });
