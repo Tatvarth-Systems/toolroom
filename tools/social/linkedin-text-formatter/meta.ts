@@ -25,6 +25,7 @@ export const meta = defineTool({
   ],
   icon: Bold,
   related: [
+    "bold-text-generator",
     "social-post-character-counter",
     "thread-splitter",
     "readability-checker",

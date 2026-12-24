@@ -25,8 +25,13 @@ export const meta = defineTool({
     "straight quotes converter",
   ],
   icon: BrushCleaning,
-  related: ["unicode-inspector", "remove-extra-spaces", "remove-line-breaks"],
+  related: [
+    "fancy-text-remover",
+    "unicode-inspector",
+    "remove-extra-spaces",
+    "remove-line-breaks",
+  ],
   addedAt: "2026-12-22",
-  updatedAt: "2026-12-22",
+  updatedAt: "2026-12-24",
   status: "stable",
 });

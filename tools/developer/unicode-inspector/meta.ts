@@ -24,8 +24,13 @@ export const meta = defineTool({
     "hidden text detector",
   ],
   icon: ScanSearch,
-  related: ["string-escaper", "diff-checker", "text-to-binary"],
+  related: [
+    "fancy-text-remover",
+    "string-escaper",
+    "diff-checker",
+    "text-to-binary",
+  ],
   addedAt: "2026-12-22",
-  updatedAt: "2026-12-22",
+  updatedAt: "2026-12-24",
   status: "stable",
 });

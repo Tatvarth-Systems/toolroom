@@ -2121,6 +2121,34 @@ export const categories = [
         ],
       },
       {
+        slug: "fancy-text",
+        name: "Fancy text",
+        title: "Fancy text and font generators",
+        description:
+          "Write bold, italic, cursive, small, crossed-out or upside-down text to copy and paste into bios and posts, or turn fancy letters back into plain ones.",
+        intro: [
+          "Give a name, a heading or a price a different look in apps that have no formatting of their own. Every style is made of Unicode characters, so it stays when you paste it.",
+          "Use styles for a few words only. Search and screen readers handle them badly, and the pages here say where each style falls short.",
+        ],
+        faq: [
+          {
+            question: "Are these real fonts?",
+            answer:
+              "No. They are other characters of Unicode that look like styled letters. That is why they keep their look when you paste them into an app.",
+          },
+          {
+            question: "Where can I paste fancy text?",
+            answer:
+              "Almost anywhere that takes text: bios, posts, comments, chats and many games. Usernames and some name fields accept only plain letters.",
+          },
+          {
+            question: "Can I get my normal text back?",
+            answer:
+              "Yes. The Fancy Text Remover turns styled letters back into plain ones and keeps accents, emoji and other alphabets.",
+          },
+        ],
+      },
+      {
         slug: "links",
         name: "Links and tracking",
         title: "QR code and link tools",
