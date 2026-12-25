@@ -25,7 +25,7 @@ export const meta = defineTool({
   icon: Scissors,
   related: [
     "audio-trimmer",
-    "audio-speed-changer",
+    "background-noise-remover",
     "audio-joiner",
     "audio-volume-changer",
   ],

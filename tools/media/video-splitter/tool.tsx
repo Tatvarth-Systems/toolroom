@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Scissors, SquareSplitHorizontal, X } from "lucide-react";
+import { SquareSplitHorizontal } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { NumberField } from "@/components/ui/number-field";
@@ -11,25 +11,25 @@ import {
   OptionBar,
   StatusLine,
 } from "@/tools/data/_table/controls";
-import { MadeFiles } from "@/tools/files/_kit/made-files";
 import { Progress } from "@/tools/files/_kit/progress";
-import { SaveCopy } from "@/tools/files/_kit/save-copy";
 import { readDecimal, readWhole } from "@/tools/image/_kit/whole-number";
 
 import { writeTime } from "../_kit/clock";
+import { CutMarks } from "../_kit/cut-marks";
+import { CutStrip } from "../_kit/cut-strip";
 import { stemOf } from "../_kit/describe";
 import type { JobInput } from "../_kit/jobs";
+import { MadeParts } from "../_kit/made-parts";
 import { NoPreview } from "../_kit/no-preview";
 import { PlayBar } from "../_kit/play-bar";
 import { SingleMedia } from "../_kit/single-media";
-import type { MadeMedia } from "../_kit/types";
+import { FilmStrip } from "../_kit/timeline";
 import { useAutoJob } from "../_kit/use-auto-job";
 import { useJob } from "../_kit/use-job";
 import type { OpenMedia } from "../_kit/use-media";
 import { useStage } from "../_kit/use-stage";
 import { changedKind, homeKind } from "../_kit/video-formats";
 import { VIDEO_QUALITIES, type VideoQuality } from "../_kit/video-quality";
-import { CutStrip } from "./cut-strip";
 import { MOST_PARTS, planParts, type SplitPlan } from "./logic";
 
 const MODES = [
@@ -52,42 +52,8 @@ const WAYS = [
   { value: "exact", label: "Exact" },
 ] as const;
 
-/** Lists the finished parts. */
-const Parts = ({
-  made,
-  stem,
-}: {
-  made: readonly MadeMedia[];
-  stem: string;
-}) => {
-  const files = useMemo(
-    () => made.map(({ name, data }) => ({ name, data: data! })),
-    [made],
-  );
-  const packed = useMemo(
-    () =>
-      files.map(({ name, data }) => ({
-        path: name,
-        file: new File([data], name),
-      })),
-    [files],
-  );
-  const notes = [...new Set(made.flatMap((part) => part.notes))];
-  return (
-    <>
-      <MadeFiles
-        files={files}
-        summary={`${made.length} parts of ${made.map(({ duration }) => writeTime(duration)).join(", ")}`}
-      />
-      {notes.map((note) => (
-        <p key={note} className="text-sm text-warning">
-          {note}
-        </p>
-      ))}
-      {files.length > 1 && <SaveCopy files={packed} name={`${stem}-parts`} />}
-    </>
-  );
-};
+/** Pictures in the strip. */
+const SHOTS = 12;
 
 /** The settings for one video. */
 const Editor = ({ entry }: { entry: OpenMedia }) => {
@@ -107,6 +73,10 @@ const Editor = ({ entry }: { entry: OpenMedia }) => {
   const keys = useAutoJob(
     "keyFrames",
     useMemo(() => ({ file }), [file]),
+  );
+  const shots = useAutoJob(
+    "thumbnails",
+    useMemo(() => ({ file, count: SHOTS, height: 80 }), [file]),
   );
   const isFast = way === "fast";
   const ownSeconds = readDecimal(typed.seconds, 1, 36_000);
@@ -176,12 +146,13 @@ const Editor = ({ entry }: { entry: OpenMedia }) => {
         <NoPreview />
       )}
       <CutStrip
-        file={file}
         duration={duration}
         parts={parts.length > MOST_PARTS ? [] : parts}
         now={player.now}
         onSeek={player.seek}
-      />
+      >
+        {shots.output && <FilmStrip pictures={shots.output} />}
+      </CutStrip>
       <PlayBar player={player} duration={duration} />
       <OptionBar>
         <SegmentedControl
@@ -233,33 +204,7 @@ const Editor = ({ entry }: { entry: OpenMedia }) => {
         />
       )}
       {mode === "marks" && (
-        <div className="flex flex-wrap items-center gap-2">
-          <Button
-            variant="secondary"
-            onClick={() =>
-              setMarks(
-                [...new Set([...marks, Math.round(player.now * 100) / 100])]
-                  .filter((time) => time > 0)
-                  .sort((a, b) => a - b),
-              )
-            }
-          >
-            <Scissors aria-hidden="true" />
-            Cut here
-          </Button>
-          {marks.map((mark) => (
-            <Button
-              key={mark}
-              variant="secondary"
-              size="sm"
-              aria-label={`Remove the cut at ${writeTime(mark, 1)}`}
-              onClick={() => setMarks(marks.filter((time) => time !== mark))}
-            >
-              {writeTime(mark, 1)}
-              <X aria-hidden="true" />
-            </Button>
-          ))}
-        </div>
+        <CutMarks marks={marks} now={player.now} onChange={setMarks} />
       )}
       <p role="status" className="text-sm text-muted tabular-nums">
         {describe()}
@@ -289,7 +234,7 @@ const Editor = ({ entry }: { entry: OpenMedia }) => {
       {(error ?? (isFast && keys.error)) && (
         <StatusLine error={error ?? keys.error} />
       )}
-      {output && <Parts made={output.parts} stem={stem} />}
+      {output && <MadeParts made={output.parts} stem={stem} />}
     </>
   );
 };

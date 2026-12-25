@@ -2348,9 +2348,9 @@ export const categories = [
         name: "Audio",
         title: "Audio tools",
         description:
-          "Trim, join and reverse audio, change volume, speed or pitch, and remove silence in your browser. Free audio tools with no uploads.",
+          "Trim, split, join and clean audio, change volume, speed or pitch, edit MP3 tags and make ringtones in your browser. Free, with no uploads.",
         intro: [
-          "For the voice note that is too quiet, the lecture with endless pauses and the song in the wrong key. Each tool does one job and lets you listen before you save.",
+          "For the voice note that is too quiet, the interview beside a fan, the lecture with endless pauses and the song in the wrong key. Each tool does one job and lets you listen before you save.",
           "MP3, M4A, WAV, FLAC and OGG files open here, and videos give you their sound. Everything is worked on by your own device.",
         ],
       },

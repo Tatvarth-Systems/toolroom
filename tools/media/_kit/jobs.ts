@@ -31,7 +31,13 @@ const work = {
   findLevels: () =>
     import("../silence-remover/levels").then((m) => m.findLevels),
   editSound: () => import("./edit-sound").then((m) => m.editSound),
+  splitAudio: () => import("../audio-splitter/split").then((m) => m.splitAudio),
+  makeRingtone: () =>
+    import("../ringtone-maker/make").then((m) => m.makeRingtone),
 };
+
+/** Loads the noise remover ahead of time. Only its own page asks for that, because it is large. */
+const warmUpDenoiser = () => import("./denoise").then((m) => m.loadEngine);
 
 /**
  * Everything that runs in the media worker.
@@ -39,6 +45,10 @@ const work = {
  */
 export const jobs = {
   ...work,
+  warmUpDenoiser: async () => {
+    const load = await warmUpDenoiser();
+    return async () => void (await load());
+  },
   /** Loads the code and the encoders ahead of time, so that the tools also work when the connection is gone. */
   warmUp: async () => {
     await Promise.all([

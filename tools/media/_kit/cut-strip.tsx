@@ -1,33 +1,25 @@
 "use client";
 
-import { useMemo, useRef, type PointerEvent } from "react";
+import { useRef, type PointerEvent, type ReactNode } from "react";
 
-import { FilmStrip } from "../_kit/timeline";
-import type { Range } from "../_kit/types";
-import { useAutoJob } from "../_kit/use-auto-job";
+import type { Range } from "./types";
 
-/** Pictures in the strip. */
-const SHOTS = 12;
-
-/** Shows the whole video as a strip with a line at every cut. A click moves the player; the slider below does the same by keyboard. */
+/** Shows the whole recording as a strip with a line at every cut. A click moves the player; the slider below does the same by keyboard. */
 export const CutStrip = ({
-  file,
   duration,
   parts,
   now,
   onSeek,
+  children,
 }: {
-  file: File;
   duration: number;
   parts: readonly Range[];
   now: number;
   onSeek: (time: number) => void;
+  /** What is drawn in the strip. */
+  children?: ReactNode;
 }) => {
   const strip = useRef<HTMLDivElement>(null);
-  const shots = useAutoJob(
-    "thumbnails",
-    useMemo(() => ({ file, count: SHOTS, height: 80 }), [file]),
-  );
   /** Turns a time into a place on the strip. */
   const place = (time: number) =>
     `${duration ? (Math.min(time, duration) / duration) * 100 : 0}%`;
@@ -46,7 +38,7 @@ export const CutStrip = ({
       onPointerDown={jump}
       onPointerMove={jump}
     >
-      {shots.output && <FilmStrip pictures={shots.output} />}
+      {children}
       {parts.slice(1).map(({ start }) => (
         <div
           key={start}

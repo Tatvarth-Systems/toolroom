@@ -26,7 +26,7 @@ export const meta = defineTool({
   related: [
     "audio-trimmer",
     "audio-volume-changer",
-    "silence-remover",
+    "audio-splitter",
     "audio-converter",
   ],
   addedAt: "2026-12-24",

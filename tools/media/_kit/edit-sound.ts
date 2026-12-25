@@ -2,6 +2,7 @@ import { readTags } from "../audio-converter/convert";
 import { reverseSound } from "../reverse-audio/reverse";
 import type { Sound } from "./blocks";
 import { changeSpeed } from "./change-speed";
+import { denoiseSound } from "./denoise";
 import { keepRanges } from "./keep-ranges";
 import { readSound } from "./read-sound";
 import type { AudioSource, MadeMedia, Range, Report } from "./types";
@@ -12,6 +13,8 @@ export type SoundEdit =
   | { kind: "speed"; factor: number; keepPitch: boolean }
   /** Higher or deeper by semitones, at the same speed. A range is for listening to a part first. */
   | { kind: "pitch"; semitones: number; range?: Range }
+  /** Takes noise out, from 0 for nothing to 1 for all of it. */
+  | { kind: "denoise"; amount: number; range?: Range }
   | { kind: "keep"; ranges: readonly Range[] }
   | { kind: "reverse"; range: Range; keepRest: boolean };
 
@@ -35,6 +38,8 @@ const applyEdit = async (
     return changeSpeed(await readSound(source), edit.factor, edit.keepPitch);
   if (edit.kind === "pitch")
     return changePitch(await readSound(source, edit.range), edit.semitones);
+  if (edit.kind === "denoise")
+    return denoiseSound(await readSound(source, edit.range), edit.amount);
   return keepRanges(await readSound(source), edit.ranges);
 };
 

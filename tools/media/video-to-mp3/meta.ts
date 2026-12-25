@@ -26,7 +26,7 @@ export const meta = defineTool({
   related: [
     "audio-trimmer",
     "audio-converter",
-    "video-converter",
+    "ringtone-maker",
     "video-trimmer",
   ],
   addedAt: "2026-12-24",

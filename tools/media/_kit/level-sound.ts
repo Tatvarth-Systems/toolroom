@@ -3,7 +3,7 @@ import { limitSound } from "./limiter";
 import { CEILING, measureSound, toFactor, type Levels } from "./loudness";
 import { Problem } from "./problems";
 import { readSound } from "./read-sound";
-import type { AudioSource } from "./types";
+import type { AudioSource, Range } from "./types";
 
 /** How loud a recording should become. */
 export type LevelPlan =
@@ -19,10 +19,10 @@ const NEAR = 0.3;
 
 /** Measures how loud a file is. */
 export const measureLevels = async (
-  { source }: { source: AudioSource },
+  { source, range }: { source: AudioSource; range?: Range },
   report?: (done: number, total: number) => void,
 ): Promise<Levels> => {
-  const sound = await readSound(source);
+  const sound = await readSound(source, range);
   return measureSound(sound, (done) => report?.(done, sound.duration));
 };
 
@@ -30,10 +30,11 @@ export const measureLevels = async (
 const findGain = async (
   source: AudioSource,
   plan: LevelPlan,
+  range?: Range,
 ): Promise<{ decibels: number; limits: boolean }> => {
   if (plan.by === "step")
     return { decibels: plan.decibels, limits: plan.protect };
-  const { loudness, peak } = await measureLevels({ source });
+  const { loudness, peak } = await measureLevels({ source, range });
   if (!Number.isFinite(peak) || !Number.isFinite(loudness))
     throw new Problem("There is nothing to hear in this file, only silence.");
   if (plan.by === "peak") return { decibels: CEILING - peak, limits: false };
@@ -43,7 +44,7 @@ const findGain = async (
   for (let round = 0; round < 3; round += 1) {
     const made = await measureSound(
       limitSound(
-        await readSound(source),
+        await readSound(source, range),
         toFactor(decibels),
         toFactor(CEILING),
       ),
@@ -55,13 +56,14 @@ const findGain = async (
   return { decibels, limits: true };
 };
 
-/** Reads a file with its new loudness. */
+/** Reads a file, or a part of it, with its new loudness. */
 export const levelSound = async (
   source: AudioSource,
   plan: LevelPlan,
+  range?: Range,
 ): Promise<Sound> => {
-  const { decibels, limits } = await findGain(source, plan);
-  const sound = await readSound(source);
+  const { decibels, limits } = await findGain(source, plan, range);
+  const sound = await readSound(source, range);
   if (limits) return limitSound(sound, toFactor(decibels), toFactor(CEILING));
   const factor = toFactor(decibels);
   return {

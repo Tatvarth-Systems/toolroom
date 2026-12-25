@@ -1,4 +1,4 @@
-Audio encoders
+Audio engines
 
 mp3-encoder.js in this folder is the LAME MP3 encoder 3.100, compiled to WebAssembly and published
 as part of the npm package @mediabunny/mp3-encoder. It is used here unchanged. LAME is licensed
@@ -8,9 +8,16 @@ The code around it is licensed under the Mozilla Public License 2.0; see MPL-LIC
 flac-encoder.js in this folder is libFLAC, compiled to WebAssembly and published as part of the npm
 package @mediabunny/flac-encoder. It is used here unchanged. See LIBFLAC-COPYING.txt.
 
+noise-remover.js in this folder is RNNoise, a small neural network that tells voices from noise,
+compiled to WebAssembly and published as part of the npm package @shiguredo/rnnoise-wasm. It is used
+here unchanged. RNNoise is licensed under the BSD 3-Clause License; see RNNOISE-COPYING.txt. The
+code around it is licensed under the Apache License 2.0; see RNNOISE-WASM-LICENSE.txt.
+
 Source code
   LAME                       https://lame.sourceforge.io (project site: www.mp3dev.org)
   libFLAC                    https://github.com/xiph/flac
   Both packages              https://github.com/Vanilagy/mediabunny
+  RNNoise                    https://github.com/xiph/rnnoise
+  @shiguredo/rnnoise-wasm    https://github.com/shiguredo/rnnoise-wasm
 
 Each file is loaded on its own and can be replaced with another build of the same library.

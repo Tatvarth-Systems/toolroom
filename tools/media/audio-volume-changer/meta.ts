@@ -26,7 +26,7 @@ export const meta = defineTool({
   related: [
     "audio-joiner",
     "audio-trimmer",
-    "audio-converter",
+    "background-noise-remover",
     "silence-remover",
   ],
   addedAt: "2026-12-24",

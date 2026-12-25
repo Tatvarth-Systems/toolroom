@@ -76,7 +76,7 @@ export const content = defineContent({
     {
       question: "Does it remove background noise?",
       answer:
-        "No, it only shortens the parts in which nothing else can be heard. Noise under the voice stays.",
+        "No, it only shortens the parts in which nothing else can be heard. For that there is the Background Noise Remover.",
     },
   ],
 });

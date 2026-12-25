@@ -73,6 +73,17 @@ describe("suggestThreshold", () => {
     expect(noisy).toBeGreaterThan(-48);
     expect(noisy).toBeLessThan(-25);
   });
+
+  it("stays below sound that never pauses", () => {
+    expect(suggestThreshold(levels([60, -21.07]))).toBeLessThan(-25);
+  });
+
+  it("finds the few gaps of an album if told that they are rare", () => {
+    const side = levels([240, -15], [2, -55], [240, -12]);
+    const limit = suggestThreshold(side, 0.003);
+    expect(limit).toBeGreaterThan(-54);
+    expect(limit).toBeLessThan(-25);
+  });
 });
 
 describe("keepRanges", () => {

@@ -1,18 +1,16 @@
 "use client";
 
 import { useState } from "react";
-import { Headphones, LoaderCircle, Music } from "lucide-react";
+import { Music } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import { StatusLine } from "@/tools/data/_table/controls";
 import { Slider } from "@/tools/design/_kit/slider";
 
-import type { JobInput } from "../_kit/jobs";
 import { PlayBar } from "../_kit/play-bar";
 import { SingleMedia } from "../_kit/single-media";
 import { SoundAction } from "../_kit/sound-action";
+import { Taste } from "../_kit/taste";
 import { useFileUrl } from "../_kit/use-file-url";
-import { useJob } from "../_kit/use-job";
 import type { OpenMedia } from "../_kit/use-media";
 import { usePlayer } from "../_kit/use-player";
 
@@ -26,44 +24,15 @@ const SHIFTS = [
   { label: "Octave higher", steps: 12, cents: 0 },
 ] as const;
 
-/** Length of the part to listen to first, in seconds. */
-const TASTE = 10;
-
 /** The settings for one recording. */
 const Editor = ({ entry }: { entry: OpenMedia }) => {
-  const { file, pcm, info } = entry;
+  const { file, info } = entry;
   const { duration } = info;
   const [steps, setSteps] = useState(2);
   const [cents, setCents] = useState(0);
   const semitones = steps + cents / 100;
   const url = useFileUrl(file);
   const player = usePlayer();
-
-  const [tasted, setTasted] = useState<{
-    semitones: number;
-    job: JobInput<"editSound">;
-  } | null>(null);
-  const { run, read } = useJob("editSound");
-  const taste = read(tasted?.semitones === semitones ? tasted.job : null);
-  const tasteUrl = useFileUrl(taste.output?.data);
-
-  /** Changes a short part, from where the player is. */
-  const listen = async () => {
-    player.pause();
-    const start = Math.max(0, Math.min(player.now, duration - TASTE));
-    const job = {
-      source: { file, pcm },
-      stem: "part",
-      settings: { kind: "wav", kbps: 192, bits: 16 },
-      edit: {
-        kind: "pitch",
-        semitones,
-        range: { start, end: Math.min(duration, start + TASTE) },
-      },
-    } as const;
-    setTasted({ semitones, job });
-    await run(job);
-  };
 
   return (
     <>
@@ -105,30 +74,14 @@ const Editor = ({ entry }: { entry: OpenMedia }) => {
           </Button>
         ))}
       </div>
-      <div className="space-y-2">
-        <Button
-          variant="secondary"
-          disabled={taste.busy || !semitones}
-          onClick={() => void listen()}
-        >
-          {taste.busy ? (
-            <LoaderCircle className="animate-spin" aria-hidden="true" />
-          ) : (
-            <Headphones aria-hidden="true" />
-          )}
-          {duration > TASTE ? "Listen to 10 seconds first" : "Listen first"}
-        </Button>
-        {tasteUrl && (
-          <audio
-            src={tasteUrl}
-            controls
-            autoPlay
-            aria-label="Part with the new pitch"
-            className="w-full"
-          />
-        )}
-        {taste.error && <StatusLine error={taste.error} />}
-      </div>
+      <Taste
+        entry={entry}
+        now={player.now}
+        editFor={(range) => ({ kind: "pitch", semitones, range })}
+        label="Part with the new pitch"
+        disabled={!semitones}
+        onListen={player.pause}
+      />
       <p role="status" className="text-sm text-muted">
         {semitones
           ? `Everything gets ${semitones > 0 ? "higher" : "deeper"}. The length stays the same.`

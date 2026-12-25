@@ -26,8 +26,8 @@ export const meta = defineTool({
   icon: AudioLines,
   related: [
     "audio-joiner",
-    "silence-remover",
-    "audio-volume-changer",
+    "audio-splitter",
+    "ringtone-maker",
     "audio-converter",
   ],
   addedAt: "2026-12-24",

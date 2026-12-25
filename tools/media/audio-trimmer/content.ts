@@ -19,7 +19,7 @@ export const content = defineContent({
     {
       heading: "Keep a part, or take one out",
       paragraphs: [
-        "Keep the part is what you need for a ringtone, a quote or a sample. Take it out does the opposite. It removes a cough, a phone call or a private remark from the middle and joins what is left. Play result jumps over the gap, so you hear the seam before you save.",
+        "Keep the part is what you need for a quote or a sample. For phones, the [Ringtone Maker](/tools/ringtone-maker) also picks the right format. Take it out does the opposite. It removes a cough, a phone call or a private remark from the middle and joins what is left. Play result jumps over the gap, so you hear the seam before you save.",
         "If the seam clicks or a breath is cut in two, move one of the handles by a tenth of a second. Two spots of silence always join best. What was taken out is not in the new file at all.",
       ],
     },

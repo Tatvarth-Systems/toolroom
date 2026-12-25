@@ -62,15 +62,24 @@ export const keepBetween = (
 };
 
 /** Suggests a limit between background noise and sound, in whole decibels. */
-export const suggestThreshold = (levels: Float32Array): number => {
+export const suggestThreshold = (
+  levels: Float32Array,
+  /** Which share of the recording is silent at least. Speech has far more pauses than an album has gaps. */
+  silent = 0.1,
+): number => {
   const sorted = levels.toSorted();
   /** Reads the level that a share of the recording stays below. */
   const at = (share: number) =>
     Math.max(-70, sorted[Math.floor((sorted.length - 1) * share)] ?? -70);
-  const noise = at(0.1);
+  const noise = at(silent);
   const loud = at(0.95);
   return Math.max(
     -60,
-    Math.min(-20, Math.round(noise + (loud - noise) * 0.35)),
+    Math.min(
+      -20,
+      // Without any silence both are the same, and then nothing may count as a pause.
+      Math.floor(loud - 6),
+      Math.round(noise + (loud - noise) * 0.35),
+    ),
   );
 };
