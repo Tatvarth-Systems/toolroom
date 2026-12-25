@@ -28,6 +28,7 @@ export const meta = defineTool({
     "video-resizer",
     "video-converter",
     "image-compressor",
+    "add-subtitles-to-video",
   ],
   addedAt: "2026-12-24",
   updatedAt: "2026-12-24",

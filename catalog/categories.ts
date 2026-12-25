@@ -2383,6 +2383,34 @@ export const categories = [
         ],
       },
       {
+        slug: "subtitles",
+        name: "Subtitles",
+        title: "Subtitle tools",
+        description:
+          "Write, correct, convert and sync subtitles, or burn them into a video. For SRT, VTT, ASS and more, free in your browser and without uploads.",
+        intro: [
+          "For captions that are two seconds late, in the wrong format or full of misheard names. Fix the file, change its format, or write the words into the picture for apps that show no subtitles.",
+          "Subtitle files are small texts, so all but the last step takes no time. Video and subtitles stay on your device.",
+        ],
+        faq: [
+          {
+            question: "What is an SRT file?",
+            answer:
+              "A plain text with numbered entries. Each has a start, an end and the words to show in between. Nearly every player, TV and video site can read it.",
+          },
+          {
+            question: "Should subtitles be in the picture or in a file?",
+            answer:
+              "A file can be switched off, corrected and translated, so it is better for films and video sites. Write them into the picture for social media and chats, where files are not supported.",
+          },
+          {
+            question: "Why do my subtitles not fit the video?",
+            answer:
+              "They were usually made for another version, with a longer opening or another frame rate. The Subtitle Shifter corrects both, from a fixed delay to a slow drift.",
+          },
+        ],
+      },
+      {
         slug: "record",
         name: "Record",
         title: "Screen, webcam and voice recorders",

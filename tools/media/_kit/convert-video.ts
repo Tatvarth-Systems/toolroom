@@ -18,6 +18,7 @@ import { changeSpeed } from "./change-speed";
 import { mixMusic, type Music } from "./mix-music";
 import { addMp3Encoder } from "./mp3-encoder";
 import { FRAMES, mainTracks, openInput } from "./open";
+import { prepareOverlay, type Overlay, type OverlayPainter } from "./overlay";
 import { createFramer } from "./paint-frame";
 import { NO_PICTURE, PICTURE_UNREADABLE, Problem } from "./problems";
 import { readSound } from "./read-sound";
@@ -56,6 +57,8 @@ export type VideoChange = {
   speed?: { factor: number; keepPitch: boolean };
   /** Leaves the sound out. */
   mute?: boolean;
+  /** Text or a picture that lies on the video. Times count from the start of the original. */
+  overlay?: Overlay;
   /** Replaces parts of the sound with silence or a beep. */
   cover?: { ranges: readonly Range[]; beep: boolean };
 };
@@ -77,8 +80,12 @@ export type VideoJob = VideoChange & {
 /** Frames a second that no fast-forward needs to exceed. */
 const ENOUGH_FRAMES = 30;
 
-/** Draws every frame onto a canvas. That turns extra bright colors into normal ones, and leaves room for a frame around it. */
-const createPainter = (size?: Size, fill?: string) => {
+/** Draws every frame onto a canvas. That turns extra bright colors into normal ones, and leaves room for a frame around it and for something on top. */
+const createPainter = (
+  size?: Size,
+  fill?: string,
+  paintOver?: OverlayPainter,
+) => {
   const place = size && fill ? createFramer(size, fill) : undefined;
   let canvas: OffscreenCanvas | undefined;
   return (sample: VideoSample) => {
@@ -91,6 +98,7 @@ const createPainter = (size?: Size, fill?: string) => {
     if (place)
       place(context, source, (target, ...box) => sample.draw(target, ...box));
     else sample.draw(context, 0, 0, canvas.width, canvas.height);
+    paintOver?.(context, sample.timestamp);
     return canvas;
   };
 };
@@ -137,9 +145,10 @@ export const convertVideo = async (
     );
     const codec = await pickPicture(kind, size);
     const fill = typeof fit === "object" ? fit.fill : undefined;
+    const paintOver = job.overlay && (await prepareOverlay(job.overlay, size));
     const paint =
-      fill || (await video.hasHighDynamicRange())
-        ? createPainter(fill ? size : undefined, fill)
+      fill || paintOver || (await video.hasHighDynamicRange())
+        ? createPainter(fill || paintOver ? size : undefined, fill, paintOver)
         : undefined;
     const pace = (await video.computePacketStats(FRAMES)).averagePacketRate;
     const factor = speed?.factor ?? 1;

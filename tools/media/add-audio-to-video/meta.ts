@@ -28,6 +28,7 @@ export const meta = defineTool({
     "audio-trimmer",
     "audio-volume-changer",
     "merge-videos",
+    "add-watermark-to-video",
   ],
   addedAt: "2026-12-24",
   updatedAt: "2026-12-24",

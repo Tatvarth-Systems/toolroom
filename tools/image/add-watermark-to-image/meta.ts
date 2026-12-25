@@ -28,6 +28,7 @@ export const meta = defineTool({
     "id-card-watermark",
     "add-watermark-to-pdf",
     "image-resizer",
+    "add-watermark-to-video",
   ],
   addedAt: "2026-12-23",
   updatedAt: "2026-12-23",

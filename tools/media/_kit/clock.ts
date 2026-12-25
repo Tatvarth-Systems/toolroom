@@ -27,3 +27,14 @@ export const readTime = (text: string): number | undefined => {
   if (parts.slice(1).some((part) => Number(part) >= 60)) return undefined;
   return parts.reduce((sum, part) => sum * 60 + Number(part), 0);
 };
+
+/** Reads a typed number of seconds, with a point or a comma before the decimals. Undefined when it is none or out of range. */
+export const readSeconds = (
+  text: string,
+  least: number,
+  most: number,
+): number | undefined => {
+  const plain = text.trim().replace(",", ".").replace("\u2212", "-");
+  const value = plain ? Number(plain) : NaN;
+  return value >= least && value <= most ? value : undefined;
+};

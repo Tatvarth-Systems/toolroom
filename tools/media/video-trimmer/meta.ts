@@ -28,6 +28,7 @@ export const meta = defineTool({
     "video-to-mp3",
     "mute-video",
     "safe-zone-checker",
+    "add-subtitles-to-video",
   ],
   addedAt: "2026-12-24",
   updatedAt: "2026-12-24",
