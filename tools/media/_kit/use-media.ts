@@ -33,7 +33,7 @@ export const isOpen = (entry: MediaEntry): entry is OpenMedia =>
   Boolean(entry.info && !entry.error);
 
 /** Looks into a file and finds out whether a tool can use it. */
-const look = async (
+export const lookInto = async (
   file: File,
   need: Need,
   signal: AbortSignal,
@@ -92,7 +92,7 @@ export const useMedia = (need: Need) => {
       for (const { id, file } of added)
         queue.current = queue.current.then(async () => {
           if (signal.aborted) return;
-          const found = await look(file, need, signal);
+          const found = await lookInto(file, need, signal);
           if (signal.aborted) return;
           setEntries((before) =>
             before.map((entry) =>

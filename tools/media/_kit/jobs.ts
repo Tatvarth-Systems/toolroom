@@ -34,6 +34,9 @@ const work = {
   splitAudio: () => import("../audio-splitter/split").then((m) => m.splitAudio),
   makeRingtone: () =>
     import("../ringtone-maker/make").then((m) => m.makeRingtone),
+  saveTone: () => import("../tone-generator/save").then((m) => m.saveTone),
+  saveNoise: () =>
+    import("../white-noise-generator/save").then((m) => m.saveNoise),
 };
 
 /** Loads the noise remover ahead of time. Only its own page asks for that, because it is large. */

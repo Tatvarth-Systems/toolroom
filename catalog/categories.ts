@@ -2382,6 +2382,62 @@ export const categories = [
           },
         ],
       },
+      {
+        slug: "record",
+        name: "Record",
+        title: "Screen, webcam and voice recorders",
+        description:
+          "Record your screen, webcam or voice in the browser and save it as MP4 or MP3. Test your microphone first. No watermark, no app and no upload.",
+        intro: [
+          "For the lesson, the greeting and the idea that has to be kept at once. Press a button, allow the device and record. What you make is a file on your own computer or phone, not a link to a server.",
+          "Camera, microphone and screen start only when you press the button, and they are switched off when you finish or leave the page.",
+        ],
+        faq: [
+          {
+            question: "Can anyone else see or hear my recording?",
+            answer:
+              "No. It is made in your browser and stays there until you download it. It is never uploaded, so nobody else can open it.",
+          },
+          {
+            question: "Why does the browser ask for permission?",
+            answer:
+              "No website may use a microphone, a camera or the screen without your consent. You can take it back at any time with the icon beside the address.",
+          },
+          {
+            question: "What happens if I close the page by accident?",
+            answer:
+              "During a recording the browser asks first. Finished recordings that you haven't downloaded are gone, so save them before you leave.",
+          },
+        ],
+      },
+      {
+        slug: "sound",
+        name: "Sound and music",
+        title: "Tone, noise, metronome and tuner tools",
+        description:
+          "Tune an instrument, keep time with a metronome, play test tones or run white, pink and brown noise. Free sound tools that work in your browser.",
+        intro: [
+          "Small helpers for making music, testing speakers and shutting out a loud street. They make their sound on your device, so they start at once and need no connection after loading.",
+          "Begin with a low volume, above all with headphones. Tones and noise can be stronger than they seem.",
+        ],
+        faq: [
+          {
+            question: "Why do I hear nothing?",
+            answer:
+              "Check the volume of the device and the switch for silent mode on an iPhone, which also mutes web pages. Then see whether the sound goes to other speakers or headphones.",
+          },
+          {
+            question: "Why does the sound begin only when I press a button?",
+            answer:
+              "Browsers don't let a page make noise by itself, and that is a good rule. After your first press, everything plays without delay.",
+          },
+          {
+            question: "Do these tools work on a phone?",
+            answer:
+              "Yes. Keep the page open and the screen on, because most phones stop web pages when they are locked. Noise and tones can be saved as files instead.",
+          },
+        ],
+      },
     ],
   },
 ] as const satisfies readonly Category[];
