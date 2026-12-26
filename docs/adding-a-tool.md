@@ -203,6 +203,22 @@ Tools in `tools/files/` share code in `tools/files/_kit/`. All work on files run
 - Large files: read with `file.slice` in pieces. `openMbox` and `findBytes` show how to search across the border of two pieces; test every place around it.
 - Results have to open elsewhere too. Check new formats with other programs, such as `unzip -t` or Python's `email`, since our own reader forgives its own mistakes.
 
+### Shared parts for media tools
+
+Tools in `tools/media/` share code in `tools/media/_kit/`. Mediabunny reads and writes the files, with the encoders of the browser.
+
+- Jobs: name a function in `jobs.ts` and it runs in a worker of its own through `useJob` or `runJob`, with progress and Cancel. Pages may import types from modules that load Mediabunny, never values: one such import adds 1.5 MB to the Worker.
+- Offline: `useWarmUp` loads the engine while the visitor looks for a file. Every job in the `work` list is included. The noise remover and the speech model are too large for that, so only their own tools load them.
+- One file: `SingleMedia` opens it and says early when a browser can't read it. Several files: `use-batch.ts` and `clip-list.tsx`.
+- Formats: offer only what `support.tsx` and the browser confirm. Firefox can't write AAC, for example. Copy tracks as they are where nothing in them changes; it is faster and loses no quality.
+- Sound: `readSound` gives pieces without gaps, `createResampler` changes the rate, `edit-sound.ts` runs a chain of changes and `write-sound.ts` saves it. Never hold a long recording in memory as a whole if a stream will do.
+- Saving: `save-target.ts` writes large results straight to the disk where the browser allows it.
+- Encoders: LAME, libFLAC and RNNoise are served unchanged from `public/media/` with their licenses. Never bundle them. `blob:` workers stay blocked, so each starts from its own address.
+- Devices: `use-device.ts` starts a camera or microphone only after a press, and stops it when the visitor leaves.
+- Subtitles: `cues.ts` reads and writes all formats, `cue-list.ts` checks what is hard to read, and `CueEditor` is the whole editor. `overlay.ts` draws text and logos for the preview and the file alike.
+- Speech: `SpeechMaker` asks for the language, loads the model and hands over timed text. `speech-files.ts` names the exact files and their checksums; change `SPEECH_VERSION` with every change, because browsers keep the files for good. `speech-parts.ts` cuts recordings at pauses, notices when the model stops early or repeats itself, and builds subtitles. Test a new language on real recordings before you add it to `SPEECH_LANGUAGES`: Hindi, Arabic and French failed with this model.
+- Check saved files with other programs, such as `afinfo` or `ffprobe`.
+
 ### Shared parts for security tools
 
 Tools in `tools/security/` share code in `tools/security/_kit/`:
@@ -267,6 +283,7 @@ These need a look on a schedule:
 | Covered areas on videos            | `tools/social/_kit/safe-zones.ts`                                                                 | Every January and July                  |
 | Google Analytics channels          | `tools/social/utm-builder/channel-sources.ts`                                                     | Every January and July                  |
 | Share, chat and video link formats | `share-link-generator`, `whatsapp-link-generator` and `youtube-link-generator` in `tools/social/` | Every January and July                  |
+| Size limits of Gmail and Discord   | The table in `tools/media/video-compressor/content.ts`                                            | Every January and July                  |
 | Giveaway rules of platforms        | `tools/social/giveaway-picker/content.ts` and the Facebook note in its `tool.tsx`                 | Every January and July                  |
 
 ## 5. Publish

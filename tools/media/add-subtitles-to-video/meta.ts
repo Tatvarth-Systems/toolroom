@@ -24,6 +24,7 @@ export const meta = defineTool({
   ],
   icon: Subtitles,
   related: [
+    "auto-subtitle-generator",
     "subtitle-editor",
     "subtitle-shifter",
     "video-compressor",

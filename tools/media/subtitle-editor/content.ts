@@ -14,7 +14,7 @@ export const content = defineContent({
       paragraphs: [
         "Most people arrive with a file that is almost right: names spelled wrong by a speech program, or a line that comes too late. Open it, and every entry can be changed. Times, order and the other entries stay as they were.",
         "With a finished script, paste it instead. Each line becomes one subtitle with a time that suits its length. Then play the video and correct the times one after another. That is much quicker than typing and timing at once.",
-        "From nothing, play the video to the first words and press Add. Type, play on, and add the next one.",
+        "From nothing, play the video to the first words and press Add. Type, play on, and add the next one. For speech in English, Spanish, Portuguese or German, the [Auto Subtitle Generator](/tools/auto-subtitle-generator) can write a first version for you.",
       ],
     },
     {
@@ -79,7 +79,7 @@ export const content = defineContent({
     {
       question: "Can this page write the subtitles for me?",
       answer:
-        "No, it doesn't listen to the sound. It is for writing, correcting and timing text that you type, paste or open.",
+        "No, but the Auto Subtitle Generator can. It listens to the video, writes a first version with times and opens it in this same editor.",
     },
     {
       question: "How do I put the subtitles into the video?",

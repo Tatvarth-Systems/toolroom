@@ -24,12 +24,13 @@ export const meta = defineTool({
   ],
   icon: Captions,
   related: [
+    "auto-subtitle-generator",
     "subtitle-shifter",
     "subtitle-converter",
     "add-subtitles-to-video",
     "video-trimmer",
   ],
   addedAt: "2026-12-25",
-  updatedAt: "2026-12-25",
+  updatedAt: "2026-12-26",
   status: "stable",
 });

@@ -7,3 +7,8 @@ ignoredBuiltDependencies:
 onlyBuiltDependencies:
   - esbuild
   - workerd
+
+# Only one ready-made file of this package is used, in the browser, so its parts for servers stay out.
+overrides:
+  "@huggingface/transformers>onnxruntime-node": "-"
+  "@huggingface/transformers>sharp": "-"

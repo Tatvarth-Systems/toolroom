@@ -2290,10 +2290,10 @@ export const categories = [
     name: "Audio and video tools",
     shortName: "Media",
     description:
-      "Free audio and video tools to trim, convert and inspect media files in your browser. No uploads, no watermarks and no file-size paywalls.",
+      "Convert, trim, compress and record audio and video, make GIFs and add subtitles, all in your browser. No uploads, no watermarks and no accounts.",
     intro: [
-      "Trim audio, convert formats, extract frames and inspect media details without installing an editor.",
-      "Media files are processed on your device, so large recordings never have to be uploaded and private clips stay private.",
+      "A video that is too large to send, a recording that is too quiet, a clip without subtitles: small jobs that shouldn't need an editing program. Pick the tool, open the file and save the result.",
+      "Your own device does the work. Large files never have to be uploaded, and private clips stay private.",
     ],
     icon: Clapperboard,
     tone: "sky",
@@ -2311,7 +2311,12 @@ export const categories = [
       {
         question: "Which audio and video formats are supported?",
         answer:
-          "Common formats such as MP3, WAV and MP4 work in every modern browser. Other formats depend on what your browser can decode.",
+          "MP4, MOV, WebM and MKV videos, and MP3, M4A, WAV, FLAC and OGG audio. What is inside a file also matters: if your browser can't read it, the tool says so. AVI, WMV, FLV and WMA don't work.",
+      },
+      {
+        question: "Which browser works best?",
+        answer:
+          "Current Chrome and Edge on a computer can do the most, such as writing very large results straight to your disk. Safari and Firefox lack some formats, and tools offer only what your browser can do.",
       },
     ],
     groups: [
@@ -2387,10 +2392,10 @@ export const categories = [
         name: "Subtitles",
         title: "Subtitle tools",
         description:
-          "Write, correct, convert and sync subtitles, or burn them into a video. For SRT, VTT, ASS and more, free in your browser and without uploads.",
+          "Generate, correct, convert and sync subtitles, or burn them into a video. For SRT, VTT, ASS and more, free in your browser and without uploads.",
         intro: [
-          "For captions that are two seconds late, in the wrong format or full of misheard names. Fix the file, change its format, or write the words into the picture for apps that show no subtitles.",
-          "Subtitle files are small texts, so all but the last step takes no time. Video and subtitles stay on your device.",
+          "For videos without captions, and for captions that are two seconds late or in the wrong format. Let your browser write a first version, fix the file, change its format, or put the words into the picture for apps that show no subtitles.",
+          "Subtitle files are small texts, so most steps take no time. Only listening to speech and writing into a video take longer. Video and subtitles stay on your device.",
         ],
         faq: [
           {

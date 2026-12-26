@@ -49,6 +49,8 @@ const eslintConfig = defineConfig([
     "public/cutout/**",
     "public/7zip/**",
     "public/media/**",
+    // Speech model and its program, fetched by scripts/fetch-speech-model.mts:
+    "public/speech/**",
   ]),
 ]);
 

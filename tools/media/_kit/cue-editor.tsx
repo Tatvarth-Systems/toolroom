@@ -94,6 +94,7 @@ export const CueEditor = ({
   name,
   format = "srt",
   media,
+  isNew,
 }: {
   /** Subtitles to begin with. Later changes of this are ignored. */
   cues: readonly Cue[];
@@ -102,6 +103,8 @@ export const CueEditor = ({
   format?: CueFormat;
   /** Video or recording to begin with. */
   media?: File;
+  /** Set when the subtitles exist nowhere else yet, so that leaving asks first. */
+  isNew?: boolean;
 }) => {
   const { value, change, undo, redo, canUndo, canRedo } = useHistory<
     readonly Entry[]
@@ -110,7 +113,9 @@ export const CueEditor = ({
     cues.length ? 1 : undefined,
   );
   const [file, setFile] = useState(media);
-  const [saved, setSaved] = useState<readonly Entry[]>(value);
+  const [saved, setSaved] = useState<readonly Entry[] | undefined>(
+    isNew ? undefined : value,
+  );
   const [failedFile, setFailedFile] = useState<File>();
   const list = useRef<HTMLUListElement>(null);
   const textBox = useRef<HTMLDivElement>(null);

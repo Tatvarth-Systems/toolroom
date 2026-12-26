@@ -37,6 +37,7 @@ const work = {
   saveTone: () => import("../tone-generator/save").then((m) => m.saveTone),
   saveNoise: () =>
     import("../white-noise-generator/save").then((m) => m.saveNoise),
+  transcribe: () => import("./speech").then((m) => m.transcribe),
 };
 
 /** Loads the noise remover ahead of time. Only its own page asks for that, because it is large. */

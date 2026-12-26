@@ -25,6 +25,7 @@ export const meta = defineTool({
   ],
   icon: Mic,
   related: [
+    "audio-to-text",
     "microphone-test",
     "background-noise-remover",
     "audio-trimmer",

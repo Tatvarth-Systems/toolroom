@@ -11,6 +11,8 @@ pnpm install   # also generates the tool catalog
 pnpm dev       # http://localhost:3000
 ```
 
+The first `pnpm dev` or `pnpm build` downloads the speech model (about 80 MB) and keeps it in `node_modules/.cache`.
+
 | Command                                       | What it does                                                               |
 | --------------------------------------------- | -------------------------------------------------------------------------- |
 | `pnpm dev`                                    | Start the dev server (draft tools are visible here only).                  |
@@ -42,7 +44,7 @@ components/
   catalog/            Tool cards and rows, category index, group sections, directory
   tool/               Tool page sections (header, how-to, article, FAQ…) and shared calculator parts
 lib/                  Site config, SEO and JSON-LD helpers, search, storage, theme, money, dates, GST
-scripts/              Catalog generator and new-tool scaffolder
+scripts/              Catalog generator, new-tool scaffolder, and what runs before a build
 docs/                 Contributor guides
 ```
 
@@ -63,6 +65,10 @@ Copyright (c) 2026 Tatvarth Systems LLP. All rights reserved. See [LICENSE](./LI
 The model in `assets/models/modnet/` (MODNet, finds people in photos) is licensed under the Apache License 2.0; its folder holds the license and the source.
 
 7-Zip (opens RAR, 7z and other archives) is licensed under the GNU LGPL with the unRAR restriction. `scripts/copy-pdf-assets.mts` copies it unchanged into `public/7zip/`, together with its licenses and a notice.
+
+LAME (writes MP3 files) is licensed under the GNU LGPL. `scripts/copy-pdf-assets.mts` copies it unchanged into `public/media/`, beside libFLAC and RNNoise (both BSD), with their licenses and a notice.
+
+Whisper base by OpenAI (turns speech into text), Transformers.js (both Apache License 2.0) and ONNX Runtime (MIT) are served from `public/speech/`. `scripts/fetch-speech-model.mts` fetches the model in one fixed version at build time, checks it and adds the licenses and a notice.
 
 The Outlook samples in `tools/files/_mail/fixtures/` come from Apache POI (Apache License 2.0) and the RAR samples in `tools/files/_kit/fixtures/` from libarchive (BSD). Both are used only in tests; each folder holds the license and the source.
 
