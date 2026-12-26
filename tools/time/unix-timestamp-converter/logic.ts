@@ -80,21 +80,33 @@ export const readMoment = (
     : success(moment);
 };
 
+/** Formatters by time zone, because making one takes far longer than using it. */
+const zoneFormats = new Map<string, Intl.DateTimeFormat>();
+
+/** Returns the formatter for a time zone, made on first use. */
+const zoneFormat = (zone: string): Intl.DateTimeFormat => {
+  const known = zoneFormats.get(zone);
+  if (known) return known;
+  const format = new Intl.DateTimeFormat("en-US", {
+    timeZone: zone,
+    calendar: "gregory",
+    hourCycle: "h23",
+    era: "short",
+    year: "numeric",
+    month: "numeric",
+    day: "numeric",
+    hour: "numeric",
+    minute: "numeric",
+    second: "numeric",
+  });
+  zoneFormats.set(zone, format);
+  return format;
+};
+
 /** Splits a moment into its calendar parts in a time zone. */
 const zoneParts = (ms: number, zone: string): Record<string, number> =>
   Object.fromEntries(
-    new Intl.DateTimeFormat("en-US", {
-      timeZone: zone,
-      calendar: "gregory",
-      hourCycle: "h23",
-      era: "short",
-      year: "numeric",
-      month: "numeric",
-      day: "numeric",
-      hour: "numeric",
-      minute: "numeric",
-      second: "numeric",
-    })
+    zoneFormat(zone)
       .formatToParts(ms)
       .map(({ type, value }) => [
         type,
