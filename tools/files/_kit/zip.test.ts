@@ -87,7 +87,10 @@ describe("makeZip and unpackZip", () => {
     const { entries } = await listZip({ file: data });
     expect(entries[0].locked).toBe(true);
     expect(await texts(data, lock.password)).toEqual(ORIGINAL);
-    expect(await complaint(texts(data, "wrong"))).toBe(WRONG_PASSWORD);
+    // The old encryption lets 1 of 256 wrong passwords through its first check, and every ZIP is locked anew.
+    expect(
+      lock === OLD ? [WRONG_PASSWORD, DOUBTFUL_PASSWORD] : [WRONG_PASSWORD],
+    ).toContain(await complaint(texts(data, "wrong")));
     expect(await complaint(texts(data))).toMatch(/locked/);
   });
 

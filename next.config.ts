@@ -38,9 +38,10 @@ const securityHeaders = [
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   {
     key: "Permissions-Policy",
-    // The QR scanner needs the camera. This has to be site-wide, because moving
-    // between pages inside the app keeps the policy of the first page loaded.
-    value: "camera=(self), microphone=(), geolocation=()",
+    // The QR scanner needs the camera, recorders and the tuner need the microphone too.
+    // This has to be site-wide, because moving between pages inside the app keeps the
+    // policy of the first page loaded.
+    value: "camera=(self), microphone=(self), geolocation=()",
   },
   {
     key: "Strict-Transport-Security",

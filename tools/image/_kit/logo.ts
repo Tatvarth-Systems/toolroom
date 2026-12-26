@@ -1,4 +1,4 @@
-import { runJob } from "../_kit/run-job";
+import { runJob } from "./run-job";
 
 /** Usual longest side of a logo. Larger ones would only make the work slower. */
 const LONGEST = 900;

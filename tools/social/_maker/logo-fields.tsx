@@ -7,9 +7,9 @@ import { Button } from "@/components/ui/button";
 import { StatusLine } from "@/tools/data/_table/controls";
 import { CHECKERBOARD } from "@/tools/design/_kit/css";
 import { Slider } from "@/tools/design/_kit/slider";
+import { readLogo } from "@/tools/image/_kit/logo";
 import { SpotGrid } from "@/tools/image/_kit/spot-grid";
 import type { Spot } from "@/tools/image/_kit/watermark-plan";
-import { readLogo } from "@/tools/image/add-watermark-to-image/logo";
 import { PictureButton } from "@/tools/pdf/_marks/picture-button";
 
 export type Logo = {

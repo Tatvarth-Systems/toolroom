@@ -29,6 +29,7 @@ export const meta = defineTool({
     "youtube-thumbnail-preview",
     "qr-code-generator",
     "stopwatch",
+    "subtitle-converter",
   ],
   addedAt: "2026-12-24",
   updatedAt: "2026-12-24",

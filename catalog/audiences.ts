@@ -129,6 +129,7 @@ export const audiences = [
       "merge-pdf",
       "compress-pdf-to-size",
       "compress-powerpoint",
+      "audio-to-text",
     ],
   },
   {
@@ -138,7 +139,7 @@ export const audiences = [
     description:
       "Free browser tools for teachers: count words, prepare documents, convert units and build classroom materials. Private, quick and free to share.",
     intro: [
-      "Prepare handouts, check reading lengths, convert files, make a folder for every student and build quick classroom examples without juggling software licences.",
+      "Prepare handouts, check reading lengths, convert files, make a folder for every student, record your screen and build quick classroom examples without juggling software licences.",
       "Student work you paste in is processed on your device and never uploaded.",
     ],
     icon: Presentation,
@@ -167,6 +168,7 @@ export const audiences = [
       "pdf-pages-per-sheet",
       "kruti-dev-to-unicode",
       "bulk-folder-creator",
+      "screen-recorder",
     ],
   },
   {
@@ -176,7 +178,7 @@ export const audiences = [
     description:
       "Free writing tools: word and character counters, case converters, text cleanup and comparison. Private by design, so your drafts stay yours.",
     intro: [
-      "Hit word limits, fix letter case, clean pasted text, compare revisions and take your name out of a document. Small tools that remove friction from writing and editing.",
+      "Hit word limits, fix letter case, clean pasted text, compare revisions, get an interview into text and take your name out of a document. Small tools that remove friction from writing and editing.",
       "Your drafts are never uploaded, which makes these tools safe for unpublished manuscripts and client copy.",
     ],
     icon: PenLine,
@@ -206,6 +208,7 @@ export const audiences = [
       "text-cleaner",
       "pdf-to-word",
       "office-metadata-remover",
+      "audio-to-text",
     ],
   },
   {
@@ -215,7 +218,7 @@ export const audiences = [
     description:
       "Free marketing tools: social image and carousel makers, UTM links, character limits, ROAS and engagement rates. Quick, private and no sign-up.",
     intro: [
-      "Fit copy to platform limits, build tracking links, resize images for every channel and tidy up campaign data.",
+      "Fit copy to platform limits, build tracking links, resize images and videos for every channel and tidy up campaign data.",
       "Campaign plans and customer data stay in your browser rather than on a third-party server.",
     ],
     icon: Megaphone,
@@ -246,6 +249,8 @@ export const audiences = [
       "qr-code-generator",
       "ltv-cac-calculator",
       "extract-images-from-pdf",
+      "video-compressor",
+      "add-subtitles-to-video",
     ],
   },
   {

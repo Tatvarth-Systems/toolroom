@@ -1,7 +1,7 @@
 "use client";
 
 import { useDeferredValue, useMemo, useState } from "react";
-import { FlipVertical2 } from "lucide-react";
+import { CaretsToAxisDashedHorizontal } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -77,7 +77,7 @@ const FancyTextRemover = () => {
             size="sm"
             onClick={() => source.setText(turnBack(source.text))}
           >
-            <FlipVertical2 aria-hidden="true" />
+            <CaretsToAxisDashedHorizontal aria-hidden="true" />
             Turn it back
           </Button>
         </div>

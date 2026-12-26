@@ -2290,10 +2290,10 @@ export const categories = [
     name: "Audio and video tools",
     shortName: "Media",
     description:
-      "Free audio and video tools to trim, convert and inspect media files in your browser. No uploads, no watermarks and no file-size paywalls.",
+      "Convert, trim, compress and record audio and video, make GIFs and add subtitles, all in your browser. No uploads, no watermarks and no accounts.",
     intro: [
-      "Trim audio, convert formats, extract frames and inspect media details without installing an editor.",
-      "Media files are processed on your device, so large recordings never have to be uploaded and private clips stay private.",
+      "A video that is too large to send, a recording that is too quiet, a clip without subtitles: small jobs that shouldn't need an editing program. Pick the tool, open the file and save the result.",
+      "Your own device does the work. Large files never have to be uploaded, and private clips stay private.",
     ],
     icon: Clapperboard,
     tone: "sky",
@@ -2311,18 +2311,52 @@ export const categories = [
       {
         question: "Which audio and video formats are supported?",
         answer:
-          "Common formats such as MP3, WAV and MP4 work in every modern browser. Other formats depend on what your browser can decode.",
+          "MP4, MOV, WebM and MKV videos, and MP3, M4A, WAV, FLAC and OGG audio. What is inside a file also matters: if your browser can't read it, the tool says so. AVI, WMV, FLV and WMA don't work.",
+      },
+      {
+        question: "Which browser works best?",
+        answer:
+          "Current Chrome and Edge on a computer can do the most, such as writing very large results straight to your disk. Safari and Firefox lack some formats, and tools offer only what your browser can do.",
       },
     ],
     groups: [
+      {
+        slug: "convert",
+        name: "Convert",
+        title: "Audio and video converters",
+        description:
+          "Convert video to MP4, WebM, MOV or MKV and audio to MP3, M4A, WAV, FLAC or Opus in your browser. Several files at once, no upload and no watermark.",
+        intro: [
+          "For the clip that won't open on the other computer, and for the recording that has to be an MP3. Drop the files, choose a format and save them. Before the work starts, each file shows what will happen to it.",
+          "A video is often only wrapped the wrong way. In that case its picture is moved into the new file as it is, which takes seconds and costs no quality.",
+        ],
+        faq: [
+          {
+            question: "Which files can I open?",
+            answer:
+              "MP4, MOV, WebM, MKV and TS videos, and MP3, M4A, AAC, WAV, FLAC and OGG audio. AVI, WMV, FLV and WMA are older formats that browsers can't read, so they don't work here.",
+          },
+          {
+            question: "Does converting make a file better?",
+            answer:
+              "No. What was lost when a file was made small stays lost, even in a large format such as WAV. Choose a new format because something needs it, not to improve the sound or the picture.",
+          },
+          {
+            question: "Is there a size limit?",
+            answer:
+              "No fixed one. Files are read in pieces. Results above about 700 MB are written straight to your disk in Chrome and Edge on a computer; elsewhere the memory of the device sets the limit.",
+          },
+        ],
+      },
       {
         slug: "audio",
         name: "Audio",
         title: "Audio tools",
         description:
-          "Trim, convert and inspect audio files in your browser. Free audio tools with no uploads, so recordings stay on your device.",
+          "Trim, split, join and clean audio, change volume, speed or pitch, edit MP3 tags and make ringtones in your browser. Free, with no uploads.",
         intro: [
-          "Cut clips, change formats and check audio details without installing an editor or uploading your recordings.",
+          "For the voice note that is too quiet, the interview beside a fan, the lecture with endless pauses and the song in the wrong key. Each tool does one job and lets you listen before you save.",
+          "MP3, M4A, WAV, FLAC and OGG files open here, and videos give you their sound. Everything is worked on by your own device.",
         ],
       },
       {
@@ -2330,9 +2364,111 @@ export const categories = [
         name: "Video",
         title: "Video tools",
         description:
-          "Trim videos, extract frames and convert clips to GIF in your browser. Free video tools with no uploads and no watermarks.",
+          "Compress, trim, merge, split, crop, resize, rotate or mute videos in your browser. Free video tools with no uploads and no watermarks.",
         intro: [
-          "Make quick video edits and grab stills from footage, processed on your own device rather than a server.",
+          "For the small jobs that need no editing program: a clip that is too large, too long, sideways or in the wrong shape. Each tool does one thing, shows it before you save and leaves the original alone.",
+          "Where possible, picture and sound are copied instead of written anew. Then the work takes seconds and costs no quality.",
+        ],
+        faq: [
+          {
+            question: "Is there a watermark?",
+            answer:
+              "No. The new file shows only your video, and there is no paid version without one.",
+          },
+          {
+            question: "Why does some work take seconds and some much longer?",
+            answer:
+              "Cutting at key frames, muting, adding music and joining clips that are alike only copy the picture. Changing the size, the shape or the speed means unpacking and writing every frame, which depends on your device.",
+          },
+          {
+            question: "In which order should I use several tools?",
+            answer:
+              "Trim first, so that less has to be worked on. Then crop, turn or change the speed, and compress last. Each step that writes the picture anew costs a little sharpness.",
+          },
+        ],
+      },
+      {
+        slug: "subtitles",
+        name: "Subtitles",
+        title: "Subtitle tools",
+        description:
+          "Generate, correct, convert and sync subtitles, or burn them into a video. For SRT, VTT, ASS and more, free in your browser and without uploads.",
+        intro: [
+          "For videos without captions, and for captions that are two seconds late or in the wrong format. Let your browser write a first version, fix the file, change its format, or put the words into the picture for apps that show no subtitles.",
+          "Subtitle files are small texts, so most steps take no time. Only listening to speech and writing into a video take longer. Video and subtitles stay on your device.",
+        ],
+        faq: [
+          {
+            question: "What is an SRT file?",
+            answer:
+              "A plain text with numbered entries. Each has a start, an end and the words to show in between. Nearly every player, TV and video site can read it.",
+          },
+          {
+            question: "Should subtitles be in the picture or in a file?",
+            answer:
+              "A file can be switched off, corrected and translated, so it is better for films and video sites. Write them into the picture for social media and chats, where files are not supported.",
+          },
+          {
+            question: "Why do my subtitles not fit the video?",
+            answer:
+              "They were usually made for another version, with a longer opening or another frame rate. The Subtitle Shifter corrects both, from a fixed delay to a slow drift.",
+          },
+        ],
+      },
+      {
+        slug: "record",
+        name: "Record",
+        title: "Screen, webcam and voice recorders",
+        description:
+          "Record your screen, webcam or voice in the browser and save it as MP4 or MP3. Test your microphone first. No watermark, no app and no upload.",
+        intro: [
+          "For the lesson, the greeting and the idea that has to be kept at once. Press a button, allow the device and record. What you make is a file on your own computer or phone, not a link to a server.",
+          "Camera, microphone and screen start only when you press the button, and they are switched off when you finish or leave the page.",
+        ],
+        faq: [
+          {
+            question: "Can anyone else see or hear my recording?",
+            answer:
+              "No. It is made in your browser and stays there until you download it. It is never uploaded, so nobody else can open it.",
+          },
+          {
+            question: "Why does the browser ask for permission?",
+            answer:
+              "No website may use a microphone, a camera or the screen without your consent. You can take it back at any time with the icon beside the address.",
+          },
+          {
+            question: "What happens if I close the page by accident?",
+            answer:
+              "During a recording the browser asks first. Finished recordings that you haven't downloaded are gone, so save them before you leave.",
+          },
+        ],
+      },
+      {
+        slug: "sound",
+        name: "Sound and music",
+        title: "Tone, noise, metronome and tuner tools",
+        description:
+          "Tune an instrument, keep time with a metronome, play test tones or run white, pink and brown noise. Free sound tools that work in your browser.",
+        intro: [
+          "Small helpers for making music, testing speakers and shutting out a loud street. They make their sound on your device, so they start at once and need no connection after loading.",
+          "Begin with a low volume, above all with headphones. Tones and noise can be stronger than they seem.",
+        ],
+        faq: [
+          {
+            question: "Why do I hear nothing?",
+            answer:
+              "Check the volume of the device and the switch for silent mode on an iPhone, which also mutes web pages. Then see whether the sound goes to other speakers or headphones.",
+          },
+          {
+            question: "Why does the sound begin only when I press a button?",
+            answer:
+              "Browsers don't let a page make noise by itself, and that is a good rule. After your first press, everything plays without delay.",
+          },
+          {
+            question: "Do these tools work on a phone?",
+            answer:
+              "Yes. Keep the page open and the screen on, because most phones stop web pages when they are locked. Noise and tones can be saved as files instead.",
+          },
         ],
       },
     ],

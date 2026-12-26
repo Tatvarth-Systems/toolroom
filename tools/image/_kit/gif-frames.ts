@@ -7,7 +7,7 @@ import { MAX_SIDE, scaleSize, type Size } from "./size-plan";
 import { MOST_PIXELS } from "./tiles";
 
 /** Plays a GIF and hands over each frame as it looks on the screen, not only the part that is stored. */
-const playGif = async (
+export const playGif = async (
   file: Blob,
   show: (
     canvas: OffscreenCanvas,

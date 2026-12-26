@@ -1,11 +1,13 @@
 /**
- * Copies files that PDF, image and file tools fetch while they work from node_modules to public, so they come
+ * Copies files that PDF, image, file and media tools fetch while they work from node_modules to public, so they come
  * from this site and always match the installed versions: what pdf.js needs to draw a PDF
  * (character maps, standard fonts and image decoders) goes to public/pdfjs, and the text
  * recognition of Tesseract with its languages goes to public/ocr. The HEIC reader goes to
  * public/heic, unchanged and with its license, as the LGPL asks. The engine and the model that find
  * people in photos go to public/cutout. The 7-Zip engine for archives goes to public/7zip, unchanged
- * and with its licenses. Runs before dev and build.
+ * and with its licenses. The MP3 and FLAC encoders and the noise remover go to
+ * public/media, also unchanged. Runs before dev
+ * and build.
  * Output is gitignored.
  * Usage: node scripts/copy-pdf-assets.mts
  */
@@ -117,3 +119,30 @@ copy("7-Zip engine", "7zip", versionOf(archives), [
   [join(archives, "unRarLicense.txt"), "UNRAR-LICENSE.txt"],
   [join(root, "scripts", "7zip-notice.txt"), "NOTICE.txt"],
 ]);
+
+const lame = join(modules, "@mediabunny", "mp3-encoder");
+const flac = join(modules, "@mediabunny", "flac-encoder");
+const denoiser = join(modules, "@shiguredo", "rnnoise-wasm");
+copy(
+  "Audio engines",
+  "media",
+  `${versionOf(lame)} ${versionOf(flac)} ${versionOf(denoiser)}`,
+  [
+    [
+      join(lame, "dist", "bundles", "mediabunny-mp3-encoder.worker.js"),
+      "mp3-encoder.js",
+    ],
+    [
+      join(flac, "dist", "bundles", "mediabunny-flac-encoder.worker.js"),
+      "flac-encoder.js",
+    ],
+    [join(lame, "licenses", "lame", "COPYING"), "LAME-COPYING.txt"],
+    [join(lame, "licenses", "lame", "LICENSE"), "LAME-LICENSE.txt"],
+    [join(lame, "LICENSE"), "MPL-LICENSE.txt"],
+    [join(flac, "licenses", "libflac", "COPYING.Xiph"), "LIBFLAC-COPYING.txt"],
+    [join(denoiser, "dist", "rnnoise.js"), "noise-remover.js"],
+    [join(denoiser, "LICENSE"), "RNNOISE-WASM-LICENSE.txt"],
+    [join(root, "scripts", "rnnoise-copying.txt"), "RNNOISE-COPYING.txt"],
+    [join(root, "scripts", "media-notice.txt"), "NOTICE.txt"],
+  ],
+);

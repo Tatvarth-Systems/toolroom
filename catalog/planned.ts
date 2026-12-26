@@ -9,7 +9,7 @@ export const slugify = (name: string): string =>
     .replace(/^-|-$/g, "");
 
 /** Lists planned tool names for one group of a category; the group is type-checked against the category. */
-const plan = <C extends CategorySlug>(
+export const plan = <C extends CategorySlug>(
   category: C,
   group: GroupSlug<C>,
   names: readonly string[],
@@ -20,9 +20,8 @@ const plan = <C extends CategorySlug>(
  * Tools on the roadmap, shown as "Coming soon" in their category and group.
  * They have no page of their own. When a live tool ships with the same slug,
  * the catalog drops the planned entry automatically, so this list can be
- * pruned at leisure.
+ * pruned at leisure. Add names like this:
+ *
+ *   ...plan("media", "audio", ["Audio Trimmer"]),
  */
-export const plannedTools: readonly PlannedTool[] = [
-  ...plan("media", "audio", ["Audio Trimmer", "Audio Converter"]),
-  ...plan("media", "video", ["Video to GIF", "Video Frame Extractor"]),
-];
+export const plannedTools: readonly PlannedTool[] = [];

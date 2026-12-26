@@ -29,6 +29,7 @@ export const meta = defineTool({
     "aspect-ratio-calculator",
     "add-text-to-image",
     "youtube-thumbnail-preview",
+    "add-subtitles-to-video",
   ],
   addedAt: "2026-12-24",
   updatedAt: "2026-12-24",

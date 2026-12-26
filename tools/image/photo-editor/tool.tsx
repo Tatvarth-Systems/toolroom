@@ -2,8 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import {
+  CaretsToAxisDashedVertical,
   Eye,
-  FlipHorizontal2,
   Redo2,
   RotateCcw,
   RotateCw,
@@ -315,7 +315,7 @@ const Editor = ({
               size="sm"
               onClick={() => change(mirrorEdit)}
             >
-              <FlipHorizontal2 aria-hidden="true" />
+              <CaretsToAxisDashedVertical aria-hidden="true" />
               Mirror
             </Button>
             <Button
