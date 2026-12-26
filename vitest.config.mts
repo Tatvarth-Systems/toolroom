@@ -16,6 +16,10 @@ export default defineConfig({
     alias: { "@": fromRoot("./") },
   },
   test: {
+    // Password hashing, encryption and PDF tests are slow by nature, and slower still on a busy computer.
+    testTimeout: 30_000,
+    // Leaves room for other programs while the pre-push hook runs, so tests that time themselves stay reliable.
+    maxWorkers: process.env.CI ? undefined : "50%",
     projects: [
       {
         test: {
