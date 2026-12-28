@@ -60,6 +60,12 @@ export const content = defineContent({
       formula: ["Interest for a month = opening balance × yearly rate ÷ 12"],
     },
     {
+      heading: "When the interest is taxed",
+      paragraphs: [
+        "PF interest is free of tax up to a point. If your own contributions, including VPF, pass ₹2,50,000 in a year, the interest on the part above that is added to your income each year. That limit is reached at about ₹20,833 a month. Your employer's share doesn't count towards it.",
+      ],
+    },
+    {
       heading: "The pension is separate",
       paragraphs: [
         "Money that goes to EPS doesn't add to your balance. After at least ten years of service it pays a monthly pension from the age of 58, based on your average pensionable pay over the last 60 months.",

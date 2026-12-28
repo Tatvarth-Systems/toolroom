@@ -1543,6 +1543,17 @@ export const categories = [
         ],
       },
       {
+        slug: "savings",
+        name: "Savings and retirement",
+        title: "PPF, NPS, SWP and XIRR calculators",
+        description:
+          "Plan PPF and NPS, see how long savings last with monthly withdrawals, and find your real yearly return. Free, with every year shown.",
+        intro: [
+          "Long plans hang on small things: the day a deposit arrives, a yearly raise, or tax on part of a lump sum. These calculators show what each one is worth in rupees.",
+          "You can change every rate, and each result comes with a table for all years. Try a careful return as well as a hopeful one, because nobody can promise either.",
+        ],
+      },
+      {
         slug: "study",
         name: "Study",
         title: "CGPA, attendance and marks calculators",
@@ -2000,6 +2011,34 @@ export const categories = [
             question: "Do I need to sign in or share my GST number?",
             answer:
               "No. Everything is worked out on your device. Amounts, GST numbers and vendor lists you enter are never uploaded.",
+          },
+        ],
+      },
+      {
+        slug: "reconciliation",
+        name: "Reconciliation",
+        title: "GSTR-2B and bank reconciliation tools",
+        description:
+          "Match GSTR-2B with your purchase register and your bank statement with your books. Finds what is missing and why. Private, from Excel or CSV.",
+        intro: [
+          "Comparing two long lists is slow work, and a lookup in Excel misses everything that is written a little differently. These tools pair the entries, give a reason for each pair and leave you with the few that need a person.",
+          "Your files are read in the browser and never uploaded, so you can use the real ones.",
+        ],
+        faq: [
+          {
+            question: "Which files can I use?",
+            answer:
+              "Excel and CSV files from any software, as long as they have headings. You can also paste rows from a spreadsheet. If a column isn't recognised, you pick it from a list.",
+          },
+          {
+            question: "Are the matches always right?",
+            answer:
+              "Pairs with the same number and amount are safe in practice. Everything less certain is listed apart, with the reason, so that you can look at it before you accept it.",
+          },
+          {
+            question: "Do these tools change my books or file anything?",
+            answer:
+              "No. They only read the two files and list the differences, which you can save as CSV. Corrections in your accounting software and returns on the GST portal stay with you.",
           },
         ],
       },

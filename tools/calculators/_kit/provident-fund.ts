@@ -10,6 +10,8 @@ export const PF_PERCENT = 12;
 export const PENSION_PERCENT = 8.33;
 /** Yearly interest for 2025-26, the last rate declared. */
 export const PF_INTEREST = 8.25;
+/** Own contributions in a year above which their interest is taxed (Income-tax Act, 2025, Schedule II, Sl. No. 4). */
+export const TAXED_ABOVE = 250_000;
 
 /** Whether PF is taken on pay up to the ceiling or on all of the basic pay. */
 export type PfBase = "ceiling" | "full";

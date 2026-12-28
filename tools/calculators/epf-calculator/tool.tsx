@@ -24,6 +24,7 @@ import {
   PF_CEILING,
   PF_INTEREST,
   pfMonth,
+  TAXED_ABOVE,
   type PfBase,
 } from "../_kit/provident-fund";
 import { growFund } from "./logic";
@@ -96,6 +97,14 @@ const EpfCalculator = () => {
           {
             level: "advice",
             text: "Your PF doesn't grow with your pay, because it stops at ₹25,000 of wages.",
+          } as const,
+        ]
+      : []),
+    ...((month.employee + month.voluntary) * 12 > TAXED_ABOVE
+      ? [
+          {
+            level: "advice",
+            text: "Interest on the part of your own contributions above ₹2.5 lakh a year is taxed.",
           } as const,
         ]
       : []),

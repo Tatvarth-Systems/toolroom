@@ -98,6 +98,14 @@ Tools in `tools/design/` share code in `tools/design/_kit/`. Every design tool o
 
 **Never put a visitor's SVG into the page as markup.** It may contain scripts. Show it only as an image or a CSS background with a `data:` address, where scripts don't run.
 
+### Matching two lists
+
+`gstr-2b-reconciliation` and `bank-reconciliation` share `tools/business/_match/`. A new tool that compares two files brings its own `FieldSpec` list, reader and matching rules, and uses these for the rest:
+
+- `columns.ts`: `findLayout` finds the headings, also when they take two rows under a title, and `readPaise` reads amounts such as `1,000.00 Cr`.
+- `use-side.ts` and `side-input.tsx`: one of the two files, with its sheet and column choices.
+- `report.tsx`: the results by kind, with CSV files. Every kind needs the same headers.
+
 ### Shared parts for text tools
 
 Tools in `tools/text/` share code in `tools/text/_kit/`. They also reuse `useDataSource`, `DataInput`, `OutputPanel` and `OptionBar` from `tools/data/_table/`.
@@ -302,6 +310,8 @@ These need a look on a schedule:
 | Income tax slabs and limits        | `tools/calculators/_kit/income-tax.ts`, and the text of the salary and tax calculators            | After the Union Budget, and every April |
 | PF ceiling, rates and interest     | `tools/calculators/_kit/provident-fund.ts`                                                        | Every January and July                  |
 | Gratuity wages and cap             | `tools/calculators/_kit/gratuity.ts`                                                              | Every January and July                  |
+| PPF rate and yearly limits         | `tools/calculators/ppf-calculator/logic.ts`                                                       | Every quarter                           |
+| NPS exit rules and tax-free share  | `tools/calculators/nps-calculator/logic.ts`                                                       | Every January and July                  |
 | HRA cities and landlord PAN limit  | `tools/calculators/hra-exemption-calculator/logic.ts`                                             | Every April                             |
 
 ## 5. Publish

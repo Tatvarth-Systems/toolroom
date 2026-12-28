@@ -23,7 +23,12 @@ export const meta = defineTool({
     "compound interest with monthly contributions",
   ],
   icon: TrendingUp,
-  related: ["fd-rd-calculator", "sip-calculator", "cagr-calculator"],
+  related: [
+    "fd-rd-calculator",
+    "sip-calculator",
+    "cagr-calculator",
+    "ppf-calculator",
+  ],
   addedAt: "2026-12-22",
   updatedAt: "2026-12-22",
   status: "stable",

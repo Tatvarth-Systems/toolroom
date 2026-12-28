@@ -28,7 +28,7 @@ export const meta = defineTool({
     "epf-calculator",
     "compound-interest-calculator",
     "sip-calculator",
-    "tds-calculator",
+    "ppf-calculator",
   ],
   addedAt: "2026-12-22",
   updatedAt: "2026-12-22",

@@ -27,8 +27,8 @@ export const meta = defineTool({
   related: [
     "gst-invoice-generator",
     "gstin-validator",
-    "margin-calculator",
     "tds-calculator",
+    "gstr-2b-reconciliation",
   ],
   addedAt: "2026-12-17",
   updatedAt: "2026-12-17",
