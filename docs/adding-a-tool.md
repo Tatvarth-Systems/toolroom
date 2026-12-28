@@ -245,6 +245,9 @@ Tools in `tools/office/` share `tools/office/_kit/`:
 - `draw.ts`: writes pictures as SVG text. Every text goes through `textAt`, which escapes it. `fitText` and `wrapText` keep words inside their box, and `COLORS` holds eight colors that can be read in print.
 - `drawing-output.tsx`: shows such a picture and offers it as PNG, SVG or a print on one page. It also has `measureText`, for the browser only.
 - `cell.tsx`: a small text field for tables.
+- `letter.ts`, `letter-output.tsx`, `letter-docx.ts` and `sender-fields.tsx`: a letter is a list of blocks. The same blocks make the preview, the print and the Word file, so a new kind of block has to be added to both the view and the Word writer. Use `textOr` and `dayOr` for fields that may be blank: they leave a marked gap that `gapsIn` finds.
+- `merge.ts`, `list-input.tsx`, `field-checks.ts` and `row-picker.tsx`: lists from Excel and fields such as `{{Name}}` or `{{Amount|words}}`. New formats go into `FORMATS`.
+- `use-making.ts` and `making.tsx`: make many files one after the other, with progress and a stop button. Name files with `fileNameOf`, so that a slash in a name can't make a folder.
 
 ### Shared parts for security tools
 
@@ -320,6 +323,7 @@ These need a look on a schedule:
 | PF ceiling, rates and interest     | `tools/calculators/_kit/provident-fund.ts`                                                        | Every January and July                  |
 | Gratuity wages and cap             | `tools/calculators/_kit/gratuity.ts`                                                              | Every January and July                  |
 | Working hours in India             | The limits in `exampleRota` and the text in `tools/office/staff-rota-maker/content.ts`            | Every January and July                  |
+| Appointment letter particulars     | `particulars` in `tools/office/offer-letter-generator/logic.ts` and the text of that tool         | Every January and July                  |
 | PPF rate and yearly limits         | `tools/calculators/ppf-calculator/logic.ts`                                                       | Every quarter                           |
 | NPS exit rules and tax-free share  | `tools/calculators/nps-calculator/logic.ts`                                                       | Every January and July                  |
 | HRA cities and landlord PAN limit  | `tools/calculators/hra-exemption-calculator/logic.ts`                                             | Every April                             |

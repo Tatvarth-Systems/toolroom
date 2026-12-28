@@ -55,7 +55,8 @@ export type Office = {
   replace: (key: string, data: Blob, ending: string) => void;
   save: (
     name: string,
-    options?: { squeeze?: boolean },
+    /** `quick` packs with what the browser has built in, for many small files on the page itself. */
+    options?: { squeeze?: boolean; quick?: boolean },
     report?: Report,
   ) => Promise<MadeFile>;
 };
@@ -306,7 +307,7 @@ export const openOffice = async (file: Blob): Promise<Office> => {
   /** Saves the file. Parts without a change are copied as they are. */
   const save: Office["save"] = async (
     name,
-    { squeeze = false } = {},
+    { squeeze = false, quick = false } = {},
     report,
   ) => {
     unlink(({ type }) => type === "origin");
@@ -356,7 +357,7 @@ export const openOffice = async (file: Blob): Promise<Office> => {
           names.get(key)!,
           new BlobReader(fresh ?? (await read(key))),
           {
-            level: PACKED.test(key) ? 0 : 9,
+            level: PACKED.test(key) ? 0 : quick ? 6 : 9,
             // Office itself writes this date for every part, so nothing can be learned from it.
             lastModDate: raw?.lastModDate ?? new Date(1980, 0, 1),
           },

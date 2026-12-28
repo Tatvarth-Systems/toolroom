@@ -2437,9 +2437,9 @@ export const categories = [
     name: "Office tools",
     shortName: "Office",
     description:
-      "Free office tools for small teams: plan shifts, draw Gantt charts and make organisation charts. No account, no watermark, and staff data stays with you.",
+      "Free office tools for small teams: shift plans, Gantt and org charts, offer letters, certificates and mail merge. No account, and staff data stays with you.",
     intro: [
-      "Offices run on sheets that somebody has to make: who works on Sunday, when the project ends, who reports to whom. These tools make them in minutes and check the parts that people get wrong by hand.",
+      "Offices run on sheets that somebody has to make: who works on Sunday, when the project ends, what the new colleague is offered. These tools make them in minutes and check the parts that people get wrong by hand.",
       "Names, hours and plans are sensitive. Everything is made in your browser and nothing is sent anywhere. You decide if your work is kept on your device or saved as a file.",
     ],
     icon: Building2,
@@ -2492,6 +2492,34 @@ export const categories = [
             question: "Do they work on a phone?",
             answer:
               "Yes, for looking and small changes. Building a large chart is easier on a computer, and a saved file moves between both.",
+          },
+        ],
+      },
+      {
+        slug: "letters-and-certificates",
+        name: "Letters and certificates",
+        title: "Letters, certificates and mail merge",
+        description:
+          "Write offer, appointment and experience letters, make certificates for a whole list and fill Word templates from Excel. Free and without uploading.",
+        intro: [
+          "The papers an office sends out again and again: an offer to a new colleague, a letter for one who leaves, certificates after a training, the same letter to two hundred customers.",
+          "The letters come with wording you can use as it stands, and you can change them in Word afterwards. Lists come straight from Excel. Names, addresses and salaries never leave your computer.",
+        ],
+        faq: [
+          {
+            question: "Are the letters legally checked?",
+            answer:
+              "No lawyer has checked them. They use plain, common wording, and the pages name the rules we know of. Have your adviser read the first one before you use it for many people.",
+          },
+          {
+            question: "Can I write letters in Hindi or another language?",
+            answer:
+              "Mail merge and certificates work in any script. The offer and experience letters have English wording, which you can translate in the Word file.",
+          },
+          {
+            question: "Can I add a scanned signature?",
+            answer:
+              "Yes, as a picture. It is only a picture though, not a digital signature that proves who signed. For that, sign the finished PDF with a certificate.",
           },
         ],
       },

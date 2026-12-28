@@ -388,7 +388,7 @@ export const audiences = [
       "org-chart-maker",
       "salary-slip-generator",
       "in-hand-salary-calculator",
-      "gratuity-calculator",
+      "offer-letter-generator",
       "timesheet-calculator",
     ],
     faq: [
