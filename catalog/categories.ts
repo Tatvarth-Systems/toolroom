@@ -1504,7 +1504,7 @@ export const categories = [
       {
         question: "Which currency do the money calculators use?",
         answer:
-          "They open in rupees, with lakhs and crores. You can switch to US, Canadian or Australian dollars or British pounds. This changes how amounts are shown and doesn't convert between currencies.",
+          "They open in the currency of your region, which the page works out from your device's time zone without sending it anywhere. In India that is rupees, with lakhs and crores. You can switch to dollars, euros, pounds and others. This changes how amounts are shown and doesn't convert them.",
       },
       {
         question: "Can I use the calculators on my phone?",
@@ -1542,6 +1542,34 @@ export const categories = [
         intro: [
           "Work out what an offer really pays, which tax regime costs you less, how much of your HRA is tax-free and what PF and gratuity add up to.",
           "The rules for India changed a lot in 2026: a new Income-tax Act, new labour codes and a higher PF ceiling. Each page says which rules it uses and when they were last checked.",
+        ],
+      },
+      {
+        slug: "pay-and-leave",
+        name: "Pay and leave",
+        title: "Hourly pay, overtime and PTO calculators",
+        description:
+          "Turn an hourly wage into a salary, work out overtime at time and a half or double time, and see how much paid leave you will have. Free and private.",
+        intro: [
+          "Questions about pay come up at every new job and every long week: what an hourly wage makes in a year, what the extra hours should bring in, and how many days off you can take by summer.",
+          "These calculators work in any currency and show gross pay, before tax. Where a country's law sets the rule, such as overtime in the United States, the page names the source.",
+        ],
+        faq: [
+          {
+            question: "Do these calculators work outside the United States?",
+            answer:
+              "Yes. You choose the currency, the hours and the rates. The overtime calculator has US federal and California rules built in, and an option for your own limit and rate.",
+          },
+          {
+            question: "Do they show pay after tax?",
+            answer:
+              "No. They show gross pay. Tax and social security differ by country and by person, so they need calculators of their own.",
+          },
+          {
+            question: "Can my employer see what I enter?",
+            answer:
+              "No. The figures stay in your browser and are never sent anywhere. Close the tab and they are gone.",
+          },
         ],
       },
       {
@@ -1711,7 +1739,7 @@ export const categories = [
         name: "Date calculators",
         title: "Date calculators",
         description:
-          "Count the days between dates, add or subtract days, find working days and week numbers, and total a timesheet. Free, in your browser.",
+          "Count the days between dates, add hours and minutes, find working days and week numbers, and total a timesheet. Free, in your browser.",
         intro: [
           "Plan deadlines, notice periods and schedules by counting days, weeks and working days between any two dates.",
         ],

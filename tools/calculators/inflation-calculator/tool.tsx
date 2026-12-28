@@ -30,13 +30,14 @@ const MODES = [
 
 /** Inflation calculator for future prices, buying power and real returns. */
 const InflationCalculator = () => {
-  const { currency, setCurrency, symbol, money, spoken } = useCurrency();
+  const { currency, setCurrency, abroad, symbol, money, spoken } =
+    useCurrency();
   const [mode, setMode] = useState<(typeof MODES)[number]["value"]>("cost");
   const { figure, clear } = useFigures({
-    amount: "1,00,000",
-    inflation: "6",
+    amount: abroad ? "10,000" : "1,00,000",
+    inflation: abroad ? "3" : "6",
     years: "10",
-    earned: "7",
+    earned: abroad ? "5" : "7",
   });
   const amount = figure("amount", { exclusiveMin: true, max: 1e12 });
   const inflation = figure("inflation", { min: -20, max: 100 });

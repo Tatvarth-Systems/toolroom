@@ -50,7 +50,7 @@ Use the shared building blocks in `components/ui/` (`Button`, `Textarea`, `Input
 - `components/tool/number-check.tsx`: pass or fail marks and a list with CSV, for checking registration numbers.
 - `lib/money.ts`, `lib/dates.ts` and `lib/csv.ts`: rounding, lakh and crore grouping, lenient number reading, day sums and safe CSV.
 
-- `components/tool/currency-select.tsx`: `useCurrency` for money tools that aren't tied to one country. It opens in rupees.
+- `components/tool/currency-select.tsx`: `useCurrency` for money tools that aren't tied to one country. The page is built in rupees and then opens in the currency of the visitor's region, guessed on the device by `lib/home-currency.ts` from the time zone and language. Use its `abroad` or `home` to give `useFigures` and `useRows` example amounts that make sense there. A choice of currency never changes an amount.
 - `tools/calculators/_kit/`: loan schedules (`loan.ts`, `loan-table.tsx`), loan terms (`term.tsx`), exact fractions (`rational.ts`), pasted lists of numbers (`number-list.ts`), rows that can be added and removed (`rows.tsx`), height and weight (`body.tsx`, `body-units.ts`), room sizes (`room.ts`) and splitting money to the last paisa (`share-out.ts`).
 
 **Unit converters** are mostly data. `tools/converters/_kit/units.ts` holds the maths and `unit-converter.tsx` the whole page, so a new one needs a list of units with exact factors and the source of each factor in a comment.
@@ -310,6 +310,7 @@ These need a look on a schedule:
 | ---------------------------------- | ------------------------------------------------------------------------------------------------- | --------------------------------------- |
 | Bank of England rate               | `tools/business/uk-late-payment-interest-calculator/bank-rate.ts`                                 | Just after 30 June and 31 December      |
 | RBI Bank Rate                      | `tools/business/msme-interest-calculator/bank-rates.ts`                                           | After each RBI policy meeting           |
+| US and California overtime         | `tools/calculators/overtime-pay-calculator/logic.ts` and the tax answer in its `content.ts`       | Every January                           |
 | US Social Security limit           | `tools/business/us-self-employment-tax-calculator/logic.ts`                                       | Every October                           |
 | TDS rates and limits               | `tools/business/tds-calculator/rules.ts`                                                          | After the Union Budget, and every April |
 | GST rates                          | `lib/gst.ts`                                                                                      | After each GST Council meeting          |

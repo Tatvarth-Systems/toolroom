@@ -8,33 +8,35 @@ import { readNumber, type NumberRules } from "@/lib/money";
 
 /**
  * Keeps a calculator's typed figures. `figure(key, rules)` gives the number read from a field along
- * with the props its NumberField needs; `clear` swaps the example for blank fields.
+ * with the props its NumberField needs; `clear` swaps the example for blank fields. Only what was
+ * typed is kept, so the other fields follow when the example changes to suit the visitor's region.
  */
 export const useFigures = <K extends string>(
   example: Readonly<Record<K, string>>,
   /** Values to keep when cleared, such as a usual number of working days. */
   keep: Partial<Record<K, string>> = {},
 ) => {
-  const [fields, setFields] = useState<Record<K, string>>(example);
+  const [typed, setTyped] = useState<Partial<Record<K, string>>>({});
 
   /** Reads one field and prepares the props for its input. */
   const figure = (key: K, rules?: NumberRules) => {
-    const { value: number, error } = readNumber(fields[key], rules);
+    const value = typed[key] ?? example[key];
+    const { value: number, error } = readNumber(value, rules);
     return {
       number,
       error,
       props: {
-        value: fields[key],
+        value,
         error,
-        onChange: (value: string) =>
-          setFields((current) => ({ ...current, [key]: value })),
+        onChange: (next: string) =>
+          setTyped((current) => ({ ...current, [key]: next })),
       },
     };
   };
 
   /** Empties every field except the ones worth keeping. */
   const clear = () =>
-    setFields(
+    setTyped(
       Object.fromEntries(
         Object.keys(example).map((key) => [key, keep[key as K] ?? ""]),
       ) as Record<K, string>,

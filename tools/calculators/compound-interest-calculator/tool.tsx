@@ -26,11 +26,16 @@ import { FREQUENCIES, growSavings, growth, MAX_MONTHS } from "./logic";
 
 /** Compound and simple interest calculator with optional monthly additions. */
 const CompoundInterestCalculator = () => {
-  const { currency, setCurrency, symbol, money, spoken } = useCurrency();
+  const { currency, setCurrency, abroad, symbol, money, spoken } =
+    useCurrency();
   const [frequency, setFrequency] = useState("1");
   const [term, setTerm] = useState<Term>({ text: "10", unit: "years" });
   const { figure, clear } = useFigures(
-    { principal: "1,00,000", rate: "8", addition: "0" },
+    {
+      principal: abroad ? "10,000" : "1,00,000",
+      rate: abroad ? "5" : "8",
+      addition: "0",
+    },
     { addition: "0" },
   );
   const principal = figure("principal", { max: 1e12 });

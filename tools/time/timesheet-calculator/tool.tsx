@@ -65,7 +65,7 @@ const TimeField = ({
 
 /** Adds up hours from start and finish times, with breaks, night shifts, overtime and pay. */
 const TimesheetCalculator = () => {
-  const { currency, setCurrency, symbol, exact } = useCurrency();
+  const { currency, setCurrency, abroad, symbol, exact } = useCurrency();
   const [per, setPer] = useState<Overtime["per"]>("none");
   const entries = useRows<Entry>(
     [
@@ -77,8 +77,8 @@ const TimesheetCalculator = () => {
     31,
   );
   const { figure, clear } = useFigures(
-    { hourly: "", after: "8", rate: "2" },
-    { after: "8", rate: "2" },
+    { hourly: "", after: "8", rate: abroad ? "1.5" : "2" },
+    { after: "8", rate: abroad ? "1.5" : "2" },
   );
   const hourly = figure("hourly", { max: 1e7 });
   const after = figure("after", { max: 744 });

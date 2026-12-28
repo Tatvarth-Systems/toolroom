@@ -5,6 +5,10 @@ const CURRENCY_LOCALES: Readonly<Record<string, string>> = {
   GBP: "en-GB",
   CAD: "en-CA",
   AUD: "en-AU",
+  EUR: "en-IE",
+  NZD: "en-NZ",
+  SGD: "en-SG",
+  AED: "en-AE",
 };
 
 const formatters = new Map<string, Intl.NumberFormat>();
@@ -45,6 +49,8 @@ export const formatMoney = (
   formatter(currencyLocale(currency), {
     style: "currency",
     currency,
+    // Writes R 1,200 for rand; the usual form would be the code ZAR.
+    ...(currency === "ZAR" && { currencyDisplay: "narrowSymbol" }),
     trailingZeroDisplay: fixed ? "auto" : "stripIfInteger",
   } as Intl.NumberFormatOptions).format(value === 0 ? 0 : value);
 
@@ -71,12 +77,16 @@ export const formatNumber = (
 export const formatPercent = (value: number, decimals = 2): string =>
   `${formatNumber(roundTo(value, decimals), decimals)}%`;
 
-/** Parses a typed amount, ignoring currency signs, spaces and any digit grouping; undefined when it isn't a number. */
+/** Parses a typed amount, ignoring currency signs, spaces and any digit grouping, with a decimal point or comma; undefined when it isn't a number. */
 export const parseAmount = (text: string): number | undefined => {
-  const cleaned = text
-    .replace(/[\s,₹$£€%]|^rs\.?/gi, "")
+  const bare = text
+    .replace(/[\s₹$£€%'’]|^\s*(?:rs\.?|aed|chf|r(?=[\s\d]))/gi, "")
     // Copied figures often use the proper minus sign.
     .replace("−", "-");
+  // No style of grouping ends in one or two digits, so 12,50 and 1.234,56 have a decimal comma.
+  const cleaned = /^[^,]*,\d{1,2}$/.test(bare)
+    ? bare.replaceAll(".", "").replace(",", ".")
+    : bare.replaceAll(",", "");
   if (!/^[+-]?(?:\d+\.?\d*|\.\d+)$/.test(cleaned)) return undefined;
   const value = Number(cleaned);
   return Number.isFinite(value) ? value : undefined;

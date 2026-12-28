@@ -47,7 +47,7 @@ export const content = defineContent({
       heading: "Overtime",
       paragraphs: [
         "Overtime can start after a number of hours in a day or over the whole period you enter. Say it starts after 8 hours a day at double pay. Tuesday's 8 hours 30 minutes then has 30 minutes of overtime, and the pay for the three days rises from ₹4,650 to ₹4,750.",
-        "The rules depend on your country, your state and your contract. Some places apply a daily and a weekly limit together, and some jobs have no overtime. The figures filled in are common starting points and not legal advice, so check what applies to you.",
+        "The rules depend on your country, your state and your contract. Some places apply a daily and a weekly limit together, and some jobs have no overtime. The figures filled in are common starting points and not legal advice, so check what applies to you. For the rules of the United States and California, use the [overtime pay calculator](/tools/overtime-pay-calculator).",
       ],
     },
     {

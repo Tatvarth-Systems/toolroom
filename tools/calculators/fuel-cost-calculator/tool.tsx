@@ -16,21 +16,66 @@ import { CopyButton } from "@/components/ui/copy-button";
 import { Field } from "@/components/ui/field";
 import { NumberField } from "@/components/ui/number-field";
 import { Select } from "@/components/ui/select";
+import type { CurrencyCode } from "@/lib/home-currency";
 import { formatNumber, roundTo } from "@/lib/money";
 
 import { ECONOMIES, tripCost, type Economy } from "./logic";
 
+/** Example trips in the units people use to buy fuel where they live. */
+const EXAMPLES = {
+  india: {
+    kind: "km/l",
+    distance: "150",
+    economy: "18",
+    price: "100",
+    extras: "300",
+  },
+  us: {
+    kind: "mpg-us",
+    distance: "90",
+    economy: "28",
+    price: "3.20",
+    extras: "12",
+  },
+  uk: {
+    kind: "mpg-uk",
+    distance: "90",
+    economy: "45",
+    price: "1.40",
+    extras: "10",
+  },
+  elsewhere: {
+    kind: "l/100km",
+    distance: "150",
+    economy: "6.5",
+    price: "1.70",
+    extras: "12",
+  },
+} as const satisfies Record<string, { kind: Economy } & Record<string, string>>;
+
+/** Picks the example for a currency. */
+const exampleFor = (home: CurrencyCode) =>
+  home === "INR"
+    ? EXAMPLES.india
+    : home === "USD"
+      ? EXAMPLES.us
+      : home === "GBP"
+        ? EXAMPLES.uk
+        : EXAMPLES.elsewhere;
+
 /** Trip fuel cost calculator for petrol, diesel, CNG and electric vehicles. */
 const FuelCostCalculator = () => {
-  const { currency, setCurrency, symbol, exact } = useCurrency();
-  const [kind, setKind] = useState<Economy>("km/l");
+  const { currency, setCurrency, home, symbol, exact } = useCurrency();
+  const example = exampleFor(home);
+  const [chosenKind, setKind] = useState<Economy>();
+  const kind = chosenKind ?? example.kind;
   const [roundTrip, setRoundTrip] = useState(true);
   const { figure, clear } = useFigures(
     {
-      distance: "150",
-      economy: "18",
-      price: "100",
-      extras: "300",
+      distance: example.distance,
+      economy: example.economy,
+      price: example.price,
+      extras: example.extras,
       people: "3",
       trips: "1",
     },

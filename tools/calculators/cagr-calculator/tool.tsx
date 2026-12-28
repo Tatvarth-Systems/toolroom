@@ -35,11 +35,18 @@ type Answer = {
 
 /** CAGR and ROI calculator that also projects a value forward or finds the time to a target. */
 const CagrCalculator = () => {
-  const { currency, setCurrency, symbol, money, spoken } = useCurrency();
+  const { currency, setCurrency, abroad, symbol, money, spoken } =
+    useCurrency();
   const [mode, setMode] = useState<(typeof MODES)[number]["value"]>("return");
   const [term, setTerm] = useState<Term>({ text: "7", unit: "years" });
   const { figure, clear } = useFigures(
-    { start: "1,00,000", end: "2,50,000", rate: "12", income: "0", costs: "0" },
+    {
+      start: abroad ? "10,000" : "1,00,000",
+      end: abroad ? "25,000" : "2,50,000",
+      rate: "12",
+      income: "0",
+      costs: "0",
+    },
     { income: "0", costs: "0" },
   );
   const start = figure("start", AMOUNT);

@@ -1,20 +1,15 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useId, useState, useSyncExternalStore } from "react";
 
 import { Field } from "@/components/ui/field";
 import { Select } from "@/components/ui/select";
+import {
+  CURRENCIES,
+  homeCurrency,
+  type CurrencyCode,
+} from "@/lib/home-currency";
 import { formatMoney, formatNumber, roundTo } from "@/lib/money";
-
-const CURRENCIES = [
-  { code: "INR", symbol: "₹", name: "Indian rupee (₹)" },
-  { code: "USD", symbol: "$", name: "US dollar ($)" },
-  { code: "GBP", symbol: "£", name: "British pound (£)" },
-  { code: "CAD", symbol: "$", name: "Canadian dollar ($)" },
-  { code: "AUD", symbol: "$", name: "Australian dollar ($)" },
-] as const;
-
-export type CurrencyCode = (typeof CURRENCIES)[number]["code"];
 
 /** Formats money for reading: whole units from 1,000 up, where cents only add noise, and two decimals below. */
 export const formatRounded = (value: number, currency: CurrencyCode): string =>
@@ -43,12 +38,30 @@ export const spokenAmount = (
   );
 };
 
-/** Keeps a calculator's currency, which opens in rupees, with matching formatters. */
+/** Nothing to listen to: a device's time zone and language rarely change while a page is open. */
+const subscribe = () => () => {};
+
+/**
+ * Keeps a calculator's currency with matching formatters. The page is built in rupees, then opens in
+ * the currency of the visitor's region until they choose one.
+ */
 export const useCurrency = () => {
-  const [currency, setCurrency] = useState<CurrencyCode>("INR");
+  const home = useSyncExternalStore(
+    subscribe,
+    homeCurrency,
+    (): CurrencyCode => "INR",
+  );
+  const [chosen, setCurrency] = useState<CurrencyCode>();
+  const currency = chosen ?? home;
   return {
     currency,
     setCurrency,
+    home,
+    /**
+     * Whether `home` puts the visitor to be outside India, for example amounts that make sense there. It
+     * doesn't follow the choice of currency, which never changes an amount.
+     */
+    abroad: home !== "INR",
     symbol: CURRENCIES.find((item) => item.code === currency)?.symbol ?? "",
     /** Formats an amount in the chosen currency. */
     money: (value: number): string => formatRounded(value, currency),

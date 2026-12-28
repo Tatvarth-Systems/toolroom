@@ -42,14 +42,15 @@ const AMOUNT = { exclusiveMin: true, max: 1e12 };
 
 /** EMI calculator that also works backwards to the loan amount or the time needed. */
 const EmiCalculator = () => {
-  const { currency, setCurrency, symbol, money, spoken } = useCurrency();
+  const { currency, setCurrency, abroad, symbol, money, spoken } =
+    useCurrency();
   const [mode, setMode] = useState<(typeof MODES)[number]["value"]>("payment");
   const [kind, setKind] = useState<(typeof KINDS)[number]["value"]>("reducing");
   const [term, setTerm] = useState<Term>({ text: "20", unit: "years" });
   const { figure, clear } = useFigures({
-    amount: "50,00,000",
-    rate: "8.5",
-    emi: "50,000",
+    amount: abroad ? "300,000" : "50,00,000",
+    rate: abroad ? "6" : "8.5",
+    emi: abroad ? "2,000" : "50,000",
   });
   const amount = figure("amount", AMOUNT);
   const rate = figure("rate", { max: 100 });
