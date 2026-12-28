@@ -29,6 +29,7 @@ export const meta = defineTool({
     "qr-code-generator",
     "upi-qr-code-generator",
     "share-link-generator",
+    "google-review-qr-card",
   ],
   addedAt: "2026-12-24",
   updatedAt: "2026-12-24",

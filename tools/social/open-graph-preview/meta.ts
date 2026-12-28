@@ -25,6 +25,7 @@ export const meta = defineTool({
   ],
   icon: PanelsTopLeft,
   related: [
+    "google-snippet-preview",
     "share-link-generator",
     "html-formatter",
     "social-image-size-guide",

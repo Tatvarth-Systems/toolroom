@@ -25,6 +25,7 @@ export const meta = defineTool({
   ],
   icon: MailSearch,
   related: [
+    "spf-dmarc-generator",
     "suspicious-link-checker",
     "file-type-checker",
     "text-redactor",

@@ -29,6 +29,7 @@ export const meta = defineTool({
     "video-trimmer",
     "voice-recorder",
     "microphone-test",
+    "screen-tester",
   ],
   addedAt: "2026-12-25",
   updatedAt: "2026-12-25",

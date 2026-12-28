@@ -24,6 +24,7 @@ export const meta = defineTool({
   ],
   icon: QrCode,
   related: [
+    "google-review-qr-card",
     "gst-invoice-generator",
     "payment-receipt-generator",
     "barcode-generator",

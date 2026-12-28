@@ -27,6 +27,8 @@ export const meta = defineTool({
     "compound-interest-calculator",
     "cagr-calculator",
     "inflation-calculator",
+    "swp-calculator",
+    "xirr-calculator",
   ],
   addedAt: "2026-12-22",
   updatedAt: "2026-12-22",

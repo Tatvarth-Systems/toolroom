@@ -1,4 +1,5 @@
 import {
+  BriefcaseBusiness,
   ChartColumn,
   GraduationCap,
   Landmark,
@@ -8,6 +9,7 @@ import {
   Presentation,
   Store,
   Terminal,
+  UsersRound,
 } from "lucide-react";
 
 import type { Audience } from "./types";
@@ -202,6 +204,7 @@ export const audiences = [
     featured: [
       "word-counter",
       "readability-checker",
+      "google-snippet-preview",
       "title-case-converter",
       "character-counter",
       "thread-splitter",
@@ -241,6 +244,8 @@ export const audiences = [
     ],
     featured: [
       "ad-metrics-calculator",
+      "search-console-analyzer",
+      "google-snippet-preview",
       "utm-builder",
       "social-image-maker",
       "social-post-character-counter",
@@ -269,6 +274,7 @@ export const audiences = [
       "gst-calculator",
       "margin-calculator",
       "qr-code-generator",
+      "google-review-qr-card",
       "whatsapp-link-generator",
       "sign-pdf",
       "shipping-label-cropper",
@@ -345,6 +351,8 @@ export const audiences = [
       "gstin-validator",
       "pdf-to-excel",
       "split-pdf-by-text",
+      "income-tax-calculator",
+      "in-hand-salary-calculator",
       "emi-calculator",
     ],
     faq: [
@@ -362,6 +370,81 @@ export const audiences = [
         question: "Which formulas do the calculators use?",
         answer:
           "Each calculator's page explains its formula and assumptions, so you can check the working yourself.",
+      },
+    ],
+  },
+  {
+    slug: "hr-teams",
+    name: "HR and office managers",
+    title: "Free tools for HR and office managers",
+    description:
+      "Free HR tools: staff rotas, organisation charts, salary slips, in-hand pay, PF and gratuity. Employee data stays on your device. No account needed.",
+    intro: [
+      "The sheets and sums behind a team: who works when, who reports to whom, what an offer pays out and what somebody is owed when they leave.",
+      "Employee data deserves care. These tools read your lists in the browser and send nothing to a server, so you can use real names and real pay.",
+    ],
+    icon: UsersRound,
+    featured: [
+      "staff-rota-maker",
+      "org-chart-maker",
+      "salary-slip-generator",
+      "in-hand-salary-calculator",
+      "offer-letter-generator",
+      "timesheet-calculator",
+    ],
+    faq: [
+      {
+        question: "Is employee data uploaded anywhere?",
+        answer:
+          "No. Names, salaries and lists are handled in your browser. If you tick Remember on this device, the work is kept in that browser only, until you untick it.",
+      },
+      {
+        question: "Do the tools follow the new labour codes?",
+        answer:
+          "Where a rule matters, such as gratuity, PF or working hours, the page names it and says when it was last checked. State rules can differ, so ask your adviser in special cases.",
+      },
+      {
+        question: "Can they replace HR software?",
+        answer:
+          "For a small team, many of the monthly jobs, yes. They don't keep records, approve leave or run payroll, so a company with many employees will want a proper system.",
+      },
+    ],
+  },
+  {
+    slug: "job-seekers",
+    name: "Job seekers",
+    title: "Free tools for job seekers",
+    description:
+      "Free tools for your job search: write a resume, compare it with the ad, work out the in-hand salary and shrink files for upload forms. No account needed.",
+    intro: [
+      "From the first draft of a resume to the question of what an offer of 8 lakh pays out each month. These tools cover the parts of a job search that take an evening each.",
+      "Your resume, salary and documents are personal. They are handled in your browser and never sent to a server, a recruiter or a mailing list.",
+    ],
+    icon: BriefcaseBusiness,
+    featured: [
+      "resume-builder",
+      "resume-keyword-checker",
+      "in-hand-salary-calculator",
+      "compress-pdf-to-size",
+      "typing-test",
+      "merge-pdf",
+      "email-signature-generator",
+    ],
+    faq: [
+      {
+        question: "Will recruiters see what I write here?",
+        answer:
+          "No. This isn't a job portal and there is no profile. Only you have the files, and you decide who gets them.",
+      },
+      {
+        question: "The portal says my resume is too large. What can I do?",
+        answer:
+          "Shrink the PDF to the size that the form allows, such as 200 KB. A resume with real text and without pictures is usually far smaller than that already.",
+      },
+      {
+        question: "How do I compare two job offers?",
+        answer:
+          "Look at what reaches your bank each month, not at the CTC. The in-hand salary calculator puts two offers side by side, with PF, tax and variable pay.",
       },
     ],
   },

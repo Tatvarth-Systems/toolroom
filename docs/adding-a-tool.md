@@ -98,6 +98,14 @@ Tools in `tools/design/` share code in `tools/design/_kit/`. Every design tool o
 
 **Never put a visitor's SVG into the page as markup.** It may contain scripts. Show it only as an image or a CSS background with a `data:` address, where scripts don't run.
 
+### Matching two lists
+
+`gstr-2b-reconciliation` and `bank-reconciliation` share `tools/business/_match/`. A new tool that compares two files brings its own `FieldSpec` list, reader and matching rules, and uses these for the rest:
+
+- `columns.ts`: `findLayout` finds the headings, also when they take two rows under a title, and `readPaise` reads amounts such as `1,000.00 Cr`.
+- `use-side.ts` and `side-input.tsx`: one of the two files, with its sheet and column choices.
+- `report.tsx`: the results by kind, with CSV files. Every kind needs the same headers.
+
 ### Shared parts for text tools
 
 Tools in `tools/text/` share code in `tools/text/_kit/`. They also reuse `useDataSource`, `DataInput`, `OutputPanel` and `OptionBar` from `tools/data/_table/`.
@@ -219,6 +227,38 @@ Tools in `tools/media/` share code in `tools/media/_kit/`. Mediabunny reads and 
 - Speech: `SpeechMaker` asks for the language, loads the model and hands over timed text. `speech-files.ts` names the exact files and their checksums; change `SPEECH_VERSION` with every change, because browsers keep the files for good. `speech-parts.ts` cuts recordings at pauses, notices when the model stops early or repeats itself, and builds subtitles. Test a new language on real recordings before you add it to `SPEECH_LANGUAGES`: Hindi, Arabic and French failed with this model.
 - Check saved files with other programs, such as `afinfo` or `ffprobe`.
 
+### Shared parts for SEO tools
+
+Tools in `tools/seo/` share code in `tools/seo/_kit/`. A browser can't read other sites, so these tools work on pasted source, files and lists, and say so.
+
+- `page.ts` reads the source of a page (`readPage`) without running it or putting it into our page. It needs a DOM, so call it only once there is text.
+- `urls.ts` reads one address or a list of them, with an optional site for short paths, and names the lines it can't read.
+- Redirects: `redirects.ts` reads a list of old and new addresses, shortens chains and takes out loops. `redirect-formats.ts` writes the rules for each server, and lists what a format can't express instead of dropping it. `redirect-output.tsx` shows both. After a change, try the Apache rules on a real server (`httpd` comes with macOS), because `%` and `$` have a meaning of their own there.
+- Findings: `components/tool/check-list.tsx` shows them as missing, advice or good. No scores: nobody outside a search engine knows the weights.
+- Say where a rule comes from. A figure that Google doesn't publish, such as the width of a title, is called an estimate. Promise nothing about ranking.
+
+### Shared parts for office tools
+
+Tools in `tools/office/` share `tools/office/_kit/`:
+
+- `use-work.ts` and `work-bar.tsx`: keep what the visitor made. It is stored in the browser only while "Remember on this device" is ticked, under `toolroom-work-<slug>`, and can be saved to a file and opened again. Each tool brings an `example` and a `restore` function, both defined outside the component. `restore` rebuilds the work field by field with the readers in `work.ts`, because a file can be damaged or changed by hand.
+- `draw.ts`: writes pictures as SVG text. Every text goes through `textAt`, which escapes it. `fitText` and `wrapText` keep words inside their box, and `COLORS` holds eight colors that can be read in print.
+- `drawing-output.tsx`: shows such a picture and offers it as PNG, SVG or a print on one page. It also has `measureText`, for the browser only.
+- `cell.tsx`: a small text field for tables.
+- `letter.ts`, `letter-output.tsx`, `letter-docx.ts` and `sender-fields.tsx`: a letter is a list of blocks. The same blocks make the preview, the print and the Word file, so a new kind of block has to be added to both the view and the Word writer. Use `textOr` and `dayOr` for fields that may be blank: they leave a marked gap that `gapsIn` finds.
+- `merge.ts`, `list-input.tsx`, `field-checks.ts` and `row-picker.tsx`: lists from Excel and fields such as `{{Name}}` or `{{Amount|words}}`. New formats go into `FORMATS`.
+- `sheet.ts` and `sheet-output.tsx`: whole sheets of paper drawn in millimetres, with a print in the real size, PNG and SVG. Measure text with `measureSheet`. The planners, calendars and graph paper use them.
+- `use-making.ts` and `making.tsx`: make many files one after the other, with progress and a stop button. Name files with `fileNameOf`, so that a slash in a name can't make a folder.
+
+### Shared parts for device tests
+
+Tools in `tools/device-tests/` listen to real keys, buttons and touches. Rules that keep them usable:
+
+- Listen only after a press, and always leave a way out without a mouse. The keyboard test ends with Esc three times, full-screen pictures with Esc.
+- `_kit/full-screen.ts` fills the screen. An iPhone can't do that, so `Cover` in the screen test covers the window with a dialog as well.
+- Say what a browser can't measure. The Fn key, the DPI of a mouse and the reason of a fault stay unknown.
+- No flicker: quickly changing colors can harm people who are sensitive to them.
+
 ### Shared parts for security tools
 
 Tools in `tools/security/` share code in `tools/security/_kit/`:
@@ -285,6 +325,19 @@ These need a look on a schedule:
 | Share, chat and video link formats | `share-link-generator`, `whatsapp-link-generator` and `youtube-link-generator` in `tools/social/` | Every January and July                  |
 | Size limits of Gmail and Discord   | The table in `tools/media/video-compressor/content.ts`                                            | Every January and July                  |
 | Giveaway rules of platforms        | `tools/social/giveaway-picker/content.ts` and the Facebook note in its `tool.tsx`                 | Every January and July                  |
+| Google result types and fields     | `tools/seo/schema-markup-generator/kinds.ts` and its `content.ts`                                 | Every January and July                  |
+| Names of AI crawlers               | `tools/seo/robots-txt-generator/logic.ts`                                                         | Every quarter                           |
+| SPF names of mail services         | `SENDERS` in `tools/developer/spf-dmarc-generator/logic.ts`                                       | Every January and July                  |
+| Google's rules for reviews         | `tools/social/google-review-qr-card/content.ts`                                                   | Every January and July                  |
+| Income tax slabs and limits        | `tools/calculators/_kit/income-tax.ts`, and the text of the salary and tax calculators            | After the Union Budget, and every April |
+| PF ceiling, rates and interest     | `tools/calculators/_kit/provident-fund.ts`                                                        | Every January and July                  |
+| Gratuity wages and cap             | `tools/calculators/_kit/gratuity.ts`                                                              | Every January and July                  |
+| Working hours in India             | The limits in `exampleRota` and the text in `tools/office/staff-rota-maker/content.ts`            | Every January and July                  |
+| Appointment letter particulars     | `particulars` in `tools/office/offer-letter-generator/logic.ts` and the text of that tool         | Every January and July                  |
+| Holidays and festivals in India    | `tools/office/_kit/holidays.ts` (DoPT list), and the tables in the text of `printable-calendar`   | Every July, when the next list is out   |
+| PPF rate and yearly limits         | `tools/calculators/ppf-calculator/logic.ts`                                                       | Every quarter                           |
+| NPS exit rules and tax-free share  | `tools/calculators/nps-calculator/logic.ts`                                                       | Every January and July                  |
+| HRA cities and landlord PAN limit  | `tools/calculators/hra-exemption-calculator/logic.ts`                                             | Every April                             |
 
 ## 5. Publish
 

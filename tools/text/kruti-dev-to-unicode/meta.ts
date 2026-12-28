@@ -23,7 +23,12 @@ export const meta = defineTool({
     "hindi unicode converter",
   ],
   icon: Type,
-  related: ["unicode-inspector", "slug-generator", "word-counter"],
+  related: [
+    "unicode-inspector",
+    "slug-generator",
+    "word-counter",
+    "typing-test",
+  ],
   addedAt: "2026-12-22",
   updatedAt: "2026-12-22",
   status: "stable",

@@ -1,6 +1,7 @@
 import {
   ArrowLeftRight,
   Briefcase,
+  Building2,
   Calculator,
   Clapperboard,
   Clock,
@@ -9,7 +10,9 @@ import {
   Folders,
   Image as ImageIcon,
   Megaphone,
+  MonitorCheck,
   Palette,
+  SearchCheck,
   Sheet,
   ShieldCheck,
   Type,
@@ -1531,6 +1534,28 @@ export const categories = [
         ],
       },
       {
+        slug: "salary-and-tax",
+        name: "Salary and tax",
+        title: "Salary, income tax and PF calculators",
+        description:
+          "Compare tax regimes, turn a CTC into in-hand pay, and work out HRA, gratuity and PF with the 2026-27 rules. Free, and your pay stays private.",
+        intro: [
+          "Work out what an offer really pays, which tax regime costs you less, how much of your HRA is tax-free and what PF and gratuity add up to.",
+          "The rules for India changed a lot in 2026: a new Income-tax Act, new labour codes and a higher PF ceiling. Each page says which rules it uses and when they were last checked.",
+        ],
+      },
+      {
+        slug: "savings",
+        name: "Savings and retirement",
+        title: "PPF, NPS, SWP and XIRR calculators",
+        description:
+          "Plan PPF and NPS, see how long savings last with monthly withdrawals, and find your real yearly return. Free, with every year shown.",
+        intro: [
+          "Long plans hang on small things: the day a deposit arrives, a yearly raise, or tax on part of a lump sum. These calculators show what each one is worth in rupees.",
+          "You can change every rate, and each result comes with a table for all years. Try a careful return as well as a hopeful one, because nobody can promise either.",
+        ],
+      },
+      {
         slug: "study",
         name: "Study",
         title: "CGPA, attendance and marks calculators",
@@ -1992,6 +2017,34 @@ export const categories = [
         ],
       },
       {
+        slug: "reconciliation",
+        name: "Reconciliation",
+        title: "GSTR-2B and bank reconciliation tools",
+        description:
+          "Match GSTR-2B with your purchase register and your bank statement with your books. Finds what is missing and why. Private, from Excel or CSV.",
+        intro: [
+          "Comparing two long lists is slow work, and a lookup in Excel misses everything that is written a little differently. These tools pair the entries, give a reason for each pair and leave you with the few that need a person.",
+          "Your files are read in the browser and never uploaded, so you can use the real ones.",
+        ],
+        faq: [
+          {
+            question: "Which files can I use?",
+            answer:
+              "Excel and CSV files from any software, as long as they have headings. You can also paste rows from a spreadsheet. If a column isn't recognised, you pick it from a list.",
+          },
+          {
+            question: "Are the matches always right?",
+            answer:
+              "Pairs with the same number and amount are safe in practice. Everything less certain is listed apart, with the reason, so that you can look at it before you accept it.",
+          },
+          {
+            question: "Do these tools change my books or file anything?",
+            answer:
+              "No. They only read the two files and list the differences, which you can save as CSV. Corrections in your accounting software and returns on the GST portal stay with you.",
+          },
+        ],
+      },
+      {
         slug: "pricing",
         name: "Pricing and margins",
         title: "Pricing, margin and markup calculators",
@@ -2279,6 +2332,345 @@ export const categories = [
             question: "Can people check a giveaway draw?",
             answer:
               "Yes. Each draw has a code. Anybody who enters the same code, list and rules gets the same winners.",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "seo",
+    title: "Free SEO tools for your website",
+    name: "Website and SEO tools",
+    shortName: "SEO",
+    description:
+      "Free SEO tools that run in your browser: preview Google results, write schema markup, check a page, test robots.txt and make sitemaps. No sign-up.",
+    intro: [
+      "Small jobs decide whether a website can be found: a title that isn't cut off, a sitemap without mistakes, a robots.txt that doesn't lock Google out. These tools handle them one at a time and explain what they do, so you don't need to be a specialist.",
+      "They work on what you paste or open, in your browser. That means they can also check drafts and pages behind a login, and that nobody else sees what you are working on.",
+    ],
+    icon: SearchCheck,
+    tone: "teal",
+    faq: [
+      {
+        question: "Why don't these tools ask for my web address?",
+        answer:
+          "A browser doesn't allow one site to read another, and these tools use no server. You paste the source of a page instead, which takes two shortcuts: Ctrl+U to see it and Ctrl+A to select it.",
+      },
+      {
+        question: "Can they tell me my position on Google?",
+        answer:
+          "No. That needs data from Google. Search Console gives you your own positions for free, and it is more reliable than any outside estimate.",
+      },
+      {
+        question: "Will these tools get me to the top of the results?",
+        answer:
+          "Nobody can promise that. They help you remove mistakes that hold a page back. The rest is content that answers a question better than others do.",
+      },
+      {
+        question: "Where do the rules come from?",
+        answer:
+          "From Google's own documentation and the published standards, last read in December 2026. Where something is only an estimate, such as the width of a title, the page says so.",
+      },
+    ],
+    groups: [
+      {
+        slug: "search-results",
+        name: "Search results",
+        title: "Google preview, schema and page checks",
+        description:
+          "Preview how a page looks on Google, add structured data for rich results and check titles, headings, links and alt texts. Free, in your browser.",
+        intro: [
+          "What people see on Google is a title, two lines of text and sometimes a price, a date or a photo. These tools help you write the first two and make the page eligible for the rest.",
+          "Check a page before it goes live, or paste one that disappoints and see what is missing.",
+        ],
+        faq: [
+          {
+            question: "What should I fix first on a page?",
+            answer:
+              "Make sure it can be found at all: no noindex tag and no block in robots.txt. Then write a clear title and main heading. Structured data comes after that.",
+          },
+          {
+            question: "Can I check a page that isn't published yet?",
+            answer:
+              "Yes. Paste its source or open the HTML file. Nothing is uploaded, so drafts and internal pages stay private.",
+          },
+          {
+            question: "Do I need a plugin for structured data?",
+            answer:
+              "No. The markup is one block of text that you paste into the page. A plugin is useful when you have hundreds of products that change often.",
+          },
+        ],
+      },
+      {
+        slug: "crawling-and-redirects",
+        name: "Crawling and redirects",
+        title: "Redirect, robots.txt and sitemap tools",
+        description:
+          "Match old pages with new ones, write 301 redirects, test a robots.txt and make XML sitemaps. Free tools for a site that moves or has to be found.",
+        intro: [
+          "Before a page can appear in search, a crawler has to find it and be allowed to read it. A sitemap helps with the first, and robots.txt decides the second.",
+          "Both are small text files, and one wrong line can hide a whole site. Try your rules here before you upload them.",
+          "When pages move, redirects take visitors and Google along. Pair the old addresses with the new ones, then get the rules for your server.",
+        ],
+        faq: [
+          {
+            question: "Do I need both a sitemap and a robots.txt?",
+            answer:
+              "Neither is required. A sitemap helps new and large sites. A robots.txt is useful when parts of the site shouldn't be crawled, and it can name the sitemap.",
+          },
+          {
+            question: "Why is my page still on Google after I blocked it?",
+            answer:
+              "Blocking stops crawling, not listing. Remove the block and add a noindex tag to the page. Google has to read the page once more to see it.",
+          },
+          {
+            question: "Can I keep AI companies from using my content?",
+            answer:
+              "You can ask them to stay out in robots.txt, and the large ones say that they respect it for training. It works from now on and doesn't undo what was collected before.",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "office",
+    title: "Free office, resume and planning tools",
+    name: "Office tools",
+    shortName: "Office",
+    description:
+      "Free office tools: shift plans, Gantt charts, offer letters, certificates, mail merge, resumes, calendars and planners. No account; your data stays with you.",
+    intro: [
+      "Offices run on sheets that somebody has to make: who works on Sunday, when the project ends, what the new colleague is offered. Looking for a job or planning a school week takes paper too. These tools make it in minutes and check the parts that people get wrong by hand.",
+      "Names, hours and plans are sensitive. Everything is made in your browser and nothing is sent anywhere. You decide if your work is kept on your device or saved as a file.",
+    ],
+    icon: Building2,
+    tone: "indigo",
+    faq: [
+      {
+        question: "Where is my work saved?",
+        answer:
+          "Nowhere, unless you ask for it. Tick Remember on this device to keep it in this browser, or save a file that you can open again on any computer.",
+      },
+      {
+        question: "Can several people work on the same plan?",
+        answer:
+          "Not at the same time. Send the saved file to a colleague, who opens it in the same tool, changes it and sends it back.",
+      },
+      {
+        question: "Are the charts free to use at work?",
+        answer:
+          "Yes, for any purpose and without a watermark or a mention of this site. There is no paid version.",
+      },
+      {
+        question: "How do I make a PDF?",
+        answer:
+          "Press Print or save PDF and choose Save as PDF as the printer. The page is already turned and sized to fit one sheet.",
+      },
+    ],
+    groups: [
+      {
+        slug: "planning",
+        name: "Planning and teams",
+        title: "Staff rota, Gantt and org chart makers",
+        description:
+          "Plan shifts with checks for hours and rest, turn tasks into a Gantt chart and draw an org chart from Excel. Free, private and without a watermark.",
+        intro: [
+          "Three charts that every growing team needs sooner or later: who works when, what happens in which order, and who reports to whom.",
+          "Each one starts with an example, so you can see how it works before you type. Lists from Excel can be pasted, and the result fits on one printed page.",
+        ],
+        faq: [
+          {
+            question: "Do I need project software for this?",
+            answer:
+              "Not for a small team. A chart you update once a week does the job. Software pays off when many people change the plan every day.",
+          },
+          {
+            question: "Can I use my own colors?",
+            answer:
+              "Each chart has eight colors that stay readable in print and in grey. The org chart can use one of them for all boxes.",
+          },
+          {
+            question: "Do they work on a phone?",
+            answer:
+              "Yes, for looking and small changes. Building a large chart is easier on a computer, and a saved file moves between both.",
+          },
+        ],
+      },
+      {
+        slug: "letters-and-certificates",
+        name: "Letters and certificates",
+        title: "Letters, certificates and mail merge",
+        description:
+          "Write offer, appointment and experience letters, make certificates for a whole list and fill Word templates from Excel. Free and without uploading.",
+        intro: [
+          "The papers an office sends out again and again: an offer to a new colleague, a letter for one who leaves, certificates after a training, the same letter to two hundred customers.",
+          "The letters come with wording you can use as it stands, and you can change them in Word afterwards. Lists come straight from Excel. Names, addresses and salaries never leave your computer.",
+        ],
+        faq: [
+          {
+            question: "Are the letters legally checked?",
+            answer:
+              "No lawyer has checked them. They use plain, common wording, and the pages name the rules we know of. Have your adviser read the first one before you use it for many people.",
+          },
+          {
+            question: "Can I write letters in Hindi or another language?",
+            answer:
+              "Mail merge and certificates work in any script. The offer and experience letters have English wording, which you can translate in the Word file.",
+          },
+          {
+            question: "Can I add a scanned signature?",
+            answer:
+              "Yes, as a picture. It is only a picture though, not a digital signature that proves who signed. For that, sign the finished PDF with a certificate.",
+          },
+        ],
+      },
+      {
+        slug: "career",
+        name: "Resume and applications",
+        title: "Resume builder and keyword checker",
+        description:
+          "Write a resume as PDF or Word and compare it with a job ad. No account, no watermark, no invented score, and your details never leave your browser.",
+        intro: [
+          "Most resume sites let you type for half an hour and ask for money at the download button. Here the file is yours at the first click, as PDF and as Word.",
+          "A resume holds your phone number, your employers and your whole working life. It is written and checked on your own device, and nothing is sent to us.",
+        ],
+        faq: [
+          {
+            question: "Do I need a designer template to get noticed?",
+            answer:
+              "For most jobs, no. Clear headings, real numbers and one or two pages do more than colors. For design jobs, show your work in a portfolio and link to it.",
+          },
+          {
+            question: "Should I send PDF or Word?",
+            answer:
+              "PDF, unless the ad asks for Word. A PDF looks the same everywhere. Agencies sometimes want Word so that they can take out your contact details.",
+          },
+          {
+            question: "Can these tools write the text for me?",
+            answer:
+              "No. They ask for the right things, check dates and gaps, and show which words of the ad are missing. The facts and the wording stay yours.",
+          },
+        ],
+      },
+      {
+        slug: "printables",
+        name: "Calendars and printables",
+        title: "Printable calendars, planners and graph paper",
+        description:
+          "Print calendars with Indian holidays, class timetables, planner pages and graph paper in exact sizes. Free PDF and picture files without a watermark.",
+        intro: [
+          "Some things work better on paper: the timetable on the classroom door, the calendar next to the phone, the plan for the week on the fridge.",
+          "Every sheet is drawn in the exact size of your paper, from A5 to A3. You see it before you print, and you can save it as a PDF or a picture instead.",
+        ],
+        faq: [
+          {
+            question: "Why is my print smaller than it should be?",
+            answer:
+              "The print window probably says Fit to page. Set the scale to 100% and choose the same paper as on this site.",
+          },
+          {
+            question: "Can I give the printed sheets to others or sell them?",
+            answer:
+              "Yes. What you make here is yours, for school, work or a shop. There is no mark or address of this site on the sheets.",
+          },
+          {
+            question: "Can I print them at a copy shop?",
+            answer:
+              "Yes. Save a PDF through the print window and take it along on a USB stick or send it by email. A3 is worth it for a wall calendar.",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "device-tests",
+    title: "Free keyboard, mouse, screen and sound tests",
+    name: "Device tests",
+    shortName: "Devices",
+    description:
+      "Test your keyboard, mouse, screen, speakers and typing speed in the browser. Find dead keys, dead pixels and swapped speakers. No download.",
+    intro: [
+      "Something is wrong with a computer, but is it the device, the cable or the program? Five short tests answer that. They also help before you buy a used laptop, or before you send one back.",
+      "There is nothing to install and nothing to allow. The pages see which keys, buttons and touches arrive while you test, and forget them when you close the tab.",
+    ],
+    icon: MonitorCheck,
+    tone: "lime",
+    faq: [
+      {
+        question: "How do I check a used laptop in five minutes?",
+        answer:
+          "Press every key, look at the screen on white, black and gray, listen to left and right, then say a few words into the microphone test. Do it before you pay, with the charger unplugged.",
+      },
+      {
+        question: "Can a web page really find a hardware fault?",
+        answer:
+          "It can show that a key, a click or a dot doesn't work. It can't tell why. Test with a second device or cable to find out where the fault is.",
+      },
+      {
+        question: "Do the tests work on phones and tablets?",
+        answer:
+          "The screen, touch and speaker tests do. The keyboard and mouse tests need a real keyboard or mouse, which you can also connect to many tablets.",
+      },
+      {
+        question: "Is anything recorded?",
+        answer:
+          "No. Keys, clicks and results are only shown to you. Nothing is stored on the device or sent anywhere.",
+      },
+    ],
+    groups: [
+      {
+        slug: "keyboard-and-mouse",
+        name: "Keyboard and mouse",
+        title: "Keyboard, mouse and typing speed tests",
+        description:
+          "Find keys that don't work, a mouse that double clicks by itself and your real typing speed in English or Hindi. Free tests without a download.",
+        intro: [
+          "A key that fails now and then is worse than one that never works, because you blame yourself first. These tests show in a minute what the computer receives.",
+          "When the hardware is fine, the typing test measures the rest: speed, accuracy and the letters that slow you down.",
+        ],
+        faq: [
+          {
+            question: "My keyboard types wrong characters. Is it broken?",
+            answer:
+              "Probably not. The language setting is the usual reason. The keyboard test shows both the place of a key and what it types, which makes the difference visible.",
+          },
+          {
+            question: "Should I repair or replace a mouse?",
+            answer:
+              "A new switch costs little but has to be soldered. For a simple mouse a new one is cheaper. For an expensive one, ask about the warranty first.",
+          },
+          {
+            question: "Which keyboard is best for typing fast?",
+            answer:
+              "The one you are used to. People reach high speeds on laptops and on large keyboards alike. Sitting well and regular practice matter more.",
+          },
+        ],
+      },
+      {
+        slug: "screen-and-sound",
+        name: "Screen and sound",
+        title: "Screen, touch and speaker tests",
+        description:
+          "Look for dead pixels, light patches and ghosting, test a touch screen and check left, right and wiring of speakers. Free and without an app.",
+        intro: [
+          "Faults of a screen hide until the wrong moment, and swapped speakers can go unnoticed for years. Full pictures and clear signals bring both to light.",
+          "Turn the brightness up and the volume down before you start. For the black picture, a dark room helps.",
+        ],
+        faq: [
+          {
+            question: "When should I test a new monitor?",
+            answer:
+              "On the first day. Returning it is easiest then, and a photo of the fault settles most discussions.",
+          },
+          {
+            question: "Can I use the tests on a television?",
+            answer:
+              "Yes, if it has a browser or is connected to a computer. Switch off sharpening and other picture improvements first, because they change the patterns.",
+          },
+          {
+            question: "How do I test my microphone and camera?",
+            answer:
+              "The Microphone Test and the Webcam Recorder are among the audio and video tools. Both show at once whether the device works, and ask for permission before.",
           },
         ],
       },

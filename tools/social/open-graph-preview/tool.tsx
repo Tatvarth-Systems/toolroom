@@ -1,8 +1,9 @@
 "use client";
 
 import { useId, useState } from "react";
-import { CircleAlert, CircleCheck, CircleX, ImageIcon } from "lucide-react";
+import { ImageIcon } from "lucide-react";
 
+import { CheckList } from "@/components/tool/check-list";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { SelectField } from "@/components/ui/select-field";
@@ -18,7 +19,6 @@ import {
   NO_TAGS,
   readSource,
   writeTags,
-  type Check,
   type PageTags,
 } from "./logic";
 
@@ -53,13 +53,6 @@ const SAMPLE = `<head>
 </head>`;
 
 type Picture = { src: string; width: number; height: number; size: number };
-
-const ICONS = { missing: CircleX, advice: CircleAlert, good: CircleCheck };
-const TONES: Record<Check["level"], string> = {
-  missing: "text-danger",
-  advice: "text-warning",
-  good: "text-success",
-};
 
 /** Opens a picture from the visitor's device and measures it. */
 const openPicture = async (file: File): Promise<Picture> => {
@@ -295,27 +288,7 @@ const OpenGraphPreview = () => {
 
       {!isEmpty && (
         <>
-          <section aria-label="Checks" className="space-y-2">
-            <h2 className="font-sans text-sm font-medium tracking-normal">
-              Checks
-            </h2>
-            <ul className="space-y-1.5 text-sm">
-              {checkTags(tags, read?.borrowed ?? [], picture).map(
-                ({ level, text }) => {
-                  const Icon = ICONS[level];
-                  return (
-                    <li key={text} className="flex items-start gap-2">
-                      <Icon
-                        className={cn("mt-0.5 size-4 shrink-0", TONES[level])}
-                        aria-hidden="true"
-                      />
-                      <span className="wrap-anywhere">{text}</span>
-                    </li>
-                  );
-                },
-              )}
-            </ul>
-          </section>
+          <CheckList checks={checkTags(tags, read?.borrowed ?? [], picture)} />
           <TextOutput
             label="Tags for the head of your page"
             value={writeTags(tags, picture)}

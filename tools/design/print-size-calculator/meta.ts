@@ -29,6 +29,7 @@ export const meta = defineTool({
     "color-converter",
     "length-converter",
     "image-color-extractor",
+    "graph-paper-generator",
   ],
   addedAt: "2026-12-23",
   updatedAt: "2026-12-23",

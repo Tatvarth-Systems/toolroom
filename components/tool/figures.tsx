@@ -100,8 +100,8 @@ export const FigureTable = ({
           </tr>
         </thead>
         <tbody className="divide-y divide-dashed divide-border">
-          {rows.map((row) => (
-            <tr key={row[0]}>
+          {rows.map((row, line) => (
+            <tr key={line}>
               {row.map((cell, index) => (
                 <td key={index} className="px-4 py-1.5 first:text-left">
                   {cell}

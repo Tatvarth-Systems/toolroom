@@ -24,7 +24,12 @@ export const meta = defineTool({
     "make graph from data",
   ],
   icon: ChartColumnBig,
-  related: ["csv-pivot-table", "csv-profiler", "excel-to-csv"],
+  related: [
+    "csv-pivot-table",
+    "csv-profiler",
+    "excel-to-csv",
+    "gantt-chart-maker",
+  ],
   addedAt: "2026-12-22",
   updatedAt: "2026-12-22",
   status: "stable",
