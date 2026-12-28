@@ -25,6 +25,7 @@ export const meta = defineTool({
   ],
   icon: House,
   related: [
+    "hra-exemption-calculator",
     "payment-receipt-generator",
     "salary-slip-generator",
     "tds-calculator",

@@ -24,6 +24,7 @@ export const meta = defineTool({
   ],
   icon: WalletCards,
   related: [
+    "in-hand-salary-calculator",
     "amount-in-words",
     "tds-calculator",
     "payment-receipt-generator",

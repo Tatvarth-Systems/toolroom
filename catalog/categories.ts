@@ -1532,6 +1532,17 @@ export const categories = [
         ],
       },
       {
+        slug: "salary-and-tax",
+        name: "Salary and tax",
+        title: "Salary, income tax and PF calculators",
+        description:
+          "Compare tax regimes, turn a CTC into in-hand pay, and work out HRA, gratuity and PF with the 2026-27 rules. Free, and your pay stays private.",
+        intro: [
+          "Work out what an offer really pays, which tax regime costs you less, how much of your HRA is tax-free and what PF and gratuity add up to.",
+          "The rules for India changed a lot in 2026: a new Income-tax Act, new labour codes and a higher PF ceiling. Each page says which rules it uses and when they were last checked.",
+        ],
+      },
+      {
         slug: "study",
         name: "Study",
         title: "CGPA, attendance and marks calculators",

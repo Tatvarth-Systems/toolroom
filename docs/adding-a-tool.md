@@ -299,6 +299,10 @@ These need a look on a schedule:
 | Names of AI crawlers               | `tools/seo/robots-txt-generator/logic.ts`                                                         | Every quarter                           |
 | SPF names of mail services         | `SENDERS` in `tools/developer/spf-dmarc-generator/logic.ts`                                       | Every January and July                  |
 | Google's rules for reviews         | `tools/social/google-review-qr-card/content.ts`                                                   | Every January and July                  |
+| Income tax slabs and limits        | `tools/calculators/_kit/income-tax.ts`, and the text of the salary and tax calculators            | After the Union Budget, and every April |
+| PF ceiling, rates and interest     | `tools/calculators/_kit/provident-fund.ts`                                                        | Every January and July                  |
+| Gratuity wages and cap             | `tools/calculators/_kit/gratuity.ts`                                                              | Every January and July                  |
+| HRA cities and landlord PAN limit  | `tools/calculators/hra-exemption-calculator/logic.ts`                                             | Every April                             |
 
 ## 5. Publish
 

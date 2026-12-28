@@ -349,6 +349,8 @@ export const audiences = [
       "gstin-validator",
       "pdf-to-excel",
       "split-pdf-by-text",
+      "income-tax-calculator",
+      "in-hand-salary-calculator",
       "emi-calculator",
     ],
     faq: [

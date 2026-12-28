@@ -24,7 +24,12 @@ export const meta = defineTool({
     "quarterly compounding",
   ],
   icon: Vault,
-  related: ["compound-interest-calculator", "sip-calculator", "tds-calculator"],
+  related: [
+    "epf-calculator",
+    "compound-interest-calculator",
+    "sip-calculator",
+    "tds-calculator",
+  ],
   addedAt: "2026-12-22",
   updatedAt: "2026-12-22",
   status: "stable",

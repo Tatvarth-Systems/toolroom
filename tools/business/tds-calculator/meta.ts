@@ -26,6 +26,7 @@ export const meta = defineTool({
   ],
   icon: HandCoins,
   related: [
+    "income-tax-calculator",
     "commission-calculator",
     "gst-calculator",
     "msme-interest-calculator",
