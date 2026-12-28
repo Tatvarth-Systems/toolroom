@@ -11,7 +11,7 @@ export const meta = defineTool({
   tagline: "Add up hours worked, with breaks, night shifts and pay.",
   category: "time",
   group: "dates",
-  audiences: ["small-business", "students"],
+  audiences: ["small-business", "students", "hr-teams"],
   keywords: [
     "hours calculator",
     "timesheet calculator",
@@ -27,6 +27,7 @@ export const meta = defineTool({
     "working-days-calculator",
     "freelance-rate-calculator",
     "date-difference-calculator",
+    "staff-rota-maker",
   ],
   addedAt: "2026-12-22",
   updatedAt: "2026-12-22",

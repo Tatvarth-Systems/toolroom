@@ -11,7 +11,7 @@ export const meta = defineTool({
   tagline: "Count working days around weekends, Saturdays and holidays.",
   category: "time",
   group: "dates",
-  audiences: ["small-business", "finance"],
+  audiences: ["small-business", "finance", "hr-teams"],
   keywords: [
     "working days calculator",
     "business days calculator",
@@ -27,6 +27,8 @@ export const meta = defineTool({
     "date-difference-calculator",
     "add-subtract-days-calculator",
     "timesheet-calculator",
+    "gantt-chart-maker",
+    "staff-rota-maker",
   ],
   addedAt: "2026-12-22",
   updatedAt: "2026-12-22",

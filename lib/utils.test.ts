@@ -1,6 +1,12 @@
 import { describe, expect, it } from "vitest";
 
-import { cn, describeToolCounts, listPreview, pluralize } from "./utils";
+import {
+  cn,
+  describeToolCounts,
+  inSentence,
+  listPreview,
+  pluralize,
+} from "./utils";
 
 describe("cn", () => {
   it("joins class names from strings, arrays and objects", () => {
@@ -52,5 +58,12 @@ describe("listPreview", () => {
   it("cuts long lists off with 'and more'", () => {
     expect(listPreview(["A", "B", "C", "D"])).toBe("A, B, C and more");
     expect(listPreview(["A", "B", "C"], 2)).toBe("A, B and more");
+  });
+});
+
+describe("inSentence", () => {
+  it("keeps abbreviations", () => {
+    expect(inSentence("HR and office managers")).toBe("HR and office managers");
+    expect(inSentence("Data analysts")).toBe("data analysts");
   });
 });

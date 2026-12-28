@@ -237,6 +237,15 @@ Tools in `tools/seo/` share code in `tools/seo/_kit/`. A browser can't read othe
 - Findings: `components/tool/check-list.tsx` shows them as missing, advice or good. No scores: nobody outside a search engine knows the weights.
 - Say where a rule comes from. A figure that Google doesn't publish, such as the width of a title, is called an estimate. Promise nothing about ranking.
 
+### Shared parts for office tools
+
+Tools in `tools/office/` share `tools/office/_kit/`:
+
+- `use-work.ts` and `work-bar.tsx`: keep what the visitor made. It is stored in the browser only while "Remember on this device" is ticked, under `toolroom-work-<slug>`, and can be saved to a file and opened again. Each tool brings an `example` and a `restore` function, both defined outside the component. `restore` rebuilds the work field by field with the readers in `work.ts`, because a file can be damaged or changed by hand.
+- `draw.ts`: writes pictures as SVG text. Every text goes through `textAt`, which escapes it. `fitText` and `wrapText` keep words inside their box, and `COLORS` holds eight colors that can be read in print.
+- `drawing-output.tsx`: shows such a picture and offers it as PNG, SVG or a print on one page. It also has `measureText`, for the browser only.
+- `cell.tsx`: a small text field for tables.
+
 ### Shared parts for security tools
 
 Tools in `tools/security/` share code in `tools/security/_kit/`:
@@ -310,6 +319,7 @@ These need a look on a schedule:
 | Income tax slabs and limits        | `tools/calculators/_kit/income-tax.ts`, and the text of the salary and tax calculators            | After the Union Budget, and every April |
 | PF ceiling, rates and interest     | `tools/calculators/_kit/provident-fund.ts`                                                        | Every January and July                  |
 | Gratuity wages and cap             | `tools/calculators/_kit/gratuity.ts`                                                              | Every January and July                  |
+| Working hours in India             | The limits in `exampleRota` and the text in `tools/office/staff-rota-maker/content.ts`            | Every January and July                  |
 | PPF rate and yearly limits         | `tools/calculators/ppf-calculator/logic.ts`                                                       | Every quarter                           |
 | NPS exit rules and tax-free share  | `tools/calculators/nps-calculator/logic.ts`                                                       | Every January and July                  |
 | HRA cities and landlord PAN limit  | `tools/calculators/hra-exemption-calculator/logic.ts`                                             | Every April                             |

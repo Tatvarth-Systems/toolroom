@@ -1,6 +1,7 @@
 import {
   ArrowLeftRight,
   Briefcase,
+  Building2,
   Calculator,
   Clapperboard,
   Clock,
@@ -2425,6 +2426,72 @@ export const categories = [
             question: "Can I keep AI companies from using my content?",
             answer:
               "You can ask them to stay out in robots.txt, and the large ones say that they respect it for training. It works from now on and doesn't undo what was collected before.",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "office",
+    title: "Free office tools for teams",
+    name: "Office tools",
+    shortName: "Office",
+    description:
+      "Free office tools for small teams: plan shifts, draw Gantt charts and make organisation charts. No account, no watermark, and staff data stays with you.",
+    intro: [
+      "Offices run on sheets that somebody has to make: who works on Sunday, when the project ends, who reports to whom. These tools make them in minutes and check the parts that people get wrong by hand.",
+      "Names, hours and plans are sensitive. Everything is made in your browser and nothing is sent anywhere. You decide if your work is kept on your device or saved as a file.",
+    ],
+    icon: Building2,
+    tone: "indigo",
+    faq: [
+      {
+        question: "Where is my work saved?",
+        answer:
+          "Nowhere, unless you ask for it. Tick Remember on this device to keep it in this browser, or save a file that you can open again on any computer.",
+      },
+      {
+        question: "Can several people work on the same plan?",
+        answer:
+          "Not at the same time. Send the saved file to a colleague, who opens it in the same tool, changes it and sends it back.",
+      },
+      {
+        question: "Are the charts free to use at work?",
+        answer:
+          "Yes, for any purpose and without a watermark or a mention of this site. There is no paid version.",
+      },
+      {
+        question: "How do I make a PDF?",
+        answer:
+          "Press Print or save PDF and choose Save as PDF as the printer. The page is already turned and sized to fit one sheet.",
+      },
+    ],
+    groups: [
+      {
+        slug: "planning",
+        name: "Planning and teams",
+        title: "Staff rota, Gantt and org chart makers",
+        description:
+          "Plan shifts with checks for hours and rest, turn tasks into a Gantt chart and draw an org chart from Excel. Free, private and without a watermark.",
+        intro: [
+          "Three charts that every growing team needs sooner or later: who works when, what happens in which order, and who reports to whom.",
+          "Each one starts with an example, so you can see how it works before you type. Lists from Excel can be pasted, and the result fits on one printed page.",
+        ],
+        faq: [
+          {
+            question: "Do I need project software for this?",
+            answer:
+              "Not for a small team. A chart you update once a week does the job. Software pays off when many people change the plan every day.",
+          },
+          {
+            question: "Can I use my own colors?",
+            answer:
+              "Each chart has eight colors that stay readable in print and in grey. The org chart can use one of them for all boxes.",
+          },
+          {
+            question: "Do they work on a phone?",
+            answer:
+              "Yes, for looking and small changes. Building a large chart is easier on a computer, and a saved file moves between both.",
           },
         ],
       },

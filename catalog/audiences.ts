@@ -8,6 +8,7 @@ import {
   Presentation,
   Store,
   Terminal,
+  UsersRound,
 } from "lucide-react";
 
 import type { Audience } from "./types";
@@ -368,6 +369,43 @@ export const audiences = [
         question: "Which formulas do the calculators use?",
         answer:
           "Each calculator's page explains its formula and assumptions, so you can check the working yourself.",
+      },
+    ],
+  },
+  {
+    slug: "hr-teams",
+    name: "HR and office managers",
+    title: "Free tools for HR and office managers",
+    description:
+      "Free HR tools: staff rotas, organisation charts, salary slips, in-hand pay, PF and gratuity. Employee data stays on your device. No account needed.",
+    intro: [
+      "The sheets and sums behind a team: who works when, who reports to whom, what an offer pays out and what somebody is owed when they leave.",
+      "Employee data deserves care. These tools read your lists in the browser and send nothing to a server, so you can use real names and real pay.",
+    ],
+    icon: UsersRound,
+    featured: [
+      "staff-rota-maker",
+      "org-chart-maker",
+      "salary-slip-generator",
+      "in-hand-salary-calculator",
+      "gratuity-calculator",
+      "timesheet-calculator",
+    ],
+    faq: [
+      {
+        question: "Is employee data uploaded anywhere?",
+        answer:
+          "No. Names, salaries and lists are handled in your browser. If you tick Remember on this device, the work is kept in that browser only, until you untick it.",
+      },
+      {
+        question: "Do the tools follow the new labour codes?",
+        answer:
+          "Where a rule matters, such as gratuity, PF or working hours, the page names it and says when it was last checked. State rules can differ, so ask your adviser in special cases.",
+      },
+      {
+        question: "Can they replace HR software?",
+        answer:
+          "For a small team, many of the monthly jobs, yes. They don't keep records, approve leave or run payroll, so a company with many employees will want a proper system.",
       },
     ],
   },

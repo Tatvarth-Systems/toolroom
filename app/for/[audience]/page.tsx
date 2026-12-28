@@ -24,7 +24,7 @@ import {
   jsonLdGraph,
   type Crumb,
 } from "@/lib/seo";
-import { pluralize } from "@/lib/utils";
+import { inSentence, pluralize } from "@/lib/utils";
 
 // Only roles with public tools get a page.
 export const dynamicParams = false;
@@ -91,7 +91,7 @@ const AudiencePage = async ({ params }: PageProps<"/for/[audience]">) => {
           <SectionHeading
             id="start-here"
             title="Start here"
-            description={`The tools ${audience.name.toLowerCase()} reach for most.`}
+            description={`The tools ${inSentence(audience.name)} reach for most.`}
           />
           <ToolGrid tools={startHere} />
         </section>
@@ -120,8 +120,8 @@ const AudiencePage = async ({ params }: PageProps<"/for/[audience]">) => {
       )}
 
       <RequestCallout
-        title={`Missing a tool ${audience.name.toLowerCase()} need?`}
-        subject={`Tool request for ${audience.name.toLowerCase()}`}
+        title={`Missing a tool ${inSentence(audience.name)} need?`}
+        subject={`Tool request for ${inSentence(audience.name)}`}
       />
 
       <nav aria-labelledby="other-roles" className="space-y-3">

@@ -4,7 +4,7 @@ import { getAudience, getCategory, type ToolMeta } from "@/catalog";
 import { toneTextClasses } from "@/catalog/tones";
 import { IconChip } from "@/components/catalog/icon-chip";
 import { ToolBadges } from "@/components/catalog/tool-badges";
-import { cn } from "@/lib/utils";
+import { cn, inSentence } from "@/lib/utils";
 
 /** Renders a tool page's title block: icon, category, H1, tagline and who it's for. */
 export const ToolHeader = ({ tool }: { tool: ToolMeta }) => {
@@ -44,7 +44,7 @@ export const ToolHeader = ({ tool }: { tool: ToolMeta }) => {
                   href={`/for/${role.slug}`}
                   className="text-foreground underline-offset-4 hover:text-accent hover:underline"
                 >
-                  {role.name.toLowerCase()}
+                  {inSentence(role.name)}
                 </Link>
               </span>
             ))}

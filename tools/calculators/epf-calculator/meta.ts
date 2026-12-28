@@ -11,7 +11,7 @@ export const meta = defineTool({
   tagline: "See your monthly PF split and what the balance becomes.",
   category: "calculators",
   group: "salary-and-tax",
-  audiences: ["finance", "small-business"],
+  audiences: ["finance", "small-business", "hr-teams"],
   keywords: [
     "epf calculator",
     "pf calculator",

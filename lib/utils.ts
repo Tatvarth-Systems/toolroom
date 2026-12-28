@@ -24,3 +24,9 @@ export const listPreview = (names: readonly string[], max = 3): string => {
   if (names.length < 2) return names.join("");
   return `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`;
 };
+
+/** Writes a name the way it appears inside a sentence: small letters, but abbreviations such as HR stay. */
+export const inSentence = (name: string): string =>
+  name.replace(/\S+/g, (word) =>
+    /^[A-Z]{2,}$/.test(word) ? word : word.toLowerCase(),
+  );

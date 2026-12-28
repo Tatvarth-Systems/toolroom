@@ -6,3 +6,5 @@ export const RECENTS_KEY = "toolroom-recents";
 export const BUSINESS_KEY = "toolroom-business";
 /** Start of the key holding each document tool's unfinished draft; the tool's slug follows. */
 export const DRAFT_KEY_PREFIX = "toolroom-draft-";
+/** Start of the key holding the work kept by an office tool, such as a rota; the tool's slug follows. Present only while saving is turned on. */
+export const WORK_KEY_PREFIX = "toolroom-work-";

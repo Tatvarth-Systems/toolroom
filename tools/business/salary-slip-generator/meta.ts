@@ -11,7 +11,7 @@ export const meta = defineTool({
   tagline: "Make a pay slip for your staff in the new wage slip format.",
   category: "business",
   group: "invoicing",
-  audiences: ["small-business", "finance"],
+  audiences: ["small-business", "finance", "hr-teams"],
   keywords: [
     "salary slip generator",
     "salary slip format",
@@ -28,8 +28,8 @@ export const meta = defineTool({
     "amount-in-words",
     "tds-calculator",
     "payment-receipt-generator",
-    "expense-report-generator",
     "rent-receipt-generator",
+    "org-chart-maker",
   ],
   addedAt: "2026-12-17",
   updatedAt: "2026-12-17",
