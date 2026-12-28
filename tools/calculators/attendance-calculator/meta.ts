@@ -27,6 +27,7 @@ export const meta = defineTool({
     "percentage-calculator",
     "final-grade-calculator",
     "cgpa-calculator",
+    "timetable-maker",
   ],
   addedAt: "2026-12-22",
   updatedAt: "2026-12-22",

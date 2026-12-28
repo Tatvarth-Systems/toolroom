@@ -28,6 +28,7 @@ export const meta = defineTool({
     "in-hand-salary-calculator",
     "offer-letter-generator",
     "compress-pdf-to-size",
+    "typing-test",
   ],
   addedAt: "2026-12-28",
   updatedAt: "2026-12-28",

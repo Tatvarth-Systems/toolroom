@@ -27,6 +27,7 @@ export const meta = defineTool({
     "countdown-timer",
     "date-difference-calculator",
     "time-zone-converter",
+    "printable-calendar",
   ],
   addedAt: "2026-12-22",
   updatedAt: "2026-12-22",

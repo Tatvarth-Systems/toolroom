@@ -25,6 +25,7 @@ export const meta = defineTool({
   ],
   icon: MicVocal,
   related: [
+    "speaker-test",
     "voice-recorder",
     "webcam-recorder",
     "tone-generator",

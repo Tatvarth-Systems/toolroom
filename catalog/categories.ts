@@ -10,6 +10,7 @@ import {
   Folders,
   Image as ImageIcon,
   Megaphone,
+  MonitorCheck,
   Palette,
   SearchCheck,
   Sheet,
@@ -2576,6 +2577,100 @@ export const categories = [
             question: "Can I print them at a copy shop?",
             answer:
               "Yes. Save a PDF through the print window and take it along on a USB stick or send it by email. A3 is worth it for a wall calendar.",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "device-tests",
+    title: "Free keyboard, mouse, screen and sound tests",
+    name: "Device tests",
+    shortName: "Devices",
+    description:
+      "Test your keyboard, mouse, screen, speakers and typing speed in the browser. Find dead keys, dead pixels and swapped speakers. No download.",
+    intro: [
+      "Something is wrong with a computer, but is it the device, the cable or the program? Five short tests answer that. They also help before you buy a used laptop, or before you send one back.",
+      "There is nothing to install and nothing to allow. The pages see which keys, buttons and touches arrive while you test, and forget them when you close the tab.",
+    ],
+    icon: MonitorCheck,
+    tone: "lime",
+    faq: [
+      {
+        question: "How do I check a used laptop in five minutes?",
+        answer:
+          "Press every key, look at the screen on white, black and gray, listen to left and right, then say a few words into the microphone test. Do it before you pay, with the charger unplugged.",
+      },
+      {
+        question: "Can a web page really find a hardware fault?",
+        answer:
+          "It can show that a key, a click or a dot doesn't work. It can't tell why. Test with a second device or cable to find out where the fault is.",
+      },
+      {
+        question: "Do the tests work on phones and tablets?",
+        answer:
+          "The screen, touch and speaker tests do. The keyboard and mouse tests need a real keyboard or mouse, which you can also connect to many tablets.",
+      },
+      {
+        question: "Is anything recorded?",
+        answer:
+          "No. Keys, clicks and results are only shown to you. Nothing is stored on the device or sent anywhere.",
+      },
+    ],
+    groups: [
+      {
+        slug: "keyboard-and-mouse",
+        name: "Keyboard and mouse",
+        title: "Keyboard, mouse and typing speed tests",
+        description:
+          "Find keys that don't work, a mouse that double clicks by itself and your real typing speed in English or Hindi. Free tests without a download.",
+        intro: [
+          "A key that fails now and then is worse than one that never works, because you blame yourself first. These tests show in a minute what the computer receives.",
+          "When the hardware is fine, the typing test measures the rest: speed, accuracy and the letters that slow you down.",
+        ],
+        faq: [
+          {
+            question: "My keyboard types wrong characters. Is it broken?",
+            answer:
+              "Probably not. The language setting is the usual reason. The keyboard test shows both the place of a key and what it types, which makes the difference visible.",
+          },
+          {
+            question: "Should I repair or replace a mouse?",
+            answer:
+              "A new switch costs little but has to be soldered. For a simple mouse a new one is cheaper. For an expensive one, ask about the warranty first.",
+          },
+          {
+            question: "Which keyboard is best for typing fast?",
+            answer:
+              "The one you are used to. People reach high speeds on laptops and on large keyboards alike. Sitting well and regular practice matter more.",
+          },
+        ],
+      },
+      {
+        slug: "screen-and-sound",
+        name: "Screen and sound",
+        title: "Screen, touch and speaker tests",
+        description:
+          "Look for dead pixels, light patches and ghosting, test a touch screen and check left, right and wiring of speakers. Free and without an app.",
+        intro: [
+          "Faults of a screen hide until the wrong moment, and swapped speakers can go unnoticed for years. Full pictures and clear signals bring both to light.",
+          "Turn the brightness up and the volume down before you start. For the black picture, a dark room helps.",
+        ],
+        faq: [
+          {
+            question: "When should I test a new monitor?",
+            answer:
+              "On the first day. Returning it is easiest then, and a photo of the fault settles most discussions.",
+          },
+          {
+            question: "Can I use the tests on a television?",
+            answer:
+              "Yes, if it has a browser or is connected to a computer. Switch off sharpening and other picture improvements first, because they change the patterns.",
+          },
+          {
+            question: "How do I test my microphone and camera?",
+            answer:
+              "The Microphone Test and the Webcam Recorder are among the audio and video tools. Both show at once whether the device works, and ask for permission before.",
           },
         ],
       },

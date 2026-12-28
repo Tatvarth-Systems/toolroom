@@ -250,6 +250,15 @@ Tools in `tools/office/` share `tools/office/_kit/`:
 - `sheet.ts` and `sheet-output.tsx`: whole sheets of paper drawn in millimetres, with a print in the real size, PNG and SVG. Measure text with `measureSheet`. The planners, calendars and graph paper use them.
 - `use-making.ts` and `making.tsx`: make many files one after the other, with progress and a stop button. Name files with `fileNameOf`, so that a slash in a name can't make a folder.
 
+### Shared parts for device tests
+
+Tools in `tools/device-tests/` listen to real keys, buttons and touches. Rules that keep them usable:
+
+- Listen only after a press, and always leave a way out without a mouse. The keyboard test ends with Esc three times, full-screen pictures with Esc.
+- `_kit/full-screen.ts` fills the screen. An iPhone can't do that, so `Cover` in the screen test covers the window with a dialog as well.
+- Say what a browser can't measure. The Fn key, the DPI of a mouse and the reason of a fault stay unknown.
+- No flicker: quickly changing colors can harm people who are sensitive to them.
+
 ### Shared parts for security tools
 
 Tools in `tools/security/` share code in `tools/security/_kit/`:

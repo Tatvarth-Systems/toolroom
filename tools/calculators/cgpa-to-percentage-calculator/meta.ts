@@ -27,6 +27,7 @@ export const meta = defineTool({
     "cgpa-calculator",
     "percentage-calculator",
     "final-grade-calculator",
+    "resume-builder",
   ],
   addedAt: "2026-12-22",
   updatedAt: "2026-12-22",

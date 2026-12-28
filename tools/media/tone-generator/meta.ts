@@ -26,6 +26,7 @@ export const meta = defineTool({
   ],
   icon: AudioWaveform,
   related: [
+    "speaker-test",
     "white-noise-generator",
     "instrument-tuner",
     "microphone-test",

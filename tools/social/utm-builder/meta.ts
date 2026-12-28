@@ -30,6 +30,7 @@ export const meta = defineTool({
     "url-parser",
     "qr-code-generator",
     "share-link-generator",
+    "search-console-analyzer",
   ],
   addedAt: "2026-12-24",
   updatedAt: "2026-12-24",

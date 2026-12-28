@@ -426,6 +426,7 @@ export const audiences = [
       "resume-keyword-checker",
       "in-hand-salary-calculator",
       "compress-pdf-to-size",
+      "typing-test",
       "merge-pdf",
       "email-signature-generator",
     ],
