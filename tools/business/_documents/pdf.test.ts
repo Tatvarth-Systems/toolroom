@@ -2,10 +2,15 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 
+import { exampleFor } from "../_billing/draft";
+import { billingView } from "../_billing/view";
+import { kind as customs } from "../commercial-invoice-generator/kind";
 import { config as creditNote } from "../credit-note-generator/config";
 import { config as challan } from "../delivery-challan-generator/config";
+import { config as estimate } from "../estimate-generator/config";
 import { kind as expenses } from "../expense-report-generator/kind";
 import { config } from "../gst-invoice-generator/config";
+import { config as billing } from "../invoice-generator/config";
 import { config as packing } from "../packing-slip-generator/config";
 import { kind as receipt } from "../payment-receipt-generator/kind";
 import { config as proforma } from "../proforma-invoice-generator/config";
@@ -49,6 +54,21 @@ describe("renderPdf", () => {
     for (const view of views) {
       expect(undrawable(view)).toEqual([]);
       expect(renderPdf([view], [""], fonts).getNumberOfPages()).toBe(1);
+    }
+  });
+
+  it("fits invoices, estimates and customs papers on one page of A4 or Letter", () => {
+    const drafts = ["USD", "GBP"].flatMap((currency) =>
+      [billing, estimate].map((other) =>
+        billingView(other, exampleFor(other, currency, "2026-12-29")),
+      ),
+    );
+    for (const view of [...drafts, customs.view(customs.example)]) {
+      const doc = renderPdf([view], [""], fonts);
+      expect(doc.getNumberOfPages()).toBe(1);
+      expect(Math.round(doc.internal.pageSize.getWidth())).toBe(
+        view.paper === "letter" ? 612 : 595,
+      );
     }
   });
 

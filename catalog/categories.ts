@@ -1960,11 +1960,11 @@ export const categories = [
     name: "Business tools",
     shortName: "Business",
     description:
-      "Free business tools for GST, invoices, margins, pricing and cash planning. Built for Indian freelancers and small businesses, private in your browser.",
+      "Free business tools for invoices, GST and VAT, shipping, margins and cash planning. For freelancers and small businesses, private in your browser.",
     intro: [
-      "Price a product, check a GST amount, raise an invoice or find out how long your cash will last. These are the sums and documents that come up every week when you run a shop, an agency or a one-person business in India.",
+      "Price a product, check a GST amount, raise an invoice or find out how long your cash will last. These are the sums and documents that come up every week when you run a shop, an agency or a one-person business.",
       "Each calculator shows its working, so you can check the method and explain the number to a client or your accountant. Your figures stay in your browser, which means you can use real prices and real customer details.",
-      "If you work with clients in the UK, the US, Canada or Australia, there are separate tools for their taxes and late payment rules too.",
+      "Many of them follow Indian rules, such as GST, TDS and UPI. Others work anywhere: invoices and estimates in any currency, customs papers and shipping costs. There are also separate tools for taxes in the UK, the US, Canada and Australia.",
     ],
     icon: Briefcase,
     tone: "stone",
@@ -1989,16 +1989,22 @@ export const categories = [
       {
         slug: "invoicing",
         name: "Invoices and documents",
-        title: "GST invoice, quotation and salary slip",
+        title: "Invoice, estimate and quotation generators",
         description:
-          "Make GST invoices, quotations, challans, receipts, salary slips, rent receipts, packing slips and barcode labels as PDF. Free, with no sign-up.",
+          "Make invoices in any currency, estimates, customs invoices, GST invoices, quotations, receipts and salary slips as PDF. Free, with no sign-up.",
         intro: [
-          "A small business doesn't always need billing software. Sometimes you need one correct invoice this afternoon, a quotation before the customer calls someone else, or a challan before the van leaves. These tools are for that. They follow Indian practice: GSTIN checks, HSN codes, CGST and SGST or IGST, lakh and crore, and UPI.",
-          "They also work together. A quotation can become a proforma or an invoice, and an invoice can become a receipt, a packing slip, a challan or a credit note, without typing the details again.",
+          "A small business doesn't always need billing software. Sometimes you need one correct invoice this afternoon, a quotation before the customer calls someone else, or a challan before the van leaves. These tools are for that.",
+          "The invoice, estimate and commercial invoice generators work in any country, with VAT, sales tax or no tax, on A4 or US Letter. The others follow Indian practice: GSTIN checks, HSN codes, CGST and SGST or IGST, lakh and crore, and UPI.",
+          "They also work together. An estimate becomes an invoice, and an invoice becomes a customs invoice. In the Indian set, a quotation can become a proforma or an invoice, and an invoice can become a receipt, a packing slip, a challan or a credit note, without typing the details again.",
           "Some jobs around the business need paper too: labels for the shelf, a claim after a work trip, or a year of rent receipts for payroll. Those are here as well.",
           "Documents carry your name and nobody else's. There is no watermark, no account and no limit. Your customers' details stay in your browser, and nothing is saved unless you ask for it.",
         ],
         faq: [
+          {
+            question: "Which invoice generator should I use?",
+            answer:
+              "If you are registered for GST in India, use the GST invoice generator. Everywhere else, and for bills without tax, use the invoice generator. When goods cross a border by courier or freight, add a commercial invoice for customs.",
+          },
           {
             question: "Are the PDFs free, and do they have a watermark?",
             answer:
@@ -2126,6 +2132,34 @@ export const categories = [
             question: "Are my business figures stored?",
             answer:
               "No. These calculators work in your browser and keep nothing. Reload the page and the example figures come back.",
+          },
+        ],
+      },
+      {
+        slug: "shipping",
+        name: "Shipping and importing",
+        title: "Shipping weight, CBM and import cost",
+        description:
+          "Work out dimensional weight, cubic meters, container loads and the landed cost of imports. Free shipping calculators with the working shown.",
+        intro: [
+          "Freight has its own arithmetic. A light box is charged as a heavy one, a container fills up before it reaches its limit, and goods that cost $8 abroad stand in your warehouse at more than $10. These calculators show where each of those numbers comes from.",
+          "Start with the size of your cartons. The weight tool tells you what a courier will charge for, and the CBM tool shows how much of a pallet or container you need. With the freight price in hand, the landed cost tool adds duty and tax and gives you the cost of one piece.",
+        ],
+        faq: [
+          {
+            question: "Do these tools show live shipping prices?",
+            answer:
+              "No. Prices depend on your contract, the route and the week. The tools give you the weight, volume or value that a carrier or customs office will use, so that you can ask for the right quote.",
+          },
+          {
+            question: "Where do the rules come from?",
+            answer:
+              "From the carriers and customs offices themselves, such as the USPS Domestic Mail Manual, GOV.UK and US customs law. They were checked in December 2026, and each page says what it uses.",
+          },
+          {
+            question: "Can I use inches as well as centimeters?",
+            answer:
+              "Yes, in both the weight and the volume tool. They start with the units that are common where you are, and you can switch at any time.",
           },
         ],
       },

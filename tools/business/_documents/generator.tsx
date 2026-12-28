@@ -60,7 +60,12 @@ const PrintCopies = ({
   usePrintTitle(fileName(views[0], "pdf").replace(/\.pdf$/, ""));
 
   return createPortal(
-    <div className="print-only text-[9pt]">
+    <div
+      className={cn(
+        "print-only text-[9pt]",
+        views[0].paper === "letter" && "print-letter",
+      )}
+    >
       {copies.map((copy) => (
         <div key={copy} className="not-first:break-before-page">
           <Pages views={views} copy={copy} />
@@ -330,9 +335,16 @@ const Workspace = <D extends BaseDraft>({
             tabIndex={0}
             className="overflow-x-auto rounded-card border border-border-strong"
           >
-            {/* Sizes follow the sheet's width, so the preview is a scaled A4 page: 12px text on a 794px sheet. */}
+            {/* Sizes follow the sheet's width, so the preview is a scaled page: 9pt text on 595pt of A4 or 612pt of Letter. */}
             <div className="@container min-w-136 xl:min-w-0">
-              <div className="min-h-[141.4cqw] bg-white p-[6.7cqw] text-[1.511cqw]">
+              <div
+                className={cn(
+                  "bg-white",
+                  views[0].paper === "letter"
+                    ? "min-h-[129.4cqw] p-[6.5cqw] text-[1.471cqw]"
+                    : "min-h-[141.4cqw] p-[6.7cqw] text-[1.511cqw]",
+                )}
+              >
                 <Pages views={views} copy={copies[0]} />
               </div>
             </div>

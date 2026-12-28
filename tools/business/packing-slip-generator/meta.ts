@@ -24,12 +24,13 @@ export const meta = defineTool({
   ],
   icon: Package,
   related: [
+    "commercial-invoice-generator",
     "gst-invoice-generator",
     "delivery-challan-generator",
     "barcode-generator",
     "purchase-order-generator",
   ],
   addedAt: "2026-12-17",
-  updatedAt: "2026-12-17",
+  updatedAt: "2026-12-29",
   status: "stable",
 });

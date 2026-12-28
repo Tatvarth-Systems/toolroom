@@ -66,6 +66,10 @@ Use the shared building blocks in `components/ui/` (`Button`, `Textarea`, `Input
 
 **Code shared by a few tools in one category** goes in a folder starting with `_`, such as `tools/business/_documents/`, which powers the invoice, quotation, receipt and salary slip tools. The catalog generator skips these folders, so they never become pages. To add another document, copy a small one such as `quotation-generator`: it is mostly a config of labels and fields. A document with its own form, such as `rent-receipt-generator`, brings a `kind.ts` instead. Two options there are easy to miss: `pages` makes several documents from one form (a receipt for each month), and `ownDetails` keeps the names in it apart from the saved business details. Set `ownDetails` whenever the person on the document isn’t the visitor’s own business.
 
+Documents that aren't tied to India, such as `invoice-generator`, use `tools/business/_billing/` for their draft, tax, form and view, and `_documents/` for everything else. `regions.ts` holds the usual tax, paper and example for each currency. A view can ask for US Letter with `paper: "letter"`, and `signature.none` leaves out the space to sign. The fields `taxNumber` and `howToPay` are saved with the business details that all document tools share.
+
+Calculators for parcels and freight share their units in `tools/business/_shipping/units.ts`.
+
 The data tools share `tools/data/_table/`. A new data tool usually needs only its own `logic.ts` and a form built from these:
 
 - Parsing and values: `csv.ts` (CSV parser and writer with separator detection), `table.ts` (headers, type detection, lenient numbers such as `₹1,25,000`, sorting), `dates.ts` (day- or month-first dates to ISO), `decode.ts` (text encoding of opened files), `json-path.ts` (JSONPath and JSON Pointer for a node) and `format.ts` (JSON helpers, byte sizes, counts, file renaming).
@@ -306,39 +310,42 @@ Be accurate. Don't claim speeds, limits or behaviour you haven't checked. Write 
 
 These need a look on a schedule:
 
-| What                               | Where                                                                                             | When                                    |
-| ---------------------------------- | ------------------------------------------------------------------------------------------------- | --------------------------------------- |
-| Bank of England rate               | `tools/business/uk-late-payment-interest-calculator/bank-rate.ts`                                 | Just after 30 June and 31 December      |
-| RBI Bank Rate                      | `tools/business/msme-interest-calculator/bank-rates.ts`                                           | After each RBI policy meeting           |
-| US and California overtime         | `tools/calculators/overtime-pay-calculator/logic.ts` and the tax answer in its `content.ts`       | Every January                           |
-| US Social Security limit           | `tools/business/us-self-employment-tax-calculator/logic.ts`                                       | Every October                           |
-| TDS rates and limits               | `tools/business/tds-calculator/rules.ts`                                                          | After the Union Budget, and every April |
-| GST rates                          | `lib/gst.ts`                                                                                      | After each GST Council meeting          |
-| Landlord PAN limit (HRA)           | `tools/business/rent-receipt-generator/logic.ts`                                                  | After the Union Budget, and every April |
-| GS1 barcode sizes                  | `tools/business/barcode-generator/logic.ts`                                                       | Every January                           |
-| Canadian GST, HST and PST          | `tools/business/canada-sales-tax-calculator/logic.ts`                                             | Every April                             |
-| Exam photo and signature           | `tools/image/_kit/photo-rules.ts`                                                                 | Every quarter, and with each new notice |
-| Passport and visa photos           | `tools/image/_kit/photo-rules.ts`                                                                 | Every January and July                  |
-| Social text limits                 | `tools/social/_kit/platforms.ts`                                                                  | Every January and July                  |
-| Social picture sizes               | `tools/social/_kit/image-sizes.ts` and `tools/social/_maker/size-guides.ts`                       | Every January and July                  |
-| Covered areas on videos            | `tools/social/_kit/safe-zones.ts`                                                                 | Every January and July                  |
-| Google Analytics channels          | `tools/social/utm-builder/channel-sources.ts`                                                     | Every January and July                  |
-| Share, chat and video link formats | `share-link-generator`, `whatsapp-link-generator` and `youtube-link-generator` in `tools/social/` | Every January and July                  |
-| Size limits of Gmail and Discord   | The table in `tools/media/video-compressor/content.ts`                                            | Every January and July                  |
-| Giveaway rules of platforms        | `tools/social/giveaway-picker/content.ts` and the Facebook note in its `tool.tsx`                 | Every January and July                  |
-| Google result types and fields     | `tools/seo/schema-markup-generator/kinds.ts` and its `content.ts`                                 | Every January and July                  |
-| Names of AI crawlers               | `tools/seo/robots-txt-generator/logic.ts`                                                         | Every quarter                           |
-| SPF names of mail services         | `SENDERS` in `tools/developer/spf-dmarc-generator/logic.ts`                                       | Every January and July                  |
-| Google's rules for reviews         | `tools/social/google-review-qr-card/content.ts`                                                   | Every January and July                  |
-| Income tax slabs and limits        | `tools/calculators/_kit/income-tax.ts`, and the text of the salary and tax calculators            | After the Union Budget, and every April |
-| PF ceiling, rates and interest     | `tools/calculators/_kit/provident-fund.ts`                                                        | Every January and July                  |
-| Gratuity wages and cap             | `tools/calculators/_kit/gratuity.ts`                                                              | Every January and July                  |
-| Working hours in India             | The limits in `exampleRota` and the text in `tools/office/staff-rota-maker/content.ts`            | Every January and July                  |
-| Appointment letter particulars     | `particulars` in `tools/office/offer-letter-generator/logic.ts` and the text of that tool         | Every January and July                  |
-| Holidays and festivals in India    | `tools/office/_kit/holidays.ts` (DoPT list), and the tables in the text of `printable-calendar`   | Every July, when the next list is out   |
-| PPF rate and yearly limits         | `tools/calculators/ppf-calculator/logic.ts`                                                       | Every quarter                           |
-| NPS exit rules and tax-free share  | `tools/calculators/nps-calculator/logic.ts`                                                       | Every January and July                  |
-| HRA cities and landlord PAN limit  | `tools/calculators/hra-exemption-calculator/logic.ts`                                             | Every April                             |
+| What                                | Where                                                                                             | When                                     |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------- | ---------------------------------------- |
+| Bank of England rate                | `tools/business/uk-late-payment-interest-calculator/bank-rate.ts`                                 | Just after 30 June and 31 December       |
+| RBI Bank Rate                       | `tools/business/msme-interest-calculator/bank-rates.ts`                                           | After each RBI policy meeting            |
+| US and California overtime          | `tools/calculators/overtime-pay-calculator/logic.ts` and the tax answer in its `content.ts`       | Every January                            |
+| Carrier divisors and rounding       | `RULES` in `tools/business/dimensional-weight-calculator/logic.ts` and its `content.ts`           | Every January and July                   |
+| Customs values and US customs fees  | `tools/business/landed-cost-calculator/logic.ts` and its `content.ts` (small parcels too)         | Every January, and US fees every October |
+| Usual tax rates on example invoices | `tools/business/_billing/regions.ts`                                                              | Every January                            |
+| US Social Security limit            | `tools/business/us-self-employment-tax-calculator/logic.ts`                                       | Every October                            |
+| TDS rates and limits                | `tools/business/tds-calculator/rules.ts`                                                          | After the Union Budget, and every April  |
+| GST rates                           | `lib/gst.ts`                                                                                      | After each GST Council meeting           |
+| Landlord PAN limit (HRA)            | `tools/business/rent-receipt-generator/logic.ts`                                                  | After the Union Budget, and every April  |
+| GS1 barcode sizes                   | `tools/business/barcode-generator/logic.ts`                                                       | Every January                            |
+| Canadian GST, HST and PST           | `tools/business/canada-sales-tax-calculator/logic.ts`                                             | Every April                              |
+| Exam photo and signature            | `tools/image/_kit/photo-rules.ts`                                                                 | Every quarter, and with each new notice  |
+| Passport and visa photos            | `tools/image/_kit/photo-rules.ts`                                                                 | Every January and July                   |
+| Social text limits                  | `tools/social/_kit/platforms.ts`                                                                  | Every January and July                   |
+| Social picture sizes                | `tools/social/_kit/image-sizes.ts` and `tools/social/_maker/size-guides.ts`                       | Every January and July                   |
+| Covered areas on videos             | `tools/social/_kit/safe-zones.ts`                                                                 | Every January and July                   |
+| Google Analytics channels           | `tools/social/utm-builder/channel-sources.ts`                                                     | Every January and July                   |
+| Share, chat and video link formats  | `share-link-generator`, `whatsapp-link-generator` and `youtube-link-generator` in `tools/social/` | Every January and July                   |
+| Size limits of Gmail and Discord    | The table in `tools/media/video-compressor/content.ts`                                            | Every January and July                   |
+| Giveaway rules of platforms         | `tools/social/giveaway-picker/content.ts` and the Facebook note in its `tool.tsx`                 | Every January and July                   |
+| Google result types and fields      | `tools/seo/schema-markup-generator/kinds.ts` and its `content.ts`                                 | Every January and July                   |
+| Names of AI crawlers                | `tools/seo/robots-txt-generator/logic.ts`                                                         | Every quarter                            |
+| SPF names of mail services          | `SENDERS` in `tools/developer/spf-dmarc-generator/logic.ts`                                       | Every January and July                   |
+| Google's rules for reviews          | `tools/social/google-review-qr-card/content.ts`                                                   | Every January and July                   |
+| Income tax slabs and limits         | `tools/calculators/_kit/income-tax.ts`, and the text of the salary and tax calculators            | After the Union Budget, and every April  |
+| PF ceiling, rates and interest      | `tools/calculators/_kit/provident-fund.ts`                                                        | Every January and July                   |
+| Gratuity wages and cap              | `tools/calculators/_kit/gratuity.ts`                                                              | Every January and July                   |
+| Working hours in India              | The limits in `exampleRota` and the text in `tools/office/staff-rota-maker/content.ts`            | Every January and July                   |
+| Appointment letter particulars      | `particulars` in `tools/office/offer-letter-generator/logic.ts` and the text of that tool         | Every January and July                   |
+| Holidays and festivals in India     | `tools/office/_kit/holidays.ts` (DoPT list), and the tables in the text of `printable-calendar`   | Every July, when the next list is out    |
+| PPF rate and yearly limits          | `tools/calculators/ppf-calculator/logic.ts`                                                       | Every quarter                            |
+| NPS exit rules and tax-free share   | `tools/calculators/nps-calculator/logic.ts`                                                       | Every January and July                   |
+| HRA cities and landlord PAN limit   | `tools/calculators/hra-exemption-calculator/logic.ts`                                             | Every April                              |
 
 ## 5. Publish
 

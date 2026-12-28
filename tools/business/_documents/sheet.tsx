@@ -126,7 +126,7 @@ const TotalRow = ({ total }: { total: ViewTotal }) => (
 
 /**
  * Draws a finished document as it will print. Every size is in em, so the same markup fills the
- * on-screen preview and the A4 page just by changing the font size around it. Always light,
+ * on-screen preview and the printed page just by changing the font size around it. Always light,
  * because it is paper.
  */
 export const DocumentSheet = ({
@@ -245,21 +245,23 @@ export const DocumentSheet = ({
           Revenue stamp
         </div>
       )}
-      <div className="w-[19em] shrink-0 text-right wrap-anywhere">
-        <p>{view.signature.above}</p>
-        {view.signature.image ? (
-          <Picture
-            src={view.signature.image}
-            alt="Signature"
-            className="my-[0.6em] ml-auto max-h-[5em] max-w-[15em]"
-          />
-        ) : (
-          <div className="h-[5.5em]" />
-        )}
-        <p className="whitespace-pre-line text-stone-600">
-          {view.signature.below}
-        </p>
-      </div>
+      {!view.signature.none && (
+        <div className="w-[19em] shrink-0 text-right wrap-anywhere">
+          <p>{view.signature.above}</p>
+          {view.signature.image ? (
+            <Picture
+              src={view.signature.image}
+              alt="Signature"
+              className="my-[0.6em] ml-auto max-h-[5em] max-w-[15em]"
+            />
+          ) : (
+            <div className="h-[5.5em]" />
+          )}
+          <p className="whitespace-pre-line text-stone-600">
+            {view.signature.below}
+          </p>
+        </div>
+      )}
     </footer>
 
     {view.counterSign && (

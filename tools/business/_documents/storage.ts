@@ -8,6 +8,8 @@ const BUSINESS_FIELDS = [
   "signatory",
   "bank",
   "upiId",
+  "taxNumber",
+  "howToPay",
   "accent",
 ] as const;
 

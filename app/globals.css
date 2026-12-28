@@ -171,7 +171,8 @@
 
 /*
  * A tool that makes a printable document puts it in a `.print-only` element directly under
- * <body>. Printing then shows that alone, on A4; every other page prints as usual.
+ * <body>. Printing then shows that alone, on A4, or on US Letter with `.print-letter` as well;
+ * every other page prints as usual.
  */
 .print-only {
   display: none;
@@ -179,6 +180,11 @@
 
 @page document {
   size: A4;
+  margin: 14mm;
+}
+
+@page document-letter {
+  size: letter;
   margin: 14mm;
 }
 
@@ -201,6 +207,10 @@
     display: block;
     page: document;
     print-color-adjust: exact;
+  }
+
+  .print-only.print-letter {
+    page: document-letter;
   }
 }
 

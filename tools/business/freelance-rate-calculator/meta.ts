@@ -25,12 +25,13 @@ export const meta = defineTool({
   ],
   icon: Briefcase,
   related: [
+    "invoice-generator",
     "quotation-generator",
     "gst-invoice-generator",
     "tds-calculator",
     "us-self-employment-tax-calculator",
   ],
   addedAt: "2026-12-17",
-  updatedAt: "2026-12-17",
+  updatedAt: "2026-12-29",
   status: "stable",
 });
