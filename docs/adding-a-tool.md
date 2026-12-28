@@ -219,6 +219,15 @@ Tools in `tools/media/` share code in `tools/media/_kit/`. Mediabunny reads and 
 - Speech: `SpeechMaker` asks for the language, loads the model and hands over timed text. `speech-files.ts` names the exact files and their checksums; change `SPEECH_VERSION` with every change, because browsers keep the files for good. `speech-parts.ts` cuts recordings at pauses, notices when the model stops early or repeats itself, and builds subtitles. Test a new language on real recordings before you add it to `SPEECH_LANGUAGES`: Hindi, Arabic and French failed with this model.
 - Check saved files with other programs, such as `afinfo` or `ffprobe`.
 
+### Shared parts for SEO tools
+
+Tools in `tools/seo/` share code in `tools/seo/_kit/`. A browser can't read other sites, so these tools work on pasted source, files and lists, and say so.
+
+- `page.ts` reads the source of a page (`readPage`) without running it or putting it into our page. It needs a DOM, so call it only once there is text.
+- `urls.ts` reads one address or a list of them, with an optional site for short paths, and names the lines it can't read.
+- Findings: `components/tool/check-list.tsx` shows them as missing, advice or good. No scores: nobody outside a search engine knows the weights.
+- Say where a rule comes from. A figure that Google doesn't publish, such as the width of a title, is called an estimate. Promise nothing about ranking.
+
 ### Shared parts for security tools
 
 Tools in `tools/security/` share code in `tools/security/_kit/`:
@@ -285,6 +294,8 @@ These need a look on a schedule:
 | Share, chat and video link formats | `share-link-generator`, `whatsapp-link-generator` and `youtube-link-generator` in `tools/social/` | Every January and July                  |
 | Size limits of Gmail and Discord   | The table in `tools/media/video-compressor/content.ts`                                            | Every January and July                  |
 | Giveaway rules of platforms        | `tools/social/giveaway-picker/content.ts` and the Facebook note in its `tool.tsx`                 | Every January and July                  |
+| Google result types and fields     | `tools/seo/schema-markup-generator/kinds.ts` and its `content.ts`                                 | Every January and July                  |
+| Names of AI crawlers               | `tools/seo/robots-txt-generator/logic.ts`                                                         | Every quarter                           |
 
 ## 5. Publish
 

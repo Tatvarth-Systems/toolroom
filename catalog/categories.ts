@@ -10,6 +10,7 @@ import {
   Image as ImageIcon,
   Megaphone,
   Palette,
+  SearchCheck,
   Sheet,
   ShieldCheck,
   Type,
@@ -2279,6 +2280,100 @@ export const categories = [
             question: "Can people check a giveaway draw?",
             answer:
               "Yes. Each draw has a code. Anybody who enters the same code, list and rules gets the same winners.",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "seo",
+    title: "Free SEO tools for your website",
+    name: "Website and SEO tools",
+    shortName: "SEO",
+    description:
+      "Free SEO tools that run in your browser: preview Google results, write schema markup, check a page, test robots.txt and make sitemaps. No sign-up.",
+    intro: [
+      "Small jobs decide whether a website can be found: a title that isn't cut off, a sitemap without mistakes, a robots.txt that doesn't lock Google out. These tools handle them one at a time and explain what they do, so you don't need to be a specialist.",
+      "They work on what you paste or open, in your browser. That means they can also check drafts and pages behind a login, and that nobody else sees what you are working on.",
+    ],
+    icon: SearchCheck,
+    tone: "teal",
+    faq: [
+      {
+        question: "Why don't these tools ask for my web address?",
+        answer:
+          "A browser doesn't allow one site to read another, and these tools use no server. You paste the source of a page instead, which takes two shortcuts: Ctrl+U to see it and Ctrl+A to select it.",
+      },
+      {
+        question: "Can they tell me my position on Google?",
+        answer:
+          "No. That needs data from Google. Search Console gives you your own positions for free, and it is more reliable than any outside estimate.",
+      },
+      {
+        question: "Will these tools get me to the top of the results?",
+        answer:
+          "Nobody can promise that. They help you remove mistakes that hold a page back. The rest is content that answers a question better than others do.",
+      },
+      {
+        question: "Where do the rules come from?",
+        answer:
+          "From Google's own documentation and the published standards, last read in December 2026. Where something is only an estimate, such as the width of a title, the page says so.",
+      },
+    ],
+    groups: [
+      {
+        slug: "search-results",
+        name: "Search results",
+        title: "Google preview, schema and page checks",
+        description:
+          "Preview how a page looks on Google, add structured data for rich results and check titles, headings, links and alt texts. Free, in your browser.",
+        intro: [
+          "What people see on Google is a title, two lines of text and sometimes a price, a date or a photo. These tools help you write the first two and make the page eligible for the rest.",
+          "Check a page before it goes live, or paste one that disappoints and see what is missing.",
+        ],
+        faq: [
+          {
+            question: "What should I fix first on a page?",
+            answer:
+              "Make sure it can be found at all: no noindex tag and no block in robots.txt. Then write a clear title and main heading. Structured data comes after that.",
+          },
+          {
+            question: "Can I check a page that isn't published yet?",
+            answer:
+              "Yes. Paste its source or open the HTML file. Nothing is uploaded, so drafts and internal pages stay private.",
+          },
+          {
+            question: "Do I need a plugin for structured data?",
+            answer:
+              "No. The markup is one block of text that you paste into the page. A plugin is useful when you have hundreds of products that change often.",
+          },
+        ],
+      },
+      {
+        slug: "crawling-and-redirects",
+        name: "Crawling and redirects",
+        title: "Robots.txt and sitemap tools",
+        description:
+          "Write and test a robots.txt, decide which AI crawlers may visit, and make or check XML sitemaps. Free tools that follow Google's published rules.",
+        intro: [
+          "Before a page can appear in search, a crawler has to find it and be allowed to read it. A sitemap helps with the first, and robots.txt decides the second.",
+          "Both are small text files, and one wrong line can hide a whole site. Try your rules here before you upload them.",
+        ],
+        faq: [
+          {
+            question: "Do I need both a sitemap and a robots.txt?",
+            answer:
+              "Neither is required. A sitemap helps new and large sites. A robots.txt is useful when parts of the site shouldn't be crawled, and it can name the sitemap.",
+          },
+          {
+            question: "Why is my page still on Google after I blocked it?",
+            answer:
+              "Blocking stops crawling, not listing. Remove the block and add a noindex tag to the page. Google has to read the page once more to see it.",
+          },
+          {
+            question: "Can I keep AI companies from using my content?",
+            answer:
+              "You can ask them to stay out in robots.txt, and the large ones say that they respect it for training. It works from now on and doesn't undo what was collected before.",
           },
         ],
       },

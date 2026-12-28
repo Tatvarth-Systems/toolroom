@@ -1,3 +1,4 @@
+import type { Check } from "@/components/tool/check-list";
 import {
   decodeEntities,
   encodeEntities,
@@ -149,8 +150,6 @@ export const writeTags = (
     ...line("name", "twitter:card", tags.card || "summary_large_image"),
   ].join("\n");
 };
-
-export type Check = { level: "missing" | "advice" | "good"; text: string };
 
 /** Longer titles and descriptions are cut in many previews; a rule of thumb, not a limit. */
 const LONG_TITLE = 70;

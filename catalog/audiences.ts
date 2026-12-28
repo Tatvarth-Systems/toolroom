@@ -202,6 +202,7 @@ export const audiences = [
     featured: [
       "word-counter",
       "readability-checker",
+      "google-snippet-preview",
       "title-case-converter",
       "character-counter",
       "thread-splitter",
@@ -241,6 +242,7 @@ export const audiences = [
     ],
     featured: [
       "ad-metrics-calculator",
+      "google-snippet-preview",
       "utm-builder",
       "social-image-maker",
       "social-post-character-counter",
