@@ -25,6 +25,7 @@ export const meta = defineTool({
   ],
   icon: Network,
   related: [
+    "redirect-mapper",
     "robots-txt-generator",
     "url-extractor",
     "on-page-seo-checker",

@@ -24,7 +24,7 @@ export const meta = defineTool({
     "cloudflare 522",
   ],
   icon: ListOrdered,
-  related: ["curl-builder", "har-viewer", "url-parser"],
+  related: ["redirect-generator", "curl-builder", "har-viewer", "url-parser"],
   addedAt: "2026-12-22",
   updatedAt: "2026-12-22",
   status: "stable",

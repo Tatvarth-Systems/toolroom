@@ -2352,12 +2352,13 @@ export const categories = [
       {
         slug: "crawling-and-redirects",
         name: "Crawling and redirects",
-        title: "Robots.txt and sitemap tools",
+        title: "Redirect, robots.txt and sitemap tools",
         description:
-          "Write and test a robots.txt, decide which AI crawlers may visit, and make or check XML sitemaps. Free tools that follow Google's published rules.",
+          "Match old pages with new ones, write 301 redirects, test a robots.txt and make XML sitemaps. Free tools for a site that moves or has to be found.",
         intro: [
           "Before a page can appear in search, a crawler has to find it and be allowed to read it. A sitemap helps with the first, and robots.txt decides the second.",
           "Both are small text files, and one wrong line can hide a whole site. Try your rules here before you upload them.",
+          "When pages move, redirects take visitors and Google along. Pair the old addresses with the new ones, then get the rules for your server.",
         ],
         faq: [
           {

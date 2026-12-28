@@ -225,6 +225,7 @@ Tools in `tools/seo/` share code in `tools/seo/_kit/`. A browser can't read othe
 
 - `page.ts` reads the source of a page (`readPage`) without running it or putting it into our page. It needs a DOM, so call it only once there is text.
 - `urls.ts` reads one address or a list of them, with an optional site for short paths, and names the lines it can't read.
+- Redirects: `redirects.ts` reads a list of old and new addresses, shortens chains and takes out loops. `redirect-formats.ts` writes the rules for each server, and lists what a format can't express instead of dropping it. `redirect-output.tsx` shows both. After a change, try the Apache rules on a real server (`httpd` comes with macOS), because `%` and `$` have a meaning of their own there.
 - Findings: `components/tool/check-list.tsx` shows them as missing, advice or good. No scores: nobody outside a search engine knows the weights.
 - Say where a rule comes from. A figure that Google doesn't publish, such as the width of a title, is called an estimate. Promise nothing about ranking.
 
@@ -296,6 +297,8 @@ These need a look on a schedule:
 | Giveaway rules of platforms        | `tools/social/giveaway-picker/content.ts` and the Facebook note in its `tool.tsx`                 | Every January and July                  |
 | Google result types and fields     | `tools/seo/schema-markup-generator/kinds.ts` and its `content.ts`                                 | Every January and July                  |
 | Names of AI crawlers               | `tools/seo/robots-txt-generator/logic.ts`                                                         | Every quarter                           |
+| SPF names of mail services         | `SENDERS` in `tools/developer/spf-dmarc-generator/logic.ts`                                       | Every January and July                  |
+| Google's rules for reviews         | `tools/social/google-review-qr-card/content.ts`                                                   | Every January and July                  |
 
 ## 5. Publish
 

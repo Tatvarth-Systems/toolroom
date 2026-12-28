@@ -24,6 +24,7 @@ export const meta = defineTool({
   ],
   icon: QrCode,
   related: [
+    "google-review-qr-card",
     "whatsapp-link-generator",
     "qr-code-scanner",
     "upi-qr-code-generator",

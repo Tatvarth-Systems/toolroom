@@ -242,6 +242,7 @@ export const audiences = [
     ],
     featured: [
       "ad-metrics-calculator",
+      "search-console-analyzer",
       "google-snippet-preview",
       "utm-builder",
       "social-image-maker",
@@ -271,6 +272,7 @@ export const audiences = [
       "gst-calculator",
       "margin-calculator",
       "qr-code-generator",
+      "google-review-qr-card",
       "whatsapp-link-generator",
       "sign-pdf",
       "shipping-label-cropper",
