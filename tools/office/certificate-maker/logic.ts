@@ -14,6 +14,7 @@ import {
 import { fileNameOf } from "../_kit/file-name";
 import { longDay, readPicture } from "../_kit/letter";
 import { fillText, lookupIn, readList, type MergeList } from "../_kit/merge";
+import { tint } from "../_kit/sheet";
 import { fields, list, text, whole } from "../_kit/work";
 
 export const DESIGNS = [
@@ -214,17 +215,6 @@ export const paperSize = ({
 /** Fonts that come with nearly every device; the drawing has to work without loading any. */
 export const SERIF =
   "Georgia, 'Times New Roman', 'Noto Serif', 'Noto Serif Devanagari', serif";
-
-/** Mixes a colour with white; 0 keeps it. */
-const tint = (color: string, share: number): string =>
-  `#${[1, 3, 5]
-    .map((at) => {
-      const value = parseInt(color.slice(at, at + 2), 16);
-      return Math.round(value + (255 - value) * share)
-        .toString(16)
-        .padStart(2, "0");
-    })
-    .join("")}`;
 
 /** Draws the frame of a design. */
 const drawFrame = (

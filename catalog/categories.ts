@@ -2433,13 +2433,13 @@ export const categories = [
   },
   {
     slug: "office",
-    title: "Free office tools for teams",
+    title: "Free office, resume and planning tools",
     name: "Office tools",
     shortName: "Office",
     description:
-      "Free office tools for small teams: shift plans, Gantt and org charts, offer letters, certificates and mail merge. No account, and staff data stays with you.",
+      "Free office tools: shift plans, Gantt charts, offer letters, certificates, mail merge, resumes, calendars and planners. No account; your data stays with you.",
     intro: [
-      "Offices run on sheets that somebody has to make: who works on Sunday, when the project ends, what the new colleague is offered. These tools make them in minutes and check the parts that people get wrong by hand.",
+      "Offices run on sheets that somebody has to make: who works on Sunday, when the project ends, what the new colleague is offered. Looking for a job or planning a school week takes paper too. These tools make it in minutes and check the parts that people get wrong by hand.",
       "Names, hours and plans are sensitive. Everything is made in your browser and nothing is sent anywhere. You decide if your work is kept on your device or saved as a file.",
     ],
     icon: Building2,
@@ -2520,6 +2520,62 @@ export const categories = [
             question: "Can I add a scanned signature?",
             answer:
               "Yes, as a picture. It is only a picture though, not a digital signature that proves who signed. For that, sign the finished PDF with a certificate.",
+          },
+        ],
+      },
+      {
+        slug: "career",
+        name: "Resume and applications",
+        title: "Resume builder and keyword checker",
+        description:
+          "Write a resume as PDF or Word and compare it with a job ad. No account, no watermark, no invented score, and your details never leave your browser.",
+        intro: [
+          "Most resume sites let you type for half an hour and ask for money at the download button. Here the file is yours at the first click, as PDF and as Word.",
+          "A resume holds your phone number, your employers and your whole working life. It is written and checked on your own device, and nothing is sent to us.",
+        ],
+        faq: [
+          {
+            question: "Do I need a designer template to get noticed?",
+            answer:
+              "For most jobs, no. Clear headings, real numbers and one or two pages do more than colors. For design jobs, show your work in a portfolio and link to it.",
+          },
+          {
+            question: "Should I send PDF or Word?",
+            answer:
+              "PDF, unless the ad asks for Word. A PDF looks the same everywhere. Agencies sometimes want Word so that they can take out your contact details.",
+          },
+          {
+            question: "Can these tools write the text for me?",
+            answer:
+              "No. They ask for the right things, check dates and gaps, and show which words of the ad are missing. The facts and the wording stay yours.",
+          },
+        ],
+      },
+      {
+        slug: "printables",
+        name: "Calendars and printables",
+        title: "Printable calendars, planners and graph paper",
+        description:
+          "Print calendars with Indian holidays, class timetables, planner pages and graph paper in exact sizes. Free PDF and picture files without a watermark.",
+        intro: [
+          "Some things work better on paper: the timetable on the classroom door, the calendar next to the phone, the plan for the week on the fridge.",
+          "Every sheet is drawn in the exact size of your paper, from A5 to A3. You see it before you print, and you can save it as a PDF or a picture instead.",
+        ],
+        faq: [
+          {
+            question: "Why is my print smaller than it should be?",
+            answer:
+              "The print window probably says Fit to page. Set the scale to 100% and choose the same paper as on this site.",
+          },
+          {
+            question: "Can I give the printed sheets to others or sell them?",
+            answer:
+              "Yes. What you make here is yours, for school, work or a shop. There is no mark or address of this site on the sheets.",
+          },
+          {
+            question: "Can I print them at a copy shop?",
+            answer:
+              "Yes. Save a PDF through the print window and take it along on a USB stick or send it by email. A3 is worth it for a wall calendar.",
           },
         ],
       },

@@ -11,7 +11,7 @@ export const meta = defineTool({
   tagline: "Make an email signature for Gmail and Outlook.",
   category: "office",
   group: "letters-and-certificates",
-  audiences: ["small-business", "marketers"],
+  audiences: ["job-seekers", "small-business", "marketers"],
   keywords: [
     "email signature generator",
     "free email signature",

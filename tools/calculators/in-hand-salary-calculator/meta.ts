@@ -11,7 +11,7 @@ export const meta = defineTool({
   tagline: "Find out what a CTC really pays you each month.",
   category: "calculators",
   group: "salary-and-tax",
-  audiences: ["finance", "small-business", "hr-teams"],
+  audiences: ["job-seekers", "finance", "small-business", "hr-teams"],
   keywords: [
     "in hand salary calculator",
     "ctc to in hand salary",

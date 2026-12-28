@@ -1,4 +1,5 @@
 import {
+  BriefcaseBusiness,
   ChartColumn,
   GraduationCap,
   Landmark,
@@ -406,6 +407,43 @@ export const audiences = [
         question: "Can they replace HR software?",
         answer:
           "For a small team, many of the monthly jobs, yes. They don't keep records, approve leave or run payroll, so a company with many employees will want a proper system.",
+      },
+    ],
+  },
+  {
+    slug: "job-seekers",
+    name: "Job seekers",
+    title: "Free tools for job seekers",
+    description:
+      "Free tools for your job search: write a resume, compare it with the ad, work out the in-hand salary and shrink files for upload forms. No account needed.",
+    intro: [
+      "From the first draft of a resume to the question of what an offer of 8 lakh pays out each month. These tools cover the parts of a job search that take an evening each.",
+      "Your resume, salary and documents are personal. They are handled in your browser and never sent to a server, a recruiter or a mailing list.",
+    ],
+    icon: BriefcaseBusiness,
+    featured: [
+      "resume-builder",
+      "resume-keyword-checker",
+      "in-hand-salary-calculator",
+      "compress-pdf-to-size",
+      "merge-pdf",
+      "email-signature-generator",
+    ],
+    faq: [
+      {
+        question: "Will recruiters see what I write here?",
+        answer:
+          "No. This isn't a job portal and there is no profile. Only you have the files, and you decide who gets them.",
+      },
+      {
+        question: "The portal says my resume is too large. What can I do?",
+        answer:
+          "Shrink the PDF to the size that the form allows, such as 200 KB. A resume with real text and without pictures is usually far smaller than that already.",
+      },
+      {
+        question: "How do I compare two job offers?",
+        answer:
+          "Look at what reaches your bank each month, not at the CTC. The in-hand salary calculator puts two offers side by side, with PF, tax and variable pay.",
       },
     ],
   },
