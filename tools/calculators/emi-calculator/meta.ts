@@ -27,6 +27,7 @@ export const meta = defineTool({
   icon: Landmark,
   related: [
     "loan-prepayment-calculator",
+    "mortgage-calculator",
     "compound-interest-calculator",
     "inflation-calculator",
   ],

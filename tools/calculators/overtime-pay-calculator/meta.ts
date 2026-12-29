@@ -26,6 +26,7 @@ export const meta = defineTool({
   ],
   icon: AlarmClockPlus,
   related: [
+    "us-paycheck-calculator",
     "timesheet-calculator",
     "hourly-to-salary-calculator",
     "pto-calculator",

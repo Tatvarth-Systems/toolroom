@@ -24,6 +24,7 @@ export const meta = defineTool({
   ],
   icon: Wallet,
   related: [
+    "mileage-reimbursement-calculator",
     "salary-slip-generator",
     "payment-receipt-generator",
     "amount-in-words",

@@ -100,6 +100,8 @@ export type NumberRules = {
   /** Rejects the maximum itself, e.g. a margin that must stay under 100%. */
   exclusiveMax?: boolean;
   integer?: boolean;
+  /** Digit grouping of the limits in messages; Indian unless set. */
+  locale?: string;
 };
 
 /** Reads a number field: the value when it is usable, or a short message saying what to fix. Blank gives neither. */
@@ -110,21 +112,23 @@ export const readNumber = (
   if (!text.trim()) return {};
   const value = parseAmount(text);
   if (value === undefined) return { error: "Enter a number" };
-  const { min = 0, max, exclusiveMin, exclusiveMax, integer } = rules;
+  const { min = 0, max, exclusiveMin, exclusiveMax, integer, locale } = rules;
+  /** Writes a limit for a message. */
+  const limit = (number: number): string => formatNumber(number, 2, locale);
   if (exclusiveMin ? value <= min : value < min) {
     return {
       error: exclusiveMin
-        ? `Must be more than ${formatNumber(min)}`
+        ? `Must be more than ${limit(min)}`
         : min === 0
           ? "Can't be negative"
-          : `Must be ${formatNumber(min)} or more`,
+          : `Must be ${limit(min)} or more`,
     };
   }
   if (max !== undefined && (exclusiveMax ? value >= max : value > max)) {
     return {
       error: exclusiveMax
-        ? `Must be less than ${formatNumber(max)}`
-        : `Must be ${formatNumber(max)} or less`,
+        ? `Must be less than ${limit(max)}`
+        : `Must be ${limit(max)} or less`,
     };
   }
   if (integer && !Number.isInteger(value))

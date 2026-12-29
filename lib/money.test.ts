@@ -99,6 +99,14 @@ describe("readNumber", () => {
     );
   });
 
+  it("groups the digits of a limit the Indian way unless told otherwise", () => {
+    const rules = { max: 400_000 };
+    expect(readNumber("500000", rules).error).toBe("Must be 4,00,000 or less");
+    expect(readNumber("500000", { ...rules, locale: "en-US" }).error).toBe(
+      "Must be 400,000 or less",
+    );
+  });
+
   it("returns usable values", () => {
     expect(readNumber("1,000")).toEqual({ value: 1000 });
     expect(readNumber("-5", { min: -10 })).toEqual({ value: -5 });

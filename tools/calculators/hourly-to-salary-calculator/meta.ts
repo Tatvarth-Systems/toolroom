@@ -25,6 +25,7 @@ export const meta = defineTool({
   ],
   icon: Banknote,
   related: [
+    "us-paycheck-calculator",
     "overtime-pay-calculator",
     "pto-calculator",
     "timesheet-calculator",

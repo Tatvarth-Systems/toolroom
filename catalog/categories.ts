@@ -2201,7 +2201,7 @@ export const categories = [
     name: "Tools by country",
     shortName: "By country",
     description:
-      "Tools that follow the rules of one country or region, such as European VAT, IBANs, German e-invoices and Schengen days. Free, private and in plain English.",
+      "Tools that follow the rules of one country or region, such as US paychecks and mortgages, European VAT, IBANs, e-invoices and Schengen days. Free and private.",
     intro: [
       "Some questions only have an answer once you say where you are. How much VAT goes on this invoice? Is that bank number complete? How many days may I still spend in Spain? Each tool here follows the rules of one place and names them.",
       "They help people who live there as much as people who work with it from abroad, such as a freelancer with a client in Munich. Rates and limits come from official sources wherever we could read them, and each page says when they were checked.",
@@ -2212,7 +2212,7 @@ export const categories = [
       {
         question: "Which countries are covered?",
         answer:
-          "This section starts with the European Union and the Schengen area. Tax tools for the UK, the US, Canada and Australia are in the business section, and the calculators have tools for India.",
+          "The United States, the European Union and the Schengen area so far. More tax tools for the UK, the US, Canada and Australia are in the business section, and the calculators have tools for India.",
       },
       {
         question: "Are the results official?",
@@ -2226,6 +2226,34 @@ export const categories = [
       },
     ],
     groups: [
+      {
+        slug: "united-states",
+        name: "United States",
+        title: "US calculators: paycheck, mortgage, tax",
+        description:
+          "Work out US take-home pay, a full mortgage payment, sales tax in any state, 401(k) growth, mileage claims and tax residency days. Free and private.",
+        intro: [
+          "Money in the US comes with lines that surprise you. A salary shrinks on payday, a mortgage grows by tax and insurance, and the price on the shelf isn't the price at the register. These calculators show each line, so you can see where the difference comes from.",
+          "Federal figures come from the IRS and cover 2026 and 2027. State rules differ too much to copy all of them, so where they matter, you enter your own state's or city's rate and the page tells you where to find it.",
+        ],
+        faq: [
+          {
+            question: "Are the 2027 tax figures final?",
+            answer:
+              "Yes. The brackets, the standard deduction, the 401(k) limits and the mileage rates were published by the IRS by the end of December 2026. If Congress changes a rule during the year, the pages have to follow.",
+          },
+          {
+            question: "Can I use these if I don't live in the US?",
+            answer:
+              "Yes, for example to judge a job offer from there, to price an order for an American customer, or to count your days before you become a tax resident. Tax for nonresidents follows other rules, which the pages point out.",
+          },
+          {
+            question: "Which one is for freelancers?",
+            answer:
+              "The self-employment tax calculator in the business section, together with the mileage calculator here. The paycheck calculator is for employees, because nobody withholds tax from freelance income.",
+          },
+        ],
+      },
       {
         slug: "europe",
         name: "Europe",

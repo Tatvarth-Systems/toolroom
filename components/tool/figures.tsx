@@ -15,13 +15,15 @@ export const useFigures = <K extends string>(
   example: Readonly<Record<K, string>>,
   /** Values to keep when cleared, such as a usual number of working days. */
   keep: Partial<Record<K, string>> = {},
+  /** Digit grouping for limits in error messages, for tools made for one country. */
+  locale?: string,
 ) => {
   const [typed, setTyped] = useState<Partial<Record<K, string>>>({});
 
   /** Reads one field and prepares the props for its input. */
   const figure = (key: K, rules?: NumberRules) => {
     const value = typed[key] ?? example[key];
-    const { value: number, error } = readNumber(value, rules);
+    const { value: number, error } = readNumber(value, { locale, ...rules });
     return {
       number,
       error,
