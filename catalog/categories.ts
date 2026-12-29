@@ -2201,7 +2201,7 @@ export const categories = [
     name: "Tools by country",
     shortName: "By country",
     description:
-      "Tools that follow the rules of one country or region, such as US paychecks and mortgages, European VAT, IBANs, e-invoices and Schengen days. Free and private.",
+      "Tools that follow the rules of one country or region, such as US paychecks, UK take-home pay and stamp duty, European VAT and Schengen days. Free and private.",
     intro: [
       "Some questions only have an answer once you say where you are. How much VAT goes on this invoice? Is that bank number complete? How many days may I still spend in Spain? Each tool here follows the rules of one place and names them.",
       "They help people who live there as much as people who work with it from abroad, such as a freelancer with a client in Munich. Rates and limits come from official sources wherever we could read them, and each page says when they were checked.",
@@ -2212,7 +2212,7 @@ export const categories = [
       {
         question: "Which countries are covered?",
         answer:
-          "The United States, the European Union and the Schengen area so far. More tax tools for the UK, the US, Canada and Australia are in the business section, and the calculators have tools for India.",
+          "The United States, the United Kingdom, the European Union and the Schengen area so far. More tax tools for the UK, the US, Canada and Australia are in the business section, and the calculators have tools for India.",
       },
       {
         question: "Are the results official?",
@@ -2251,6 +2251,34 @@ export const categories = [
             question: "Which one is for freelancers?",
             answer:
               "The self-employment tax calculator in the business section, together with the mileage calculator here. The paycheck calculator is for employees, because nobody withholds tax from freelance income.",
+          },
+        ],
+      },
+      {
+        slug: "united-kingdom",
+        name: "United Kingdom",
+        title: "UK calculators: salary, stamp duty, holiday",
+        description:
+          "Work out UK take-home pay, stamp duty in all four nations, holiday entitlement, redundancy pay and the full cost of an employee. Free and private.",
+        intro: [
+          "The UK has one payroll system but not one set of rules. Income Tax differs in Scotland, the tax on buying a home differs in Scotland and Wales, and redundancy limits differ in Northern Ireland. These calculators ask where you are and use the right figures.",
+          "They answer both sides of the desk: what an employee takes home, is owed and may take off, and what the same person costs the employer. Figures come from GOV.UK and the Scottish and Welsh governments, for the tax year that ends on 5 April 2027.",
+        ],
+        faq: [
+          {
+            question: "Which tax year do these cover?",
+            answer:
+              "The year from 6 April 2026 to 5 April 2027. The redundancy calculator also has the limits of the year before, because the date your job ended decides which ones apply.",
+          },
+          {
+            question: "Do they work for Scotland, Wales and Northern Ireland?",
+            answer:
+              "Yes. You choose the nation where it makes a difference. Holiday rules and National Insurance are the same everywhere, so those pages don't ask.",
+          },
+          {
+            question: "Where are the VAT and late payment calculators?",
+            answer:
+              "In the business section, under tax by country. They came first and kept their address. Both are for UK businesses and use the current rates.",
           },
         ],
       },

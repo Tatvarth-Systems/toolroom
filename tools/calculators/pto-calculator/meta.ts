@@ -27,6 +27,7 @@ export const meta = defineTool({
   related: [
     "hourly-to-salary-calculator",
     "overtime-pay-calculator",
+    "uk-holiday-entitlement-calculator",
     "working-days-calculator",
     "staff-rota-maker",
   ],

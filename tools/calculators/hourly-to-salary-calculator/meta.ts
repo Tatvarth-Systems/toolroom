@@ -26,9 +26,9 @@ export const meta = defineTool({
   icon: Banknote,
   related: [
     "us-paycheck-calculator",
+    "uk-take-home-pay-calculator",
     "overtime-pay-calculator",
     "pto-calculator",
-    "timesheet-calculator",
     "freelance-rate-calculator",
   ],
   addedAt: "2026-12-28",

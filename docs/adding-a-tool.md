@@ -338,6 +338,11 @@ These need a look on a schedule:
 | IBAN and VAT number formats          | `tools/country-tools/_kit/iban-formats.ts` and `eu-vat-number-validator/logic.ts` there               | Every January                            |
 | Schengen countries, EES and ETIAS    | `tools/country-tools/schengen-calculator/content.ts`                                                  | Every quarter                            |
 | XRechnung version and German dates   | `XRECHNUNG_PROFILE` in `tools/country-tools/_einvoice/model.ts`, and the text of both e-invoice tools | Every January and July                   |
+| UK payroll, tax bands, minimum wage  | `tools/country-tools/_kit/uk.ts`, and the text of the UK pay and employer tools                       | Every April, and after each Budget       |
+| UK student loan thresholds           | `LOAN_THRESHOLDS` in `uk-take-home-pay-calculator/logic.ts` there, and its text                       | Every April                              |
+| SDLT, LBTT and LTT                   | `tools/country-tools/uk-stamp-duty-calculator/logic.ts` and its `content.ts`                          | Every April, and after each Budget       |
+| UK redundancy limits                 | `LIMITS` in `tools/country-tools/uk-redundancy-pay-calculator/logic.ts` and its text                  | Every April                              |
+| UK holiday rules                     | `tools/country-tools/uk-holiday-entitlement-calculator/logic.ts` and its text                         | Every January                            |
 | TDS rates and limits                 | `tools/business/tds-calculator/rules.ts`                                                              | After the Union Budget, and every April  |
 | GST rates                            | `lib/gst.ts`                                                                                          | After each GST Council meeting           |
 | Landlord PAN limit (HRA)             | `tools/business/rent-receipt-generator/logic.ts`                                                      | After the Union Budget, and every April  |

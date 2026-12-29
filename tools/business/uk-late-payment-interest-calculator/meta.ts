@@ -33,7 +33,7 @@ export const meta = defineTool({
   related: [
     "invoice-generator",
     "uk-vat-calculator",
-    "msme-interest-calculator",
+    "uk-employer-cost-calculator",
     "payment-receipt-generator",
   ],
   addedAt: "2026-12-17",
