@@ -23,8 +23,13 @@ export const meta = defineTool({
     "capitalize my title",
   ],
   icon: Heading,
-  related: ["case-converter", "word-counter", "readability-checker"],
+  related: [
+    "citation-generator",
+    "case-converter",
+    "word-counter",
+    "readability-checker",
+  ],
   addedAt: "2026-12-22",
-  updatedAt: "2026-12-22",
+  updatedAt: "2026-12-29",
   status: "stable",
 });

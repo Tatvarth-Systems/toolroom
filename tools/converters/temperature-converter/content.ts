@@ -61,7 +61,7 @@ export const content = defineContent({
     {
       heading: "Oven settings",
       paragraphs: [
-        "Recipes from the US give oven heat in Fahrenheit. Ovens sold in India and Europe are marked in Celsius, usually in steps of 10, so round to the nearest mark. For a fan oven, many recipes suggest going about 20 °C lower than the conventional setting.",
+        "Recipes from the US give oven heat in Fahrenheit. Ovens sold in India and Europe are marked in Celsius, usually in steps of 10, so round to the nearest mark. For a fan oven, many recipes suggest going about 20 °C lower than the conventional setting. The [recipe scaler](/tools/recipe-scaler) lists gas marks too.",
       ],
       table: {
         caption: "Common oven temperatures",

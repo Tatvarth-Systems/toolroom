@@ -49,7 +49,7 @@ export const content = defineContent({
       heading: "Turning grams back into cups",
       paragraphs: [
         "Type a weight such as `200 g` and the page shows it as cups and spoons to the nearest quarter teaspoon. It picks marks you will find on a normal set: quarter, third, half, two thirds and three quarters.",
-        "Oven heat and plain volumes have their own pages: the [temperature converter](/tools/temperature-converter) and the [volume converter](/tools/volume-converter).",
+        "To convert or resize a whole list of ingredients, paste it into the [recipe scaler](/tools/recipe-scaler). Oven heat and plain volumes have their own pages: the [temperature converter](/tools/temperature-converter) and the [volume converter](/tools/volume-converter).",
       ],
     },
   ],

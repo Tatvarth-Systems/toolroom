@@ -26,8 +26,14 @@ export const meta = defineTool({
     "mm to inches",
   ],
   icon: Ruler,
-  related: ["area-converter", "weight-converter", "speed-converter"],
+  related: [
+    "shoe-size-converter",
+    "clothing-size-converter",
+    "area-converter",
+    "weight-converter",
+    "speed-converter",
+  ],
   addedAt: "2026-12-22",
-  updatedAt: "2026-12-22",
+  updatedAt: "2026-12-29",
   status: "stable",
 });

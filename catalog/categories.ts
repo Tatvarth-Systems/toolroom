@@ -1587,11 +1587,11 @@ export const categories = [
       {
         slug: "study",
         name: "Study",
-        title: "CGPA, attendance and marks calculators",
+        title: "GPA, CGPA, marks and citation tools",
         description:
-          "Convert CGPA to percentage, work out SGPA, check your attendance and find the marks you need in the final exam. Free, private student calculators.",
+          "Work out a GPA or CGPA, find the marks you need in the final, check attendance and write APA, MLA or Harvard citations. Free, private student tools.",
         intro: [
-          "Sums students do every semester: turning grades into a CGPA or a percentage, seeing how many classes can be missed, and finding the marks needed to pass.",
+          "Jobs students do every semester: turning grades into a GPA or CGPA, seeing how many classes can be missed, finding the marks needed to pass, and writing the reference list.",
         ],
       },
       {
@@ -1653,7 +1653,7 @@ export const categories = [
       {
         question: "Which units can I convert?",
         answer:
-          "Everyday units such as length, weight and temperature, science and engineering units such as pressure and energy, and digital units such as data sizes and number bases. Land units, cooking measures and fuel economy each have their own converter.",
+          "Everyday units such as length, weight and temperature, science and engineering units such as pressure and energy, and digital units such as data sizes and number bases. Land units, cooking measures, shoe and clothing sizes and fuel economy each have their own converter.",
       },
       {
         question: "How precise are the conversions?",
@@ -1670,11 +1670,11 @@ export const categories = [
       {
         slug: "everyday",
         name: "Everyday units",
-        title: "Length, weight and temperature converters",
+        title: "Length, weight, size and cooking converters",
         description:
-          "Convert length, weight, volume, area, temperature, land and cooking units between metric and imperial. Free, precise and in your browser.",
+          "Convert length, weight, temperature and land units, shoe and clothing sizes between countries, and whole recipes. Free, and in your browser.",
         intro: [
-          "Switch between centimetres and inches, kilograms and pounds, Celsius and Fahrenheit, and other everyday units.",
+          "Switch between centimetres and inches, kilograms and pounds, or Celsius and Fahrenheit. There are also converters for shoe and clothing sizes, and one that resizes a recipe.",
         ],
       },
       {
