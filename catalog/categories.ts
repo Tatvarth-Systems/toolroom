@@ -2201,7 +2201,7 @@ export const categories = [
     name: "Tools by country",
     shortName: "By country",
     description:
-      "Tools that follow the rules of one country or region, such as US paychecks, UK take-home pay and stamp duty, European VAT and Schengen days. Free and private.",
+      "Tools that follow the rules of one country or region, such as US paychecks, UK stamp duty, European VAT, Canadian mortgages and UAE gratuity. Free and private.",
     intro: [
       "Some questions only have an answer once you say where you are. How much VAT goes on this invoice? Is that bank number complete? How many days may I still spend in Spain? Each tool here follows the rules of one place and names them.",
       "They help people who live there as much as people who work with it from abroad, such as a freelancer with a client in Munich. Rates and limits come from official sources wherever we could read them, and each page says when they were checked.",
@@ -2212,7 +2212,7 @@ export const categories = [
       {
         question: "Which countries are covered?",
         answer:
-          "The United States, the United Kingdom, the European Union and the Schengen area so far. More tax tools for the UK, the US, Canada and Australia are in the business section, and the calculators have tools for India.",
+          "The United States, the United Kingdom, the European Union and the Schengen area, Canada, Australia and the United Arab Emirates. More tax tools for some of them are in the business section, and the calculators have tools for India.",
       },
       {
         question: "Are the results official?",
@@ -2308,6 +2308,34 @@ export const categories = [
             question: "Do the tools for the EU also work for the UK?",
             answer:
               "The IBAN validator does, and so does the Schengen calculator for British travellers. UK VAT has its own rates and rules, so use the UK VAT calculator for that.",
+          },
+        ],
+      },
+      {
+        slug: "canada-australia-uae",
+        name: "Canada, Australia and UAE",
+        title: "Canada, Australia and UAE calculators",
+        description:
+          "Work out Canadian mortgages and paycheques, Australian take-home pay with HELP and super, and end-of-service gratuity in the UAE. Free and private.",
+        intro: [
+          "Three countries where many people arrive for a job and have to learn the pay system fast. What does a $90,000 package mean once super is taken out? Which province leaves you with more? How much gratuity is due after six years in Dubai?",
+          "These calculators answer with the current rules of each country, and say where a rule is unclear or not covered. The figures come from the Canada Revenue Agency, Australian government sources and the UAE government portal.",
+        ],
+        faq: [
+          {
+            question: "Which years do these cover?",
+            answer:
+              "Canadian pay is for January to December 2027. Australian pay is for the tax year from 1 July 2026 to 30 June 2027. UAE gratuity follows the labour law in force since February 2022.",
+          },
+          {
+            question: "Is Quebec included?",
+            answer:
+              "In the mortgage calculator, yes. The take-home pay calculator leaves Quebec out, because the province has its own income tax, pension plan and parental insurance.",
+          },
+          {
+            question: "Where are the sales tax calculators?",
+            answer:
+              "GST, HST and PST for Canada and GST for Australia are in the business section, under tax by country. The ABN validator for Australian business numbers is there too.",
           },
         ],
       },

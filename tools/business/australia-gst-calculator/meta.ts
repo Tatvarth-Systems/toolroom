@@ -24,7 +24,12 @@ export const meta = defineTool({
     "gst free items calculator",
   ],
   icon: Sun,
-  related: ["abn-validator", "margin-calculator", "quotation-generator"],
+  related: [
+    "australia-take-home-pay-calculator",
+    "abn-validator",
+    "margin-calculator",
+    "quotation-generator",
+  ],
   addedAt: "2026-12-17",
   updatedAt: "2026-12-17",
   status: "stable",

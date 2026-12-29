@@ -343,6 +343,10 @@ These need a look on a schedule:
 | SDLT, LBTT and LTT                   | `tools/country-tools/uk-stamp-duty-calculator/logic.ts` and its `content.ts`                          | Every April, and after each Budget       |
 | UK redundancy limits                 | `LIMITS` in `tools/country-tools/uk-redundancy-pay-calculator/logic.ts` and its text                  | Every April                              |
 | UK holiday rules                     | `tools/country-tools/uk-holiday-entitlement-calculator/logic.ts` and its text                         | Every January                            |
+| Canadian payroll and tax             | `tools/country-tools/_kit/canada.ts`, `canada-take-home-pay-calculator/logic.ts` there, and its text  | Every December, and again in June        |
+| Canadian mortgage rules, CMHC        | `tools/country-tools/canada-mortgage-calculator/logic.ts` and its text                                | Every January and July                   |
+| Australian tax, loans, super, wage   | `tools/country-tools/_kit/australia.ts`, and the text of the Australian pay tool                      | Every July, and after each Budget        |
+| UAE gratuity rules                   | `RULES` in `tools/country-tools/uae-gratuity-calculator/logic.ts` and its text                        | Every January and July                   |
 | TDS rates and limits                 | `tools/business/tds-calculator/rules.ts`                                                              | After the Union Budget, and every April  |
 | GST rates                            | `lib/gst.ts`                                                                                          | After each GST Council meeting           |
 | Landlord PAN limit (HRA)             | `tools/business/rent-receipt-generator/logic.ts`                                                      | After the Union Budget, and every April  |

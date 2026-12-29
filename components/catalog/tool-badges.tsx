@@ -4,6 +4,7 @@ import { Badge } from "@/components/ui/badge";
 
 /** Short country names for badges. */
 const COUNTRY_NAMES: Readonly<Record<ToolCountry, string>> = {
+  AE: "UAE",
   AU: "Australia",
   CA: "Canada",
   DE: "Germany",

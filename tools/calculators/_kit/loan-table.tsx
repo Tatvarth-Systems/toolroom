@@ -11,16 +11,17 @@ import { roundTo } from "@/lib/money";
 
 import { byLoanYear, type LoanRow } from "./loan";
 
-const VIEWS = [
-  { value: "year", label: "By year" },
-  { value: "month", label: "By month" },
-] as const;
+type View = "year" | "payment";
 
 /** Writes a schedule as CSV, with plain numbers a spreadsheet can add up. */
-const scheduleCsv = (rows: readonly LoanRow[], withExtra: boolean): string =>
+const scheduleCsv = (
+  rows: readonly LoanRow[],
+  withExtra: boolean,
+  step: string,
+): string =>
   [
     [
-      "Month",
+      step,
       "Paid",
       "Interest",
       "Principal",
@@ -41,27 +42,34 @@ const scheduleCsv = (rows: readonly LoanRow[], withExtra: boolean): string =>
     .map((cells) => cells.join(","))
     .join("\r\n");
 
-/** A repayment schedule by year or month, with a CSV download of every month. */
+/** A repayment schedule by year or month, with a CSV download of every payment. */
 export const LoanTable = ({
   rows,
   money,
   filename,
   withExtra = false,
+  perYear = 12,
 }: {
   rows: readonly LoanRow[];
   money: (value: number) => string;
   filename: string;
   withExtra?: boolean;
+  /** Payments in a year; the rows are numbered by payment when it isn't 12. */
+  perYear?: number;
 }) => {
-  const [view, setView] = useState<(typeof VIEWS)[number]["value"]>("year");
-  const shown = view === "year" ? byLoanYear(rows) : rows;
+  const [view, setView] = useState<View>("year");
+  const shown = view === "year" ? byLoanYear(rows, perYear) : rows;
+  const step = perYear === 12 ? "Month" : "Payment";
 
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <SegmentedControl
           label="Show schedule"
-          options={VIEWS}
+          options={[
+            { value: "year", label: "By year" },
+            { value: "payment", label: `By ${step.toLowerCase()}` },
+          ]}
           value={view}
           onChange={setView}
         />
@@ -70,7 +78,7 @@ export const LoanTable = ({
           size="sm"
           onClick={() =>
             downloadText(
-              scheduleCsv(rows, withExtra),
+              scheduleCsv(rows, withExtra, step),
               filename,
               "text/csv;charset=utf-8",
             )
@@ -83,7 +91,7 @@ export const LoanTable = ({
       <FigureTable
         caption="Repayment schedule"
         head={[
-          view === "year" ? "Year" : "Month",
+          view === "year" ? "Year" : step,
           "Interest",
           "Principal",
           ...(withExtra ? ["Of which extra"] : []),

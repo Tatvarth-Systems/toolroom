@@ -25,6 +25,7 @@ export const meta = defineTool({
   ],
   icon: HandCoins,
   related: [
+    "uae-gratuity-calculator",
     "in-hand-salary-calculator",
     "epf-calculator",
     "date-difference-calculator",

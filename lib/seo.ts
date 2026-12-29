@@ -17,6 +17,7 @@ export type Crumb = { name: string; path: string };
 
 /** Open Graph locale for tools made for one country; every other page uses the site's own. */
 const COUNTRY_LOCALES: Readonly<Record<ToolCountry, string>> = {
+  AE: "en_AE",
   AU: "en_AU",
   CA: "en_CA",
   DE: "en_DE",

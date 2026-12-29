@@ -25,6 +25,7 @@ export const meta = defineTool({
   ],
   icon: House,
   related: [
+    "canada-mortgage-calculator",
     "loan-prepayment-calculator",
     "emi-calculator",
     "us-paycheck-calculator",
