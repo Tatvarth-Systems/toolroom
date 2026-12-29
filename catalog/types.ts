@@ -79,7 +79,7 @@ export type ToolStatus = "draft" | "beta" | "stable";
 export type ToolProcessing = "browser" | "server";
 
 /** A country other than India that a tool is made for, as an ISO 3166-1 code. */
-export type ToolCountry = "AU" | "CA" | "GB" | "US";
+export type ToolCountry = "AU" | "CA" | "DE" | "GB" | "US";
 
 /** Everything the catalog knows about a tool without loading its UI or long-form copy. */
 export type ToolMeta = {

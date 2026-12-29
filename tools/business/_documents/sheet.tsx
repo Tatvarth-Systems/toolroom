@@ -37,8 +37,8 @@ const Heading = ({ children }: { children: string }) => (
 /** Label and value pairs in two columns. */
 const Facts = ({ facts }: { facts: readonly ViewFact[] }) => (
   <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-[1.2em] gap-y-[0.15em]">
-    {facts.map((fact) => (
-      <div key={fact.label} className="contents">
+    {facts.map((fact, index) => (
+      <div key={index} className="contents">
         <dt className="text-stone-600">{fact.label}</dt>
         <dd className="wrap-anywhere">{fact.value}</dd>
       </div>
@@ -197,8 +197,8 @@ export const DocumentSheet = ({
           )}
         </div>
         <dl className="w-[25em] shrink-0">
-          {view.totals.map((total) => (
-            <TotalRow key={total.label} total={total} />
+          {view.totals.map((total, index) => (
+            <TotalRow key={index} total={total} />
           ))}
         </dl>
       </div>

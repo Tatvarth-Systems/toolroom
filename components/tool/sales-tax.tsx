@@ -26,6 +26,8 @@ type SalesTaxCalculatorProps = {
   /** What the tax is called, e.g. "VAT". */
   taxName: string;
   currency: string;
+  /** Sign in front of amounts; worked out from the currency when left out. */
+  symbol?: string;
   /** Every tax on the sale, each worked out on the price before tax. */
   parts: readonly TaxPart[];
   /** The price shown on arrival: before tax, with tax, and the tax alone. */
@@ -44,6 +46,7 @@ type SalesTaxCalculatorProps = {
 export const SalesTaxCalculator = ({
   taxName,
   currency,
+  symbol = currency === "GBP" ? "£" : "$",
   parts,
   example,
   children,
@@ -176,14 +179,14 @@ export const SalesTaxCalculator = ({
             <NumberField
               key={mode}
               label={amountLabels[mode]}
-              prefix={currency === "GBP" ? "£" : "$"}
+              prefix={symbol}
               {...amount.props}
             />
             {children}
             {offersUntaxed && (
               <NumberField
                 label={untaxedLabel}
-                prefix="$"
+                prefix={symbol}
                 hint={
                   mode === "add"
                     ? "Optional, on top of the price"

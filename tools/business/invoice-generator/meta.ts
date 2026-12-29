@@ -30,6 +30,7 @@ export const meta = defineTool({
     "estimate-generator",
     "commercial-invoice-generator",
     "gst-invoice-generator",
+    "e-invoice-generator",
     "uk-vat-calculator",
     "uk-late-payment-interest-calculator",
     "freelance-rate-calculator",

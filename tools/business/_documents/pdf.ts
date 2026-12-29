@@ -325,7 +325,15 @@ const drawClosing = (pen: Pen, view: DocumentView, y: number): number => {
     });
     end = Math.max(
       end,
-      drawFacts(pen, view.payment, bankX, heading + 1, 74, 130),
+      drawFacts(
+        pen,
+        view.payment,
+        bankX,
+        heading + 1,
+        74,
+        // Without a signature beside it, a long IBAN fits on one line.
+        view.signature.none ? 260 : 130,
+      ),
     );
   }
 

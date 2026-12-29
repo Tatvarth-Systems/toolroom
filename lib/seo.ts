@@ -19,6 +19,7 @@ export type Crumb = { name: string; path: string };
 const COUNTRY_LOCALES: Readonly<Record<ToolCountry, string>> = {
   AU: "en_AU",
   CA: "en_CA",
+  DE: "en_DE",
   GB: "en_GB",
   US: "en_US",
 };

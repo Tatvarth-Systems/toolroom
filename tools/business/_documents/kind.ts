@@ -42,4 +42,13 @@ export type DocumentKind<D extends BaseDraft> = {
    */
   ownDetails?: boolean;
   conversions?: readonly Conversion<D>[];
+  /** A file made for programs, which matters more than the PDF, such as the XML of an e-invoice. */
+  dataFile?: {
+    /** Button text, e.g. "Download XML". */
+    label: string;
+    type: string;
+    build: (draft: D) => { name: string; text: string };
+    /** What the PDF button says beside it. */
+    pdfLabel: string;
+  };
 };

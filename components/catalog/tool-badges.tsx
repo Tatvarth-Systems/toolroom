@@ -6,6 +6,7 @@ import { Badge } from "@/components/ui/badge";
 const COUNTRY_NAMES: Readonly<Record<ToolCountry, string>> = {
   AU: "Australia",
   CA: "Canada",
+  DE: "Germany",
   GB: "UK",
   US: "US",
 };

@@ -2,13 +2,21 @@
 
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowRight, Download, FilePlus, Printer, Undo2 } from "lucide-react";
+import {
+  ArrowRight,
+  Download,
+  FileCode2,
+  FilePlus,
+  Printer,
+  Undo2,
+} from "lucide-react";
 import { createPortal } from "react-dom";
 
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { todayIso } from "@/lib/dates";
+import { downloadText } from "@/lib/download";
 import { useHydrated } from "@/lib/use-hydrated";
 import { usePrintTitle } from "@/lib/use-print-title";
 import { cn } from "@/lib/utils";
@@ -165,6 +173,7 @@ const Workspace = <D extends BaseDraft>({
     [views],
   );
   const isExample = draft.seller.name === kind.example.seller.name;
+  const { dataFile } = kind;
 
   /** Builds and saves the PDF, reporting a failure instead of doing nothing. */
   const download = async () => {
@@ -196,9 +205,25 @@ const Workspace = <D extends BaseDraft>({
       {hydrated && <PrintCopies views={views} copies={copies} />}
 
       <div className="flex flex-wrap items-center gap-2">
-        <Button onClick={download} disabled={busy || foreign.length > 0}>
+        {dataFile && (
+          <Button
+            disabled={!isExample && problems.length > 0}
+            onClick={() => {
+              const { name, text } = dataFile.build(draft);
+              downloadText(text, name, dataFile.type);
+            }}
+          >
+            <FileCode2 aria-hidden="true" />
+            {dataFile.label}
+          </Button>
+        )}
+        <Button
+          variant={dataFile ? "secondary" : "primary"}
+          onClick={download}
+          disabled={busy || foreign.length > 0}
+        >
           <Download aria-hidden="true" />
-          {busy ? "Making PDF…" : "Download PDF"}
+          {busy ? "Making PDF…" : (dataFile?.pdfLabel ?? "Download PDF")}
         </Button>
         <Button variant="secondary" onClick={() => window.print()}>
           <Printer aria-hidden="true" />
@@ -262,6 +287,17 @@ const Workspace = <D extends BaseDraft>({
         <p className="text-sm text-muted">
           This is an example with made-up details. Press Start my {kind.noun}{" "}
           for a blank one.
+        </p>
+      )}
+
+      {!isExample && dataFile && problems.length > 0 && (
+        <p role="status" className="text-sm text-warning">
+          {dataFile.label} works once{" "}
+          {problems.length === 1
+            ? "this is fixed"
+            : `these ${problems.length} points are fixed`}
+          : {problems[0]}
+          {problems.length > 1 && " The preview lists the others."}
         </p>
       )}
 

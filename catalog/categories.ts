@@ -8,6 +8,7 @@ import {
   CodeXml,
   FileText,
   Folders,
+  Globe2,
   Image as ImageIcon,
   Megaphone,
   MonitorCheck,
@@ -2189,6 +2190,68 @@ export const categories = [
             question: "How current are the rates?",
             answer:
               "They were checked in December 2026 on official sites, including GOV.UK, the Bank of England, the IRS, the Canada Revenue Agency and business.gov.au. Check again if you're reading this long after that.",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "country-tools",
+    title: "Free tools by country and region",
+    name: "Tools by country",
+    shortName: "By country",
+    description:
+      "Tools that follow the rules of one country or region, such as European VAT, IBANs, German e-invoices and Schengen days. Free, private and in plain English.",
+    intro: [
+      "Some questions only have an answer once you say where you are. How much VAT goes on this invoice? Is that bank number complete? How many days may I still spend in Spain? Each tool here follows the rules of one place and names them.",
+      "They help people who live there as much as people who work with it from abroad, such as a freelancer with a client in Munich. Rates and limits come from official sources wherever we could read them, and each page says when they were checked.",
+    ],
+    icon: Globe2,
+    tone: "emerald",
+    faq: [
+      {
+        question: "Which countries are covered?",
+        answer:
+          "This section starts with the European Union and the Schengen area. Tax tools for the UK, the US, Canada and Australia are in the business section, and the calculators have tools for India.",
+      },
+      {
+        question: "Are the results official?",
+        answer:
+          "No. They are a careful estimate or a check of the format. For a tax return, a border crossing or a large payment, confirm with the authority or the bank. Each page links or names the right one.",
+      },
+      {
+        question: "Is what I type sent anywhere?",
+        answer:
+          "No. Bank numbers, invoices and travel dates are handled in your browser. That is also why these tools can't look anything up in an official register.",
+      },
+    ],
+    groups: [
+      {
+        slug: "europe",
+        name: "Europe",
+        title: "Tools for Europe: VAT, IBAN, e-invoices",
+        description:
+          "Open and create e-invoices, check IBANs and EU VAT numbers, work out VAT in all 27 countries and count your Schengen days. Free and private.",
+        intro: [
+          "Trading and travelling in Europe comes with its own paperwork. An XML file arrives where you expected a PDF, a customer asks for your VAT number, a bank refuses an IBAN with one digit missing. These tools read, check and explain those things.",
+          "The VAT and bank tools cover every EU country, not only the large ones. The e-invoice tools handle the formats German companies now use with each other, and the Schengen calculator counts your 90 days the way a border guard does.",
+        ],
+        faq: [
+          {
+            question: "Which e-invoice formats can I open?",
+            answer:
+              "XRechnung, ZUGFeRD, Factur-X and Peppol BIS invoices, as an XML file or as a PDF with the XML inside. The viewer turns them into a normal page that you can read, print or save.",
+          },
+          {
+            question:
+              "Can these tools confirm that a VAT number is registered?",
+            answer:
+              "No. They check the format and the check digits, which finds typing errors. Whether a number is active is only known to VIES, the free search of the European Commission.",
+          },
+          {
+            question: "Do the tools for the EU also work for the UK?",
+            answer:
+              "The IBAN validator does, and so does the Schengen calculator for British travellers. UK VAT has its own rates and rules, so use the UK VAT calculator for that.",
           },
         ],
       },

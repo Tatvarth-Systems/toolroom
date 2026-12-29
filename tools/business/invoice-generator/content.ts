@@ -51,7 +51,7 @@ export const content = defineContent({
       heading: "Rules that catch people out",
       paragraphs: [
         "In Australia, a business registered for GST must write “Tax invoice” on the page and give its ABN. From $1,000 the customer's name or ABN has to be there too. This page changes the heading for you when you charge tax in Australian dollars, and you can type any other heading, such as Rechnung or Facture.",
-        "In some countries a PDF isn't enough for sales to other businesses, because the law asks for an electronic invoice in a set format. Italy and Poland are examples, and Germany follows in 2027 and 2028. This tool makes a PDF only. In India, GST has its own rules, so use the [GST invoice generator](/tools/gst-invoice-generator) there.",
+        "In some countries a PDF isn't enough for sales to other businesses, because the law asks for an electronic invoice in a set format. Italy and Poland are examples, and Germany follows in 2027 and 2028. This tool makes a PDF only. For a German customer, the [XRechnung generator](/tools/e-invoice-generator) writes the file they need. In India, GST has its own rules, so use the [GST invoice generator](/tools/gst-invoice-generator) there.",
       ],
     },
   ],

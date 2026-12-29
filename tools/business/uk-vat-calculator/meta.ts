@@ -25,6 +25,7 @@ export const meta = defineTool({
   icon: PoundSterling,
   related: [
     "invoice-generator",
+    "eu-vat-calculator",
     "uk-late-payment-interest-calculator",
     "margin-calculator",
     "quotation-generator",
