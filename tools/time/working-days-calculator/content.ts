@@ -5,7 +5,7 @@ export const content = defineContent({
     "Choose whether to count the days or to find an end date.",
     "Enter the first day, and either the last day or the number of working days.",
     "Pick your weekly days off, such as Sunday only, or Sunday with the 2nd and 4th Saturdays.",
-    "Add your holidays. Any that fall on a day off are not taken away twice.",
+    "Choose the public holidays of your country, and add days of your own. Any that fall on a day off are not taken away twice.",
     "Read the working days, and what was left out.",
   ],
   sections: [
@@ -50,9 +50,11 @@ export const content = defineContent({
       ],
     },
     {
-      heading: "Adding your holidays",
+      heading: "Public holidays by country",
       paragraphs: [
-        "We don't fill in public holidays, because they differ by state, by office and by year. Use your employer's list. A holiday on a Sunday changes nothing, so you can enter the full list without checking.",
+        "Pick a list and the holidays are taken away for you: US federal holidays, bank holidays for each part of the UK, the statutory holidays of Canada's federal sector and four provinces, and the holidays of every Australian state and territory. In 2027, from January to December, a Monday to Friday week leaves 249 working days in the US, 253 in England and Wales, and 252 in New South Wales.",
+        "When a holiday falls on a weekend, countries differ. US federal offices close on the Friday before a Saturday and on the Monday after a Sunday, so 4 July 2027 is taken on Monday the 5th. In the UK the next weekday becomes a substitute day, which makes both 27 and 28 December 2027 free. In Canada the day off is agreed with the employer, so add it yourself.",
+        "These are the official lists, and your employer's can differ. Many US companies work on Columbus Day and Veterans Day, for example. The lists for the US, the UK and Canada run from 2022 to 2040, while Australia and India are known for 2027 only. In India, holidays differ by state and office, so it is usually best to enter your own list. A holiday on a Sunday changes nothing, so you can enter everything without checking.",
       ],
     },
     {
@@ -92,7 +94,7 @@ export const content = defineContent({
     {
       question: "Is my holiday list kept?",
       answer:
-        "No. It is gone when you close the page, so keep a copy if you use it often.",
+        "No. Days you add yourself are gone when you close the page, so keep a copy if you use them often.",
     },
   ],
 });

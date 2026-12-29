@@ -6,6 +6,7 @@ import { RefreshCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { CopyButton } from "@/components/ui/copy-button";
+import { numberLocale } from "@/lib/money";
 import { useHydrated } from "@/lib/use-hydrated";
 import { OutputPanel } from "@/tools/data/_table/output-panel";
 import { WholeNumberInput } from "@/tools/developer/_kit/whole-number-input";
@@ -141,9 +142,9 @@ const PinGenerator = () => {
           </SecretDisplay>
         )}
         <p className="text-sm text-muted">
-          {(10 ** length).toLocaleString("en-IN")} PINs of this length are
-          possible. A PIN is only safe where wrong tries are limited, as on a
-          bank card or a phone.
+          {(10 ** length).toLocaleString(numberLocale())} PINs of this length
+          are possible. A PIN is only safe where wrong tries are limited, as on
+          a bank card or a phone.
         </p>
       </div>
     </div>

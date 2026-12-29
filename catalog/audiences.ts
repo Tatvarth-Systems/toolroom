@@ -102,7 +102,7 @@ export const audiences = [
     description:
       "Free online tools for students: word counters, calculators, unit converters, PDF helpers and more. No sign-up needed, and they work on any device.",
     intro: [
-      "Check essay word counts, convert units, merge assignment PDFs, shrink a presentation for the upload form and work through calculations with the steps shown.",
+      "Check essay word counts, cite your sources in APA, MLA, Chicago or Harvard style, work out your GPA, merge assignment PDFs and go through calculations with the steps shown.",
       "Everything works in the browser on a laptop or phone, with no account to create and nothing to install.",
     ],
     icon: GraduationCap,
@@ -125,6 +125,8 @@ export const audiences = [
     ],
     featured: [
       "word-counter",
+      "citation-generator",
+      "gpa-calculator",
       "percentage-calculator",
       "cgpa-to-percentage-calculator",
       "attendance-calculator",
@@ -263,16 +265,19 @@ export const audiences = [
     name: "Small businesses",
     title: "Free tools for small businesses",
     description:
-      "Free business tools for owners and freelancers: GST calculators, invoices, quotations, receipts and salary slips. Private, simple and free.",
+      "Free business tools for owners and freelancers: invoices in any currency, estimates, GST, VAT and sales tax, margins and receipts. Private and simple.",
     intro: [
-      "Calculate GST and margins, prepare documents, print barcode labels, open the files that customers send and handle the everyday admin of running a business without paying for another subscription.",
+      "Send an invoice in your own currency, work out margins and GST, VAT or sales tax, prepare documents, print barcode labels, open the files that customers send and handle the everyday admin of running a business without paying for another subscription.",
       "Prices, customer details and financial figures are processed in your browser and never stored by us.",
     ],
     icon: Store,
     featured: [
+      "invoice-generator",
       "gst-invoice-generator",
-      "gst-calculator",
+      "estimate-generator",
       "margin-calculator",
+      "gst-calculator",
+      "landed-cost-calculator",
       "qr-code-generator",
       "google-review-qr-card",
       "whatsapp-link-generator",
@@ -294,7 +299,7 @@ export const audiences = [
       {
         question: "Do these tools replace accounting software?",
         answer:
-          "No. They are for quick jobs such as checking GST, working out margins or making a one-off invoice. Keep your records in your usual software, and talk to an accountant for tax filing.",
+          "No. They are for quick jobs such as checking the tax, working out margins or making a one-off invoice. Keep your records in your usual software, and talk to an accountant for tax filing.",
       },
     ],
   },
@@ -339,15 +344,19 @@ export const audiences = [
     name: "Accountants and finance",
     title: "Free tools for accountants and finance teams",
     description:
-      "Free finance tools: GST, EMI, interest and margin calculators, invoice helpers and PDF utilities. Figures stay private in your browser.",
+      "Free finance tools: tax, payroll, mortgage, interest and margin calculators for the US, UK, Canada, Australia, India and the EU. Private in your browser.",
     intro: [
-      "Check tax figures, loan schedules, margins and interest with the working shown, and prepare documents without another subscription.",
+      "Check tax figures, loan schedules, margins and interest with the working shown, and prepare documents without another subscription. Rules differ by country, so each country has its own calculators, with the date they were last checked.",
       "The numbers you enter are processed in your browser and are never sent to a server.",
     ],
     icon: Landmark,
     featured: [
-      "tds-calculator",
       "gst-calculator",
+      "eu-vat-calculator",
+      "uk-employer-cost-calculator",
+      "e-invoice-viewer",
+      "mortgage-calculator",
+      "tds-calculator",
       "gstin-validator",
       "pdf-to-excel",
       "split-pdf-by-text",
@@ -378,7 +387,7 @@ export const audiences = [
     name: "HR and office managers",
     title: "Free tools for HR and office managers",
     description:
-      "Free HR tools: staff rotas, organisation charts, salary slips, in-hand pay, PF and gratuity. Employee data stays on your device. No account needed.",
+      "Free HR tools: staff rotas, organisation charts, leave, overtime, take-home pay, salary slips and gratuity. Employee data stays on your device.",
     intro: [
       "The sheets and sums behind a team: who works when, who reports to whom, what an offer pays out and what somebody is owed when they leave.",
       "Employee data deserves care. These tools read your lists in the browser and send nothing to a server, so you can use real names and real pay.",
@@ -387,6 +396,9 @@ export const audiences = [
     featured: [
       "staff-rota-maker",
       "org-chart-maker",
+      "pto-calculator",
+      "working-days-calculator",
+      "overtime-pay-calculator",
       "salary-slip-generator",
       "in-hand-salary-calculator",
       "offer-letter-generator",
@@ -399,9 +411,9 @@ export const audiences = [
           "No. Names, salaries and lists are handled in your browser. If you tick Remember on this device, the work is kept in that browser only, until you untick it.",
       },
       {
-        question: "Do the tools follow the new labour codes?",
+        question: "Do the tools follow the rules of my country?",
         answer:
-          "Where a rule matters, such as gratuity, PF or working hours, the page names it and says when it was last checked. State rules can differ, so ask your adviser in special cases.",
+          "Tools for one country say so in their name, such as UK holiday entitlement or US paycheck, and Indian ones follow the new labour codes. The page names the rule and when it was last checked. States and provinces can differ, so ask your adviser in special cases.",
       },
       {
         question: "Can they replace HR software?",
@@ -415,15 +427,18 @@ export const audiences = [
     name: "Job seekers",
     title: "Free tools for job seekers",
     description:
-      "Free tools for your job search: write a resume, compare it with the ad, work out the in-hand salary and shrink files for upload forms. No account needed.",
+      "Free tools for your job search: write a resume, compare it with the ad, work out your take-home pay and shrink files for upload forms. No account needed.",
     intro: [
-      "From the first draft of a resume to the question of what an offer of 8 lakh pays out each month. These tools cover the parts of a job search that take an evening each.",
+      "From the first draft of a resume to the question of what an offer pays out each month, whether it says $28 an hour, £40,000 a year or 8 lakh CTC. These tools cover the parts of a job search that take an evening each.",
       "Your resume, salary and documents are personal. They are handled in your browser and never sent to a server, a recruiter or a mailing list.",
     ],
     icon: BriefcaseBusiness,
     featured: [
       "resume-builder",
       "resume-keyword-checker",
+      "hourly-to-salary-calculator",
+      "us-paycheck-calculator",
+      "uk-take-home-pay-calculator",
       "in-hand-salary-calculator",
       "compress-pdf-to-size",
       "typing-test",
@@ -444,7 +459,7 @@ export const audiences = [
       {
         question: "How do I compare two job offers?",
         answer:
-          "Look at what reaches your bank each month, not at the CTC. The in-hand salary calculator puts two offers side by side, with PF, tax and variable pay.",
+          "Look at what reaches your bank each month, not at the headline figure. There are take-home pay calculators for the US, UK, Canada and Australia, and in India the in-hand salary calculator puts two offers side by side.",
       },
     ],
   },

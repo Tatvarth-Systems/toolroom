@@ -373,6 +373,10 @@ These need a look on a schedule:
 | Working hours in India                | The limits in `exampleRota` and the text in `tools/office/staff-rota-maker/content.ts`                | Every January and July                   |
 | Appointment letter particulars        | `particulars` in `tools/office/offer-letter-generator/logic.ts` and the text of that tool             | Every January and July                   |
 | Holidays and festivals in India       | `tools/office/_kit/holidays.ts` (DoPT list), and the tables in the text of `printable-calendar`       | Every July, when the next list is out    |
+| Holidays in Australia                 | `AUSTRALIA` and `AUSTRALIAN_STATES` in `tools/office/_kit/world-holidays.ts` (Fair Work)              | Every autumn, when the next list is out  |
+| Holidays in the US, UK and Canada     | The rules in the same file, and the texts of `printable-calendar` and `working-days-calculator`       | Every January                            |
+| Phone numbering plans                 | The `libphonenumber-js` package                                                                       | Every quarter, with `pnpm update`        |
+| Concrete bags, weights of gravel      | `logic.ts` of `concrete-calculator` and `gravel-and-mulch-calculator` in `tools/calculators/`         | Every January                            |
 | PPF rate and yearly limits            | `tools/calculators/ppf-calculator/logic.ts`                                                           | Every quarter                            |
 | NPS exit rules and tax-free share     | `tools/calculators/nps-calculator/logic.ts`                                                           | Every January and July                   |
 | HRA cities and landlord PAN limit     | `tools/calculators/hra-exemption-calculator/logic.ts`                                                 | Every April                              |

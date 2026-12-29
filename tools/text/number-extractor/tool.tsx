@@ -3,6 +3,7 @@
 import { useDeferredValue, useMemo, useState } from "react";
 
 import { Checkbox } from "@/components/ui/checkbox";
+import { formatNumber } from "@/lib/money";
 import { InlineSelect } from "@/tools/data/_table/controls";
 import { useDataSource } from "@/tools/data/_table/data-input";
 
@@ -38,9 +39,6 @@ const CHECKS: readonly { key: CheckKey; label: string }[] = [
   { key: "unique", label: "Remove duplicates" },
   { key: "plain", label: "Plain numbers (125000)" },
 ];
-
-/** Formats a total with Indian grouping and up to two decimals. */
-const total = new Intl.NumberFormat("en-IN", { maximumFractionDigits: 2 });
 
 const SAMPLE = `Team offsite expenses
 Lunch at the venue: ₹1,240
@@ -112,10 +110,10 @@ const NumberExtractor = () => {
         <StatGrid
           className="sm:grid-cols-4"
           tiles={[
-            { label: "Sum", value: total.format(stats.sum) },
-            { label: "Average", value: total.format(stats.average) },
-            { label: "Smallest", value: total.format(stats.min) },
-            { label: "Largest", value: total.format(stats.max) },
+            { label: "Sum", value: formatNumber(stats.sum) },
+            { label: "Average", value: formatNumber(stats.average) },
+            { label: "Smallest", value: formatNumber(stats.min) },
+            { label: "Largest", value: formatNumber(stats.max) },
           ]}
         />
       )}

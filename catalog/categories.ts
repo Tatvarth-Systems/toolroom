@@ -590,9 +590,9 @@ export const categories = [
         name: "Cleanup",
         title: "CSV cleanup tools",
         description:
-          "Remove duplicates, fix spaces, dates and encoding, split, merge and reshape CSV files, and check them for errors. Free cleanup tools that run in your browser.",
+          "Remove duplicates, fix spaces, dates and encoding, format phone numbers, split and merge CSV files, and check them for errors. Free, in your browser.",
         intro: [
-          "Tidy messy exports before you import them elsewhere: remove duplicate rows, trim spaces and hidden characters, standardise dates and amounts, and fix ₹ or Hindi text that Excel garbles.",
+          "Tidy messy exports before you import them elsewhere: remove duplicate rows, trim spaces and hidden characters, standardise dates and amounts, fix ₹, é or Hindi text that Excel garbles, and bring phone numbers from any country into one format.",
           "Reshape files without a spreadsheet program: split or join columns, reorder and rename them, flip rows and columns, combine many files into one or break a big one into parts. When you're done, the validator checks the file before you import it.",
         ],
         faq: [
@@ -1484,9 +1484,9 @@ export const categories = [
     name: "Calculators",
     shortName: "Calculators",
     description:
-      "Free online calculators for percentages, EMIs, SIPs, marks, BMI, bills and home projects. Clear results with the working shown, right in your browser.",
+      "Free online calculators for pay, loans, savings, percentages, grades, BMI, bills and home projects. The working is shown, right in your browser.",
     intro: [
-      "Percentages, EMIs, SIPs, CGPA, attendance, BMI, shared bills and paint for a room. These calculators show how the answer is worked out, not just the final number.",
+      "Pay, loans, savings, percentages, GPA and CGPA, BMI, shared bills and concrete for a patio. These calculators show how the answer is worked out, not just the final number.",
       "All calculations happen in your browser, so the figures you enter, from salaries to loan amounts, stay private.",
     ],
     icon: Calculator,
@@ -1619,9 +1619,10 @@ export const categories = [
         name: "Home & DIY",
         title: "Home and DIY calculators",
         description:
-          "Work out how much paint or how many tiles to buy, and what your appliances add to the electricity bill. Free home calculators, in your browser.",
+          "Work out the paint, tiles, concrete, gravel or mulch to buy, add up square footage, and see what appliances cost to run. Free, in your browser.",
         intro: [
-          "Measure the room, enter the sizes and get a shopping list with a sensible allowance for waste. You can also see which appliances push up the electricity bill.",
+          "Measure the room or the yard, enter the sizes and get a shopping list with a sensible allowance for waste, in feet or metres. Concrete comes out in bags or cubic yards, gravel and mulch in yards, tons or bags.",
+          "Rooms with odd corners are no problem: add up several shapes in the square footage calculator and take away what you don't need. You can also see which appliances push up the electricity bill.",
         ],
       },
       {

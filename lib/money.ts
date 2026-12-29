@@ -26,6 +26,19 @@ const formatter = (
   return created;
 };
 
+let plainLocale = "en-IN";
+
+/**
+ * Returns the digit grouping for plain numbers: Indian (10,00,000) on the server, and what
+ * `setNumberLocale` chose in the browser.
+ */
+export const numberLocale = (): string => plainLocale;
+
+/** Sets the digit grouping for plain numbers. Call it only once the page has hydrated, or the text won't match the server's. */
+export const setNumberLocale = (locale: string): void => {
+  plainLocale = locale;
+};
+
 /** Returns the number locale used for a currency. */
 export const currencyLocale = (currency: string): string =>
   CURRENCY_LOCALES[currency] ?? "en-US";
@@ -65,11 +78,11 @@ export const formatAmount = (value: number, currency = "INR"): string =>
     maximumFractionDigits: 2,
   }).format(value === 0 ? 0 : value);
 
-/** Formats a plain number with Indian digit grouping and up to the given decimals. */
+/** Formats a plain number with up to the given decimals, grouped the way it is usual where the visitor lives. */
 export const formatNumber = (
   value: number,
   maximumFractionDigits = 2,
-  locale = "en-IN",
+  locale = numberLocale(),
 ): string =>
   formatter(locale, { maximumFractionDigits }).format(value === 0 ? 0 : value);
 
@@ -100,7 +113,7 @@ export type NumberRules = {
   /** Rejects the maximum itself, e.g. a margin that must stay under 100%. */
   exclusiveMax?: boolean;
   integer?: boolean;
-  /** Digit grouping of the limits in messages; Indian unless set. */
+  /** Digit grouping of the limits in messages; the visitor's unless set. */
   locale?: string;
 };
 

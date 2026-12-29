@@ -1,3 +1,5 @@
+import { numberLocale } from "@/lib/money";
+
 import { suggestFields } from "../_table/suggest";
 import { compareCells, parseLooseNumber, type Table } from "../_table/table";
 
@@ -271,7 +273,7 @@ export const rangeTicks = (min: number, max: number, target = 5): number[] => {
 /** Formats an axis tick: in full below 10,000, compact above it (12K, 3.5M). */
 export const formatTick = (value: number, compact: boolean): string => {
   if (!compact)
-    return value.toLocaleString("en-IN", { maximumFractionDigits: 2 });
+    return value.toLocaleString(numberLocale(), { maximumFractionDigits: 2 });
   const abs = Math.abs(value);
   const [divisor, suffix] =
     abs >= 1e9
@@ -324,7 +326,7 @@ export const axisLabels = (categories: readonly string[]): string[] => {
 export const formatValue = (value: number | null): string =>
   value === null
     ? "–"
-    : value.toLocaleString("en-IN", { maximumFractionDigits: 2 });
+    : value.toLocaleString(numberLocale(), { maximumFractionDigits: 2 });
 
 /** Suggests a chart: a text column with a handful of values for labels, and an amount-like number column to plot. */
 export const suggestChart = (table: Table): { x: number; ys: number[] } => {

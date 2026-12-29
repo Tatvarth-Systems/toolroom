@@ -82,6 +82,10 @@ export const currencyFor = (
   return "INR";
 };
 
+/** Returns the digit grouping that is usual where a currency is used: lakhs in India, thousands elsewhere. */
+export const groupingFor = (home: CurrencyCode): string =>
+  home === "INR" ? "en-IN" : "en-US";
+
 let guess: CurrencyCode | undefined;
 
 /** Reads the guess from this device's settings, once; nothing is stored or sent. */

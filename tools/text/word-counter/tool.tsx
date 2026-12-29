@@ -4,12 +4,11 @@ import { useDeferredValue, useMemo } from "react";
 
 import { CopyButton } from "@/components/ui/copy-button";
 import { Stat } from "@/components/ui/stat";
+import { formatNumber } from "@/lib/money";
 import { useDataSource } from "@/tools/data/_table/data-input";
 
 import { ProseInput } from "../_kit/prose-input";
 import { analyzeText, formatDuration, topKeywords } from "./logic";
-
-const numberFormat = new Intl.NumberFormat("en-IN");
 
 const SAMPLE = `Good writing is clear before it is clever. Say what you mean in as few words as the reader needs, then stop.
 
@@ -25,14 +24,14 @@ const WordCounter = () => {
   const keywords = useMemo(() => topKeywords(deferredText), [deferredText]);
 
   const tiles = [
-    { label: "Words", value: numberFormat.format(stats.words) },
-    { label: "Characters", value: numberFormat.format(stats.characters) },
+    { label: "Words", value: formatNumber(stats.words) },
+    { label: "Characters", value: formatNumber(stats.characters) },
     {
       label: "Characters (no spaces)",
-      value: numberFormat.format(stats.charactersNoSpaces),
+      value: formatNumber(stats.charactersNoSpaces),
     },
-    { label: "Sentences", value: numberFormat.format(stats.sentences) },
-    { label: "Paragraphs", value: numberFormat.format(stats.paragraphs) },
+    { label: "Sentences", value: formatNumber(stats.sentences) },
+    { label: "Paragraphs", value: formatNumber(stats.paragraphs) },
     { label: "Reading time", value: formatDuration(stats.readingSeconds) },
     { label: "Speaking time", value: formatDuration(stats.speakingSeconds) },
   ];

@@ -23,7 +23,12 @@ export const meta = defineTool({
     "excel remove duplicates online",
   ],
   icon: CopyMinus,
-  related: ["csv-cleaner", "csv-merger", "csv-viewer"],
+  related: [
+    "csv-cleaner",
+    "phone-number-formatter",
+    "csv-merger",
+    "csv-viewer",
+  ],
   addedAt: "2026-12-22",
   updatedAt: "2026-12-22",
   status: "stable",

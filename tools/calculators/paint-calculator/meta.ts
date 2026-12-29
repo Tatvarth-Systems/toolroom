@@ -23,7 +23,12 @@ export const meta = defineTool({
     "ceiling paint calculator",
   ],
   icon: PaintRoller,
-  related: ["tile-calculator", "area-converter", "unit-price-calculator"],
+  related: [
+    "tile-calculator",
+    "square-footage-calculator",
+    "area-converter",
+    "unit-price-calculator",
+  ],
   addedAt: "2026-12-22",
   updatedAt: "2026-12-22",
   status: "stable",

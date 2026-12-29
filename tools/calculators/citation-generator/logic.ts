@@ -227,6 +227,10 @@ export const shortRange = (pages: string, style: "mla" | "chicago"): string =>
 const fullRange = (pages: string): string =>
   pages.replace(/(\d)\s*[-–—]\s*(\d)/g, "$1–$2");
 
+/** Writes the pages of a journal for APA, which puts "Article" before a number such as e0193972. */
+const apaPages = (pages: string): string =>
+  /^e\d+$/i.test(pages) ? `Article ${pages}` : fullRange(pages);
+
 /** Puts p. or pp. in front of pages. */
 const withPp = (pages: string): string =>
   pages && `${/[-–—,]/.test(pages) ? "pp." : "p."} ${pages}`;
@@ -379,7 +383,7 @@ const apa = (source: Source): string => {
         [
           italic(container),
           join([italic(volume), issue && `(${issue})`], ""),
-          fullRange(pages),
+          apaPages(pages),
         ],
         ", ",
       ),

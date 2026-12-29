@@ -9,6 +9,7 @@ import { CopyButton } from "@/components/ui/copy-button";
 import { Input } from "@/components/ui/input";
 import { Select } from "@/components/ui/select";
 import { downloadText } from "@/lib/download";
+import { numberLocale } from "@/lib/money";
 
 import {
   InlineSelect,
@@ -39,7 +40,7 @@ const TYPE_LABELS = {
 
 /** Formats a number for the stats panel without long tails of decimals. */
 const formatNumber = (value: number): string =>
-  value.toLocaleString("en-IN", { maximumFractionDigits: 2 });
+  value.toLocaleString(numberLocale(), { maximumFractionDigits: 2 });
 
 /** CSV viewer: opens a file as a sortable, searchable table with per-column stats and export of the visible rows. */
 const CsvViewer = () => {

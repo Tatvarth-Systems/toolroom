@@ -6,6 +6,7 @@ import { weekdayOf } from "@/tools/time/_kit/calendar";
 
 import { roughMeasure } from "../_kit/draw";
 import { GAZETTED, HOLIDAY_YEAR, RESTRICTED } from "../_kit/holidays";
+import { publicHolidays } from "../_kit/world-holidays";
 import {
   checkCalendar,
   drawCalendar,
@@ -49,6 +50,80 @@ describe("readEvents", () => {
   it("names lines that aren't dates", () => {
     const { wrong } = readEvents("31/02 Never\nhello\n12 Foo bar\n05/13 Late");
     expect(wrong).toHaveLength(4);
+  });
+});
+
+describe("calendars abroad", () => {
+  const american = exampleCalendar(parseDay("2026-12-29") ?? 0, "USD");
+
+  it("starts in the style of the visitor's country", () => {
+    expect(american).toMatchObject({
+      paper: "letter",
+      weekStart: 0,
+      holidays: "us",
+      isMonthFirst: true,
+    });
+    expect(exampleCalendar(20_000, "GBP")).toMatchObject({
+      paper: "a4",
+      weekStart: 1,
+      holidays: "gb-eng",
+      isMonthFirst: false,
+    });
+    expect(exampleCalendar(20_000, "EUR").holidays).toBe("none");
+    for (const home of ["USD", "GBP", "EUR", "INR"] as const)
+      expect(checkCalendar(exampleCalendar(20_820, home))).toEqual([]);
+  });
+  it("reads dates with the month first", () => {
+    expect(
+      readEvents(
+        "02/14 Ana\n7/4/2027 Picnic\nFeb 14 Ana\nJun 5th, 2027 School",
+        true,
+      ),
+    ).toEqual({
+      events: [
+        { year: undefined, month: 2, date: 14, name: "Ana" },
+        { year: 2027, month: 7, date: 4, name: "Picnic" },
+        { year: undefined, month: 2, date: 14, name: "Ana" },
+        { year: 2027, month: 6, date: 5, name: "School" },
+      ],
+      wrong: [],
+    });
+    expect(readEvents("14/02 Ana", true).wrong).toEqual(["14/02 Ana"]);
+  });
+  it("draws foreign holidays and says when a year is unknown", () => {
+    const { sheets } = drawCalendar(american, roughMeasure);
+    expect(sheets[10].svg).toContain("Thanksgiving");
+    expect(sheets[6].svg).toContain("Independence");
+    expect(checkCalendar({ ...american, start: "2028-01" })).toEqual([]);
+    expect(
+      checkCalendar({ ...american, holidays: "au-wa", start: "2028-01" })[0]
+        .text,
+    ).toContain("aren't known yet for 2028");
+  });
+  it("keeps a saved region and drops an unknown one", () => {
+    expect(restoreCalendar(JSON.parse(JSON.stringify(american)))).toEqual(
+      american,
+    );
+    expect(restoreCalendar({ ...american, holidays: "mars" })?.holidays).toBe(
+      "gazetted",
+    );
+  });
+});
+
+describe("the table of long weekends abroad", () => {
+  /** Lists the holidays of 2027 on a Monday or Friday. */
+  const edges = (region: "us" | "gb-eng") =>
+    publicHolidays(region, 2027)
+      .filter(({ day }) => [1, 5].includes(weekdayOf(day)))
+      .map(({ day }) => toIsoDate(day).slice(5))
+      .join(" ");
+
+  it("has every weekend of the two countries", () => {
+    // 31 December already belongs to the new year's weekend.
+    expect(edges("us")).toBe(
+      "01-01 01-18 02-15 05-31 06-18 07-05 09-06 10-11 12-24 12-31",
+    );
+    expect(edges("gb-eng")).toBe("01-01 03-26 03-29 05-03 05-31 08-30 12-27");
   });
 });
 

@@ -25,7 +25,12 @@ export const meta = defineTool({
     "pint to ml",
   ],
   icon: Beaker,
-  related: ["weight-converter", "area-converter", "temperature-converter"],
+  related: [
+    "concrete-calculator",
+    "weight-converter",
+    "area-converter",
+    "temperature-converter",
+  ],
   addedAt: "2026-12-22",
   updatedAt: "2026-12-22",
   status: "stable",

@@ -17,7 +17,12 @@ import { NumberField } from "@/components/ui/number-field";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { Select } from "@/components/ui/select";
 import { TextField } from "@/components/ui/text-field";
-import { formatMoney, formatPercent, readNumber } from "@/lib/money";
+import {
+  formatMoney,
+  formatPercent,
+  numberLocale,
+  readNumber,
+} from "@/lib/money";
 
 import { AddRow, RowCard, useRows } from "../_kit/rows";
 import { MEASURES, rankProducts, type Measure } from "./logic";
@@ -268,7 +273,7 @@ const UnitPriceCalculator = () => {
             ]}
             rows={ranked.map(({ index, unitPrice, dearerBy }, place) => [
               `${place + 1}. ${ready[index].name}`,
-              `${Number(((ready[index].product.size * ready[index].product.packs) / units[0].size).toPrecision(6)).toLocaleString("en-IN")} ${units[0].label}`,
+              `${Number(((ready[index].product.size * ready[index].product.packs) / units[0].size).toPrecision(6)).toLocaleString(numberLocale())} ${units[0].label}`,
               formatMoney(ready[index].product.price, currency),
               unitMoney(unitPrice),
               dearerBy < 0.005 ? "–" : formatPercent(dearerBy, 1),

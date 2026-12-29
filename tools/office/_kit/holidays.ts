@@ -8,7 +8,7 @@ export const HOLIDAY_YEAR = 2027;
 export type Holiday = { month: number; date: number; name: string };
 
 /** Turns lines such as "01-26 Republic Day" into holidays. */
-const read = (lines: string): Holiday[] =>
+export const readHolidays = (lines: string): Holiday[] =>
   lines
     .trim()
     .split("\n")
@@ -19,12 +19,12 @@ const read = (lines: string): Holiday[] =>
     }));
 
 /** Holidays that have the same date every year and are kept in all of India. */
-export const NATIONAL: readonly Holiday[] = read(`
+export const NATIONAL: readonly Holiday[] = readHolidays(`
 01-26 Republic Day
 08-15 Independence Day
 10-02 Gandhi Jayanti`);
 
-export const GAZETTED: readonly Holiday[] = read(`
+export const GAZETTED: readonly Holiday[] = readHolidays(`
 01-26 Republic Day
 03-10 Id-ul-Fitr
 03-23 Holi
@@ -43,7 +43,7 @@ export const GAZETTED: readonly Holiday[] = read(`
 11-14 Guru Nanak Jayanti
 12-25 Christmas`);
 
-export const RESTRICTED: readonly Holiday[] = read(`
+export const RESTRICTED: readonly Holiday[] = readHolidays(`
 01-01 New Year's Day
 01-14 Makar Sankranti
 01-15 Pongal

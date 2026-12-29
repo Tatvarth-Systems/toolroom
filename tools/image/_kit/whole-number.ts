@@ -1,3 +1,5 @@
+import { numberLocale } from "@/lib/money";
+
 /** Reads a typed whole number between two limits. Gives undefined for an empty box, or a sentence when it is wrong. */
 export const readWhole = (
   text: string,
@@ -10,7 +12,7 @@ export const readWhole = (
   return Number.isInteger(value) && value >= low && value <= high
     ? { value }
     : {
-        error: `Enter a whole number from ${low} to ${high.toLocaleString("en-IN")}.`,
+        error: `Enter a whole number from ${low} to ${high.toLocaleString(numberLocale())}.`,
       };
 };
 
@@ -26,6 +28,6 @@ export const readDecimal = (
   return value >= low && value <= high
     ? { value }
     : {
-        error: `Enter a number from ${low} to ${high.toLocaleString("en-IN")}.`,
+        error: `Enter a number from ${low} to ${high.toLocaleString(numberLocale())}.`,
       };
 };

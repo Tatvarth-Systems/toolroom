@@ -6,6 +6,7 @@ import { Eraser } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CopyButton } from "@/components/ui/copy-button";
 import { Textarea } from "@/components/ui/textarea";
+import { numberLocale } from "@/lib/money";
 import { cn } from "@/lib/utils";
 
 import type { FancyStyle } from "./fancy-styles";
@@ -58,7 +59,8 @@ export const StylePage = ({
         />
         {text.length > MOST && (
           <p role="status" className="text-sm text-warning">
-            Only the first {MOST.toLocaleString("en-IN")} characters are styled.
+            Only the first {MOST.toLocaleString(numberLocale())} characters are
+            styled.
           </p>
         )}
       </div>

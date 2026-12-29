@@ -6,10 +6,16 @@ import { Field } from "@/components/ui/field";
 import { Select } from "@/components/ui/select";
 import {
   CURRENCIES,
+  groupingFor,
   homeCurrency,
   type CurrencyCode,
 } from "@/lib/home-currency";
-import { formatMoney, formatNumber, roundTo } from "@/lib/money";
+import {
+  formatMoney,
+  formatNumber,
+  roundTo,
+  setNumberLocale,
+} from "@/lib/money";
 
 /** Formats money for reading: whole units from 1,000 up, where cents only add noise, and two decimals below. */
 export const formatRounded = (value: number, currency: CurrencyCode): string =>
@@ -41,6 +47,13 @@ export const spokenAmount = (
 /** Nothing to listen to: a device's time zone and language rarely change while a page is open. */
 const subscribe = () => () => {};
 
+/** Reads the home currency and groups plain numbers to match. React asks for it only after the tool has hydrated. */
+const readHome = (): CurrencyCode => {
+  const home = homeCurrency();
+  setNumberLocale(groupingFor(home));
+  return home;
+};
+
 /**
  * Keeps a calculator's currency with matching formatters. The page is built in rupees, then opens in
  * the currency of the visitor's region until they choose one.
@@ -48,7 +61,7 @@ const subscribe = () => () => {};
 export const useCurrency = () => {
   const home = useSyncExternalStore(
     subscribe,
-    homeCurrency,
+    readHome,
     (): CurrencyCode => "INR",
   );
   const [chosen, setCurrency] = useState<CurrencyCode>();

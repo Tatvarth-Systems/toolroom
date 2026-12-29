@@ -57,6 +57,11 @@ const homeFaq: readonly FaqItem[] = [
       "Open your browser's developer tools, switch to the Network tab and use any tool. You will see the page's own files load, but nothing you enter is sent anywhere.",
   },
   {
+    question: "Do the tools work for my country?",
+    answer:
+      "Most tools work the same everywhere. Money tools open in your region's currency, and there are separate calculators for pay, tax and property in the US, UK, Canada, Australia, the UAE, India and the EU.",
+  },
+  {
     question: "Do I need to install anything?",
     answer:
       "No. ToolRoom works in any modern browser on Windows, macOS, Linux, Android and iOS. Open the page and the tool is ready.",

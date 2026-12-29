@@ -1,4 +1,5 @@
 import type { Check } from "@/components/tool/check-list";
+import { numberLocale } from "@/lib/money";
 
 import { escapeXml } from "../_kit/draw";
 import { fields, list, text, whole } from "../_kit/work";
@@ -290,11 +291,11 @@ export const checkSignature = (signature: Signature): Check[] => {
     length > GMAIL_LIMIT
       ? {
           level: "missing",
-          text: `The signature has ${length.toLocaleString("en-IN")} characters with its formatting. Gmail takes 10,000. Shorten the note.`,
+          text: `The signature has ${length.toLocaleString(numberLocale())} characters with its formatting. Gmail takes 10,000. Shorten the note.`,
         }
       : {
           level: "good",
-          text: `${length.toLocaleString("en-IN")} characters with formatting. Gmail takes up to 10,000.`,
+          text: `${length.toLocaleString(numberLocale())} characters with formatting. Gmail takes up to 10,000.`,
         },
   );
   return checks;

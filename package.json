@@ -68,6 +68,7 @@
     "jsqr": "1.4.0",
     "jszip": "^3.10.2",
     "libheif-js": "^1.23.7",
+    "libphonenumber-js": "^1.13.19",
     "lucide-react": "^1.91.0",
     "marked": "18.4.2",
     "mediabunny": "1.66.8",

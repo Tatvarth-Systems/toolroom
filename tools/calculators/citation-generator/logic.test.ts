@@ -64,6 +64,30 @@ describe("APA", () => {
       "Hepper, P. (2009, August 7). *Fetal alcohol damage* [Video]. YouTube. https://youtu.be/vywUOQFo0JI",
     );
   });
+  it("matches the journal examples on apastyle.apa.org", () => {
+    const names = ["J. S. Grady", "M. Her", "G. Moreno", "C. Perez"];
+    const grady: Source = {
+      ...blankSource("journal"),
+      authors: [...names, "J. Yelinek"].map((name) => ({
+        first: name.slice(0, name.lastIndexOf(" ")),
+        last: name.slice(name.lastIndexOf(" ") + 1),
+      })),
+      title: "Emotions in storybooks",
+      container: "Psychology of Popular Media Culture",
+      volume: "8",
+      issue: "3",
+      pages: "207-217",
+      date: { year: "2019", month: 0, day: "" },
+      link: "10.1037/ppm0000185",
+    };
+    expect(cite(grady, "apa")).toBe(
+      "Grady, J. S., Her, M., Moreno, G., Perez, C., & Yelinek, J. (2019). Emotions in storybooks. *Psychology of Popular Media Culture*, *8*(3), 207–217. https://doi.org/10.1037/ppm0000185",
+    );
+    expect(cite({ ...grady, pages: "e0193972" }, "apa")).toContain(
+      "*8*(3), Article e0193972. https",
+    );
+  });
+
   it("leaves the site out when it is the author", () => {
     expect(cite(SAMPLES.web, "apa")).toBe(
       "World Health Organization. (2023, September 13). *Drinking-water*. https://www.who.int/news-room/fact-sheets/detail/drinking-water",
@@ -101,6 +125,19 @@ describe("APA", () => {
 });
 
 describe("MLA", () => {
+  it("matches the book example on style.mla.org", () => {
+    const book: Source = {
+      ...blankSource("book"),
+      authors: [{ first: "Hilary", last: "Mantel" }],
+      title: "Wolf Hall",
+      publisher: "Picador",
+      date: { year: "2010", month: 0, day: "" },
+    };
+    expect(cite(book, "mla")).toBe(
+      "Mantel, Hilary. *Wolf Hall*. Picador, 2010.",
+    );
+  });
+
   it("matches published examples", () => {
     expect(cite(SAMPLES.news, "mla")).toBe(
       "Deresiewicz, William. “The death of the artist—and the birth of the creative entrepreneur.” *The Atlantic*, 28 Dec. 2014, www.theatlantic.com/magazine/archive/2015/01/the-death-of-the-artist-and-the-birth-of-the-creative-entrepreneur/383497/.",

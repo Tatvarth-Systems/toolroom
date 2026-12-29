@@ -26,6 +26,7 @@ export const meta = defineTool({
   icon: MessageCircle,
   related: [
     "whatsapp-text-formatter",
+    "phone-number-formatter",
     "qr-code-generator",
     "upi-qr-code-generator",
     "share-link-generator",
