@@ -2028,6 +2028,34 @@ export const categories = [
           },
         ],
       },
+      {
+        slug: "pipelines",
+        name: "Pipelines",
+        title: "Free pipeline calculators for engineers",
+        description:
+          "Pipeline calculators for operations, testing and stores: pig arrival, line fill, allowed pressure, hydrotest correction, and weight and buoyancy of pipe.",
+        intro: [
+          "Someone has to be at the valve when the pig comes, sign a pressure test or order the trucks. These calculators give the figure and the steps behind it, so that it can go into the record.",
+          "They work in bar, kg/cm² or US units, and the figures you have typed are converted when you switch. They are for checking and don't replace the design or the engineer who approves it.",
+        ],
+        faq: [
+          {
+            question: "Which standards do the pipeline calculators follow?",
+            answer:
+              "The usual formulas of ASME B31.4 and B31.8, with limits from India's PNGRB and the American 49 CFR. Each page names what it uses and when we read it.",
+          },
+          {
+            question: "Is the pressure by gauge or absolute?",
+            answer:
+              "All fields take gauge pressure, as you read it on site. Where a formula needs absolute pressure, the page adds the air pressure at sea level.",
+          },
+          {
+            question: "Do I need the name or route of the pipeline?",
+            answer:
+              "No. Size, wall, length and a few readings are enough. None of these pages asks for a name, and nothing you type is sent anywhere.",
+          },
+        ],
+      },
     ],
   },
   {

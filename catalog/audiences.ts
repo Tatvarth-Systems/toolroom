@@ -307,7 +307,7 @@ export const audiences = [
     name: "Oil and gas teams",
     title: "Free tools for oil and gas officers and staff",
     description:
-      "Free tools for officers, field staff and contractors in oil and gas: chainage to GPS, KML and Excel, plot areas, site photos, fuel density and units.",
+      "Free tools for officers, field staff and contractors in oil and gas: chainage to GPS, KML and Excel, pig tracking, hydrotests, pipe weights and fuel density.",
     intro: [
       "For the officer whose crew needs a point on the map, the engineer checking a contractor's file, and the sales officer standing on a plot. Each tool does one such job, without an account and without an app to install.",
       "The tools ask only for the figures that a sum needs, never for names of people, lines or sites, and nothing you enter leaves your device.",
@@ -332,10 +332,11 @@ export const audiences = [
     ],
     featured: [
       "chainage-calculator",
-      "gps-coordinate-converter",
+      "pig-tracking-calculator",
+      "hydrotest-calculator",
       "kml-converter",
-      "kml-distance-and-area-calculator",
       "geotagged-photos-to-kml",
+      "pipe-weight-calculator",
       "fuel-density-calculator",
     ],
   },
