@@ -12,7 +12,13 @@ export const meta = defineTool({
     "Join several PDFs into one file, in your order, with only the pages you need.",
   category: "pdf",
   group: "organize",
-  audiences: ["students", "small-business", "finance", "educators"],
+  audiences: [
+    "students",
+    "small-business",
+    "finance",
+    "educators",
+    "job-seekers",
+  ],
   keywords: [
     "merge pdf",
     "combine pdf",

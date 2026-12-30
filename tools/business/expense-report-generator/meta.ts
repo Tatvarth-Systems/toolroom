@@ -11,7 +11,7 @@ export const meta = defineTool({
   tagline: "Turn a pocketful of bills into a claim your accounts team can pay.",
   category: "business",
   group: "invoicing",
-  audiences: ["small-business", "finance"],
+  audiences: ["small-business", "finance", "hr-teams"],
   keywords: [
     "expense report generator",
     "expense claim form",

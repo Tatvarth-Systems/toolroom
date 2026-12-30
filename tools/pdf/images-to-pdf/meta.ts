@@ -11,7 +11,7 @@ export const meta = defineTool({
   tagline: "Turn photos and screenshots into one tidy PDF.",
   category: "pdf",
   group: "convert",
-  audiences: ["students", "small-business", "educators"],
+  audiences: ["students", "small-business", "educators", "job-seekers"],
   keywords: [
     "images to pdf",
     "jpg to pdf",

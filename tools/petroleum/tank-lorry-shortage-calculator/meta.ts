@@ -11,7 +11,7 @@ export const meta = defineTool({
   tagline: "How much is only cooling, and how much is missing.",
   category: "petroleum",
   group: "fuel-stock",
-  audiences: ["oil-and-gas-teams"],
+  audiences: ["oil-and-gas-teams", "small-business"],
   keywords: [
     "tank lorry shortage calculation",
     "tt shortage petrol pump",

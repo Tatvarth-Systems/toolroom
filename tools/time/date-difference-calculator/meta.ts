@@ -11,7 +11,7 @@ export const meta = defineTool({
   tagline: "Count the days, weeks and months between two dates.",
   category: "time",
   group: "dates",
-  audiences: ["small-business", "students"],
+  audiences: ["small-business", "students", "hr-teams"],
   keywords: [
     "date difference calculator",
     "days between two dates",

@@ -13,7 +13,19 @@ Category (e.g. Developer)            /categories/developer
 - **Categories** and their **groups** live in [`catalog/categories.ts`](../catalog/categories.ts). Every tool belongs to exactly one group. Every category and group has its own indexed page, in the sitemap and with its own share image, so each carries its own SEO copy: `title` (at most 49 characters, since " | ToolRoom" is appended), `description` (50–160 characters) and `intro`. Every category and role needs an `faq` of at least 3 questions; a group FAQ is optional and worth adding once the group has live tools. Tests enforce all of this. FAQ answers are published as FAQ structured data, so keep them true to what the tools actually do.
 - **Roles** (`/for/<role>`) live in [`catalog/audiences.ts`](../catalog/audiences.ts). A tool lists the roles it serves; a role can hand-pick `featured` "start here" tools.
 - **Planned tools** live in [`catalog/planned.ts`](../catalog/planned.ts) and show as "Coming soon" in their group. When a live tool ships with the same slug, its planned entry disappears automatically.
-- Category, group and tool slugs are all URLs. **Never rename one** after it ships.
+- Category, group and tool slugs are all URLs. **Never rename one** after it ships. If a group has to go, move its tools and add a permanent redirect for its page and its share image in [`next.config.ts`](../next.config.ts), as was done for `business/tax-by-country`.
+
+### Which roles?
+
+- List a role in `audiences` if people in it would use the tool for their work, not only because they could. Most tools have two to four.
+- A tool that a role features has to list that role; a test checks it.
+
+### Which group?
+
+- Look for the tool's closest siblings and put it beside them. If someone who needs the tool would search the group's name, it fits.
+- What the tool does decides, not who built it for whom or which shared code it uses. People are covered by `audiences`, and code can be imported from another category with `@/tools/<category>/_kit/…`.
+- Tools that follow the rules of one country other than India go into `country-tools` and set `country`. Tools for India go with their subject.
+- A new category or group is a reason to look through the old ones for tools that now belong there. Moving a tool is safe: `git mv` its folder, change `category` and `group` in `meta.ts`, and update the copy of both groups in `catalog/categories.ts`. Its address has no category in it and stays the same.
 
 ## 1. Scaffold it
 
@@ -62,7 +74,7 @@ Use the shared building blocks in `components/ui/` (`Button`, `Textarea`, `Input
 - Timers: `countdown.ts` and `use-countdown.ts` work from the moment a timer should end, never by counting ticks, and `alarm.ts` books the sound ahead on the Web Audio clock, so both stay right in a background tab. `timer-face.tsx` is the large display, and `use-page.ts` sets the tab title, keeps the screen on and listens for shortcuts.
 - `use-hash.ts`: keeps a tool's setup after the `#` in the address. Browsers never send that part to a server, so it can be shared by link without storing anything.
 
-**QR codes**: `lib/qr.ts` draws them and `tools/social/qr-code-scanner/decode.ts` reads them. The reader (jsQR) loads in the browser only. `next.config.ts` allows the camera for this site because of the scanner; start it only when the visitor presses a button, and stop it when they leave.
+**QR codes**: `lib/qr.ts` draws them and `tools/business/qr-code-scanner/decode.ts` reads them. The reader (jsQR) loads in the browser only. `next.config.ts` allows the camera for this site because of the scanner; start it only when the visitor presses a button, and stop it when they leave.
 
 **Code shared by a few tools in one category** goes in a folder starting with `_`, such as `tools/business/_documents/`, which powers the invoice, quotation, receipt and salary slip tools. The catalog generator skips these folders, so they never become pages. To add another document, copy a small one such as `quotation-generator`: it is mostly a config of labels and fields. A document with its own form, such as `rent-receipt-generator`, brings a `kind.ts` instead. Two options there are easy to miss: `pages` makes several documents from one form (a receipt for each month), and `ownDetails` keeps the names in it apart from the saved business details. Set `ownDetails` whenever the person on the document isn’t the visitor’s own business.
 
@@ -363,13 +375,13 @@ These need a look on a schedule:
 
 | What                                  | Where                                                                                                                                            | When                                     |
 | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------- |
-| Bank of England rate                  | `tools/business/uk-late-payment-interest-calculator/bank-rate.ts`                                                                                | Just after 30 June and 31 December       |
+| Bank of England rate                  | `tools/country-tools/uk-late-payment-interest-calculator/bank-rate.ts`                                                                           | Just after 30 June and 31 December       |
 | RBI Bank Rate                         | `tools/business/msme-interest-calculator/bank-rates.ts`                                                                                          | After each RBI policy meeting            |
 | US and California overtime            | `tools/calculators/overtime-pay-calculator/logic.ts` and the tax answer in its `content.ts`                                                      | Every January                            |
 | Carrier divisors and rounding         | `RULES` in `tools/business/dimensional-weight-calculator/logic.ts` and its `content.ts`                                                          | Every January and July                   |
 | Customs values and US customs fees    | `tools/business/landed-cost-calculator/logic.ts` and its `content.ts` (small parcels too)                                                        | Every January, and US fees every October |
 | Usual tax rates on example invoices   | `tools/business/_billing/regions.ts`                                                                                                             | Every January                            |
-| US Social Security limit              | `tools/business/us-self-employment-tax-calculator/logic.ts`                                                                                      | Every October                            |
+| US Social Security limit              | `tools/country-tools/us-self-employment-tax-calculator/logic.ts`                                                                                 | Every October                            |
 | US brackets, deduction, child credit  | `FEDERAL` in `tools/country-tools/_kit/us.ts`, and the text of `us-paycheck-calculator`                                                          | Every November                           |
 | US states without a wage tax, SDI     | The text of `us-paycheck-calculator`                                                                                                             | Every January                            |
 | 401(k) limits                         | `LIMITS` in `tools/country-tools/401k-calculator/logic.ts` and its `content.ts`                                                                  | Every November                           |
@@ -395,7 +407,7 @@ These need a look on a schedule:
 | GST rates                             | `lib/gst.ts`                                                                                                                                     | After each GST Council meeting           |
 | Landlord PAN limit (HRA)              | `tools/business/rent-receipt-generator/logic.ts`                                                                                                 | After the Union Budget, and every April  |
 | GS1 barcode sizes                     | `tools/business/barcode-generator/logic.ts`                                                                                                      | Every January                            |
-| Canadian GST, HST and PST             | `tools/business/canada-sales-tax-calculator/logic.ts`                                                                                            | Every April                              |
+| Canadian GST, HST and PST             | `tools/country-tools/canada-sales-tax-calculator/logic.ts`                                                                                       | Every April                              |
 | Exam photo and signature              | `tools/image/_kit/photo-rules.ts`                                                                                                                | Every quarter, and with each new notice  |
 | Passport and visa photos              | `tools/image/_kit/photo-rules.ts`                                                                                                                | Every January and July                   |
 | Social text limits                    | `tools/social/_kit/platforms.ts`                                                                                                                 | Every January and July                   |
@@ -408,7 +420,7 @@ These need a look on a schedule:
 | Google result types and fields        | `tools/seo/schema-markup-generator/kinds.ts` and its `content.ts`                                                                                | Every January and July                   |
 | Names of AI crawlers                  | `tools/seo/robots-txt-generator/logic.ts`                                                                                                        | Every quarter                            |
 | SPF names of mail services            | `SENDERS` in `tools/developer/spf-dmarc-generator/logic.ts`                                                                                      | Every January and July                   |
-| Google's rules for reviews            | `tools/social/google-review-qr-card/content.ts`                                                                                                  | Every January and July                   |
+| Google's rules for reviews            | `tools/business/google-review-qr-card/content.ts`                                                                                                | Every January and July                   |
 | Income tax slabs and limits           | `tools/calculators/_kit/income-tax.ts`, and the text of the salary and tax calculators                                                           | After the Union Budget, and every April  |
 | PF ceiling, rates and interest        | `tools/calculators/_kit/provident-fund.ts`                                                                                                       | Every January and July                   |
 | Gratuity wages and cap                | `tools/calculators/_kit/gratuity.ts`                                                                                                             | Every January and July                   |

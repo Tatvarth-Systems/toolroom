@@ -11,7 +11,7 @@ export const meta = defineTool({
   tagline: "From nozzle readings to cash, short or over.",
   category: "petroleum",
   group: "fuel-stock",
-  audiences: ["oil-and-gas-teams"],
+  audiences: ["oil-and-gas-teams", "small-business"],
   keywords: [
     "petrol pump shift calculation",
     "petrol pump daily sales calculator",

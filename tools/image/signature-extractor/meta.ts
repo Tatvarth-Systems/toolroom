@@ -11,7 +11,7 @@ export const meta = defineTool({
   tagline: "Your signature without the paper, ready to put on any document.",
   category: "image",
   group: "forms",
-  audiences: ["small-business", "finance", "writers"],
+  audiences: ["small-business", "finance", "job-seekers"],
   keywords: [
     "signature extractor",
     "extract signature from photo",

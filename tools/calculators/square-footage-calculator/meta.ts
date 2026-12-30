@@ -11,7 +11,7 @@ export const meta = defineTool({
   tagline: "Add up rooms and odd shapes in square feet, with the cost.",
   category: "calculators",
   group: "home",
-  audiences: ["small-business", "designers", "students"],
+  audiences: ["small-business", "designers"],
   keywords: [
     "square footage calculator",
     "square feet calculator",

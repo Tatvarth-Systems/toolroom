@@ -27,7 +27,7 @@ import {
 const loadDecoder = () =>
   import.meta.env.SSR
     ? Promise.reject(new Error("Browser only"))
-    : import("@/tools/social/qr-code-scanner/decode");
+    : import("@/tools/business/qr-code-scanner/decode");
 
 const MODES = [
   { value: "split", label: "Split a secret" },

@@ -1,5 +1,6 @@
+import { linkPayload } from "@/tools/business/qr-code-generator/logic";
+
 import { countFor } from "../_kit/count";
-import { linkPayload } from "../qr-code-generator/logic";
 
 export type Share = {
   url: string;

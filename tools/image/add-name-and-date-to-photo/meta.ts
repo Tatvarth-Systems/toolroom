@@ -11,7 +11,7 @@ export const meta = defineTool({
   tagline: "Put your name and the date of the photo on a neat white strip.",
   category: "image",
   group: "forms",
-  audiences: ["students", "educators"],
+  audiences: ["students", "educators", "job-seekers"],
   keywords: [
     "add name and date to photo",
     "photo with name and date",

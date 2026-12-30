@@ -20,8 +20,8 @@ import { SelectField } from "@/components/ui/select-field";
 import { TextField } from "@/components/ui/text-field";
 import { downloadText } from "@/lib/download";
 import { cn } from "@/lib/utils";
+import { hoursText } from "@/tools/calculators/timesheet-calculator/logic";
 import { writeCsv } from "@/tools/data/_table/csv";
-import { hoursText } from "@/tools/time/timesheet-calculator/logic";
 
 import { CellInput } from "../_kit/cell";
 import { colorOf } from "../_kit/draw";

@@ -12,7 +12,7 @@ export const meta = defineTool({
     "See what a pattern matches, why it does, and what a replacement would change.",
   category: "developer",
   group: "testers",
-  audiences: ["developers"],
+  audiences: ["developers", "data-analysts"],
   keywords: [
     "regex tester",
     "regular expression tester",

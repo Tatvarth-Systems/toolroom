@@ -10,7 +10,7 @@ export const meta = defineTool({
     "Read any cron expression in plain English and see its next run times in your time zone. Build a schedule without learning the syntax. Free, no sign-up.",
   tagline: "Know what a cron line means and exactly when it will run next.",
   category: "developer",
-  group: "testers",
+  group: "devops",
   audiences: ["developers"],
   keywords: [
     "cron expression parser",

@@ -12,7 +12,7 @@ export const meta = defineTool({
     "Take personal details out of a text, and put them back into the reply.",
   category: "security",
   group: "privacy",
-  audiences: ["writers", "educators", "small-business"],
+  audiences: ["writers", "educators", "small-business", "hr-teams"],
   keywords: [
     "redact text",
     "text redactor",

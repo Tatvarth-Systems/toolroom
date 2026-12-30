@@ -11,7 +11,7 @@ export const meta = defineTool({
   tagline: "Find an exact age today, or on any date a form asks about.",
   category: "calculators",
   group: "everyday",
-  audiences: ["students", "educators"],
+  audiences: ["students", "educators", "job-seekers"],
   keywords: [
     "age calculator",
     "age calculator by date of birth",

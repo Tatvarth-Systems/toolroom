@@ -11,7 +11,7 @@ export const meta = defineTool({
   tagline: "Do you need a licence for this much fuel in India?",
   category: "petroleum",
   group: "gas-and-safety",
-  audiences: ["oil-and-gas-teams"],
+  audiences: ["oil-and-gas-teams", "small-business"],
   keywords: [
     "peso licence for diesel storage",
     "diesel storage limit without licence",

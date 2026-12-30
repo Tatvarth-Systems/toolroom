@@ -1,6 +1,6 @@
 import type { Check } from "@/components/tool/check-list";
+import { parseTime } from "@/tools/calculators/timesheet-calculator/logic";
 import { WEEKDAYS } from "@/tools/time/_kit/calendar";
-import { parseTime } from "@/tools/time/timesheet-calculator/logic";
 
 import {
   colorOf,

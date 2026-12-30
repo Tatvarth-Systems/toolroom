@@ -10,7 +10,7 @@ export const meta = defineTool({
     "Cut a photo to a circle, a rounded square or a picture with rounded corners. Add a colored ring and save a PNG that is see-through around it. No upload.",
   tagline: "Cut a photo to a circle, with see-through corners.",
   category: "image",
-  group: "edit",
+  group: "resize-and-crop",
   audiences: ["marketers", "designers", "students"],
   keywords: [
     "circle crop",

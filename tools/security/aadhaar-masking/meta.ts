@@ -11,7 +11,7 @@ export const meta = defineTool({
   tagline: "Hide the number and QR code on an Aadhaar before you send it.",
   category: "security",
   group: "privacy",
-  audiences: ["small-business"],
+  audiences: ["small-business", "job-seekers", "hr-teams"],
   keywords: [
     "aadhaar masking",
     "mask aadhaar card online",

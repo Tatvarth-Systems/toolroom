@@ -34,7 +34,7 @@ const loadHashing = () =>
 const loadDecoder = () =>
   import.meta.env.SSR
     ? Promise.reject(new Error("Browser only"))
-    : import("@/tools/social/qr-code-scanner/decode");
+    : import("@/tools/business/qr-code-scanner/decode");
 
 const ALGORITHMS = [
   { value: "SHA-1", label: "SHA-1 (usual)" },

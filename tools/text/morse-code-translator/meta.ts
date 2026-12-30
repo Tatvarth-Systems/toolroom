@@ -11,7 +11,7 @@ export const meta = defineTool({
   tagline: "Write and read Morse code, and hear it at the speed you choose.",
   category: "text",
   group: "codes-and-scripts",
-  audiences: ["students", "educators", "developers"],
+  audiences: ["students", "educators"],
   keywords: [
     "morse code translator",
     "text to morse code",

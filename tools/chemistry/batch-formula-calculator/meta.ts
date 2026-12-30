@@ -11,7 +11,7 @@ export const meta = defineTool({
   tagline: "Scale a recipe, correct for purity and see the cost.",
   category: "chemistry",
   group: "pharma-and-production",
-  audiences: ["lab-teams", "students", "educators"],
+  audiences: ["lab-teams", "students"],
   keywords: [
     "batch size calculator",
     "formulation scale up calculator",

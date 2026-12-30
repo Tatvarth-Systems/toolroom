@@ -11,7 +11,7 @@ export const meta = defineTool({
   tagline: "Find mistyped CAS numbers in lists of up to 5,000.",
   category: "chemistry",
   group: "safety-and-labels",
-  audiences: ["lab-teams", "students", "educators"],
+  audiences: ["lab-teams", "students"],
   keywords: [
     "cas number check digit",
     "cas number checker",

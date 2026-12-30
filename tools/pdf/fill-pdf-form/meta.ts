@@ -11,7 +11,7 @@ export const meta = defineTool({
   tagline: "Type into the fields of a PDF form and save it, open or locked.",
   category: "pdf",
   group: "edit",
-  audiences: ["students", "small-business", "finance"],
+  audiences: ["students", "small-business", "finance", "job-seekers"],
   keywords: [
     "fill pdf form",
     "fill pdf form online",

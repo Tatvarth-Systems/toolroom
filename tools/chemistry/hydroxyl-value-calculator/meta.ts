@@ -11,7 +11,7 @@ export const meta = defineTool({
   tagline: "OH value, equivalent weight and the isocyanate to match.",
   category: "chemistry",
   group: "oils-resins-and-fuels",
-  audiences: ["lab-teams", "students", "educators"],
+  audiences: ["lab-teams", "students"],
   keywords: [
     "hydroxyl value calculation",
     "oh number calculator",

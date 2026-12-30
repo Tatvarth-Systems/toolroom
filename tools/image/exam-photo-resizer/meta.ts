@@ -12,7 +12,7 @@ export const meta = defineTool({
     "Photo, signature and thumb scans in the exact size your exam form wants.",
   category: "image",
   group: "forms",
-  audiences: ["students", "educators"],
+  audiences: ["students", "educators", "job-seekers"],
   keywords: [
     "exam photo resizer",
     "photo resize for upsc",

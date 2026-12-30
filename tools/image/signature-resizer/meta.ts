@@ -11,7 +11,7 @@ export const meta = defineTool({
   tagline: "From a phone photo of your signature to the size the form accepts.",
   category: "image",
   group: "forms",
-  audiences: ["students", "small-business", "finance"],
+  audiences: ["students", "small-business", "finance", "job-seekers"],
   keywords: [
     "signature resizer",
     "signature resize 10kb to 20kb",

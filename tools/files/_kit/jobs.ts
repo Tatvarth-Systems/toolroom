@@ -16,7 +16,7 @@ export const jobs = {
       import("./checksum"),
       import("../compare-folders/compare"),
       import("../compare-files/compare"),
-      import("../dummy-file-generator/make"),
+      import("@/tools/data/dummy-file-generator/make"),
       import("../hex-viewer/find"),
     ]);
     return async ({
@@ -85,7 +85,7 @@ export const jobs = {
   compareFiles: () =>
     import("../compare-files/compare").then((m) => m.compareFiles),
   dummy: () =>
-    import("../dummy-file-generator/make").then((m) => m.makeDummies),
+    import("@/tools/data/dummy-file-generator/make").then((m) => m.makeDummies),
   shrink: () => import("./shrink-office").then((m) => m.shrinkOffices),
   extract: () =>
     import("../extract-images-from-office-files/extract").then(

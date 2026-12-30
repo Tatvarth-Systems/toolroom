@@ -13,7 +13,13 @@ export const meta = defineTool({
   category: "data",
   group: "analysis",
   featured: true,
-  audiences: ["data-analysts", "small-business", "marketers", "developers"],
+  audiences: [
+    "data-analysts",
+    "small-business",
+    "marketers",
+    "developers",
+    "finance",
+  ],
   keywords: [
     "join csv files",
     "vlookup online",

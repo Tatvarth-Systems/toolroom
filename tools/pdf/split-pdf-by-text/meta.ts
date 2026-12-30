@@ -11,7 +11,13 @@ export const meta = defineTool({
   tagline: "One file per person or invoice, named from the page.",
   category: "pdf",
   group: "organize",
-  audiences: ["finance", "small-business", "educators", "data-analysts"],
+  audiences: [
+    "finance",
+    "small-business",
+    "educators",
+    "data-analysts",
+    "hr-teams",
+  ],
   keywords: [
     "split pdf by text",
     "split pdf by content",

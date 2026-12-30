@@ -11,7 +11,7 @@ export const meta = defineTool({
   tagline: "Damages for delay, by the week and up to the cap.",
   category: "petroleum",
   group: "contracts-and-pay",
-  audiences: ["oil-and-gas-teams"],
+  audiences: ["oil-and-gas-teams", "finance", "small-business"],
   keywords: [
     "liquidated damages calculator",
     "ld calculation for delay",

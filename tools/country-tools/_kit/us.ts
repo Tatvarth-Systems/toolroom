@@ -1,10 +1,9 @@
 import { MONTH_NAMES, type DayNumber } from "@/lib/dates";
 import { formatMoney } from "@/lib/money";
-
 import {
   WAGE_BASE,
   type TaxYear,
-} from "../../business/us-self-employment-tax-calculator/logic";
+} from "@/tools/country-tools/us-self-employment-tax-calculator/logic";
 
 export { WAGE_BASE, type TaxYear };
 

@@ -11,7 +11,7 @@ export const meta = defineTool({
   tagline: "Spell names, PNRs and email addresses clearly over the phone.",
   category: "text",
   group: "codes-and-scripts",
-  audiences: ["small-business", "students", "writers"],
+  audiences: ["small-business", "students"],
   keywords: [
     "nato phonetic alphabet",
     "phonetic alphabet translator",

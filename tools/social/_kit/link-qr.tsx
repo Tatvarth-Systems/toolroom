@@ -6,8 +6,7 @@ import { Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { downloadBlob, downloadText } from "@/lib/download";
 import { qrGrid, qrPath, qrSvg } from "@/lib/qr";
-
-import { qrPng } from "../qr-code-generator/png";
+import { qrPng } from "@/tools/business/qr-code-generator/png";
 
 /** QR code of a link, with buttons to save it as a picture. */
 export const LinkQr = ({

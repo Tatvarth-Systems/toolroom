@@ -11,7 +11,7 @@ export const meta = defineTool({
   tagline: "From dip, water and temperature to KL at 15°C and tonnes.",
   category: "petroleum",
   group: "fuel-stock",
-  audiences: ["oil-and-gas-teams"],
+  audiences: ["oil-and-gas-teams", "small-business"],
   keywords: [
     "tank stock calculation",
     "dip to kl at 15 degree",

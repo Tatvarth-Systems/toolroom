@@ -10,7 +10,7 @@ export const meta = defineTool({
     "Set the DPI of JPG and PNG files to 300, 200, 96 or any number. Pixels and quality stay untouched, many files at once, and nothing leaves your device.",
   tagline: "Write 300 DPI into a picture without recompressing it.",
   category: "image",
-  group: "forms",
+  group: "resize-and-crop",
   audiences: ["designers", "students", "writers"],
   keywords: [
     "image dpi changer",

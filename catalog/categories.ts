@@ -38,7 +38,7 @@ export const categories = [
     description:
       "Free text tools to count words, change case, clean up, sort and extract text, convert Markdown and Kruti Dev Hindi, and more. All in your browser, kept private.",
     intro: [
-      "Count words, characters and SMS segments, score how readable a draft is, fix letter case, strip extra spaces and line breaks, sort and deduplicate lists, and pull email addresses, links and amounts out of a page. Write and convert Markdown, make placeholder text and URL slugs, pick random winners, turn old Kruti Dev Hindi into Unicode that works on every phone, translate Morse code, spell names with the NATO alphabet and have text read aloud by your own device. Every tool works on whatever you paste in and gives you the result instantly.",
+      "Count words, characters and SMS segments, score how readable a draft is, fix letter case, strip extra spaces and line breaks, sort and deduplicate lists, and pull email addresses, links and amounts out of a page. Write and convert Markdown, make placeholder text and URL slugs, turn old Kruti Dev Hindi into Unicode that works on every phone, translate Morse code, spell names with the NATO alphabet and have text read aloud by your own device. Every tool works on whatever you paste in and gives you the result instantly.",
       "Nothing you type is uploaded. Each tool runs entirely in your browser, which makes them safe for unpublished drafts, client documents, customer lists and anything else you would rather keep to yourself.",
     ],
     icon: Type,
@@ -225,16 +225,17 @@ export const categories = [
         name: "Generators",
         title: "Text generators",
         description:
-          "Generate placeholder text and URL slugs, repeat text and pick random names from a list. Free text generators that work instantly in your browser.",
+          "Generate placeholder text in Latin or Hindi, turn titles into URL slugs and repeat text up to any length. Free text generators in your browser.",
         intro: [
-          "Create lorem ipsum for a layout, a clean URL slug for a page, repeated text to test a field's limit, or a fair random pick from a list of names for a giveaway or a classroom.",
-          "Placeholder text comes in Latin or Hindi, slugs turn Hindi and accented titles into plain English letters, and draws use your browser's cryptographic random numbers, so every name has the same chance. Lists of names you paste never leave your device.",
+          "Create lorem ipsum for a layout, a clean URL slug for a page, or repeated text to test a field's limit.",
+          "Placeholder text comes in Latin or Hindi, slugs turn Hindi and accented titles into plain English letters, and the repeater stops at the exact number of characters you ask for. Nothing you type leaves your device.",
+          "To draw names from a list, use the Random Picker among the calculators for random numbers and chance.",
         ],
         faq: [
           {
-            question: "Is the random name picker fair for giveaways?",
+            question: "How do I test the character limit of a form field?",
             answer:
-              "Yes. The whole list is shuffled with your browser's cryptographic random numbers, so every entry has the same chance. Repeated names count once unless you choose otherwise.",
+              "Give the Text Repeater a short text and the number of characters you need. It repeats the text and stops at exactly that length, ready to paste into the field.",
           },
           {
             question: "Can I make URL slugs for many pages at once?",
@@ -347,10 +348,10 @@ export const categories = [
         name: "Formatters and validators",
         title: "Code formatters and validators",
         description:
-          "Format, validate and minify JSON, XML, SQL, HTML and CSS, or convert TOML and SVG. Free tools that run locally, so your code never leaves your browser.",
+          "Format, validate and minify JSON, XML, SQL, HTML and CSS. Free tools that run locally, so your code never leaves your browser.",
         intro: [
           "Beautify unreadable payloads, validate syntax with errors pinned to the line, and minify code for production. Paste in API responses and config files without sending them to a server.",
-          "Two converters live here as well: TOML to JSON for config files, and SVG to JSX for icons in React.",
+          "To turn TOML, YAML or XML into JSON, use the format converters in the data tools.",
         ],
         faq: [
           {
@@ -404,9 +405,9 @@ export const categories = [
         name: "Generators",
         title: "Developer generators",
         description:
-          "Generate UUIDs, random strings, secret keys and SSH key pairs for development. Free generators that use your browser's secure randomness.",
+          "Generate UUIDs, random strings, secret keys, SSH key pairs, TypeScript types and React icons. Free generators that run in your browser.",
         intro: [
-          "Create IDs for a database, a secret for an environment file or a key pair for a server, or turn a JSON sample into TypeScript types. IDs and secrets come from your browser's built-in cryptography, and nothing is stored or sent anywhere.",
+          "Create IDs for a database, a secret for an environment file or a key pair for a server, or turn a JSON sample into TypeScript types and an SVG into a React component. IDs and secrets come from your browser's built-in cryptography, and nothing is stored or sent anywhere.",
           "For names, addresses, orders and other sample records, use the test data generators in the data tools.",
         ],
         faq: [
@@ -430,12 +431,12 @@ export const categories = [
       {
         slug: "testers",
         name: "Testers and debuggers",
-        title: "Regex, cron and code testers",
+        title: "Regex testers, diff and code checkers",
         description:
-          "Test regular expressions, read cron schedules, compare files, find invisible characters and try out HTML. Free developer testers that run in your browser.",
+          "Test regular expressions, compare files, check version ranges, find invisible characters and try out HTML. Free developer testers that run in your browser.",
         intro: [
-          "Try a regular expression against sample text, translate a cron expression into plain English, compare two versions of a file, or find out which versions an npm range allows.",
-          "These tools are for the moment when something almost works. They don't only say what is wrong but also why: which part of a pattern matches what, why a job ran on the wrong day, or which invisible character sits in a line that looks perfect.",
+          "Try a regular expression against sample text, compare two versions of a file, try out a piece of HTML, or find out which versions an npm range allows.",
+          "These tools are for the moment when something almost works. They don't only say what is wrong but also why: which part of a pattern matches what, which word changed between two versions, or which invisible character sits in a line that looks perfect.",
         ],
         faq: [
           {
@@ -449,10 +450,9 @@ export const categories = [
               "If you copied it from a website, PDF or chat, it may contain a no-break space, curly quotes or an invisible character. The Unicode Inspector shows them at their exact place and removes them.",
           },
           {
-            question:
-              "Will a regex or cron line work the same in my own system?",
+            question: "Will a regex work the same in my own language?",
             answer:
-              "Regular expressions run as JavaScript here, and cron follows standard Linux rules. Other languages and schedulers differ in a few details. The tools point out the ones that most often cause trouble.",
+              "Regular expressions run as JavaScript here. Other languages differ in a few details, and the Regex Tester points out the ones that most often cause trouble.",
           },
         ],
       },
@@ -490,9 +490,9 @@ export const categories = [
         name: "DevOps and config",
         title: "Free DevOps and config file tools",
         description:
-          "Convert docker run to Compose, compare .env files, calculate subnets and chmod, read certificates and clean logs. Free tools that run in your browser.",
+          "Convert docker run to Compose, read cron schedules, compare .env files, calculate subnets and chmod, and read certificates. Free, in your browser.",
         intro: [
-          "The small jobs around running software: turn a Docker command into a file, find the setting that is missing on the server, plan a network, read a certificate or move a cron job to a systemd timer.",
+          "The small jobs around running software: turn a Docker command into a file, find the setting that is missing on the server, plan a network, read a certificate, check when a cron job runs next or move it to a systemd timer.",
           "Config files and logs are where passwords live. Everything here works on your own device, and the tools warn you when a result contains something private.",
         ],
         faq: [
@@ -505,6 +505,11 @@ export const categories = [
             question: "Do these tools change anything on my server?",
             answer:
               "No. They write files and commands for you to copy. Nothing runs until you use them yourself, so read a result before you run it as an administrator.",
+          },
+          {
+            question: "Will a cron line run the same on my own system?",
+            answer:
+              "The Cron Expression Parser follows standard Linux rules. Other schedulers differ in a few details, and the tool points out the ones that most often cause trouble.",
           },
           {
             question: "Which tool helps before I share a log or config file?",
@@ -538,7 +543,7 @@ export const categories = [
       {
         question: "Which formats do the data tools handle?",
         answer:
-          "CSV and other delimited text such as TSV, Excel workbooks (.xlsx, .xls and .ods), JSON and JSON Lines, XML, YAML, HTML tables and vCard contact files. Some tools also write SQL, Markdown and HTML, and the chart maker saves PNG and SVG images.",
+          "CSV and other delimited text such as TSV, Excel workbooks (.xlsx, .xls and .ods), JSON and JSON Lines, XML, YAML, TOML, HTML tables and vCard contact files. Some tools also write SQL, Markdown and HTML, and the chart maker saves PNG and SVG images.",
       },
       {
         question: "How large a file can I work with?",
@@ -562,9 +567,9 @@ export const categories = [
         name: "Format converters",
         title: "CSV, Excel, JSON, SQL and contact converters",
         description:
-          "Convert CSV, Excel, JSON, XML, YAML, SQL, HTML tables and VCF contacts in your browser. Free data converters with no uploads; files stay on your device.",
+          "Convert CSV, Excel, JSON, XML, YAML, TOML, SQL, HTML tables and VCF contacts in your browser. Free data converters; files stay on your device.",
         intro: [
-          "Move data between formats for imports, APIs, configs and spreadsheets. Convert CSV to JSON and back, open an Excel workbook as CSV or build one from CSV files, switch a file's separator for Excel, turn YAML into JSON, or read an XML feed as JSON.",
+          "Move data between formats for imports, APIs, configs and spreadsheets. Convert CSV to JSON and back, open an Excel workbook as CSV or build one from CSV files, switch a file's separator for Excel, turn YAML or TOML into JSON, or read an XML feed as JSON.",
           "Some converters write data for a particular destination: SQL statements for a database, Markdown or HTML tables for documents and web pages, and vCard files for moving contacts between a spreadsheet and a phone.",
           "Files are read locally by your browser, which makes these converters safe for exports that contain personal data. Each one shows what it couldn't read instead of silently dropping it.",
         ],
@@ -705,9 +710,10 @@ export const categories = [
         name: "Test data",
         title: "Mock and test data generators",
         description:
-          "Generate realistic fake data for testing: names, emails, phone numbers, addresses and Indian formats such as PIN, PAN and GSTIN. CSV, JSON or SQL.",
+          "Generate realistic fake names, phone numbers and orders, also with PAN and GSTIN, as CSV, JSON or SQL, or make dummy files of an exact size.",
         intro: [
           "Fill a demo, a test database or a spreadsheet template with realistic records instead of real customer data. Values are random and generated in your browser.",
+          "To test an upload form instead of a table, make a dummy file of exactly the size you need and see whether the limit holds.",
         ],
         faq: [
           {
@@ -776,9 +782,10 @@ export const categories = [
         name: "Resize and crop",
         title: "Resize and crop images online",
         description:
-          "Resize images to exact pixel sizes, crop to common aspect ratios and prepare photos for forms and websites. Free, private and in your browser.",
+          "Resize images to exact pixels, crop to a ratio or a circle, fit photos to any shape without cropping, and set the DPI. Free and in your browser.",
         intro: [
-          "Get an image to the exact dimensions a form, website or platform asks for, or crop it to a standard ratio, without installing an editor.",
+          "Get an image to the exact dimensions a form, website or platform asks for, or crop it to a standard ratio or a circle, without installing an editor.",
+          "When nothing may be cut off, add space around the photo until the shape is right. For a print shop that insists on 300 DPI, change that number without touching the pixels.",
         ],
       },
       {
@@ -824,9 +831,9 @@ export const categories = [
         name: "Forms and ID photos",
         title: "Photo and signature tools for forms",
         description:
-          "Make passport photos, fit photos and signatures to exam forms, add a name and date, and set the DPI. Free, and your documents stay on your device.",
+          "Make passport photos, fit photos and signatures to exam forms, join both in one file, and add a name and date. Free, and your documents stay on your device.",
         intro: [
-          "Online forms are picky: a photo of 200 × 230 pixels, a signature between 10 and 20 KB, a scan at 300 DPI. These tools bring a picture from your phone to exactly those numbers.",
+          "Online forms are picky: a photo of 200 × 230 pixels, a signature between 10 and 20 KB, both in a single file. These tools bring a picture from your phone to exactly those numbers.",
           "Sizes for exams and passports come from official notices, each with a link and the day it was checked. When your form asks for something else, type its numbers yourself.",
         ],
         faq: [
@@ -852,9 +859,9 @@ export const categories = [
         name: "Edit and mark",
         title: "Edit photos and remove backgrounds online",
         description:
-          "Edit photos, remove backgrounds, add text, watermarks and borders, and annotate screenshots in your browser. Free, with no uploads and no account.",
+          "Edit photos, remove backgrounds, blur faces, add text, watermarks and borders, and annotate screenshots in your browser. Free, with no uploads.",
         intro: [
-          "Brighten a dark photo, cut out a person, write on it, sign it with your logo or put a border around it. For screenshots there are arrows, numbered steps and covers for private parts.",
+          "Brighten a dark photo, cut out a person, blur a face in the background, write on it, sign it with your logo or put a border around it. For screenshots there are arrows, numbered steps and covers for private parts.",
           "What you see is what you save: the preview and the file are made by the same steps, at the full size of your picture.",
         ],
         faq: [
@@ -880,7 +887,7 @@ export const categories = [
         name: "Combine and split",
         title: "Combine, split and arrange pictures",
         description:
-          "Join pictures and screenshots, make collages, cut one image into pieces and fit photos to any shape without cropping. Free, and nothing is uploaded.",
+          "Join pictures and screenshots, make collages, and cut one image into a grid or strips. Free, without a watermark, and nothing is uploaded.",
         intro: [
           "Turn several pictures into one, or one into several. Join screenshots of a long page, arrange holiday photos in a collage, or cut a panorama into slides to swipe through.",
           "Every tool draws the preview with the same steps as the file. Pictures come out at full size, without a watermark, and never leave your device.",
@@ -1261,7 +1268,7 @@ export const categories = [
         name: "Organise files",
         title: "Tools to organise files and folders",
         description:
-          "Rename many files at once, find duplicates, see what fills a folder and list its contents. Free folder tools that run in your browser.",
+          "Rename many files at once, find duplicates, sort photos by date, see what fills a folder and list its contents. Free folder tools that run in your browser.",
         intro: [
           "Folders grow until nobody knows what is in them. These tools show what is there and help you tidy up: names, duplicates, sizes and lists.",
           "You always see the result before anything is saved, and the files on your disk stay as they are.",
@@ -1289,10 +1296,10 @@ export const categories = [
         name: "Split and compare",
         title: "Split, join and compare files",
         description:
-          "Cut a large file into parts and put it together again, or check whether two files are the same. Free tools that work without uploading.",
+          "Cut a large file into parts and put it together again, or check whether two files or two folders are the same. Free tools that work without uploading.",
         intro: [
           "Some files are too large for a USB stick, a mailbox or an upload form. Cut them into parts here, and put parts that you received together again. The result is checked, so you know that nothing got lost on the way.",
-          "Two more tools answer questions of their own: are these two files really the same, and does an upload form keep to its limit? All of them read files piece by piece, so size is hardly an issue.",
+          "Other tools answer questions of their own: are these two files really the same, and is the backup of a folder complete? They never change your originals.",
         ],
         faq: [
           {
@@ -1308,7 +1315,7 @@ export const categories = [
           {
             question: "How do I compare two folders instead of two files?",
             answer:
-              "Use Compare Folders in the group Organise files. It lists what is missing, different or moved.",
+              "Use Compare Folders. It lists what is missing, different or moved, which also tells you whether a backup is complete.",
           },
         ],
       },
@@ -1531,9 +1538,10 @@ export const categories = [
         name: "Finance",
         title: "Loan, EMI and interest calculators",
         description:
-          "Calculate EMIs, loan prepayments, compound interest, FDs, RDs and SIP returns with clear breakdowns. Free, and your figures stay private.",
+          "Calculate EMIs, what a loan prepayment saves, compound interest and the effect of inflation, with clear breakdowns. Free, and your figures stay private.",
         intro: [
-          "Plan loans and savings with repayment schedules and growth breakdowns. The numbers you enter stay in your browser.",
+          "See what a loan costs in the end, how interest adds up and what inflation takes away, with the working shown. The numbers you enter stay in your browser.",
+          "To plan deposits, a SIP or a pension, go to the savings and retirement calculators.",
         ],
       },
       {
@@ -1541,20 +1549,20 @@ export const categories = [
         name: "Salary and tax",
         title: "Salary, income tax and PF calculators",
         description:
-          "Compare tax regimes, turn a CTC into in-hand pay, and work out HRA, gratuity and PF with the 2026-27 rules. Free, and your pay stays private.",
+          "Compare tax regimes, turn a CTC into in-hand pay, and work out HRA, PF, gratuity and leave encashment for 2026-27. Free, and your pay stays private.",
         intro: [
-          "Work out what an offer really pays, which tax regime costs you less, how much of your HRA is tax-free and what PF and gratuity add up to.",
+          "Work out what an offer really pays, which tax regime costs you less, how much of your HRA is tax-free and what PF, gratuity and unused leave add up to.",
           "The rules for India changed a lot in 2026: a new Income-tax Act, new labour codes and a higher PF ceiling. Each page says which rules it uses and when they were last checked.",
         ],
       },
       {
         slug: "pay-and-leave",
         name: "Pay and leave",
-        title: "Hourly pay, overtime and PTO calculators",
+        title: "Timesheet, overtime and PTO calculators",
         description:
-          "Turn an hourly wage into a salary, work out overtime at time and a half or double time, and see how much paid leave you will have. Free and private.",
+          "Add up a timesheet, turn an hourly wage into a salary, work out overtime pay and see how much paid leave you will have. Free and private.",
         intro: [
-          "Questions about pay come up at every new job and every long week: what an hourly wage makes in a year, what the extra hours should bring in, and how many days off you can take by summer.",
+          "Questions about pay come up at every new job and every long week: what an hourly wage makes in a year, how many hours the week had, what the extra ones should bring in, and how many days off you can take by summer.",
           "These calculators work in any currency and show gross pay, before tax. Where a country's law sets the rule, such as overtime in the United States, the page names the source.",
         ],
         faq: [
@@ -1578,12 +1586,12 @@ export const categories = [
       {
         slug: "savings",
         name: "Savings and retirement",
-        title: "PPF, NPS, SWP and XIRR calculators",
+        title: "SIP, FD, PPF, NPS and return calculators",
         description:
-          "Plan PPF and NPS, see how long savings last with monthly withdrawals, and find your real yearly return. Free, with every year shown.",
+          "Plan a SIP, FD, RD, PPF or NPS, see how long savings last with monthly withdrawals, and find your yearly return with CAGR or XIRR. Free and private.",
         intro: [
-          "Long plans hang on small things: the day a deposit arrives, a yearly raise, or tax on part of a lump sum. These calculators show what each one is worth in rupees.",
-          "You can change every rate, and each result comes with a table for all years. Try a careful return as well as a hopeful one, because nobody can promise either.",
+          "Long plans hang on small things: the day a deposit arrives, a yearly raise, or tax on part of a lump sum. These calculators show what each one is worth.",
+          "You can change every rate, and most plans come with a table for all years. Try a careful return as well as a hopeful one, because nobody can promise either.",
         ],
       },
       {
@@ -1630,11 +1638,28 @@ export const categories = [
       {
         slug: "random",
         name: "Random & chance",
-        title: "Random number, dice and coin tools",
+        title: "Random number, name and dice pickers",
         description:
-          "Draw random numbers with or without repeats, roll any dice and flip a coin. Fair tools that use your browser's secure random numbers.",
+          "Draw random numbers, pick names from a list or split a class into teams, roll any dice and flip a coin. Fair, free and private in your browser.",
         intro: [
-          "Settle a choice, pick a roll number or play a board game when the dice are lost. Every result is drawn on your device, and each outcome has the same chance.",
+          "Settle a choice, draw a winner, put a class into teams or play a board game when the dice are lost. Every result is drawn on your device, and each outcome has the same chance.",
+        ],
+        faq: [
+          {
+            question: "Is the random name picker fair for giveaways?",
+            answer:
+              "Yes. The whole list is shuffled with your browser's cryptographic random numbers, so every entry has the same chance. Repeated names count once unless you choose otherwise.",
+          },
+          {
+            question: "Which tool do I use for comments under a post?",
+            answer:
+              "The Giveaway Picker among the social tools. It reads pasted comments, applies your rules, such as a hashtag or one entry each, and gives a code that others can check.",
+          },
+          {
+            question: "Are the names I paste stored?",
+            answer:
+              "No. Lists of names stay in your browser and are never sent anywhere, so you can use a real class list or customer list.",
+          },
         ],
       },
     ],
@@ -1880,12 +1905,12 @@ export const categories = [
       },
       {
         slug: "oils-resins-and-fuels",
-        name: "Oils, resins and fuels",
-        title: "Oil, resin and fuel testing calculators",
+        name: "Oils and resins",
+        title: "Oil and resin testing calculators",
         description:
-          "Work out acid, saponification and hydroxyl values, epoxy mixing ratios, fuel density at 15°C and the viscosity index, with every step. Free.",
+          "Work out acid, saponification and hydroxyl values, epoxy mixing ratios and the viscosity index of a lubricant, with every step shown. Free.",
         intro: [
-          "For oil mills, resin and coating plants, soap makers, fuel stations and lubricant labs.",
+          "For oil mills, resin and coating plants, soap makers and lubricant labs. The density of petrol and diesel at 15°C is among the oil and gas tools.",
           "The wet chemistry tools take a blank and repeated readings. The mixing tools turn a value on a data sheet into kilograms for your batch.",
         ],
         faq: [
@@ -2117,9 +2142,9 @@ export const categories = [
         name: "Fuel stock and pumps",
         title: "Free fuel stock and petrol pump calculators",
         description:
-          "Fuel stock calculators: tank dip to KL at 15°C and tonnes, barrels to tonnes, tank lorry shortage, dip charts, and petrol pump stock and shift sheets.",
+          "Tank dip to KL at 15°C and tonnes, fuel density at 15°C, barrels to tonnes, tank lorry shortage, dip charts, and petrol pump stock and shift sheets.",
         intro: [
-          "For the depot, the forecourt and the diesel tank behind the factory. Turn a dip into litres and tonnes, find out if a lorry really came short, and close a shift before the next one starts.",
+          "For the depot, the forecourt and the diesel tank behind the factory. Turn a dip into litres and tonnes, correct a density reading to 15°C, find out if a lorry really came short, and close a shift before the next one starts.",
           "Fuel grows and shrinks with the temperature, and most quarrels about litres begin there. Where it matters, these pages bring both sides to 15°C and show each step.",
         ],
         faq: [
@@ -2173,10 +2198,10 @@ export const categories = [
         name: "Contracts and pay",
         title: "Contract, tender and PSU pay calculators",
         description:
-          "Contractor bills with GST, TDS and retention, damages for delay, L1 ranking with MSE preference, PSU salary with IDA, and leave encashment.",
+          "Contractor bills with GST, TDS and retention, damages for delay, L1 ranking with MSE preference, and PSU salary with IDA, perks and arrears.",
         intro: [
           "Half of an officer's day has nothing to do with oil or gas: a bill to pass, a delayed contract, a tender to compare. And once a quarter, everybody asks about the new IDA.",
-          "No page asks for the name of a firm, a tender or a person. Bidders are called A, B and C, and pay is only a figure that stays in your browser.",
+          "No page asks for the name of a firm, a tender or a person. Bidders are called A, B and C, and pay is only a figure that stays in your browser. Leave encashment and gratuity are among the salary calculators.",
         ],
         faq: [
           {
@@ -2206,7 +2231,7 @@ export const categories = [
     description:
       "Free date and time tools: count days and working days, convert time zones, plan meetings, and run timers. Instant results in your browser.",
     intro: [
-      "Find the days between two dates, count working days, add up a timesheet, convert time zones, plan a meeting across countries, or start a timer for a class or a study session.",
+      "Find the days between two dates, count working days, add hours and minutes, convert time zones, plan a meeting across countries, or start a timer for a class or a study session.",
       "Every calculation uses your device's clock and runs locally, so results are instant and nothing is sent anywhere.",
     ],
     icon: Clock,
@@ -2239,9 +2264,9 @@ export const categories = [
         name: "Date calculators",
         title: "Date calculators",
         description:
-          "Count the days between dates, add hours and minutes, find working days and week numbers, and total a timesheet. Free, in your browser.",
+          "Count the days between dates, add hours and minutes, and find working days and week numbers. Free date calculators that run in your browser.",
         intro: [
-          "Plan deadlines, notice periods and schedules by counting days, weeks and working days between any two dates.",
+          "Plan deadlines, notice periods and schedules by counting days, weeks and working days between any two dates. To add up hours worked, use the Timesheet Calculator in the pay and leave calculators.",
         ],
       },
       {
@@ -2396,10 +2421,10 @@ export const categories = [
         name: "Privacy",
         title: "Privacy tools for photos, IDs and text",
         description:
-          "Mask and watermark ID copies, remove the location from photos, and hide personal details in pictures, texts and links. Nothing is uploaded.",
+          "Mask and watermark ID copies, remove the location from photos, and take personal details out of texts and links. Nothing is uploaded.",
         intro: [
           "Every day we hand over more than we mean to. A copy of an ID goes to a hotel, a landlord and a phone shop. A photo carries the exact place it was taken. A letter pasted into an AI chat has names and account numbers in it.",
-          "These tools take out what the other side doesn't need, before you send it. Mask and watermark an ID, clean photos, black out part of a screenshot, or replace the names in a text. All of it happens on your device, so private things don't have to visit a website to be made safe.",
+          "These tools take out what the other side doesn't need, before you send it. Mask and watermark an ID, clean photos, or replace the names in a text. To cover a face or a number in any other picture, use Blur Image in the image tools. All of it happens on your device, so private things don't have to visit a website to be made safe.",
         ],
         faq: [
           {
@@ -2464,7 +2489,7 @@ export const categories = [
     intro: [
       "Price a product, check a GST amount, raise an invoice or find out how long your cash will last. These are the sums and documents that come up every week when you run a shop, an agency or a one-person business.",
       "Each calculator shows its working, so you can check the method and explain the number to a client or your accountant. Your figures stay in your browser, which means you can use real prices and real customer details.",
-      "Many of them follow Indian rules, such as GST, TDS and UPI. Others work anywhere: invoices and estimates in any currency, customs papers and shipping costs. There are also separate tools for taxes in the UK, the US, Canada and Australia.",
+      "Many of them follow Indian rules, such as GST, TDS and UPI. Others work anywhere: invoices and estimates in any currency, customs papers, shipping costs, QR codes and barcodes. VAT, sales tax and pay in the UK, the US, Europe, Canada and Australia have tools of their own among the tools by country.",
     ],
     icon: Briefcase,
     tone: "stone",
@@ -2496,7 +2521,7 @@ export const categories = [
           "A small business doesn't always need billing software. Sometimes you need one correct invoice this afternoon, a quotation before the customer calls someone else, or a challan before the van leaves. These tools are for that.",
           "The invoice, estimate and commercial invoice generators work in any country, with VAT, sales tax or no tax, on A4 or US Letter. The others follow Indian practice: GSTIN checks, HSN codes, CGST and SGST or IGST, lakh and crore, and UPI.",
           "They also work together. An estimate becomes an invoice, and an invoice becomes a customs invoice. In the Indian set, a quotation can become a proforma or an invoice, and an invoice can become a receipt, a packing slip, a challan or a credit note, without typing the details again.",
-          "Some jobs around the business need paper too: labels for the shelf, a claim after a work trip, or a year of rent receipts for payroll. Those are here as well.",
+          "Some jobs around the business need paper too: a claim after a work trip, a salary slip, or a year of rent receipts for payroll. Those are here as well.",
           "Documents carry your name and nobody else's. There is no watermark, no account and no limit. Your customers' details stay in your browser, and nothing is saved unless you ask for it.",
         ],
         faq: [
@@ -2531,6 +2556,7 @@ export const categories = [
         intro: [
           "Tax sums are simple until one detail goes wrong: GST taken off a price the wrong way, TDS missed because earlier bills weren't counted, or a GSTIN with one letter mistyped. These tools deal with those details and show the working, so you can check it or pass it to your accountant.",
           "Rates come from government sources and each page says when they were last checked. The tools help you get the figures right, but they don't replace professional advice on a disputed or unusual case.",
+          "These pages are for India. VAT, GST and sales tax of other countries are among the tools by country.",
         ],
         faq: [
           {
@@ -2664,31 +2690,36 @@ export const categories = [
         ],
       },
       {
-        slug: "tax-by-country",
-        name: "Tax tools by country",
-        title: "UK, US, Canada and Australia tax tools",
+        slug: "qr-and-barcodes",
+        name: "QR codes and barcodes",
+        title: "QR code and barcode generators",
         description:
-          "Tax calculators made for one country at a time: UK VAT and late payment interest, US self-employment tax, Canadian sales tax and Australian GST.",
+          "Make QR codes for links, Wi-Fi, contacts, UPI payments and Google reviews, print product barcodes and read any QR code. Free, and they never expire.",
         intro: [
-          "Tax rules don't travel well, so each tool here is built for a single country, with that country's rates, wording and currency. Useful if you run a business there, or invoice clients who do.",
-          "Every rate was read from that country's own tax office or government site, and the pages say when. Where a rule has exceptions, the page tells you which ones to check before you rely on the figure.",
+          "A code saves people typing: the menu on the table, the Wi-Fi in the waiting room, the UPI ID at the counter, the price label on the shelf. These tools make each of them, ready for a screen or for print.",
+          "Every code holds its content itself. No service sits in between that could count scans, show ads or switch the code off after a trial, so a card printed today still works in years.",
+          "The scanner goes the other way. It reads a code from your camera or a screenshot and shows where it leads before you open anything.",
         ],
         faq: [
           {
-            question:
-              "Do I charge foreign tax when I invoice a client abroad from India?",
+            question: "Should I use a QR code or a barcode?",
             answer:
-              "Usually not on services to a business client. You follow Indian export rules, and the client deals with tax at their end. Selling goods or digital products to consumers abroad can be different, so check that country's rules.",
+              "A QR code for people with a phone, because it can hold a link, a contact or a payment. A barcode for products and stock, because tills and warehouse scanners read it and it only needs to hold a number.",
           },
           {
-            question: "What is the difference between VAT, GST and sales tax?",
+            question: "Do the codes expire?",
             answer:
-              "VAT and GST are the same idea: businesses charge tax at each step and claim back what they paid. A plain sales tax, like PST in some Canadian provinces, is charged once on the final sale and can't be claimed back.",
+              "No. The content is written into the pattern itself. A code stops being useful only if the page, number or account it leads to goes away.",
           },
           {
-            question: "How current are the rates?",
+            question: "How large should I print a QR code?",
             answer:
-              "They were checked in December 2026 on official sites, including GOV.UK, the Bank of England, the IRS, the Canada Revenue Agency and business.gov.au. Check again if you're reading this long after that.",
+              "About a tenth of the distance it is scanned from: 3 cm on a table card, 20 cm on a wall two metres away. Keep the empty margin around it, and try it with your own phone before you print many.",
+          },
+          {
+            question: "Can I change a code after printing it?",
+            answer:
+              "No, the pattern is fixed. If the address may change one day, make the code for a page on your own site, and change what that page shows.",
           },
         ],
       },
@@ -2711,12 +2742,23 @@ export const categories = [
       {
         question: "Which countries are covered?",
         answer:
-          "The United States, the United Kingdom, the European Union and the Schengen area, Canada, Australia and the United Arab Emirates. More tax tools for some of them are in the business section, and the calculators have tools for India.",
+          "The United States, the United Kingdom, the European Union and the Schengen area, Canada, Australia and the United Arab Emirates. Tools for India are among the business tools and the calculators.",
       },
       {
         question: "Are the results official?",
         answer:
           "No. They are a careful estimate or a check of the format. For a tax return, a border crossing or a large payment, confirm with the authority or the bank. Each page links or names the right one.",
+      },
+      {
+        question: "What is the difference between VAT, GST and sales tax?",
+        answer:
+          "VAT and GST are the same idea: businesses charge tax at each step and claim back what they paid. A plain sales tax, like PST in some Canadian provinces, is charged once on the final sale and can't be claimed back.",
+      },
+      {
+        question:
+          "Do I charge foreign tax when I invoice a client abroad from India?",
+        answer:
+          "Usually not on services to a business client. You follow Indian export rules, and the client deals with tax at their end. Selling goods or digital products to consumers abroad can be different, so check that country's rules.",
       },
       {
         question: "Is what I type sent anywhere?",
@@ -2730,7 +2772,7 @@ export const categories = [
         name: "United States",
         title: "US calculators: paycheck, mortgage, tax",
         description:
-          "Work out US take-home pay, a full mortgage payment, sales tax in any state, 401(k) growth, mileage claims and tax residency days. Free and private.",
+          "Work out US take-home pay, self-employment tax, a full mortgage payment, sales tax in any state, 401(k) growth and mileage claims. Free and private.",
         intro: [
           "Money in the US comes with lines that surprise you. A salary shrinks on payday, a mortgage grows by tax and insurance, and the price on the shelf isn't the price at the register. These calculators show each line, so you can see where the difference comes from.",
           "Federal figures come from the IRS and cover 2026 and 2027. State rules differ too much to copy all of them, so where they matter, you enter your own state's or city's rate and the page tells you where to find it.",
@@ -2749,19 +2791,20 @@ export const categories = [
           {
             question: "Which one is for freelancers?",
             answer:
-              "The self-employment tax calculator in the business section, together with the mileage calculator here. The paycheck calculator is for employees, because nobody withholds tax from freelance income.",
+              "The self-employment tax calculator, together with the mileage calculator. The paycheck calculator is for employees, because nobody withholds tax from freelance income.",
           },
         ],
       },
       {
         slug: "united-kingdom",
         name: "United Kingdom",
-        title: "UK calculators: salary, stamp duty, holiday",
+        title: "UK calculators: salary, VAT, stamp duty",
         description:
-          "Work out UK take-home pay, stamp duty in all four nations, holiday entitlement, redundancy pay and the full cost of an employee. Free and private.",
+          "Work out UK take-home pay, VAT, stamp duty, holiday entitlement, redundancy pay, the cost of an employee and interest on late invoices. Free and private.",
         intro: [
           "The UK has one payroll system but not one set of rules. Income Tax differs in Scotland, the tax on buying a home differs in Scotland and Wales, and redundancy limits differ in Northern Ireland. These calculators ask where you are and use the right figures.",
           "They answer both sides of the desk: what an employee takes home, is owed and may take off, and what the same person costs the employer. Figures come from GOV.UK and the Scottish and Welsh governments, for the tax year that ends on 5 April 2027.",
+          "For businesses there are also a VAT calculator and one for the interest and fixed sum you can claim when a customer pays late.",
         ],
         faq: [
           {
@@ -2775,9 +2818,9 @@ export const categories = [
               "Yes. You choose the nation where it makes a difference. Holiday rules and National Insurance are the same everywhere, so those pages don't ask.",
           },
           {
-            question: "Where are the VAT and late payment calculators?",
+            question: "Can a small business charge interest on a late invoice?",
             answer:
-              "In the business section, under tax by country. They came first and kept their address. Both are for UK businesses and use the current rates.",
+              "Yes, when the customer is a business. The law allows interest at 8% above the Bank of England base rate plus a fixed sum, unless your contract sets another substantial remedy. The late payment calculator works out both.",
           },
         ],
       },
@@ -2815,10 +2858,10 @@ export const categories = [
         name: "Canada, Australia and UAE",
         title: "Canada, Australia and UAE calculators",
         description:
-          "Work out Canadian mortgages and paycheques, Australian take-home pay with HELP and super, and end-of-service gratuity in the UAE. Free and private.",
+          "Canadian mortgages, paycheques and sales tax, Australian take-home pay, GST and ABN checks, and end-of-service gratuity in the UAE. Free and private.",
         intro: [
           "Three countries where many people arrive for a job and have to learn the pay system fast. What does a $90,000 package mean once super is taken out? Which province leaves you with more? How much gratuity is due after six years in Dubai?",
-          "These calculators answer with the current rules of each country, and say where a rule is unclear or not covered. The figures come from the Canada Revenue Agency, Australian government sources and the UAE government portal.",
+          "These calculators answer with the current rules of each country, and say where a rule is unclear or not covered. Businesses find GST, HST, PST and QST for Canada, and GST and an ABN check for Australia. The figures come from the Canada Revenue Agency, Australian government sources and the UAE government portal.",
         ],
         faq: [
           {
@@ -2832,9 +2875,10 @@ export const categories = [
               "In the mortgage calculator, yes. The take-home pay calculator leaves Quebec out, because the province has its own income tax, pension plan and parental insurance.",
           },
           {
-            question: "Where are the sales tax calculators?",
+            question:
+              "Can the ABN validator tell me if a supplier is registered?",
             answer:
-              "GST, HST and PST for Canada and GST for Australia are in the business section, under tax by country. The ABN validator for Australian business numbers is there too.",
+              "No. It finds mistyped numbers, one at a time or in a whole list, by their check digits. Whether an ABN is active and who holds it is shown only by the official ABN Lookup of the Australian government.",
           },
         ],
       },
@@ -2934,12 +2978,13 @@ export const categories = [
       {
         slug: "links",
         name: "Links and tracking",
-        title: "UTM, WhatsApp, share and QR link tools",
+        title: "UTM, WhatsApp, YouTube and share links",
         description:
-          "Build UTM links, WhatsApp chat links, YouTube links with a start time and share links, or turn any link into a QR code. Free and made in your browser.",
+          "Build UTM links for campaigns, WhatsApp chat links, YouTube links with a start time and share links for ten platforms. Free and made in your browser.",
         intro: [
           "Make links that do more: open a chat, start a video at the right second, fill in a post or tell your statistics where a visitor came from.",
           "Every link leads straight to its target. There is no shortener in between that could count clicks, show ads or stop working one day.",
+          "To put a link on paper, turn it into a code with the QR Code Generator in the business tools.",
         ],
         faq: [
           {
@@ -2955,7 +3000,7 @@ export const categories = [
           {
             question: "Are my links or phone numbers stored?",
             answer:
-              "No. Links and QR codes are put together in your browser. What you type isn't sent to us.",
+              "No. Links are put together in your browser. What you type isn't sent to us.",
           },
         ],
       },
@@ -3296,10 +3341,10 @@ export const categories = [
     name: "Device tests",
     shortName: "Devices",
     description:
-      "Test your keyboard, mouse, screen, speakers and typing speed in the browser. Find dead keys, dead pixels and swapped speakers. No download.",
+      "Test your keyboard, mouse, screen, speakers, microphone and typing speed in the browser. Find dead keys, dead pixels and swapped speakers.",
     intro: [
-      "Something is wrong with a computer, but is it the device, the cable or the program? Five short tests answer that. They also help before you buy a used laptop, or before you send one back.",
-      "There is nothing to install and nothing to allow. The pages see which keys, buttons and touches arrive while you test, and forget them when you close the tab.",
+      "Something is wrong with a computer, but is it the device, the cable or the program? A few short tests answer that. They also help before you buy a used laptop, or before you send one back.",
+      "There is nothing to install, and only the microphone test asks for permission. The pages see which keys, buttons and touches arrive while you test, and forget them when you close the tab.",
     ],
     icon: MonitorCheck,
     tone: "lime",
@@ -3317,12 +3362,12 @@ export const categories = [
       {
         question: "Do the tests work on phones and tablets?",
         answer:
-          "The screen, touch and speaker tests do. The keyboard and mouse tests need a real keyboard or mouse, which you can also connect to many tablets.",
+          "The screen, touch, speaker and microphone tests do. The keyboard and mouse tests need a real keyboard or mouse, which you can also connect to many tablets.",
       },
       {
         question: "Is anything recorded?",
         answer:
-          "No. Keys, clicks and results are only shown to you. Nothing is stored on the device or sent anywhere.",
+          "Keys, clicks and results are only shown to you. The microphone test can record a few seconds so that you hear yourself, and forgets them when you leave. Nothing is sent anywhere.",
       },
     ],
     groups: [
@@ -3357,11 +3402,11 @@ export const categories = [
       {
         slug: "screen-and-sound",
         name: "Screen and sound",
-        title: "Screen, touch and speaker tests",
+        title: "Screen, speaker and microphone tests",
         description:
-          "Look for dead pixels, light patches and ghosting, test a touch screen and check left, right and wiring of speakers. Free and without an app.",
+          "Look for dead pixels and light patches, test a touch screen, check left and right of your speakers and hear your microphone. Free, without an app.",
         intro: [
-          "Faults of a screen hide until the wrong moment, and swapped speakers can go unnoticed for years. Full pictures and clear signals bring both to light.",
+          "Faults of a screen hide until the wrong moment, and swapped speakers can go unnoticed for years. Full pictures and clear signals bring both to light. The microphone test shows how others hear you, before the call starts.",
           "Turn the brightness up and the volume down before you start. For the black picture, a dark room helps.",
         ],
         faq: [
@@ -3376,9 +3421,9 @@ export const categories = [
               "Yes, if it has a browser or is connected to a computer. Switch off sharpening and other picture improvements first, because they change the patterns.",
           },
           {
-            question: "How do I test my microphone and camera?",
+            question: "How do I test my camera?",
             answer:
-              "The Microphone Test and the Webcam Recorder are among the audio and video tools. Both show at once whether the device works, and ask for permission before.",
+              "Open the Webcam Recorder among the audio and video tools. It asks for permission and then shows at once whether the camera works.",
           },
         ],
       },
@@ -3520,10 +3565,10 @@ export const categories = [
         name: "Record",
         title: "Screen, webcam and voice recorders",
         description:
-          "Record your screen, webcam or voice in the browser and save it as MP4 or MP3. Test your microphone first. No watermark, no app and no upload.",
+          "Record your screen, webcam or voice in the browser and save it as a video or audio file such as MP4 or MP3. No watermark, no app and no upload.",
         intro: [
           "For the lesson, the greeting and the idea that has to be kept at once. Press a button, allow the device and record. What you make is a file on your own computer or phone, not a link to a server.",
-          "Camera, microphone and screen start only when you press the button, and they are switched off when you finish or leave the page.",
+          "Camera, microphone and screen start only when you press the button, and they are switched off when you finish or leave the page. For an important recording, run the Microphone Test among the device tests first.",
         ],
         faq: [
           {

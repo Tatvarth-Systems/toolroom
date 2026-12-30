@@ -11,7 +11,13 @@ export const meta = defineTool({
   tagline: "Turn a .docx file into a PDF, with a preview of every page.",
   category: "pdf",
   group: "convert",
-  audiences: ["students", "small-business", "writers", "educators"],
+  audiences: [
+    "students",
+    "small-business",
+    "writers",
+    "educators",
+    "job-seekers",
+  ],
   keywords: [
     "word to pdf",
     "docx to pdf",

@@ -10,7 +10,7 @@ export const meta = defineTool({
     "Make any photo square, 4:5 or 9:16 without cutting anything off. Fill the space with a blurred copy, a matching color or white. For one photo or many.",
   tagline: "Bring photos to any shape with nothing cut off.",
   category: "image",
-  group: "combine",
+  group: "resize-and-crop",
   audiences: ["marketers", "small-business", "designers", "writers"],
   keywords: [
     "fit image without cropping",

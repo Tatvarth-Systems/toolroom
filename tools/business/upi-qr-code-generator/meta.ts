@@ -10,7 +10,7 @@ export const meta = defineTool({
     "Make a UPI QR code from your UPI ID, with a fixed amount or left open. Download PNG or SVG, or print it for the counter. No sign-up, nothing uploaded.",
   tagline: "Turn your UPI ID into a QR code customers can scan and pay.",
   category: "business",
-  group: "invoicing",
+  group: "qr-and-barcodes",
   audiences: ["small-business", "marketers"],
   keywords: [
     "upi qr code generator",

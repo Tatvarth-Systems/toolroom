@@ -11,7 +11,7 @@ export const meta = defineTool({
   tagline: "A printable chart of litres for every cm of dip.",
   category: "petroleum",
   group: "fuel-stock",
-  audiences: ["oil-and-gas-teams"],
+  audiences: ["oil-and-gas-teams", "small-business"],
   keywords: [
     "tank dip chart generator",
     "diesel tank dip chart",

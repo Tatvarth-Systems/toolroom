@@ -11,7 +11,7 @@ export const meta = defineTool({
   tagline: "Both sides of a card on one A4 sheet, straight and at real size.",
   category: "pdf",
   group: "print",
-  audiences: ["students", "small-business", "finance"],
+  audiences: ["students", "small-business", "finance", "hr-teams"],
   keywords: [
     "id card front and back on one page",
     "print id card both sides on one page",

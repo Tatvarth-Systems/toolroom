@@ -12,7 +12,13 @@ export const meta = defineTool({
     "Convert litres, gallons, cups and fluid ounces, US and UK shown separately.",
   category: "converters",
   group: "everyday",
-  audiences: ["students", "educators", "small-business"],
+  audiences: [
+    "students",
+    "educators",
+    "small-business",
+    "lab-teams",
+    "oil-and-gas-teams",
+  ],
   keywords: [
     "volume converter",
     "liters to gallons",

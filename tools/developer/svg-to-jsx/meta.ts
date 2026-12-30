@@ -10,7 +10,7 @@ export const meta = defineTool({
     "Convert SVG to JSX or a typed React component. Fixes attribute names and styles, removes editor leftovers and can use currentColor. Runs in your browser.",
   tagline: "Paste an SVG and get a React component that works the first time.",
   category: "developer",
-  group: "formatters",
+  group: "generators",
   audiences: ["developers", "designers"],
   keywords: [
     "svg to jsx",

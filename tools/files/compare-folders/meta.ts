@@ -10,7 +10,7 @@ export const meta = defineTool({
     "Compare two folders and see which files are missing, different or moved. Check whether a backup is complete, then save just what it lacks. No upload.",
   tagline: "Is the backup complete? See what is missing, changed or moved.",
   category: "files",
-  group: "organize",
+  group: "split-and-compare",
   audiences: ["small-business", "designers"],
   keywords: [
     "compare folders",

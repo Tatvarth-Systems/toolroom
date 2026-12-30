@@ -11,7 +11,7 @@ export const meta = defineTool({
   tagline: "Find out what gratuity you are owed when you leave.",
   category: "calculators",
   group: "salary-and-tax",
-  audiences: ["finance", "small-business", "hr-teams"],
+  audiences: ["finance", "small-business", "hr-teams", "job-seekers"],
   keywords: [
     "gratuity calculator",
     "gratuity formula",

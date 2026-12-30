@@ -11,7 +11,7 @@ export const meta = defineTool({
   tagline: "Book stock against dip, with the guideline limits.",
   category: "petroleum",
   group: "fuel-stock",
-  audiences: ["oil-and-gas-teams"],
+  audiences: ["oil-and-gas-teams", "small-business"],
   keywords: [
     "stock variation petrol pump",
     "petrol pump stock calculation",

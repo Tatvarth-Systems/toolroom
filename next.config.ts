@@ -60,6 +60,17 @@ const nextConfig: NextConfig = {
       destination: `https://tatvarthsystems.com/toolroom/${page}`,
       permanent: true,
     })),
+    // The group "Tax tools by country" was merged into the tools by country.
+    {
+      source: "/categories/business/tax-by-country",
+      destination: "/categories/country-tools",
+      permanent: true,
+    },
+    {
+      source: "/og/categories/business/tax-by-country.png",
+      destination: "/og/categories/country-tools.png",
+      permanent: true,
+    },
     // Images used to be served from these addresses, which link previews and feeds still hold.
     {
       source: "/opengraph-image",

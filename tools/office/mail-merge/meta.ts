@@ -11,7 +11,7 @@ export const meta = defineTool({
   tagline: "Fill one Word template for a whole list of people.",
   category: "office",
   group: "letters-and-certificates",
-  audiences: ["hr-teams", "small-business"],
+  audiences: ["hr-teams", "small-business", "educators"],
   keywords: [
     "mail merge online",
     "mail merge from excel to word",

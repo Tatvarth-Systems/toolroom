@@ -11,7 +11,13 @@ export const meta = defineTool({
   tagline: "Type a limit in KB or MB and get the best quality that fits.",
   category: "pdf",
   group: "compress",
-  audiences: ["students", "marketers", "small-business", "finance"],
+  audiences: [
+    "students",
+    "marketers",
+    "small-business",
+    "finance",
+    "job-seekers",
+  ],
   keywords: [
     "compress pdf to 100kb",
     "compress pdf to 200kb",

@@ -11,7 +11,7 @@ export const meta = defineTool({
   tagline: "Plan networks without counting bits by hand.",
   category: "developer",
   group: "devops",
-  audiences: ["developers"],
+  audiences: ["developers", "students"],
   keywords: [
     "subnet calculator",
     "cidr calculator",
