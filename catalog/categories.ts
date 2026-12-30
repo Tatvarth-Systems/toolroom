@@ -1877,6 +1877,34 @@ export const categories = [
           },
         ],
       },
+      {
+        slug: "oils-resins-and-fuels",
+        name: "Oils, resins and fuels",
+        title: "Oil, resin and fuel testing calculators",
+        description:
+          "Work out acid, saponification and hydroxyl values, epoxy mixing ratios, fuel density at 15°C and the viscosity index, with every step. Free.",
+        intro: [
+          "For oil mills, resin and coating plants, soap makers, fuel stations and lubricant labs.",
+          "The wet chemistry tools take a blank and repeated readings. The mixing tools turn a value on a data sheet into kilograms for your batch.",
+        ],
+        faq: [
+          {
+            question: "Which value do I need for my oil or resin?",
+            answer:
+              "Acid value shows free acid, saponification value the size of the fat molecules, and hydroxyl value the OH groups that react with isocyanate. Epoxy resins are sold by their EEW.",
+          },
+          {
+            question: "Do the results follow a standard method?",
+            answer:
+              "The formulas are those of the usual ISO, ASTM and Indian methods, and each page names them. How you weigh, heat and titrate is up to you, so work from your lab's own copy of the method.",
+          },
+          {
+            question: "Can I use a value from the internet for a batch?",
+            answer:
+              "Only for a first estimate. Natural oils and technical resins differ from lot to lot. For production, take the figure from the supplier's certificate or measure it.",
+          },
+        ],
+      },
     ],
   },
   {

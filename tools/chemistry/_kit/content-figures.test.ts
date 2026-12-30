@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 
 import { content as acid } from "../acid-dilution-calculator/content";
+import { content as acidity } from "../acid-value-calculator/content";
+import { FATTY_ACIDS, toAcidValue } from "../acid-value-calculator/logic";
 import { content as absorbance } from "../beer-lambert-calculator/content";
 import { toTransmittance } from "../beer-lambert-calculator/logic";
 import { content as bod } from "../bod-cod-calculator/content";
@@ -18,6 +20,20 @@ import {
   STANDARDS,
 } from "../drinking-water-standards-checker/limits";
 import { writeLimit } from "../drinking-water-standards-checker/logic";
+import { content as epoxy } from "../epoxy-hardener-ratio-calculator/content";
+import {
+  amineEquivalent,
+  AMINES,
+  partsPerHundred,
+} from "../epoxy-hardener-ratio-calculator/logic";
+import { content as fuel } from "../fuel-density-calculator/content";
+import { FUELS, readingAt } from "../fuel-density-calculator/logic";
+import { content as hydroxyl } from "../hydroxyl-value-calculator/content";
+import {
+  equivalentWeight,
+  hydroxylPercent,
+  isocyanateParts,
+} from "../hydroxyl-value-calculator/logic";
 import { content as water } from "../karl-fischer-calculator/content";
 import { content as scaling } from "../langelier-index-calculator/content";
 import { readScaling } from "../langelier-index-calculator/logic";
@@ -33,8 +49,16 @@ import {
   roundDecimal,
   writeDecimal,
 } from "../result-rounding-and-limit-checker/logic";
+import { content as soap } from "../saponification-value-calculator/content";
+import {
+  alkaliFor,
+  middleOf,
+  OILS,
+} from "../saponification-value-calculator/logic";
 import { content as titration } from "../titration-calculator/content";
 import { ASSAYS, gramsFound } from "../titration-calculator/logic";
+import { content as viscosity } from "../viscosity-index-calculator/content";
+import { viscosityIndex } from "../viscosity-index-calculator/logic";
 import { content as analysis } from "../water-analysis-checker/content";
 import { IONS } from "../water-analysis-checker/logic";
 import { content as hardness } from "../water-hardness-calculator/content";
@@ -203,5 +227,88 @@ describe("tables in the copy match the calculators", () => {
           dose,
         ).toBe(Number.parseFloat(amounts[index])),
       );
+  });
+
+  it("acid value: from free fatty acid", () => {
+    const factors = ["oleic", "palmitic", "lauric"].map(
+      (acid) => FATTY_ACIDS.find(({ value }) => value === acid)!.factor,
+    );
+    for (const [percent, ...values] of rowsOf(acidity))
+      expect(
+        factors.map((factor) =>
+          toAcidValue(Number.parseFloat(percent), factor).toFixed(2),
+        ),
+        percent,
+      ).toEqual(values);
+  });
+
+  it("soap: alkali for 1 kg of oil", () => {
+    for (const [name, range, ...amounts] of rowsOf(soap)) {
+      const oil = OILS.find(({ label }) => label === name)!;
+      expect(`${oil.least}–${oil.most}`, name).toBe(range);
+      const oils = [{ grams: 1000, value: middleOf(oil) }];
+      expect(
+        (["naoh", "koh"] as const).map(
+          (alkali) => `${alkaliFor(oils, alkali).toFixed(1)} g`,
+        ),
+        name,
+      ).toEqual(amounts);
+    }
+  });
+
+  it("hydroxyl value: weights and isocyanate", () => {
+    for (const [value, ...figures] of rowsOf(hydroxyl)) {
+      const number = Number(value);
+      const { parts } = isocyanateParts({
+        hydroxyl: number,
+        nco: 31,
+        index: 100,
+      });
+      expect(
+        [
+          equivalentWeight(number).toFixed(0),
+          `${hydroxylPercent(number).toFixed(2)}%`,
+          parts.toFixed(1),
+        ],
+        value,
+      ).toEqual(figures);
+    }
+  });
+
+  it("epoxy: common amines", () => {
+    const rows = rowsOf(epoxy);
+    expect(rows).toHaveLength(AMINES.length);
+    AMINES.forEach(({ label, formula, hydrogens }, index) => {
+      const weight = amineEquivalent(readSubstance(formula).mass!, hydrogens);
+      expect(rows[index]).toEqual([
+        label,
+        String(hydrogens),
+        weight.toFixed(1),
+        partsPerHundred(weight, 190).toFixed(1),
+      ]);
+    });
+  });
+
+  it("fuel: readings at other temperatures", () => {
+    for (const [celsius, ...readings] of rowsOf(fuel))
+      expect(
+        [745, 830].map((at15) =>
+          readingAt(at15, Number.parseFloat(celsius), "products").toFixed(1),
+        ),
+        celsius,
+      ).toEqual(readings);
+    const text = JSON.stringify(fuel);
+    for (const { value, range } of FUELS)
+      if (range) expect(text, value).toContain(`${range[0]} to ${range[1]}`);
+  });
+
+  it("viscosity index: examples", () => {
+    for (const [at40, at100, procedure, index] of rowsOf(viscosity)) {
+      const found = viscosityIndex(Number(at40), Number(at100));
+      expect([found.procedure, String(found.index)], at40).toEqual([
+        procedure,
+        index,
+      ]);
+    }
   });
 });
