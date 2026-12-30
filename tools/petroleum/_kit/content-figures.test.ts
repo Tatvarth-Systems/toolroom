@@ -4,6 +4,8 @@ import { formatNumber } from "@/lib/money";
 
 import { content as annular } from "../annular-volume-calculator/content";
 import { ringVolume, triplexOutput } from "../annular-volume-calculator/logic";
+import { content as barrels } from "../barrels-to-tonnes-converter/content";
+import { convertAll, PRODUCTS } from "../barrels-to-tonnes-converter/logic";
 import { content as corroded } from "../corroded-pipe-strength-calculator/content";
 import { corrodedStrength } from "../corroded-pipe-strength-calculator/logic";
 import { content as decline } from "../decline-curve-calculator/content";
@@ -12,6 +14,13 @@ import { content as mud } from "../hydrostatic-pressure-calculator/content";
 import { columnPressure } from "../hydrostatic-pressure-calculator/logic";
 import { content as hydrotest } from "../hydrotest-calculator/content";
 import { barPerDegree, checkHold } from "../hydrotest-calculator/logic";
+import { nozzleSale, totalSales } from "../petrol-pump-shift-calculator/logic";
+import { content as variation } from "../petrol-pump-stock-variation-calculator/content";
+import {
+  checkStock,
+  PRODUCTS as PUMP,
+  STOCK_PERCENT,
+} from "../petrol-pump-stock-variation-calculator/logic";
 import { content as pressure } from "../pipe-pressure-calculator/content";
 import { allowedPressure } from "../pipe-pressure-calculator/logic";
 import { content as weight } from "../pipe-weight-calculator/content";
@@ -20,8 +29,15 @@ import { content as volume } from "../pipeline-volume-calculator/content";
 import { gasHeld } from "../pipeline-volume-calculator/logic";
 import { content as rou } from "../rou-compensation-calculator/content";
 import { compensation, LAND_UNITS } from "../rou-compensation-calculator/logic";
+import { content as dipChart } from "../tank-dip-chart-generator/content";
+import { content as lorry } from "../tank-lorry-shortage-calculator/content";
+import { splitShortage } from "../tank-lorry-shortage-calculator/logic";
+import { content as stock } from "../tank-stock-calculator/content";
+import { stockOf } from "../tank-stock-calculator/logic";
 import { boreArea, GRADES, steelWeight } from "./pipes";
+import { litresAt } from "./tank-shapes";
 import { fromBase } from "./units";
+import { fromApi, volumeFactor } from "./volume-correction";
 
 type Content = {
   sections: readonly { table?: { rows: readonly (readonly string[])[] } }[];
@@ -216,4 +232,109 @@ it("the decline table fits the tool", () => {
       `${formatNumber(produced(curve, end), 0, "en-US")} m³`,
     ]);
   });
+});
+
+it("the tank stock text says what the tool says", () => {
+  for (const [celsius, ...cells] of tables(stock)[0])
+    expect(cells).toEqual(
+      [745, 830].map((density) =>
+        fixed(volumeFactor(density, Number.parseInt(celsius), "products"), 5),
+      ),
+    );
+  const result = stockOf(
+    { total: 1254.36, water: 2.15, celsius: 31.5, roof: 0 },
+    832.4,
+    "products",
+  );
+  expect(fixed(result.observed, 3)).toBe("1252.210");
+  expect(fixed(result.standard, 3)).toBe("1234.408");
+  expect(fixed(result.weight, 3)).toBe("1026.163");
+});
+
+it("the barrels table fits the tool", () => {
+  const rows = tables(barrels)[0];
+  expect(rows).toHaveLength(PRODUCTS.length);
+  rows.forEach(([label, kl, bbl, density], index) => {
+    const product = PRODUCTS[index];
+    expect(label).toBe(product.label);
+    expect(Number(kl)).toBe(product.kl);
+    expect(bbl).toBe(fixed(convertAll(1, "t", 1000 / product.kl).bbl, 2));
+    expect(density).toBe(fixed(1000 / product.kl, 1));
+  });
+  for (const [api, bbl] of [
+    [40, "7.63"],
+    [30, "7.19"],
+    [20, "6.74"],
+  ] as const)
+    expect(fixed(convertAll(1, "t", fromApi(api) * 999.016).bbl, 2)).toBe(bbl);
+});
+
+it("the lorry text says what the tool says", () => {
+  /** Splits a load of 12,000 litres from 38°C. */
+  const split = (density: number, cooler: number, received = 12_000) =>
+    splitShortage(
+      { loaded: 12_000, loadedAt: 38, received, receivedAt: 38 - cooler },
+      density,
+      "products",
+    );
+  for (const [cooler, ...cells] of tables(lorry)[0])
+    expect(cells).toEqual(
+      [745, 830].map((density) =>
+        fixed(split(density, Number.parseInt(cooler)).byTemperature, 0),
+      ),
+    );
+  expect(fixed(split(745, 6, 11_880).real, 0)).toBe("30");
+});
+
+it("the dip chart fits the tool", () => {
+  const tank = { shape: "lying", diameter: 2.1, length: 5.8, end: 0 } as const;
+  const full = litresAt(tank, 2.1);
+  for (const [dip, litres, share] of tables(dipChart)[0]) {
+    const value = litresAt(tank, Number(dip) / 100);
+    expect(litres).toBe(formatNumber(value, 0));
+    expect(share).toBe(`${fixed((value / full) * 100, 1)}%`);
+  }
+});
+
+it("the pump texts say what the tools say", () => {
+  const [stockShare, first, beyond] = tables(variation)[0];
+  expect(stockShare.slice(1)).toEqual([
+    `${STOCK_PERCENT}%`,
+    `${STOCK_PERCENT}%`,
+  ]);
+  expect(first.slice(1).map(Number.parseFloat)).toEqual(
+    PUMP.map(({ rates }) => rates[0]),
+  );
+  expect(beyond.slice(1).map(Number.parseFloat)).toEqual(
+    PUMP.map(({ rates }) => rates[1]),
+  );
+  const {
+    book,
+    variation: missing,
+    least,
+  } = checkStock({
+    opening: 9240,
+    receipts: 36_000,
+    metered: 34_585,
+    returned: 150,
+    closing: 10_530,
+    days: 30,
+    shrinkage: 0,
+    rates: PUMP[0].rates,
+  });
+  expect([book, missing, Math.round(least)]).toEqual([10_805, -275, -679]);
+  const { amount } = totalSales(
+    [
+      { product: "ms", opening: 145_230.4, closing: 146_105.7, testing: 5 },
+      { product: "hsd", opening: 88_412.1, closing: 90_231.6, testing: 5 },
+    ],
+    { ms: { before: 100 }, hsd: { before: 90 } },
+  );
+  expect(amount).toBeCloseTo(250_335, 6);
+  expect(
+    nozzleSale(
+      { product: "ms", opening: 1000, closing: 1505, testing: 5, change: 1205 },
+      { before: 100, after: 102 },
+    ).amount,
+  ).toBe(50_600);
 });

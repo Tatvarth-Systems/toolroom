@@ -44,7 +44,7 @@ export const content = defineContent({
       heading: "Checking petrol and diesel in India",
       paragraphs: [
         "The oil companies' guidelines for dealers ask for a density at 15°C within ±3.0 kg/m³ of the invoice when a tanker is received. The range is 720 to 775 for petrol, 810 to 845 for diesel up to B7 and 820 to 860 for B8 to B20. Dealers record the density every day in a register.",
-        "A density inside the range doesn't prove that fuel is pure. Cheats mix light and heavy solvents to hit the right number. It is a quick first check, and only a lab can settle a suspicion. The limits were read in the copy of November 2022, so look at the current guidelines and circulars.",
+        "A density inside the range doesn't prove that fuel is pure. Cheats mix light and heavy solvents to hit the right number. It is a quick first check, and only a lab can settle a suspicion. The limits come from the guidelines of October 2024, so look for later circulars.",
       ],
     },
     {

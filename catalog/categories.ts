@@ -2112,6 +2112,34 @@ export const categories = [
           },
         ],
       },
+      {
+        slug: "fuel-stock",
+        name: "Fuel stock and pumps",
+        title: "Free fuel stock and petrol pump calculators",
+        description:
+          "Fuel stock calculators: tank dip to KL at 15°C and tonnes, barrels to tonnes, tank lorry shortage, dip charts, and petrol pump stock and shift sheets.",
+        intro: [
+          "For the depot, the forecourt and the diesel tank behind the factory. Turn a dip into litres and tonnes, find out if a lorry really came short, and close a shift before the next one starts.",
+          "Fuel grows and shrinks with the temperature, and most quarrels about litres begin there. Where it matters, these pages bring both sides to 15°C and show each step.",
+        ],
+        faq: [
+          {
+            question: "Which tables do these pages use for temperature?",
+            answer:
+              "The equations of 1980 behind ASTM tables 53 and 54, for refined products and for crude oil. The dealer guidelines in India name table 53B for the density check.",
+          },
+          {
+            question: "Do the pages work outside India?",
+            answer:
+              "Dips, tonnes, barrels and lorry checks work anywhere. The stock variation page uses the limits of India's public sector oil companies, and the shift page writes amounts in rupees.",
+          },
+          {
+            question: "Can I use the results for billing or tax?",
+            answer:
+              "Use them to check a figure. Billing and tax need certified charts, stamped measures and the tables named in your contract or by the authority.",
+          },
+        ],
+      },
     ],
   },
   {
