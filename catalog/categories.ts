@@ -2140,6 +2140,34 @@ export const categories = [
           },
         ],
       },
+      {
+        slug: "gas-and-safety",
+        name: "Gas and safety",
+        title: "Free gas, LPG and safety calculators",
+        description:
+          "Natural gas units and bills, fuel cost by useful heat, LPG tank stock, PESO licence limits for stored fuel, and incident rates such as LTIFR and TRIR.",
+        intro: [
+          "For the officer who sells gas to a factory, the plant that stores fuel, and the person who has to send the HSE report by the first of the month.",
+          "Prices, taxes and contract terms are always yours to fill in. Where a rule sets a limit, the page names the rule and the date on which it was read.",
+        ],
+        faq: [
+          {
+            question: "Are gas and fuel prices kept up to date here?",
+            answer:
+              "No price is fetched from the internet. The prices in the fields are examples. Type in the ones from your own bill, quote or contract.",
+          },
+          {
+            question: "Which of these pages apply only to India?",
+            answer:
+              "The licence check follows India's Petroleum Rules. The others work anywhere, although gas bills and fuel costs are written in rupees. Incident rates can follow IS 3786, IOGP or US OSHA.",
+          },
+          {
+            question: "Can I send a result to an authority?",
+            answer:
+              "Use the pages to prepare and to check. A licence application, a statutory accident report or a tank inspection needs the official form and a responsible person.",
+          },
+        ],
+      },
     ],
   },
   {

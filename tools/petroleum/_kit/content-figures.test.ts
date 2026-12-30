@@ -14,6 +14,18 @@ import { content as mud } from "../hydrostatic-pressure-calculator/content";
 import { columnPressure } from "../hydrostatic-pressure-calculator/logic";
 import { content as hydrotest } from "../hydrotest-calculator/content";
 import { barPerDegree, checkHold } from "../hydrotest-calculator/logic";
+import { content as incidents } from "../incident-rate-calculator/content";
+import { likelyRange, ratesOf } from "../incident-rate-calculator/logic";
+import { content as fuelCost } from "../industrial-fuel-cost-calculator/content";
+import { FUELS } from "../industrial-fuel-cost-calculator/logic";
+import { content as lpg } from "../lpg-tank-calculator/content";
+import { fillingDensity, tankOf } from "../lpg-tank-calculator/logic";
+import { content as gas } from "../natural-gas-converter/content";
+import {
+  gasBill,
+  KCAL_PER_MMBTU,
+  NET_SHARE,
+} from "../natural-gas-converter/logic";
 import { nozzleSale, totalSales } from "../petrol-pump-shift-calculator/logic";
 import { content as variation } from "../petrol-pump-stock-variation-calculator/content";
 import {
@@ -21,6 +33,8 @@ import {
   PRODUCTS as PUMP,
   STOCK_PERCENT,
 } from "../petrol-pump-stock-variation-calculator/logic";
+import { content as licence } from "../petroleum-storage-licence-checker/content";
+import { BULK, FREE } from "../petroleum-storage-licence-checker/logic";
 import { content as pressure } from "../pipe-pressure-calculator/content";
 import { allowedPressure } from "../pipe-pressure-calculator/logic";
 import { content as weight } from "../pipe-weight-calculator/content";
@@ -337,4 +351,100 @@ it("the pump texts say what the tools say", () => {
       { before: 100, after: 102 },
     ).amount,
   ).toBe(50_600);
+});
+
+it("the gas text says what the tool says", () => {
+  for (const [value, gross, net] of tables(gas)[0]) {
+    const heat = Number.parseInt(value.replace(",", ""));
+    expect(gross).toBe(fixed(KCAL_PER_MMBTU / heat, 2));
+    expect(net).toBe(fixed(KCAL_PER_MMBTU / heat / NET_SHARE, 2));
+  }
+  const bill = { scm: 12_500, gross: 10_000, price: 1150, fixed: 0, tax: 10 };
+  const [gross, net] = (["gross", "net"] as const).map((basis) =>
+    gasBill({ ...bill, basis }),
+  );
+  expect(fixed(gross.quantity, 2)).toBe("496.03");
+  expect([gross, net].map(({ total }) => Math.round(total))).toEqual([
+    627_480, 564_732,
+  ]);
+});
+
+it("the fuel table shows the starting values", () => {
+  expect(
+    tables(fuelCost)[0].map(([label, unit, heat, efficiency]) => [
+      label,
+      unit,
+      heat,
+      efficiency,
+    ]),
+  ).toEqual(
+    FUELS.map(({ label, unit, heat, efficiency }) => [
+      label,
+      unit,
+      formatNumber(heat, 0),
+      `${efficiency}%`,
+    ]),
+  );
+});
+
+it("the LPG text says what the tool says", () => {
+  for (const [density, filling, ...levels] of tables(lpg)[0]) {
+    const at15 = Number.parseInt(density);
+    expect(filling).toBe(`${fillingDensity(at15)}%`);
+    expect(levels).toEqual(
+      [20, 30, 55].map(
+        (celsius) =>
+          `${fixed(tankOf({ capacity: 1000, percent: 0, at15, celsius, gauge: 5 }).mostPercent, 1)}%`,
+      ),
+    );
+  }
+  const tank = tankOf({
+    capacity: 20_000,
+    percent: 45,
+    at15: 540,
+    celsius: 30,
+    gauge: 6 * 0.980665,
+  });
+  expect(
+    [tank.total, tank.most, tank.most - tank.total].map((mass) =>
+      fixed(mass / 1000, 2),
+    ),
+  ).toEqual(["4.85", "9.19", "4.34"]);
+});
+
+it("the licence table names the limits of the tool", () => {
+  const free = tables(licence)[0].map((row) => row[3]);
+  expect(free[0]).toContain(`${FREE.A} litres`);
+  expect(free[1]).toContain(formatNumber(FREE.B));
+  expect(free[1]).toContain(formatNumber(BULK));
+  expect(free[2]).toContain(formatNumber(FREE.C));
+});
+
+it("the incident text says what the tool says", () => {
+  const period = {
+    hours: 850_000,
+    deaths: 0,
+    lost: 1,
+    restricted: 1,
+    medical: 3,
+    days: 24,
+    charged: 0,
+  };
+  const [million, american] = [1e6, 2e5].map((base) => ratesOf(period, base));
+  expect(tables(incidents)[0].map((row) => row.slice(1))).toEqual(
+    [
+      [million.lostRate, american.lostRate, 2],
+      [million.recordableRate, american.recordableRate, 2],
+      [million.severity, american.severity, 1],
+      [million.dart, american.dart, 2],
+    ].map(([first, second, decimals]) => [
+      fixed(first, decimals),
+      fixed(second, decimals),
+    ]),
+  );
+  expect(likelyRange(1).map((limit) => fixed(limit / 0.85, 2))).toEqual([
+    "0.03",
+    "6.55",
+  ]);
+  expect(fixed(likelyRange(0)[1] / 0.85, 2)).toBe("4.34");
 });

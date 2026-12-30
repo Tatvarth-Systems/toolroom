@@ -341,6 +341,8 @@ export const audiences = [
       "tank-stock-calculator",
       "tank-lorry-shortage-calculator",
       "petrol-pump-stock-variation-calculator",
+      "natural-gas-converter",
+      "incident-rate-calculator",
       "annular-volume-calculator",
       "fuel-density-calculator",
     ],
