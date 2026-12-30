@@ -298,7 +298,7 @@ export const audiences = [
       "titration-calculator",
       "calibration-curve-calculator",
       "buffer-calculator",
-      "karl-fischer-calculator",
+      "control-chart-maker",
     ],
   },
   {

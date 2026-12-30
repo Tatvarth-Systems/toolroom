@@ -9,6 +9,15 @@ import { content as water } from "../karl-fischer-calculator/content";
 import { content as molarity } from "../molarity-calculator/content";
 import { content as normality } from "../normality-calculator/content";
 import { massForNormality, REACTIONS } from "../normality-calculator/logic";
+import { content as repeats } from "../replicate-results-checker/content";
+import { criticalRange } from "../replicate-results-checker/logic";
+import { content as limits } from "../result-rounding-and-limit-checker/content";
+import {
+  decide,
+  readDecimal,
+  roundDecimal,
+  writeDecimal,
+} from "../result-rounding-and-limit-checker/logic";
 import { content as titration } from "../titration-calculator/content";
 import { ASSAYS, gramsFound } from "../titration-calculator/logic";
 import { bottleMolarity, BOTTLES } from "./strengths";
@@ -99,5 +108,19 @@ describe("tables in the copy match the calculators", () => {
       expect(
         (Number.parseFloat(percent) / 100) * Number.parseFloat(sample) * 1000,
       ).toBeCloseTo(15, 9);
+  });
+
+  it("replicates: factor for the allowed range", () => {
+    for (const [count, factor] of rowsOf(repeats))
+      expect(criticalRange(Number(count), 1), count).toBe(Number(factor));
+  });
+
+  it("limits: rounded results and decisions", () => {
+    const [lower, upper] = [readDecimal("98.0"), readDecimal("101.5")];
+    for (const [result, rounded, decision] of rowsOf(limits)) {
+      const value = roundDecimal(readDecimal(result)!, 1, "up");
+      expect(writeDecimal(value)).toBe(rounded);
+      expect(decide(value, { lower, upper })).toBe(decision.toLowerCase());
+    }
   });
 });

@@ -322,6 +322,8 @@ Tools in `tools/chemistry/` share code in `tools/chemistry/_kit/`. People weigh 
 - pKa values are in `buffer-calculator/logic.ts`, from NIST's review, and are corrected for strength and temperature. Its tests compare whole published tables.
 - `readings.tsx` is a list of repeated readings with two figures each, `statistics.ts` their mean and RSD.
 - `calibration-curve-calculator/logic.ts` fits lines and is tested against certified NIST datasets; use it for any other straight line fit.
+- `distribution.ts` gives Student's t for any confidence, tested against NIST's table.
+- To round a result as a standard asks, use the exact decimals in `result-rounding-and-limit-checker/logic.ts`, not `toFixed`, which turns 1.005 into 1.00. It also knows the rule that sends an exact 5 to the even digit.
 - Balancing is in `chemical-equation-balancer/logic.ts` and uses exact fractions.
 - Name the method that a tool follows, such as an ASTM number, but don't copy its text. Never call a mixture or a pair of chemicals safe.
 

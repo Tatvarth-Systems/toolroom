@@ -1821,6 +1821,34 @@ export const categories = [
           },
         ],
       },
+      {
+        slug: "lab-quality",
+        name: "Lab quality",
+        title: "Lab quality control tools",
+        description:
+          "Control charts with Westgard rules, measurement uncertainty, outlier tests, proficiency test scores and pass or fail against limits. Free.",
+        intro: [
+          "A result is only useful if you can trust it. These tools check repeats, watch a control sample over time and put a ± on your figure.",
+          "They follow the published guides that labs work with, such as those of Eurachem, ILAC and ISO, and show how each number came about.",
+        ],
+        faq: [
+          {
+            question: "Are these tools enough for ISO/IEC 17025?",
+            answer:
+              "They do the sums, but accreditation looks at your whole system. If you use a web page for reported results, validate it like any other software: check known examples and keep a record.",
+          },
+          {
+            question: "Which check should I start with?",
+            answer:
+              "Begin with a control sample and a control chart. It shows problems early, and after 20 results or so you have a good figure for the spread, which you also need for the uncertainty.",
+          },
+          {
+            question: "Do my results leave the computer?",
+            answer:
+              "No. Everything is worked out in your browser, and nothing is saved or sent. That also means you should keep your own copy of the data and the printed chart.",
+          },
+        ],
+      },
     ],
   },
   {
