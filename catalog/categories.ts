@@ -347,10 +347,10 @@ export const categories = [
         name: "Formatters and validators",
         title: "Code formatters and validators",
         description:
-          "Format, validate and minify JSON, XML, SQL, HTML and CSS, or convert TOML and SVG. Free tools that run locally, so your code never leaves your browser.",
+          "Format, validate and minify JSON, XML, SQL, HTML and CSS, or convert TOML. Free tools that run locally, so your code never leaves your browser.",
         intro: [
           "Beautify unreadable payloads, validate syntax with errors pinned to the line, and minify code for production. Paste in API responses and config files without sending them to a server.",
-          "Two converters live here as well: TOML to JSON for config files, and SVG to JSX for icons in React.",
+          "A converter lives here as well: TOML to JSON for config files.",
         ],
         faq: [
           {
@@ -404,9 +404,9 @@ export const categories = [
         name: "Generators",
         title: "Developer generators",
         description:
-          "Generate UUIDs, random strings, secret keys and SSH key pairs for development. Free generators that use your browser's secure randomness.",
+          "Generate UUIDs, random strings, secret keys, SSH key pairs, TypeScript types and React icons. Free generators that run in your browser.",
         intro: [
-          "Create IDs for a database, a secret for an environment file or a key pair for a server, or turn a JSON sample into TypeScript types. IDs and secrets come from your browser's built-in cryptography, and nothing is stored or sent anywhere.",
+          "Create IDs for a database, a secret for an environment file or a key pair for a server, or turn a JSON sample into TypeScript types and an SVG into a React component. IDs and secrets come from your browser's built-in cryptography, and nothing is stored or sent anywhere.",
           "For names, addresses, orders and other sample records, use the test data generators in the data tools.",
         ],
         faq: [
@@ -430,12 +430,12 @@ export const categories = [
       {
         slug: "testers",
         name: "Testers and debuggers",
-        title: "Regex, cron and code testers",
+        title: "Regex testers, diff and code checkers",
         description:
-          "Test regular expressions, read cron schedules, compare files, find invisible characters and try out HTML. Free developer testers that run in your browser.",
+          "Test regular expressions, compare files, check version ranges, find invisible characters and try out HTML. Free developer testers that run in your browser.",
         intro: [
-          "Try a regular expression against sample text, translate a cron expression into plain English, compare two versions of a file, or find out which versions an npm range allows.",
-          "These tools are for the moment when something almost works. They don't only say what is wrong but also why: which part of a pattern matches what, why a job ran on the wrong day, or which invisible character sits in a line that looks perfect.",
+          "Try a regular expression against sample text, compare two versions of a file, try out a piece of HTML, or find out which versions an npm range allows.",
+          "These tools are for the moment when something almost works. They don't only say what is wrong but also why: which part of a pattern matches what, which word changed between two versions, or which invisible character sits in a line that looks perfect.",
         ],
         faq: [
           {
@@ -449,10 +449,9 @@ export const categories = [
               "If you copied it from a website, PDF or chat, it may contain a no-break space, curly quotes or an invisible character. The Unicode Inspector shows them at their exact place and removes them.",
           },
           {
-            question:
-              "Will a regex or cron line work the same in my own system?",
+            question: "Will a regex work the same in my own language?",
             answer:
-              "Regular expressions run as JavaScript here, and cron follows standard Linux rules. Other languages and schedulers differ in a few details. The tools point out the ones that most often cause trouble.",
+              "Regular expressions run as JavaScript here. Other languages differ in a few details, and the Regex Tester points out the ones that most often cause trouble.",
           },
         ],
       },
@@ -490,9 +489,9 @@ export const categories = [
         name: "DevOps and config",
         title: "Free DevOps and config file tools",
         description:
-          "Convert docker run to Compose, compare .env files, calculate subnets and chmod, read certificates and clean logs. Free tools that run in your browser.",
+          "Convert docker run to Compose, read cron schedules, compare .env files, calculate subnets and chmod, and read certificates. Free, in your browser.",
         intro: [
-          "The small jobs around running software: turn a Docker command into a file, find the setting that is missing on the server, plan a network, read a certificate or move a cron job to a systemd timer.",
+          "The small jobs around running software: turn a Docker command into a file, find the setting that is missing on the server, plan a network, read a certificate, check when a cron job runs next or move it to a systemd timer.",
           "Config files and logs are where passwords live. Everything here works on your own device, and the tools warn you when a result contains something private.",
         ],
         faq: [
@@ -505,6 +504,11 @@ export const categories = [
             question: "Do these tools change anything on my server?",
             answer:
               "No. They write files and commands for you to copy. Nothing runs until you use them yourself, so read a result before you run it as an administrator.",
+          },
+          {
+            question: "Will a cron line run the same on my own system?",
+            answer:
+              "The Cron Expression Parser follows standard Linux rules. Other schedulers differ in a few details, and the tool points out the ones that most often cause trouble.",
           },
           {
             question: "Which tool helps before I share a log or config file?",
@@ -776,9 +780,10 @@ export const categories = [
         name: "Resize and crop",
         title: "Resize and crop images online",
         description:
-          "Resize images to exact pixel sizes, crop to common aspect ratios and prepare photos for forms and websites. Free, private and in your browser.",
+          "Resize images to exact pixels, crop to a ratio or a circle, fit photos to any shape without cropping, and set the DPI. Free and in your browser.",
         intro: [
-          "Get an image to the exact dimensions a form, website or platform asks for, or crop it to a standard ratio, without installing an editor.",
+          "Get an image to the exact dimensions a form, website or platform asks for, or crop it to a standard ratio or a circle, without installing an editor.",
+          "When nothing may be cut off, add space around the photo until the shape is right. For a print shop that insists on 300 DPI, change that number without touching the pixels.",
         ],
       },
       {
@@ -824,9 +829,9 @@ export const categories = [
         name: "Forms and ID photos",
         title: "Photo and signature tools for forms",
         description:
-          "Make passport photos, fit photos and signatures to exam forms, add a name and date, and set the DPI. Free, and your documents stay on your device.",
+          "Make passport photos, fit photos and signatures to exam forms, join both in one file, and add a name and date. Free, and your documents stay on your device.",
         intro: [
-          "Online forms are picky: a photo of 200 × 230 pixels, a signature between 10 and 20 KB, a scan at 300 DPI. These tools bring a picture from your phone to exactly those numbers.",
+          "Online forms are picky: a photo of 200 × 230 pixels, a signature between 10 and 20 KB, both in a single file. These tools bring a picture from your phone to exactly those numbers.",
           "Sizes for exams and passports come from official notices, each with a link and the day it was checked. When your form asks for something else, type its numbers yourself.",
         ],
         faq: [
@@ -880,7 +885,7 @@ export const categories = [
         name: "Combine and split",
         title: "Combine, split and arrange pictures",
         description:
-          "Join pictures and screenshots, make collages, cut one image into pieces and fit photos to any shape without cropping. Free, and nothing is uploaded.",
+          "Join pictures and screenshots, make collages, and cut one image into a grid or strips. Free, without a watermark, and nothing is uploaded.",
         intro: [
           "Turn several pictures into one, or one into several. Join screenshots of a long page, arrange holiday photos in a collage, or cut a panorama into slides to swipe through.",
           "Every tool draws the preview with the same steps as the file. Pictures come out at full size, without a watermark, and never leave your device.",
@@ -1261,7 +1266,7 @@ export const categories = [
         name: "Organise files",
         title: "Tools to organise files and folders",
         description:
-          "Rename many files at once, find duplicates, see what fills a folder and list its contents. Free folder tools that run in your browser.",
+          "Rename many files at once, find duplicates, sort photos by date, see what fills a folder and list its contents. Free folder tools that run in your browser.",
         intro: [
           "Folders grow until nobody knows what is in them. These tools show what is there and help you tidy up: names, duplicates, sizes and lists.",
           "You always see the result before anything is saved, and the files on your disk stay as they are.",
@@ -1289,10 +1294,10 @@ export const categories = [
         name: "Split and compare",
         title: "Split, join and compare files",
         description:
-          "Cut a large file into parts and put it together again, or check whether two files are the same. Free tools that work without uploading.",
+          "Cut a large file into parts and put it together again, or check whether two files or two folders are the same. Free tools that work without uploading.",
         intro: [
           "Some files are too large for a USB stick, a mailbox or an upload form. Cut them into parts here, and put parts that you received together again. The result is checked, so you know that nothing got lost on the way.",
-          "Two more tools answer questions of their own: are these two files really the same, and does an upload form keep to its limit? All of them read files piece by piece, so size is hardly an issue.",
+          "Other tools answer questions of their own: are these two files really the same, is the backup of a folder complete, and does an upload form keep to its limit? They never change your originals.",
         ],
         faq: [
           {
@@ -1308,7 +1313,7 @@ export const categories = [
           {
             question: "How do I compare two folders instead of two files?",
             answer:
-              "Use Compare Folders in the group Organise files. It lists what is missing, different or moved.",
+              "Use Compare Folders. It lists what is missing, different or moved, which also tells you whether a backup is complete.",
           },
         ],
       },
@@ -1531,9 +1536,10 @@ export const categories = [
         name: "Finance",
         title: "Loan, EMI and interest calculators",
         description:
-          "Calculate EMIs, loan prepayments, compound interest, FDs, RDs and SIP returns with clear breakdowns. Free, and your figures stay private.",
+          "Calculate EMIs, what a loan prepayment saves, compound interest and the effect of inflation, with clear breakdowns. Free, and your figures stay private.",
         intro: [
-          "Plan loans and savings with repayment schedules and growth breakdowns. The numbers you enter stay in your browser.",
+          "See what a loan costs in the end, how interest adds up and what inflation takes away, with the working shown. The numbers you enter stay in your browser.",
+          "To plan deposits, a SIP or a pension, go to the savings and retirement calculators.",
         ],
       },
       {
@@ -1578,12 +1584,12 @@ export const categories = [
       {
         slug: "savings",
         name: "Savings and retirement",
-        title: "PPF, NPS, SWP and XIRR calculators",
+        title: "SIP, FD, PPF, NPS and return calculators",
         description:
-          "Plan PPF and NPS, see how long savings last with monthly withdrawals, and find your real yearly return. Free, with every year shown.",
+          "Plan a SIP, FD, RD, PPF or NPS, see how long savings last with monthly withdrawals, and find your yearly return with CAGR or XIRR. Free and private.",
         intro: [
-          "Long plans hang on small things: the day a deposit arrives, a yearly raise, or tax on part of a lump sum. These calculators show what each one is worth in rupees.",
-          "You can change every rate, and each result comes with a table for all years. Try a careful return as well as a hopeful one, because nobody can promise either.",
+          "Long plans hang on small things: the day a deposit arrives, a yearly raise, or tax on part of a lump sum. These calculators show what each one is worth.",
+          "You can change every rate, and most plans come with a table for all years. Try a careful return as well as a hopeful one, because nobody can promise either.",
         ],
       },
       {

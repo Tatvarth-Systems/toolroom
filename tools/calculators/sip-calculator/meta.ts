@@ -10,7 +10,7 @@ export const meta = defineTool({
     "Estimate what a monthly SIP could grow to, add a yearly step-up, or work back from a goal to the SIP you need. Also shows today's value after inflation.",
   tagline: "Plan a monthly SIP, or find the SIP that reaches your goal.",
   category: "calculators",
-  group: "finance",
+  group: "savings",
   audiences: ["finance"],
   keywords: [
     "sip calculator",

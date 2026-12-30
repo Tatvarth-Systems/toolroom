@@ -10,7 +10,7 @@ export const meta = defineTool({
     "Find the yearly growth rate and total ROI of an investment, with rent, dividends and costs included. Also finds a future value or the time to a target.",
   tagline: "Turn a start and end value into a yearly return you can compare.",
   category: "calculators",
-  group: "finance",
+  group: "savings",
   audiences: ["finance", "marketers", "data-analysts", "small-business"],
   keywords: [
     "cagr calculator",
