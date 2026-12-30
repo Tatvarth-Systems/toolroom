@@ -32,14 +32,15 @@ const KINDS: readonly { value: PrepaymentKind; label: string }[] = [
 
 /** Shows how much interest and time extra loan payments save. */
 const LoanPrepaymentCalculator = () => {
-  const { currency, setCurrency, symbol, money, spoken } = useCurrency();
+  const { currency, setCurrency, abroad, symbol, money, spoken } =
+    useCurrency();
   const [kind, setKind] = useState<PrepaymentKind>("once");
   const [term, setTerm] = useState<Term>({ text: "15", unit: "years" });
   const { figure, clear } = useFigures(
     {
-      balance: "40,00,000",
-      rate: "8.5",
-      extra: "5,00,000",
+      balance: abroad ? "250,000" : "40,00,000",
+      rate: abroad ? "6" : "8.5",
+      extra: abroad ? "20,000" : "5,00,000",
       start: "1",
       fee: "0",
     },

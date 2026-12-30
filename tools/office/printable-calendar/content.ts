@@ -4,13 +4,39 @@ export const content = defineContent({
   howTo: [
     "Choose a page for each month, or the whole year on one page.",
     "Set the first month and how many you need.",
-    "Pick the holidays, and add birthdays and other dates, one on each line.",
+    "Pick the holidays of your country, and add birthdays and other dates, one on each line.",
     "Choose the paper, the color and the day on which your week starts.",
     "Print it, save a PDF, or save a month as a picture.",
   ],
   sections: [
     {
-      heading: "Long weekends in 2027",
+      heading: "Holidays for the US, UK, Canada and Australia",
+      paragraphs: [
+        "Choose your country or region and its public holidays are printed on their days: US federal holidays, bank holidays for England and Wales, Scotland or Northern Ireland, the statutory holidays of Canada and its four largest provinces, and the holidays of each Australian state. Those for the US, the UK and Canada follow the rules in the law, so they are right for other years too. Australian dates are here for 2027.",
+        "If a holiday falls on a weekend, the calendar shows both the day itself and the day off. Christmas Day 2027 is a Saturday. American offices close on Friday the 24th, while people in the UK and Australia have Monday the 27th and Tuesday the 28th off.",
+      ],
+      table: {
+        caption: "Weekends of three days or more in 2027",
+        head: ["Free days", "United States", "England and Wales"],
+        rows: [
+          ["1 to 3 January", "New Year's Day", "New Year's Day"],
+          ["16 to 18 January", "Martin Luther King Jr. Day", "–"],
+          ["13 to 15 February", "Presidents' Day", "–"],
+          ["26 to 29 March", "–", "Easter"],
+          ["1 to 3 May", "–", "Early May bank holiday"],
+          ["29 to 31 May", "Memorial Day", "Spring bank holiday"],
+          ["18 to 20 June", "Juneteenth", "–"],
+          ["3 to 5 July", "Independence Day", "–"],
+          ["28 to 30 August", "–", "Summer bank holiday"],
+          ["4 to 6 September", "Labor Day", "–"],
+          ["9 to 11 October", "Columbus Day", "–"],
+          ["24 to 26 December", "Christmas", "–"],
+          ["25 to 28 December", "–", "Christmas"],
+        ],
+      },
+    },
+    {
+      heading: "Long weekends in India in 2027",
       paragraphs: [
         "Of the 17 holidays that central government offices in Delhi keep in 2027, six fall on a Saturday or Sunday. The other eleven give these long weekends. Your state or company can have other days.",
       ],
@@ -32,7 +58,7 @@ export const content = defineContent({
       ],
     },
     {
-      heading: "Where the holidays come from",
+      heading: "Where the Indian holidays come from",
       paragraphs: [
         "The dates are from the list for 2027 that the Department of Personnel and Training issued on 16 July 2026. Government holidays are the 17 that offices in Delhi keep. Optional holidays are the 32 from which each employee may choose two, among them Makar Sankranti, Maha Shivratri, Raksha Bandhan and Onam. Some long names are shortened here.",
         "Id-ul-Fitr, Id-ul-Zuha, Muharram and Id-e-Milad depend on the moon and can move by a day. Banks and states have lists of their own, so check yours before you close the shop. For other years the calendar shows only Republic Day, Independence Day and Gandhi Jayanti, because the dates of festivals change every year.",
@@ -42,7 +68,7 @@ export const content = defineContent({
       heading: "Your own dates",
       paragraphs: [
         "Write 14/02 Asha's birthday, or 14 Feb Asha's birthday. A date without a year comes back every year. With a year it shows up once, for example 05/06/2027 School reopens. Lists from Excel can be pasted as they are if the date stands in the first column and the text in the second.",
-        "The day comes first, as is usual in India. In a small box up to three lines of a long text are shown, so short words work best.",
+        "The day comes first unless you choose Month first, which reads 02/14 as 14 February. In a small box up to three lines of a long text are shown, so short words work best.",
       ],
     },
   ],
@@ -71,7 +97,7 @@ export const content = defineContent({
     {
       question: "Are the bank holidays in it?",
       answer:
-        "No. The RBI publishes bank holidays for each state, and they differ from this list. Add the ones for your state as your own dates.",
+        "For the UK, yes. For India, no: the RBI publishes bank holidays for each state, and they differ from the government list. Add the ones for your state as your own dates.",
     },
     {
       question: "Can I start with April for the financial year?",

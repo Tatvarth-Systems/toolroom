@@ -217,9 +217,15 @@ describe("tools made for one country", () => {
     });
   });
 
-  it("mark every tool in the by-country group, and no other", () => {
+  it("are filed under a country, except those for the whole European Union", () => {
     for (const tool of getAllTools()) {
-      expect(Boolean(tool.country)).toBe(tool.group === "tax-by-country");
+      if (tool.group === "tax-by-country")
+        expect(tool.country, tool.slug).toBeDefined();
+      if (tool.country)
+        expect(
+          tool.group === "tax-by-country" || tool.category === "country-tools",
+          tool.slug,
+        ).toBe(true);
     }
   });
 });

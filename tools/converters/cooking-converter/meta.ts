@@ -24,8 +24,13 @@ export const meta = defineTool({
     "baking conversion chart",
   ],
   icon: CookingPot,
-  related: ["volume-converter", "weight-converter", "temperature-converter"],
+  related: [
+    "recipe-scaler",
+    "volume-converter",
+    "weight-converter",
+    "temperature-converter",
+  ],
   addedAt: "2026-12-22",
-  updatedAt: "2026-12-22",
+  updatedAt: "2026-12-29",
   status: "stable",
 });

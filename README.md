@@ -55,7 +55,7 @@ Key ideas:
 - **Per-tool code splitting.** A tool page only downloads that tool's code.
 - **Drafts.** `status: "draft"` tools are visible in `pnpm dev` only.
 - **Privacy.** Tools must never send user input over the network. Saving on the device is opt-in and off by default.
-- **India first.** Business tools use rupees and Indian rules. Tools for another country are separate pages with their own copy, marked with `country` in their meta.
+- **At home in several countries.** Tools that follow one country's rules are separate pages with their own copy: Indian ones in the business and calculator categories, the others in `country-tools`, marked with `country` in their meta. General money tools open in the currency of the visitor's region, guessed from the time zone and language on the device (`lib/home-currency.ts`). The server always renders rupees and Indian digit grouping, and the browser switches after hydration.
 - **Figures that change.** Tax rates, legal limits and the limits and picture sizes of social platforms carry their source and the date checked. [docs/adding-a-tool.md](./docs/adding-a-tool.md#rates-and-rules) lists which to review and when.
 
 ## License

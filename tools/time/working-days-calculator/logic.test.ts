@@ -1,6 +1,10 @@
 import { describe, expect, it } from "vitest";
 
 import { formatDay, parseDay } from "@/lib/dates";
+import {
+  holidaysBetween,
+  type RegionId,
+} from "@/tools/office/_kit/world-holidays";
 
 import { formatLongDay } from "../_kit/calendar";
 import { countWorkingDays, finishDate, isWeeklyOff } from "./logic";
@@ -10,6 +14,29 @@ const day = (text: string): number => parseDay(text)!;
 
 const NONE = new Set<number>();
 const REPUBLIC_DAY = new Set([day("2027-01-26")]);
+
+describe("public holidays in the article", () => {
+  /** Counts the working days of 2027 in a region with weekends off. */
+  const inYear = (region: RegionId) => {
+    const from = day("2027-01-01");
+    const to = day("2027-12-31");
+    const { holidays } = holidaysBetween(region, from, to);
+    return countWorkingDays(
+      from,
+      to,
+      "sat-sun",
+      new Set(holidays.map((holiday) => holiday.day)),
+    ).working;
+  };
+
+  it.each([
+    ["us", 249],
+    ["gb-eng", 253],
+    ["au-nsw", 252],
+  ] as const)("leaves %s its working days in 2027", (region, working) =>
+    expect(inYear(region)).toBe(working),
+  );
+});
 
 describe("countWorkingDays", () => {
   it.each([

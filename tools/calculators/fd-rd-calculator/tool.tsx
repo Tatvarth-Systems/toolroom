@@ -51,14 +51,15 @@ const readYears = (term: Term): { years?: number; error?: string } => {
 
 /** FD and RD calculator that follows the way Indian banks add interest. */
 const FdRdCalculator = () => {
-  const { currency, setCurrency, symbol, money, spoken } = useCurrency();
+  const { currency, setCurrency, abroad, symbol, money, spoken } =
+    useCurrency();
   const [mode, setMode] = useState<(typeof MODES)[number]["value"]>("fd");
   const [payout, setPayout] = useState<Payout>("4");
   const [term, setTerm] = useState<Term>({ text: "5", unit: "years" });
   const { figure, clear } = useFigures({
-    deposit: "1,00,000",
-    monthly: "5,000",
-    rate: "7",
+    deposit: abroad ? "10,000" : "1,00,000",
+    monthly: abroad ? "300" : "5,000",
+    rate: abroad ? "4" : "7",
   });
   const deposit = figure("deposit", AMOUNT);
   const monthly = figure("monthly", AMOUNT);

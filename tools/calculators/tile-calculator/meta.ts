@@ -24,7 +24,12 @@ export const meta = defineTool({
     "bathroom tile calculator",
   ],
   icon: Grid2x2,
-  related: ["paint-calculator", "area-converter", "unit-price-calculator"],
+  related: [
+    "paint-calculator",
+    "square-footage-calculator",
+    "area-converter",
+    "unit-price-calculator",
+  ],
   addedAt: "2026-12-22",
   updatedAt: "2026-12-22",
   status: "stable",

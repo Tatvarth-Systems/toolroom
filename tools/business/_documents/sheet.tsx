@@ -37,8 +37,8 @@ const Heading = ({ children }: { children: string }) => (
 /** Label and value pairs in two columns. */
 const Facts = ({ facts }: { facts: readonly ViewFact[] }) => (
   <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-[1.2em] gap-y-[0.15em]">
-    {facts.map((fact) => (
-      <div key={fact.label} className="contents">
+    {facts.map((fact, index) => (
+      <div key={index} className="contents">
         <dt className="text-stone-600">{fact.label}</dt>
         <dd className="wrap-anywhere">{fact.value}</dd>
       </div>
@@ -126,7 +126,7 @@ const TotalRow = ({ total }: { total: ViewTotal }) => (
 
 /**
  * Draws a finished document as it will print. Every size is in em, so the same markup fills the
- * on-screen preview and the A4 page just by changing the font size around it. Always light,
+ * on-screen preview and the printed page just by changing the font size around it. Always light,
  * because it is paper.
  */
 export const DocumentSheet = ({
@@ -197,8 +197,8 @@ export const DocumentSheet = ({
           )}
         </div>
         <dl className="w-[25em] shrink-0">
-          {view.totals.map((total) => (
-            <TotalRow key={total.label} total={total} />
+          {view.totals.map((total, index) => (
+            <TotalRow key={index} total={total} />
           ))}
         </dl>
       </div>
@@ -245,21 +245,23 @@ export const DocumentSheet = ({
           Revenue stamp
         </div>
       )}
-      <div className="w-[19em] shrink-0 text-right wrap-anywhere">
-        <p>{view.signature.above}</p>
-        {view.signature.image ? (
-          <Picture
-            src={view.signature.image}
-            alt="Signature"
-            className="my-[0.6em] ml-auto max-h-[5em] max-w-[15em]"
-          />
-        ) : (
-          <div className="h-[5.5em]" />
-        )}
-        <p className="whitespace-pre-line text-stone-600">
-          {view.signature.below}
-        </p>
-      </div>
+      {!view.signature.none && (
+        <div className="w-[19em] shrink-0 text-right wrap-anywhere">
+          <p>{view.signature.above}</p>
+          {view.signature.image ? (
+            <Picture
+              src={view.signature.image}
+              alt="Signature"
+              className="my-[0.6em] ml-auto max-h-[5em] max-w-[15em]"
+            />
+          ) : (
+            <div className="h-[5.5em]" />
+          )}
+          <p className="whitespace-pre-line text-stone-600">
+            {view.signature.below}
+          </p>
+        </div>
+      )}
     </footer>
 
     {view.counterSign && (

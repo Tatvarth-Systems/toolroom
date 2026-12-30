@@ -2,13 +2,21 @@
 
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowRight, Download, FilePlus, Printer, Undo2 } from "lucide-react";
+import {
+  ArrowRight,
+  Download,
+  FileCode2,
+  FilePlus,
+  Printer,
+  Undo2,
+} from "lucide-react";
 import { createPortal } from "react-dom";
 
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { todayIso } from "@/lib/dates";
+import { downloadText } from "@/lib/download";
 import { useHydrated } from "@/lib/use-hydrated";
 import { usePrintTitle } from "@/lib/use-print-title";
 import { cn } from "@/lib/utils";
@@ -60,7 +68,12 @@ const PrintCopies = ({
   usePrintTitle(fileName(views[0], "pdf").replace(/\.pdf$/, ""));
 
   return createPortal(
-    <div className="print-only text-[9pt]">
+    <div
+      className={cn(
+        "print-only text-[9pt]",
+        views[0].paper === "letter" && "print-letter",
+      )}
+    >
       {copies.map((copy) => (
         <div key={copy} className="not-first:break-before-page">
           <Pages views={views} copy={copy} />
@@ -160,6 +173,7 @@ const Workspace = <D extends BaseDraft>({
     [views],
   );
   const isExample = draft.seller.name === kind.example.seller.name;
+  const { dataFile } = kind;
 
   /** Builds and saves the PDF, reporting a failure instead of doing nothing. */
   const download = async () => {
@@ -191,9 +205,25 @@ const Workspace = <D extends BaseDraft>({
       {hydrated && <PrintCopies views={views} copies={copies} />}
 
       <div className="flex flex-wrap items-center gap-2">
-        <Button onClick={download} disabled={busy || foreign.length > 0}>
+        {dataFile && (
+          <Button
+            disabled={!isExample && problems.length > 0}
+            onClick={() => {
+              const { name, text } = dataFile.build(draft);
+              downloadText(text, name, dataFile.type);
+            }}
+          >
+            <FileCode2 aria-hidden="true" />
+            {dataFile.label}
+          </Button>
+        )}
+        <Button
+          variant={dataFile ? "secondary" : "primary"}
+          onClick={download}
+          disabled={busy || foreign.length > 0}
+        >
           <Download aria-hidden="true" />
-          {busy ? "Making PDF…" : "Download PDF"}
+          {busy ? "Making PDF…" : (dataFile?.pdfLabel ?? "Download PDF")}
         </Button>
         <Button variant="secondary" onClick={() => window.print()}>
           <Printer aria-hidden="true" />
@@ -257,6 +287,17 @@ const Workspace = <D extends BaseDraft>({
         <p className="text-sm text-muted">
           This is an example with made-up details. Press Start my {kind.noun}{" "}
           for a blank one.
+        </p>
+      )}
+
+      {!isExample && dataFile && problems.length > 0 && (
+        <p role="status" className="text-sm text-warning">
+          {dataFile.label} works once{" "}
+          {problems.length === 1
+            ? "this is fixed"
+            : `these ${problems.length} points are fixed`}
+          : {problems[0]}
+          {problems.length > 1 && " The preview lists the others."}
         </p>
       )}
 
@@ -330,9 +371,16 @@ const Workspace = <D extends BaseDraft>({
             tabIndex={0}
             className="overflow-x-auto rounded-card border border-border-strong"
           >
-            {/* Sizes follow the sheet's width, so the preview is a scaled A4 page: 12px text on a 794px sheet. */}
+            {/* Sizes follow the sheet's width, so the preview is a scaled page: 9pt text on 595pt of A4 or 612pt of Letter. */}
             <div className="@container min-w-136 xl:min-w-0">
-              <div className="min-h-[141.4cqw] bg-white p-[6.7cqw] text-[1.511cqw]">
+              <div
+                className={cn(
+                  "bg-white",
+                  views[0].paper === "letter"
+                    ? "min-h-[129.4cqw] p-[6.5cqw] text-[1.471cqw]"
+                    : "min-h-[141.4cqw] p-[6.7cqw] text-[1.511cqw]",
+                )}
+              >
                 <Pages views={views} copy={copies[0]} />
               </div>
             </div>

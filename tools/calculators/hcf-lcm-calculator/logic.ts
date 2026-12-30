@@ -1,4 +1,5 @@
 import type { WorkingStep } from "@/components/tool/working";
+import { numberLocale } from "@/lib/money";
 
 import { parseNumberList } from "../_kit/number-list";
 import { hcf, lcm } from "../_kit/rational";
@@ -103,19 +104,19 @@ export const calculateHcfLcm = (numbers: readonly number[]): HcfLcm => {
     factors,
     steps: [
       ...factors.map(({ value, primes }) => ({
-        label: `Prime factors of ${value.toLocaleString("en-IN")}`,
-        sum: value.toLocaleString("en-IN"),
+        label: `Prime factors of ${value.toLocaleString(numberLocale())}`,
+        sum: value.toLocaleString(numberLocale()),
         result: writeFactors(primes),
       })),
       {
         label: "HCF: primes shared by every number, lowest power of each",
         sum: writeFactors(combine(lists, "lowest")),
-        result: highest.toLocaleString("en-IN"),
+        result: highest.toLocaleString(numberLocale()),
       },
       {
         label: "LCM: every prime that appears, highest power of each",
         sum: writeFactors(combine(lists, "highest")),
-        result: lowest.toLocaleString("en-IN"),
+        result: lowest.toLocaleString(numberLocale()),
       },
     ],
   };

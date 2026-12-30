@@ -5,6 +5,10 @@ const CURRENCY_LOCALES: Readonly<Record<string, string>> = {
   GBP: "en-GB",
   CAD: "en-CA",
   AUD: "en-AU",
+  EUR: "en-IE",
+  NZD: "en-NZ",
+  SGD: "en-SG",
+  AED: "en-AE",
 };
 
 const formatters = new Map<string, Intl.NumberFormat>();
@@ -20,6 +24,19 @@ const formatter = (
   const created = new Intl.NumberFormat(locale, options);
   formatters.set(key, created);
   return created;
+};
+
+let plainLocale = "en-IN";
+
+/**
+ * Returns the digit grouping for plain numbers: Indian (10,00,000) on the server, and what
+ * `setNumberLocale` chose in the browser.
+ */
+export const numberLocale = (): string => plainLocale;
+
+/** Sets the digit grouping for plain numbers. Call it only once the page has hydrated, or the text won't match the server's. */
+export const setNumberLocale = (locale: string): void => {
+  plainLocale = locale;
 };
 
 /** Returns the number locale used for a currency. */
@@ -45,6 +62,8 @@ export const formatMoney = (
   formatter(currencyLocale(currency), {
     style: "currency",
     currency,
+    // Writes R 1,200 for rand; the usual form would be the code ZAR.
+    ...(currency === "ZAR" && { currencyDisplay: "narrowSymbol" }),
     trailingZeroDisplay: fixed ? "auto" : "stripIfInteger",
   } as Intl.NumberFormatOptions).format(value === 0 ? 0 : value);
 
@@ -59,11 +78,11 @@ export const formatAmount = (value: number, currency = "INR"): string =>
     maximumFractionDigits: 2,
   }).format(value === 0 ? 0 : value);
 
-/** Formats a plain number with Indian digit grouping and up to the given decimals. */
+/** Formats a plain number with up to the given decimals, grouped the way it is usual where the visitor lives. */
 export const formatNumber = (
   value: number,
   maximumFractionDigits = 2,
-  locale = "en-IN",
+  locale = numberLocale(),
 ): string =>
   formatter(locale, { maximumFractionDigits }).format(value === 0 ? 0 : value);
 
@@ -71,12 +90,16 @@ export const formatNumber = (
 export const formatPercent = (value: number, decimals = 2): string =>
   `${formatNumber(roundTo(value, decimals), decimals)}%`;
 
-/** Parses a typed amount, ignoring currency signs, spaces and any digit grouping; undefined when it isn't a number. */
+/** Parses a typed amount, ignoring currency signs, spaces and any digit grouping, with a decimal point or comma; undefined when it isn't a number. */
 export const parseAmount = (text: string): number | undefined => {
-  const cleaned = text
-    .replace(/[\s,₹$£€%]|^rs\.?/gi, "")
+  const bare = text
+    .replace(/[\s₹$£€%'’]|^\s*(?:rs\.?|aed|chf|r(?=[\s\d]))/gi, "")
     // Copied figures often use the proper minus sign.
     .replace("−", "-");
+  // No style of grouping ends in one or two digits, so 12,50 and 1.234,56 have a decimal comma.
+  const cleaned = /^[^,]*,\d{1,2}$/.test(bare)
+    ? bare.replaceAll(".", "").replace(",", ".")
+    : bare.replaceAll(",", "");
   if (!/^[+-]?(?:\d+\.?\d*|\.\d+)$/.test(cleaned)) return undefined;
   const value = Number(cleaned);
   return Number.isFinite(value) ? value : undefined;
@@ -90,6 +113,8 @@ export type NumberRules = {
   /** Rejects the maximum itself, e.g. a margin that must stay under 100%. */
   exclusiveMax?: boolean;
   integer?: boolean;
+  /** Digit grouping of the limits in messages; the visitor's unless set. */
+  locale?: string;
 };
 
 /** Reads a number field: the value when it is usable, or a short message saying what to fix. Blank gives neither. */
@@ -100,21 +125,23 @@ export const readNumber = (
   if (!text.trim()) return {};
   const value = parseAmount(text);
   if (value === undefined) return { error: "Enter a number" };
-  const { min = 0, max, exclusiveMin, exclusiveMax, integer } = rules;
+  const { min = 0, max, exclusiveMin, exclusiveMax, integer, locale } = rules;
+  /** Writes a limit for a message. */
+  const limit = (number: number): string => formatNumber(number, 2, locale);
   if (exclusiveMin ? value <= min : value < min) {
     return {
       error: exclusiveMin
-        ? `Must be more than ${formatNumber(min)}`
+        ? `Must be more than ${limit(min)}`
         : min === 0
           ? "Can't be negative"
-          : `Must be ${formatNumber(min)} or more`,
+          : `Must be ${limit(min)} or more`,
     };
   }
   if (max !== undefined && (exclusiveMax ? value >= max : value > max)) {
     return {
       error: exclusiveMax
-        ? `Must be less than ${formatNumber(max)}`
-        : `Must be ${formatNumber(max)} or less`,
+        ? `Must be less than ${limit(max)}`
+        : `Must be ${limit(max)} or less`,
     };
   }
   if (integer && !Number.isInteger(value))

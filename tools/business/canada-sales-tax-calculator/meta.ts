@@ -24,7 +24,7 @@ export const meta = defineTool({
   ],
   icon: Leaf,
   related: [
-    "us-self-employment-tax-calculator",
+    "canada-take-home-pay-calculator",
     "margin-calculator",
     "discount-impact-calculator",
   ],

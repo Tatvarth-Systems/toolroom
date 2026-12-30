@@ -1,4 +1,5 @@
 import { addMonths, formatDay, type DayNumber } from "@/lib/dates";
+import { numberLocale } from "@/lib/money";
 
 export const WEEKDAYS = [
   "Sunday",
@@ -43,7 +44,7 @@ export const calendarGap = (from: DayNumber, to: DayNumber): CalendarGap => {
 
 /** Writes a count with its unit, e.g. "1 day" or "12 days". */
 export const counted = (count: number, unit: string): string =>
-  `${count.toLocaleString("en-IN")} ${unit}${count === 1 ? "" : "s"}`;
+  `${count.toLocaleString(numberLocale())} ${unit}${count === 1 ? "" : "s"}`;
 
 /** Writes a gap in words, leaving out parts that are zero. */
 export const gapText = ({ years, months, days }: CalendarGap): string => {

@@ -12,6 +12,7 @@ import { FigureActions } from "@/components/tool/figures";
 import { Working } from "@/components/tool/working";
 import { CopyButton } from "@/components/ui/copy-button";
 import { TextField } from "@/components/ui/text-field";
+import { numberLocale } from "@/lib/money";
 
 import { calculateHcfLcm, readWholeNumbers, writeFactors } from "./logic";
 
@@ -46,7 +47,7 @@ const HcfLcmCalculator = () => {
           <>
             <ResultHero
               label="HCF (GCD)"
-              value={result.hcf.toLocaleString("en-IN")}
+              value={result.hcf.toLocaleString(numberLocale())}
               note={
                 result.hcf === BigInt(1)
                   ? "No factor except 1 divides them all"
@@ -55,12 +56,12 @@ const HcfLcmCalculator = () => {
             />
             <ResultHero
               label="LCM"
-              value={result.lcm.toLocaleString("en-IN")}
+              value={result.lcm.toLocaleString(numberLocale())}
               note="The smallest number they all divide into"
             />
             <ResultRows
               rows={result.factors.map(({ value, primes }) => ({
-                label: value.toLocaleString("en-IN"),
+                label: value.toLocaleString(numberLocale()),
                 value:
                   primes.length === 1 && primes[0].power === 1
                     ? "Prime"

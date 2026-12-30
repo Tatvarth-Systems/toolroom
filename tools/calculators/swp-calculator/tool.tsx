@@ -33,14 +33,15 @@ const FALL = -20;
 
 /** Shows how long savings last with a monthly withdrawal, or how much can be taken for some years. */
 const SwpCalculator = () => {
-  const { currency, setCurrency, symbol, money, spoken } = useCurrency();
+  const { currency, setCurrency, abroad, symbol, money, spoken } =
+    useCurrency();
   const [mode, setMode] = useState<(typeof MODES)[number]["value"]>("time");
   const { figure, clear } = useFigures(
     {
-      amount: "50,00,000",
-      monthly: "30,000",
-      rate: "8",
-      raise: "6",
+      amount: abroad ? "500,000" : "50,00,000",
+      monthly: abroad ? "2,000" : "30,000",
+      rate: abroad ? "5" : "8",
+      raise: abroad ? "2.5" : "6",
       years: "25",
     },
     { raise: "0" },

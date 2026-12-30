@@ -1,3 +1,5 @@
+import { numberLocale } from "@/lib/money";
+
 import { readExif, type Exif, type Field } from "./exif";
 import {
   latin1,
@@ -376,7 +378,7 @@ export const readReport = async (bytes: Uint8Array): Promise<ImageReport> => {
     extra &&
       (extra.name === "mpvd" || latin1(extra.body).includes("ftyp")
         ? `A short video of ${(extra.body.length / 1e6).toFixed(1)} MB, perhaps with sound, as motion photos have.`
-        : `${extra.body.length.toLocaleString("en-IN")} bytes that image viewers don't show.`),
+        : `${extra.body.length.toLocaleString(numberLocale())} bytes that image viewers don't show.`),
   );
   add(
     "credentials",

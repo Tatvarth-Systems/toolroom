@@ -32,16 +32,14 @@ export const loanSchedule = (
   rate: number,
   payment: number,
   extraIn: (month: number) => number = () => 0,
+  /** Longest schedule, for loans that are paid more often than monthly. */
+  limit = 2 * MAX_LOAN_MONTHS,
 ): LoanRow[] => {
   const rows: LoanRow[] = [];
   let balance = amount;
   if (amount * rate >= payment) return rows;
   // Under half a paisa left is rounding dust, not debt.
-  for (
-    let month = 1;
-    balance > 0.005 && month <= 2 * MAX_LOAN_MONTHS;
-    month += 1
-  ) {
+  for (let month = 1; balance > 0.005 && month <= limit; month += 1) {
     const interest = balance * rate;
     const usual = Math.min(payment - interest, balance);
     const extra = Math.min(extraIn(month), balance - usual);
@@ -64,10 +62,13 @@ export const totalInterest = (rows: readonly LoanRow[]): number =>
   rows.reduce((total, row) => total + row.interest, 0);
 
 /** Groups a schedule into loan years, each ending with that year's closing balance. */
-export const byLoanYear = (rows: readonly LoanRow[]): LoanRow[] => {
+export const byLoanYear = (
+  rows: readonly LoanRow[],
+  perYear = 12,
+): LoanRow[] => {
   const years: LoanRow[] = [];
   for (const row of rows) {
-    const index = Math.floor((row.month - 1) / 12);
+    const index = Math.floor((row.month - 1) / perYear);
     const year = years[index];
     years[index] = year
       ? {

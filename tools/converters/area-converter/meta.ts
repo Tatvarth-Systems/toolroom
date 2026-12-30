@@ -25,7 +25,12 @@ export const meta = defineTool({
     "room size calculator",
   ],
   icon: Scaling,
-  related: ["land-area-converter", "length-converter", "volume-converter"],
+  related: [
+    "square-footage-calculator",
+    "land-area-converter",
+    "length-converter",
+    "volume-converter",
+  ],
   addedAt: "2026-12-22",
   updatedAt: "2026-12-22",
   status: "stable",

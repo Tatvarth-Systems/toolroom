@@ -8,6 +8,7 @@ import {
   CodeXml,
   FileText,
   Folders,
+  Globe2,
   Image as ImageIcon,
   Megaphone,
   MonitorCheck,
@@ -589,9 +590,9 @@ export const categories = [
         name: "Cleanup",
         title: "CSV cleanup tools",
         description:
-          "Remove duplicates, fix spaces, dates and encoding, split, merge and reshape CSV files, and check them for errors. Free cleanup tools that run in your browser.",
+          "Remove duplicates, fix spaces, dates and encoding, format phone numbers, split and merge CSV files, and check them for errors. Free, in your browser.",
         intro: [
-          "Tidy messy exports before you import them elsewhere: remove duplicate rows, trim spaces and hidden characters, standardise dates and amounts, and fix ₹ or Hindi text that Excel garbles.",
+          "Tidy messy exports before you import them elsewhere: remove duplicate rows, trim spaces and hidden characters, standardise dates and amounts, fix ₹, é or Hindi text that Excel garbles, and bring phone numbers from any country into one format.",
           "Reshape files without a spreadsheet program: split or join columns, reorder and rename them, flip rows and columns, combine many files into one or break a big one into parts. When you're done, the validator checks the file before you import it.",
         ],
         faq: [
@@ -1483,9 +1484,9 @@ export const categories = [
     name: "Calculators",
     shortName: "Calculators",
     description:
-      "Free online calculators for percentages, EMIs, SIPs, marks, BMI, bills and home projects. Clear results with the working shown, right in your browser.",
+      "Free online calculators for pay, loans, savings, percentages, grades, BMI, bills and home projects. The working is shown, right in your browser.",
     intro: [
-      "Percentages, EMIs, SIPs, CGPA, attendance, BMI, shared bills and paint for a room. These calculators show how the answer is worked out, not just the final number.",
+      "Pay, loans, savings, percentages, GPA and CGPA, BMI, shared bills and concrete for a patio. These calculators show how the answer is worked out, not just the final number.",
       "All calculations happen in your browser, so the figures you enter, from salaries to loan amounts, stay private.",
     ],
     icon: Calculator,
@@ -1504,7 +1505,7 @@ export const categories = [
       {
         question: "Which currency do the money calculators use?",
         answer:
-          "They open in rupees, with lakhs and crores. You can switch to US, Canadian or Australian dollars or British pounds. This changes how amounts are shown and doesn't convert between currencies.",
+          "They open in the currency of your region, which the page works out from your device's time zone without sending it anywhere. In India that is rupees, with lakhs and crores. You can switch to dollars, euros, pounds and others. This changes how amounts are shown and doesn't convert them.",
       },
       {
         question: "Can I use the calculators on my phone?",
@@ -1545,6 +1546,34 @@ export const categories = [
         ],
       },
       {
+        slug: "pay-and-leave",
+        name: "Pay and leave",
+        title: "Hourly pay, overtime and PTO calculators",
+        description:
+          "Turn an hourly wage into a salary, work out overtime at time and a half or double time, and see how much paid leave you will have. Free and private.",
+        intro: [
+          "Questions about pay come up at every new job and every long week: what an hourly wage makes in a year, what the extra hours should bring in, and how many days off you can take by summer.",
+          "These calculators work in any currency and show gross pay, before tax. Where a country's law sets the rule, such as overtime in the United States, the page names the source.",
+        ],
+        faq: [
+          {
+            question: "Do these calculators work outside the United States?",
+            answer:
+              "Yes. You choose the currency, the hours and the rates. The overtime calculator has US federal and California rules built in, and an option for your own limit and rate.",
+          },
+          {
+            question: "Do they show pay after tax?",
+            answer:
+              "No. They show gross pay. Tax and social security differ by country and by person, so they need calculators of their own.",
+          },
+          {
+            question: "Can my employer see what I enter?",
+            answer:
+              "No. The figures stay in your browser and are never sent anywhere. Close the tab and they are gone.",
+          },
+        ],
+      },
+      {
         slug: "savings",
         name: "Savings and retirement",
         title: "PPF, NPS, SWP and XIRR calculators",
@@ -1558,11 +1587,11 @@ export const categories = [
       {
         slug: "study",
         name: "Study",
-        title: "CGPA, attendance and marks calculators",
+        title: "GPA, CGPA, marks and citation tools",
         description:
-          "Convert CGPA to percentage, work out SGPA, check your attendance and find the marks you need in the final exam. Free, private student calculators.",
+          "Work out a GPA or CGPA, find the marks you need in the final, check attendance and write APA, MLA or Harvard citations. Free, private student tools.",
         intro: [
-          "Sums students do every semester: turning grades into a CGPA or a percentage, seeing how many classes can be missed, and finding the marks needed to pass.",
+          "Jobs students do every semester: turning grades into a GPA or CGPA, seeing how many classes can be missed, finding the marks needed to pass, and writing the reference list.",
         ],
       },
       {
@@ -1590,9 +1619,10 @@ export const categories = [
         name: "Home & DIY",
         title: "Home and DIY calculators",
         description:
-          "Work out how much paint or how many tiles to buy, and what your appliances add to the electricity bill. Free home calculators, in your browser.",
+          "Work out the paint, tiles, concrete, gravel or mulch to buy, add up square footage, and see what appliances cost to run. Free, in your browser.",
         intro: [
-          "Measure the room, enter the sizes and get a shopping list with a sensible allowance for waste. You can also see which appliances push up the electricity bill.",
+          "Measure the room or the yard, enter the sizes and get a shopping list with a sensible allowance for waste, in feet or metres. Concrete comes out in bags or cubic yards, gravel and mulch in yards, tons or bags.",
+          "Rooms with odd corners are no problem: add up several shapes in the square footage calculator and take away what you don't need. You can also see which appliances push up the electricity bill.",
         ],
       },
       {
@@ -1624,7 +1654,7 @@ export const categories = [
       {
         question: "Which units can I convert?",
         answer:
-          "Everyday units such as length, weight and temperature, science and engineering units such as pressure and energy, and digital units such as data sizes and number bases. Land units, cooking measures and fuel economy each have their own converter.",
+          "Everyday units such as length, weight and temperature, science and engineering units such as pressure and energy, and digital units such as data sizes and number bases. Land units, cooking measures, shoe and clothing sizes and fuel economy each have their own converter.",
       },
       {
         question: "How precise are the conversions?",
@@ -1641,11 +1671,11 @@ export const categories = [
       {
         slug: "everyday",
         name: "Everyday units",
-        title: "Length, weight and temperature converters",
+        title: "Length, weight, size and cooking converters",
         description:
-          "Convert length, weight, volume, area, temperature, land and cooking units between metric and imperial. Free, precise and in your browser.",
+          "Convert length, weight, temperature and land units, shoe and clothing sizes between countries, and whole recipes. Free, and in your browser.",
         intro: [
-          "Switch between centimetres and inches, kilograms and pounds, Celsius and Fahrenheit, and other everyday units.",
+          "Switch between centimetres and inches, kilograms and pounds, or Celsius and Fahrenheit. There are also converters for shoe and clothing sizes, and one that resizes a recipe.",
         ],
       },
       {
@@ -1711,7 +1741,7 @@ export const categories = [
         name: "Date calculators",
         title: "Date calculators",
         description:
-          "Count the days between dates, add or subtract days, find working days and week numbers, and total a timesheet. Free, in your browser.",
+          "Count the days between dates, add hours and minutes, find working days and week numbers, and total a timesheet. Free, in your browser.",
         intro: [
           "Plan deadlines, notice periods and schedules by counting days, weeks and working days between any two dates.",
         ],
@@ -1932,11 +1962,11 @@ export const categories = [
     name: "Business tools",
     shortName: "Business",
     description:
-      "Free business tools for GST, invoices, margins, pricing and cash planning. Built for Indian freelancers and small businesses, private in your browser.",
+      "Free business tools for invoices, GST and VAT, shipping, margins and cash planning. For freelancers and small businesses, private in your browser.",
     intro: [
-      "Price a product, check a GST amount, raise an invoice or find out how long your cash will last. These are the sums and documents that come up every week when you run a shop, an agency or a one-person business in India.",
+      "Price a product, check a GST amount, raise an invoice or find out how long your cash will last. These are the sums and documents that come up every week when you run a shop, an agency or a one-person business.",
       "Each calculator shows its working, so you can check the method and explain the number to a client or your accountant. Your figures stay in your browser, which means you can use real prices and real customer details.",
-      "If you work with clients in the UK, the US, Canada or Australia, there are separate tools for their taxes and late payment rules too.",
+      "Many of them follow Indian rules, such as GST, TDS and UPI. Others work anywhere: invoices and estimates in any currency, customs papers and shipping costs. There are also separate tools for taxes in the UK, the US, Canada and Australia.",
     ],
     icon: Briefcase,
     tone: "stone",
@@ -1961,16 +1991,22 @@ export const categories = [
       {
         slug: "invoicing",
         name: "Invoices and documents",
-        title: "GST invoice, quotation and salary slip",
+        title: "Invoice, estimate and quotation generators",
         description:
-          "Make GST invoices, quotations, challans, receipts, salary slips, rent receipts, packing slips and barcode labels as PDF. Free, with no sign-up.",
+          "Make invoices in any currency, estimates, customs invoices, GST invoices, quotations, receipts and salary slips as PDF. Free, with no sign-up.",
         intro: [
-          "A small business doesn't always need billing software. Sometimes you need one correct invoice this afternoon, a quotation before the customer calls someone else, or a challan before the van leaves. These tools are for that. They follow Indian practice: GSTIN checks, HSN codes, CGST and SGST or IGST, lakh and crore, and UPI.",
-          "They also work together. A quotation can become a proforma or an invoice, and an invoice can become a receipt, a packing slip, a challan or a credit note, without typing the details again.",
+          "A small business doesn't always need billing software. Sometimes you need one correct invoice this afternoon, a quotation before the customer calls someone else, or a challan before the van leaves. These tools are for that.",
+          "The invoice, estimate and commercial invoice generators work in any country, with VAT, sales tax or no tax, on A4 or US Letter. The others follow Indian practice: GSTIN checks, HSN codes, CGST and SGST or IGST, lakh and crore, and UPI.",
+          "They also work together. An estimate becomes an invoice, and an invoice becomes a customs invoice. In the Indian set, a quotation can become a proforma or an invoice, and an invoice can become a receipt, a packing slip, a challan or a credit note, without typing the details again.",
           "Some jobs around the business need paper too: labels for the shelf, a claim after a work trip, or a year of rent receipts for payroll. Those are here as well.",
           "Documents carry your name and nobody else's. There is no watermark, no account and no limit. Your customers' details stay in your browser, and nothing is saved unless you ask for it.",
         ],
         faq: [
+          {
+            question: "Which invoice generator should I use?",
+            answer:
+              "If you are registered for GST in India, use the GST invoice generator. Everywhere else, and for bills without tax, use the invoice generator. When goods cross a border by courier or freight, add a commercial invoice for customs.",
+          },
           {
             question: "Are the PDFs free, and do they have a watermark?",
             answer:
@@ -2102,6 +2138,34 @@ export const categories = [
         ],
       },
       {
+        slug: "shipping",
+        name: "Shipping and importing",
+        title: "Shipping weight, CBM and import cost",
+        description:
+          "Work out dimensional weight, cubic meters, container loads and the landed cost of imports. Free shipping calculators with the working shown.",
+        intro: [
+          "Freight has its own arithmetic. A light box is charged as a heavy one, a container fills up before it reaches its limit, and goods that cost $8 abroad stand in your warehouse at more than $10. These calculators show where each of those numbers comes from.",
+          "Start with the size of your cartons. The weight tool tells you what a courier will charge for, and the CBM tool shows how much of a pallet or container you need. With the freight price in hand, the landed cost tool adds duty and tax and gives you the cost of one piece.",
+        ],
+        faq: [
+          {
+            question: "Do these tools show live shipping prices?",
+            answer:
+              "No. Prices depend on your contract, the route and the week. The tools give you the weight, volume or value that a carrier or customs office will use, so that you can ask for the right quote.",
+          },
+          {
+            question: "Where do the rules come from?",
+            answer:
+              "From the carriers and customs offices themselves, such as the USPS Domestic Mail Manual, GOV.UK and US customs law. They were checked in December 2026, and each page says what it uses.",
+          },
+          {
+            question: "Can I use inches as well as centimeters?",
+            answer:
+              "Yes, in both the weight and the volume tool. They start with the units that are common where you are, and you can switch at any time.",
+          },
+        ],
+      },
+      {
         slug: "tax-by-country",
         name: "Tax tools by country",
         title: "UK, US, Canada and Australia tax tools",
@@ -2127,6 +2191,152 @@ export const categories = [
             question: "How current are the rates?",
             answer:
               "They were checked in December 2026 on official sites, including GOV.UK, the Bank of England, the IRS, the Canada Revenue Agency and business.gov.au. Check again if you're reading this long after that.",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "country-tools",
+    title: "Free tools by country and region",
+    name: "Tools by country",
+    shortName: "By country",
+    description:
+      "Tools that follow the rules of one country or region, such as US paychecks, UK stamp duty, European VAT, Canadian mortgages and UAE gratuity. Free and private.",
+    intro: [
+      "Some questions only have an answer once you say where you are. How much VAT goes on this invoice? Is that bank number complete? How many days may I still spend in Spain? Each tool here follows the rules of one place and names them.",
+      "They help people who live there as much as people who work with it from abroad, such as a freelancer with a client in Munich. Rates and limits come from official sources wherever we could read them, and each page says when they were checked.",
+    ],
+    icon: Globe2,
+    tone: "emerald",
+    faq: [
+      {
+        question: "Which countries are covered?",
+        answer:
+          "The United States, the United Kingdom, the European Union and the Schengen area, Canada, Australia and the United Arab Emirates. More tax tools for some of them are in the business section, and the calculators have tools for India.",
+      },
+      {
+        question: "Are the results official?",
+        answer:
+          "No. They are a careful estimate or a check of the format. For a tax return, a border crossing or a large payment, confirm with the authority or the bank. Each page links or names the right one.",
+      },
+      {
+        question: "Is what I type sent anywhere?",
+        answer:
+          "No. Bank numbers, invoices and travel dates are handled in your browser. That is also why these tools can't look anything up in an official register.",
+      },
+    ],
+    groups: [
+      {
+        slug: "united-states",
+        name: "United States",
+        title: "US calculators: paycheck, mortgage, tax",
+        description:
+          "Work out US take-home pay, a full mortgage payment, sales tax in any state, 401(k) growth, mileage claims and tax residency days. Free and private.",
+        intro: [
+          "Money in the US comes with lines that surprise you. A salary shrinks on payday, a mortgage grows by tax and insurance, and the price on the shelf isn't the price at the register. These calculators show each line, so you can see where the difference comes from.",
+          "Federal figures come from the IRS and cover 2026 and 2027. State rules differ too much to copy all of them, so where they matter, you enter your own state's or city's rate and the page tells you where to find it.",
+        ],
+        faq: [
+          {
+            question: "Are the 2027 tax figures final?",
+            answer:
+              "Yes. The brackets, the standard deduction, the 401(k) limits and the mileage rates were published by the IRS by the end of December 2026. If Congress changes a rule during the year, the pages have to follow.",
+          },
+          {
+            question: "Can I use these if I don't live in the US?",
+            answer:
+              "Yes, for example to judge a job offer from there, to price an order for an American customer, or to count your days before you become a tax resident. Tax for nonresidents follows other rules, which the pages point out.",
+          },
+          {
+            question: "Which one is for freelancers?",
+            answer:
+              "The self-employment tax calculator in the business section, together with the mileage calculator here. The paycheck calculator is for employees, because nobody withholds tax from freelance income.",
+          },
+        ],
+      },
+      {
+        slug: "united-kingdom",
+        name: "United Kingdom",
+        title: "UK calculators: salary, stamp duty, holiday",
+        description:
+          "Work out UK take-home pay, stamp duty in all four nations, holiday entitlement, redundancy pay and the full cost of an employee. Free and private.",
+        intro: [
+          "The UK has one payroll system but not one set of rules. Income Tax differs in Scotland, the tax on buying a home differs in Scotland and Wales, and redundancy limits differ in Northern Ireland. These calculators ask where you are and use the right figures.",
+          "They answer both sides of the desk: what an employee takes home, is owed and may take off, and what the same person costs the employer. Figures come from GOV.UK and the Scottish and Welsh governments, for the tax year that ends on 5 April 2027.",
+        ],
+        faq: [
+          {
+            question: "Which tax year do these cover?",
+            answer:
+              "The year from 6 April 2026 to 5 April 2027. The redundancy calculator also has the limits of the year before, because the date your job ended decides which ones apply.",
+          },
+          {
+            question: "Do they work for Scotland, Wales and Northern Ireland?",
+            answer:
+              "Yes. You choose the nation where it makes a difference. Holiday rules and National Insurance are the same everywhere, so those pages don't ask.",
+          },
+          {
+            question: "Where are the VAT and late payment calculators?",
+            answer:
+              "In the business section, under tax by country. They came first and kept their address. Both are for UK businesses and use the current rates.",
+          },
+        ],
+      },
+      {
+        slug: "europe",
+        name: "Europe",
+        title: "Tools for Europe: VAT, IBAN, e-invoices",
+        description:
+          "Open and create e-invoices, check IBANs and EU VAT numbers, work out VAT in all 27 countries and count your Schengen days. Free and private.",
+        intro: [
+          "Trading and travelling in Europe comes with its own paperwork. An XML file arrives where you expected a PDF, a customer asks for your VAT number, a bank refuses an IBAN with one digit missing. These tools read, check and explain those things.",
+          "The VAT and bank tools cover every EU country, not only the large ones. The e-invoice tools handle the formats German companies now use with each other, and the Schengen calculator counts your 90 days the way a border guard does.",
+        ],
+        faq: [
+          {
+            question: "Which e-invoice formats can I open?",
+            answer:
+              "XRechnung, ZUGFeRD, Factur-X and Peppol BIS invoices, as an XML file or as a PDF with the XML inside. The viewer turns them into a normal page that you can read, print or save.",
+          },
+          {
+            question:
+              "Can these tools confirm that a VAT number is registered?",
+            answer:
+              "No. They check the format and the check digits, which finds typing errors. Whether a number is active is only known to VIES, the free search of the European Commission.",
+          },
+          {
+            question: "Do the tools for the EU also work for the UK?",
+            answer:
+              "The IBAN validator does, and so does the Schengen calculator for British travellers. UK VAT has its own rates and rules, so use the UK VAT calculator for that.",
+          },
+        ],
+      },
+      {
+        slug: "canada-australia-uae",
+        name: "Canada, Australia and UAE",
+        title: "Canada, Australia and UAE calculators",
+        description:
+          "Work out Canadian mortgages and paycheques, Australian take-home pay with HELP and super, and end-of-service gratuity in the UAE. Free and private.",
+        intro: [
+          "Three countries where many people arrive for a job and have to learn the pay system fast. What does a $90,000 package mean once super is taken out? Which province leaves you with more? How much gratuity is due after six years in Dubai?",
+          "These calculators answer with the current rules of each country, and say where a rule is unclear or not covered. The figures come from the Canada Revenue Agency, Australian government sources and the UAE government portal.",
+        ],
+        faq: [
+          {
+            question: "Which years do these cover?",
+            answer:
+              "Canadian pay is for January to December 2027. Australian pay is for the tax year from 1 July 2026 to 30 June 2027. UAE gratuity follows the labour law in force since February 2022.",
+          },
+          {
+            question: "Is Quebec included?",
+            answer:
+              "In the mortgage calculator, yes. The take-home pay calculator leaves Quebec out, because the province has its own income tax, pension plan and parental insurance.",
+          },
+          {
+            question: "Where are the sales tax calculators?",
+            answer:
+              "GST, HST and PST for Canada and GST for Australia are in the business section, under tax by country. The ABN validator for Australian business numbers is there too.",
           },
         ],
       },

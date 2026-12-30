@@ -24,12 +24,14 @@ export const meta = defineTool({
   ],
   icon: PoundSterling,
   related: [
+    "invoice-generator",
+    "eu-vat-calculator",
     "uk-late-payment-interest-calculator",
+    "uk-employer-cost-calculator",
     "margin-calculator",
-    "quotation-generator",
   ],
   addedAt: "2026-12-17",
-  updatedAt: "2026-12-17",
+  updatedAt: "2026-12-29",
   status: "stable",
   country: "GB",
 });

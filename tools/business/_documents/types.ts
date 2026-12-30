@@ -142,8 +142,13 @@ export type ViewTable = {
 
 export type ViewTotal = { label: string; value: string; strong?: boolean };
 
+/** Paper a document is laid out for. */
+export type Paper = "a4" | "letter";
+
 /** A finished document: every string is final and only needs placing on the page. */
 export type DocumentView = {
+  /** A4 unless it says otherwise. */
+  paper?: Paper;
   title: string;
   accent: string;
   logo: string;
@@ -164,8 +169,14 @@ export type DocumentView = {
   notes: readonly { heading: string; text: string }[];
   /** Set apart below the notes, such as "This is not a tax invoice". */
   disclaimer: string;
-  /** `stamp` leaves a marked space for a revenue stamp. */
-  signature: { above: string; image: string; below: string; stamp?: boolean };
+  /** `stamp` leaves a marked space for a revenue stamp; `none` leaves no room to sign at all. */
+  signature: {
+    above: string;
+    image: string;
+    below: string;
+    stamp?: boolean;
+    none?: boolean;
+  };
   /** Where the other side signs, e.g. "Accepted by"; blank for none. */
   counterSign: string;
   /** Short reference repeated at the foot of every page. */

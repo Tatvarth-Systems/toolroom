@@ -23,7 +23,12 @@ export const meta = defineTool({
     "bulk contacts to phone",
   ],
   icon: BookUser,
-  related: ["vcf-to-csv", "excel-to-csv", "csv-viewer"],
+  related: [
+    "phone-number-formatter",
+    "vcf-to-csv",
+    "excel-to-csv",
+    "csv-viewer",
+  ],
   addedAt: "2026-12-22",
   updatedAt: "2026-12-22",
   status: "stable",

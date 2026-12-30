@@ -24,6 +24,8 @@ export const meta = defineTool({
   ],
   icon: ClipboardClock,
   related: [
+    "overtime-pay-calculator",
+    "time-calculator",
     "working-days-calculator",
     "freelance-rate-calculator",
     "date-difference-calculator",

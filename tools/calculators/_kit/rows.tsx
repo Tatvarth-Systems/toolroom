@@ -7,15 +7,20 @@ import { Button } from "@/components/ui/button";
 
 export type Row<T> = T & { id: number };
 
-/** Keeps a list of entries the visitor can add to, change and remove, each with a steady id. */
+/**
+ * Keeps a list of entries the visitor can add to, change and remove, each with a steady id. Until the
+ * first change it shows the example, which may still change to suit the visitor's region.
+ */
 export const useRows = <T extends object>(
   example: readonly T[],
   blank: T,
   max: number,
 ) => {
-  const [rows, setRows] = useState<Row<T>[]>(() =>
-    example.map((row, id) => ({ ...row, id })),
-  );
+  const [edited, setEdited] = useState<Row<T>[]>();
+  const rows = edited ?? example.map((row, id) => ({ ...row, id }));
+  /** Changes the list as it stands, starting from the example. */
+  const setRows = (change: (current: Row<T>[]) => Row<T>[]) =>
+    setEdited((current) => change(current ?? rows));
   return {
     rows,
     full: rows.length >= max,

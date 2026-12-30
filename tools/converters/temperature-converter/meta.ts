@@ -24,8 +24,13 @@ export const meta = defineTool({
     "oven temperature conversion",
   ],
   icon: Thermometer,
-  related: ["weight-converter", "volume-converter", "length-converter"],
+  related: [
+    "recipe-scaler",
+    "weight-converter",
+    "volume-converter",
+    "length-converter",
+  ],
   addedAt: "2026-12-22",
-  updatedAt: "2026-12-22",
+  updatedAt: "2026-12-29",
   status: "stable",
 });

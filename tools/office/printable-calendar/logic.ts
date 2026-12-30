@@ -7,6 +7,7 @@ import {
   toIsoDate,
   type DayNumber,
 } from "@/lib/dates";
+import type { CurrencyCode } from "@/lib/home-currency";
 import { weekdayOf, WEEKDAYS } from "@/tools/time/_kit/calendar";
 import { isoWeek } from "@/tools/time/week-number-calculator/logic";
 
@@ -38,17 +39,33 @@ import {
   type SheetPaper,
 } from "../_kit/sheet";
 import { fields, text, whole } from "../_kit/work";
+import {
+  isRegion,
+  isYearKnown,
+  publicHolidays,
+  REGIONS,
+  toHoliday,
+  type RegionId,
+} from "../_kit/world-holidays";
 
 export const LAYOUTS = [
   { value: "month", label: "A page for each month" },
   { value: "year", label: "12 months on a page" },
 ] as const;
-export const HOLIDAYS = [
-  { value: "gazetted", label: "Government holidays" },
-  { value: "all", label: "Government and optional holidays" },
-  { value: "national", label: "Three national days" },
-  { value: "none", label: "None" },
+export const INDIAN_HOLIDAYS = [
+  { value: "gazetted", label: "India: government" },
+  { value: "all", label: "India: government and optional" },
+  { value: "national", label: "India: three national days" },
 ] as const;
+
+export type HolidayChoice =
+  (typeof INDIAN_HOLIDAYS)[number]["value"] | RegionId | "none";
+
+export const HOLIDAYS: readonly { value: HolidayChoice; label: string }[] = [
+  { value: "none", label: "None" },
+  ...REGIONS.map(({ value, label }) => ({ value, label })),
+  ...INDIAN_HOLIDAYS,
+];
 
 export const MOST_MONTHS = 24;
 export const FIRST_YEAR = 1900;
@@ -65,30 +82,51 @@ export type Calendar = {
   isWide: boolean;
   color: string;
   title: string;
-  holidays: (typeof HOLIDAYS)[number]["value"];
+  holidays: HolidayChoice;
   hasWeeks: boolean;
   hasNotes: boolean;
   /** Own dates, one on each line, such as "14/02 Asha's birthday". */
   events: string;
+  /** Reads 02/14 as 14 February, the way dates are written in the US. */
+  isMonthFirst: boolean;
+};
+
+/** Holidays that suit the countries whose currency gives them away. */
+const HOME_HOLIDAYS: Partial<Record<CurrencyCode, HolidayChoice>> = {
+  INR: "gazetted",
+  USD: "us",
+  GBP: "gb-eng",
+  CAD: "ca",
+  AUD: "au-nsw",
 };
 
 /** Returns the example shown at first: the coming year near the end of one, or else twelve months from now. */
-export const exampleCalendar = (today: DayNumber): Calendar => {
+export const exampleCalendar = (
+  today: DayNumber,
+  home: CurrencyCode = "INR",
+): Calendar => {
   const iso = toIsoDate(today);
   const [year, month] = iso.split("-").map(Number);
+  const isAmerican = home === "USD";
+  const isNorthAmerican = isAmerican || home === "CAD";
   return {
     layout: "month",
     start: month >= 10 ? `${year + 1}-01` : iso.slice(0, 7),
     months: 12,
-    weekStart: 1,
-    paper: "a4",
+    weekStart: isNorthAmerican ? 0 : 1,
+    paper: isNorthAmerican ? "letter" : "a4",
     isWide: true,
     color: "#c2410c",
     title: "",
-    holidays: "gazetted",
+    holidays: HOME_HOLIDAYS[home] ?? "none",
     hasWeeks: false,
     hasNotes: false,
-    events: "14/02 Asha's birthday\n01/04 New financial year",
+    events: isAmerican
+      ? "02/14 Ana's birthday\n04/15 Tax day"
+      : home === "INR"
+        ? "14/02 Asha's birthday\n01/04 New financial year"
+        : "14/02 Ana's birthday\n20/06 Summer party",
+    isMonthFirst: isAmerican,
   };
 };
 
@@ -123,6 +161,7 @@ export const restoreCalendar = (saved: unknown): Calendar | undefined => {
     hasWeeks: from.hasWeeks === true,
     hasNotes: from.hasNotes === true,
     events: text(from.events, 50_000),
+    isMonthFirst: from.isMonthFirst === true,
   };
 };
 
@@ -135,41 +174,68 @@ export type OwnDate = {
 };
 
 const NUMBERS = /^(\d{1,2})[/.-](\d{1,2})(?:[/.-](\d{4}))?[\s,:;–-]+(\S.*)$/;
+const MONTH_NAMED =
+  /^([a-z]{3,9})\.?\s+(\d{1,2})(?:(?:st|nd|rd|th)?,?\s+(\d{4}))?[\s,:;–-]+(\S.*)$/i;
 const NAMED = /^(\d{1,2})\s+([a-z]{3,9})\.?(?:\s+(\d{4}))?[\s,:;–-]+(\S.*)$/i;
+
+/** Finds the parts of a line that starts with a date, whichever way it is written. */
+const splitLine = (line: string, isMonthFirst: boolean) => {
+  const numbers = NUMBERS.exec(line);
+  if (numbers) {
+    const [, first, second, year, name] = numbers;
+    const [date, month] = isMonthFirst ? [second, first] : [first, second];
+    return { date, month: Number(month), year, name };
+  }
+  const dayFirst = NAMED.exec(line);
+  const monthFirst = dayFirst ? null : MONTH_NAMED.exec(line);
+  const [, date, word, year, name] =
+    dayFirst ??
+    (monthFirst
+      ? [
+          "",
+          monthFirst[2],
+          monthFirst[1],
+          monthFirst[3] as string | undefined,
+          monthFirst[4],
+        ]
+      : []);
+  if (!date || !word || !name) return undefined;
+  const month =
+    MONTH_NAMES.findIndex((full) =>
+      full.toLowerCase().startsWith(word.toLowerCase()),
+    ) + 1;
+  return { date, month, year, name };
+};
 
 /** Reads own dates, one on each line, and lists the lines that aren't dates. */
 export const readEvents = (
   typed: string,
+  isMonthFirst = false,
 ): { events: OwnDate[]; wrong: string[] } => {
   const events: OwnDate[] = [];
   const wrong: string[] = [];
   for (const line of typed.split(/\r\n?|\n/)) {
     const trimmed = line.replace(/\t/g, " ").trim();
     if (!trimmed) continue;
-    const numbers = NUMBERS.exec(trimmed);
-    const named = numbers ? null : NAMED.exec(trimmed);
-    const match = numbers ?? named;
-    const month = numbers
-      ? Number(numbers[2])
-      : MONTH_NAMES.findIndex((name) =>
-          name.toLowerCase().startsWith((named?.[2] ?? "?").toLowerCase()),
-        ) + 1;
-    const date = Number(match?.[1]);
-    const year = match?.[3] ? Number(match[3]) : undefined;
+    const parts = splitLine(trimmed, isMonthFirst);
+    const month = parts?.month ?? 0;
+    const date = Number(parts?.date);
+    const year = parts?.year ? Number(parts.year) : undefined;
     // A leap year stands in when there is no year, so that 29 February is allowed.
     const iso = `${year ?? 2028}-${String(month).padStart(2, "0")}-${String(date).padStart(2, "0")}`;
-    if (!match || parseDay(iso) === undefined) wrong.push(trimmed);
-    else events.push({ year, month, date, name: match[4].trim() });
+    if (!parts || parseDay(iso) === undefined) wrong.push(trimmed);
+    else events.push({ year, month, date, name: parts.name.trim() });
   }
   return { events, wrong };
 };
 
-/** Lists the holidays of a year. Festivals are only known for one year; other years get the fixed days. */
+/** Lists the holidays of a year. Indian festivals are only known for one year; other years get the fixed days. */
 export const holidaysIn = (
   year: number,
   choice: Calendar["holidays"],
 ): readonly Holiday[] => {
   if (choice === "none") return [];
+  if (isRegion(choice)) return publicHolidays(choice, year).map(toHoliday);
   if (choice === "national" || year !== HOLIDAY_YEAR) return NATIONAL;
   return choice === "all"
     ? [...GAZETTED, ...RESTRICTED].sort(
@@ -526,7 +592,7 @@ export const drawCalendar = (
   calendar: Calendar,
   measure: Measure,
 ): { sheets: Drawing[]; names: string[] } => {
-  const { events } = readEvents(calendar.events);
+  const { events } = readEvents(calendar.events, calendar.isMonthFirst);
   if (calendar.layout === "year")
     return { sheets: [drawYear(calendar, events, measure)], names: [""] };
   const months = monthsOf(calendar);
@@ -541,17 +607,20 @@ export const drawCalendar = (
 
 /** Finds lines that can't be read and years without festivals. */
 export const checkCalendar = (calendar: Calendar): Check[] => {
-  const { wrong } = readEvents(calendar.events);
+  const { wrong } = readEvents(calendar.events, calendar.isMonthFirst);
+  const { holidays, isMonthFirst } = calendar;
   const years = new Set(monthsOf(calendar).map((month) => month.slice(0, 4)));
-  const hasFestivals =
-    calendar.holidays === "gazetted" || calendar.holidays === "all";
+  const hasFestivals = holidays === "gazetted" || holidays === "all";
   const others = [...years].filter((year) => Number(year) !== HOLIDAY_YEAR);
+  const unknown = isRegion(holidays)
+    ? [...years].filter((year) => !isYearKnown(holidays, Number(year)))
+    : [];
   return [
     ...(wrong.length
       ? [
           {
             level: "missing" as const,
-            text: `Not a date: ${wrong.slice(0, 3).join("; ")}${wrong.length > 3 ? ` and ${wrong.length - 3} more` : ""}. Write 14/02 or 14 Feb, then the text.`,
+            text: `Not a date: ${wrong.slice(0, 3).join("; ")}${wrong.length > 3 ? ` and ${wrong.length - 3} more` : ""}. Write ${isMonthFirst ? "02/14 or Feb 14" : "14/02 or 14 Feb"}, then the text.`,
           },
         ]
       : []),
@@ -560,6 +629,14 @@ export const checkCalendar = (calendar: Calendar): Check[] => {
           {
             level: "advice" as const,
             text: `Festival dates are here for ${HOLIDAY_YEAR} only. ${others.join(" and ")} shows the three national days. Add your festivals below.`,
+          },
+        ]
+      : []),
+    ...(unknown.length
+      ? [
+          {
+            level: "advice" as const,
+            text: `These holidays aren't known yet for ${unknown.join(" and ")}. Add them below as your own dates.`,
           },
         ]
       : []),

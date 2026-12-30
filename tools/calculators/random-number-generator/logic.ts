@@ -1,3 +1,4 @@
+import { numberLocale } from "@/lib/money";
 import { randomIndex, shuffle } from "@/tools/developer/_kit/random";
 
 export const MOST_NUMBERS = 1000;
@@ -19,7 +20,7 @@ export const drawProblem = ({
 }: Draw): string | undefined => {
   const size = rangeSize(from, to);
   return unique && count > size
-    ? `There are only ${size.toLocaleString("en-IN")} different numbers in this range. Draw fewer, or allow repeats.`
+    ? `There are only ${size.toLocaleString(numberLocale())} different numbers in this range. Draw fewer, or allow repeats.`
     : undefined;
 };
 

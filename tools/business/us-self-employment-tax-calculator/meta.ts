@@ -32,7 +32,9 @@ export const meta = defineTool({
   icon: Landmark,
   related: [
     "freelance-rate-calculator",
-    "gst-invoice-generator",
+    "mileage-reimbursement-calculator",
+    "us-paycheck-calculator",
+    "invoice-generator",
     "cash-runway-calculator",
   ],
   addedAt: "2026-12-17",

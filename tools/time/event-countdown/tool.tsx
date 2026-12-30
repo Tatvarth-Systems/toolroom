@@ -8,6 +8,7 @@ import { DateField } from "@/components/ui/date-field";
 import { Field } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { TextField } from "@/components/ui/text-field";
+import { numberLocale } from "@/lib/money";
 import { useNow } from "@/tools/developer/_kit/use-now";
 
 import { formatLongDay, yearOf } from "../_kit/calendar";
@@ -76,7 +77,7 @@ const EventCountdown = () => {
               <div key={unit}>
                 <p className="font-mono text-3xl font-semibold tabular-nums sm:text-6xl">
                   {unit === "days"
-                    ? parts.days.toLocaleString("en-IN")
+                    ? parts.days.toLocaleString(numberLocale())
                     : String(parts[unit]).padStart(2, "0")}
                 </p>
                 <p className="mt-1 text-xs text-muted sm:text-sm">

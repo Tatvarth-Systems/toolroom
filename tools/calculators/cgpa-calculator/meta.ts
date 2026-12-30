@@ -24,11 +24,12 @@ export const meta = defineTool({
   ],
   icon: BookOpenCheck,
   related: [
+    "gpa-calculator",
     "cgpa-to-percentage-calculator",
     "final-grade-calculator",
     "average-calculator",
   ],
   addedAt: "2026-12-22",
-  updatedAt: "2026-12-22",
+  updatedAt: "2026-12-29",
   status: "stable",
 });

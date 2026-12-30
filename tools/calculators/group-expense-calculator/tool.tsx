@@ -37,7 +37,7 @@ type ExpenseRow = {
 
 /** Works out who owes whom after a trip or a month of shared costs. */
 const GroupExpenseCalculator = () => {
-  const { currency, setCurrency, symbol, exact } = useCurrency();
+  const { currency, setCurrency, abroad, symbol, exact } = useCurrency();
   const people = useRows<Person>(
     [{ name: "Asha" }, { name: "Ravi" }, { name: "Meera" }, { name: "John" }],
     { name: "" },
@@ -45,9 +45,19 @@ const GroupExpenseCalculator = () => {
   );
   const expenses = useRows<ExpenseRow>(
     [
-      { what: "Hotel", amount: "6,000", payer: 0, without: [] },
-      { what: "Dinner", amount: "2,400", payer: 1, without: [] },
-      { what: "Cab", amount: "900", payer: 2, without: [3] },
+      {
+        what: "Hotel",
+        amount: abroad ? "480" : "6,000",
+        payer: 0,
+        without: [],
+      },
+      {
+        what: "Dinner",
+        amount: abroad ? "132" : "2,400",
+        payer: 1,
+        without: [],
+      },
+      { what: "Cab", amount: abroad ? "36" : "900", payer: 2, without: [3] },
     ],
     { what: "", amount: "", payer: undefined, without: [] },
     100,

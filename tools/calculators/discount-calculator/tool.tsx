@@ -47,16 +47,20 @@ const readOffer = ({ kind, value, cap }: OfferRow) => {
 
 /** Discount calculator that stacks offers in order, or finds the discount between two prices. */
 const DiscountCalculator = () => {
-  const { currency, setCurrency, symbol, exact } = useCurrency();
+  const { currency, setCurrency, abroad, symbol, exact } = useCurrency();
   const [mode, setMode] = useState<(typeof MODES)[number]["value"]>("price");
   const { figure, clear } = useFigures(
-    { price: "2,999", sale: "1,799", tax: "0" },
+    {
+      price: abroad ? "120" : "2,999",
+      sale: abroad ? "72" : "1,799",
+      tax: "0",
+    },
     { tax: "0" },
   );
   const offers = useRows<OfferRow>(
     [
       { kind: "percent", value: "40", cap: "" },
-      { kind: "percent", value: "10", cap: "150" },
+      { kind: "percent", value: "10", cap: abroad ? "10" : "150" },
     ],
     BLANK,
     5,

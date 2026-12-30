@@ -20,20 +20,21 @@ const SERVER_DAY: DayNumber = 20_815;
 
 /**
  * Keeps the work of an office tool: an example at first, or what the visitor chose to keep in this
- * browser. `example` and `restore` have to be defined outside the component.
+ * browser. `example` and `restore` have to be defined outside the component. `example` also learns whether
+ * it runs on the visitor's device, where it may look at the region.
  */
 export const useWork = <T extends object>(
   slug: string,
-  example: (today: DayNumber) => T,
+  example: (today: DayNumber, onDevice: boolean) => T,
   restore: (saved: unknown) => T | undefined,
 ) => {
   const hydrated = useHydrated();
   const start = useMemo(() => {
-    if (!hydrated) return { work: example(SERVER_DAY), kept: false };
+    if (!hydrated) return { work: example(SERVER_DAY, false), kept: false };
     const saved = loadWork(slug);
     const work = saved === undefined ? undefined : restore(saved);
     return {
-      work: work ?? example(parseDay(todayIso()) ?? SERVER_DAY),
+      work: work ?? example(parseDay(todayIso()) ?? SERVER_DAY, true),
       kept: saved !== undefined,
     };
   }, [hydrated, slug, example, restore]);

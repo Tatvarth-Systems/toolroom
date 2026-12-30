@@ -53,7 +53,7 @@ export const content = defineContent({
       heading: "Failed and repeated subjects",
       paragraphs: [
         "A failed subject counts as 0 points here while its credits still count, which pulls the average down sharply. Many universities don't publish an SGPA until the subject is cleared, and then use the new grade. Leave out audit courses and others that carry no credits.",
-        "To turn the result into a percentage for a form, use the [CGPA to percentage calculator](/tools/cgpa-to-percentage-calculator).",
+        "To turn the result into a percentage for a form, use the [CGPA to percentage calculator](/tools/cgpa-to-percentage-calculator). For the US 4.0 scale, use the [GPA calculator](/tools/gpa-calculator).",
       ],
     },
   ],

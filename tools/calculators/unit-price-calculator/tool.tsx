@@ -17,7 +17,12 @@ import { NumberField } from "@/components/ui/number-field";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { Select } from "@/components/ui/select";
 import { TextField } from "@/components/ui/text-field";
-import { formatMoney, formatPercent, readNumber } from "@/lib/money";
+import {
+  formatMoney,
+  formatPercent,
+  numberLocale,
+  readNumber,
+} from "@/lib/money";
 
 import { AddRow, RowCard, useRows } from "../_kit/rows";
 import { MEASURES, rankProducts, type Measure } from "./logic";
@@ -46,14 +51,32 @@ const BLANK: ProductRow = {
 
 /** Compares packs of different sizes by their price for the same amount. */
 const UnitPriceCalculator = () => {
-  const { currency, setCurrency, symbol, exact } = useCurrency();
+  const { currency, setCurrency, abroad, symbol, exact } = useCurrency();
   const [measure, setMeasure] = useState<Measure>("weight");
   const [per, setPer] = useState("kg");
   const products = useRows<ProductRow>(
     [
-      { name: "Small pack", price: "68", size: "250", unit: "g", packs: "1" },
-      { name: "Large pack", price: "240", size: "1", unit: "kg", packs: "1" },
-      { name: "Offer of 3", price: "195", size: "250", unit: "g", packs: "3" },
+      {
+        name: "Small pack",
+        price: abroad ? "1.99" : "68",
+        size: "250",
+        unit: "g",
+        packs: "1",
+      },
+      {
+        name: "Large pack",
+        price: abroad ? "6.49" : "240",
+        size: "1",
+        unit: "kg",
+        packs: "1",
+      },
+      {
+        name: "Offer of 3",
+        price: abroad ? "5.25" : "195",
+        size: "250",
+        unit: "g",
+        packs: "3",
+      },
     ],
     BLANK,
     8,
@@ -250,7 +273,7 @@ const UnitPriceCalculator = () => {
             ]}
             rows={ranked.map(({ index, unitPrice, dearerBy }, place) => [
               `${place + 1}. ${ready[index].name}`,
-              `${Number(((ready[index].product.size * ready[index].product.packs) / units[0].size).toPrecision(6)).toLocaleString("en-IN")} ${units[0].label}`,
+              `${Number(((ready[index].product.size * ready[index].product.packs) / units[0].size).toPrecision(6)).toLocaleString(numberLocale())} ${units[0].label}`,
               formatMoney(ready[index].product.price, currency),
               unitMoney(unitPrice),
               dearerBy < 0.005 ? "–" : formatPercent(dearerBy, 1),

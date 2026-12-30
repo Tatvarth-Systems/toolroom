@@ -24,11 +24,12 @@ export const meta = defineTool({
   ],
   icon: Target,
   related: [
+    "gpa-calculator",
     "cgpa-calculator",
     "percentage-calculator",
     "attendance-calculator",
   ],
   addedAt: "2026-12-22",
-  updatedAt: "2026-12-22",
+  updatedAt: "2026-12-29",
   status: "stable",
 });

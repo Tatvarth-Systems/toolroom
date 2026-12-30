@@ -31,12 +31,13 @@ export const meta = defineTool({
   ],
   icon: AlarmClock,
   related: [
+    "invoice-generator",
     "uk-vat-calculator",
-    "msme-interest-calculator",
+    "uk-employer-cost-calculator",
     "payment-receipt-generator",
   ],
   addedAt: "2026-12-17",
-  updatedAt: "2026-12-17",
+  updatedAt: "2026-12-29",
   status: "stable",
   country: "GB",
 });

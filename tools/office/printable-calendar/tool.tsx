@@ -8,9 +8,10 @@ import { ColorField } from "@/components/ui/color-field";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { SelectField } from "@/components/ui/select-field";
 import { TextField } from "@/components/ui/text-field";
+import type { DayNumber } from "@/lib/dates";
+import { homeCurrency } from "@/lib/home-currency";
 import { MonthFields, Pair, Section } from "@/tools/business/_documents/fields";
 
-import { HOLIDAY_YEAR } from "../_kit/holidays";
 import { SHEET_PAPER_OPTIONS, type SheetPaper } from "../_kit/sheet";
 import { measureSheet, SheetOutput } from "../_kit/sheet-output";
 import { useWork } from "../_kit/use-work";
@@ -30,6 +31,14 @@ const MONTH_COUNTS = Array.from({ length: MOST_MONTHS }, (_, index) => ({
   value: String(index + 1),
   label: index ? `${index + 1} months` : "1 month",
 }));
+/** Returns the example in the style of the visitor's country, once their device can be asked. */
+const homeExample = (today: DayNumber, onDevice: boolean): Calendar =>
+  exampleCalendar(today, onDevice ? homeCurrency() : "INR");
+
+const ORDERS = [
+  { value: "day", label: "Day first, 14/02" },
+  { value: "month", label: "Month first, 02/14" },
+] as const;
 const DIRECTIONS = [
   { value: "wide", label: "Landscape" },
   { value: "tall", label: "Portrait" },
@@ -37,7 +46,7 @@ const DIRECTIONS = [
 
 /** Makes calendars to print, by the month or the year, with holidays and own dates. */
 const PrintableCalendar = () => {
-  const work = useWork("printable-calendar", exampleCalendar, restoreCalendar);
+  const work = useWork("printable-calendar", homeExample, restoreCalendar);
   const { work: calendar, change } = work;
   const drawn = useMemo(
     () => (work.ready ? drawCalendar(calendar, measureSheet) : undefined),
@@ -72,22 +81,31 @@ const PrintableCalendar = () => {
               />
             )}
             <SelectField
-              label="Holidays in India"
+              label="Public holidays"
               value={calendar.holidays}
               onChange={(holidays) =>
                 change({ holidays: holidays as Calendar["holidays"] })
               }
               options={HOLIDAYS}
-              hint={`Festivals for ${HOLIDAY_YEAR}`}
             />
           </Pair>
           <TextField
             label="Your dates"
             rows={5}
-            hint="One on each line: 14/02 Asha's birthday. With a year, such as 14/02/2027, a date shows once. Without one it comes back every year."
+            hint={
+              calendar.isMonthFirst
+                ? "One on each line: 02/14 Ana's birthday. With a year, such as 02/14/2027, a date shows once. Without one it comes back every year."
+                : "One on each line: 14/02 Asha's birthday. With a year, such as 14/02/2027, a date shows once. Without one it comes back every year."
+            }
             value={calendar.events}
             maxLength={50_000}
             onChange={(events) => change({ events })}
+          />
+          <SegmentedControl
+            label="Your dates are written"
+            options={ORDERS}
+            value={calendar.isMonthFirst ? "month" : "day"}
+            onChange={(order) => change({ isMonthFirst: order === "month" })}
           />
           <Section title="Paper and look" open>
             <TextField

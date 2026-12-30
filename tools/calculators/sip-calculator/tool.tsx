@@ -31,18 +31,19 @@ const AMOUNT = { exclusiveMin: true, max: 1e12 };
 
 /** SIP calculator with a yearly step-up, a goal mode and the value in today's money. */
 const SipCalculator = () => {
-  const { currency, setCurrency, symbol, money, spoken } = useCurrency();
+  const { currency, setCurrency, abroad, symbol, money, spoken } =
+    useCurrency();
   const [mode, setMode] = useState<(typeof MODES)[number]["value"]>("grow");
   const { figure, clear } = useFigures(
     {
-      monthly: "5,000",
-      goal: "1,00,00,000",
-      rate: "12",
+      monthly: abroad ? "300" : "5,000",
+      goal: abroad ? "500,000" : "1,00,00,000",
+      rate: abroad ? "7" : "12",
       years: "15",
       stepUp: "0",
-      inflation: "6",
+      inflation: abroad ? "3" : "6",
     },
-    { stepUp: "0", inflation: "6" },
+    { stepUp: "0", inflation: abroad ? "3" : "6" },
   );
   const monthly = figure("monthly", AMOUNT);
   const goal = figure("goal", AMOUNT);

@@ -48,12 +48,18 @@ const units = (value: number): string =>
 
 /** Electricity calculator for the running cost of appliances or a bill with slab rates. */
 const ElectricityCostCalculator = () => {
-  const { currency, setCurrency, symbol, exact } = useCurrency();
+  const { currency, setCurrency, abroad, symbol, exact } = useCurrency();
   const [mode, setMode] =
     useState<(typeof MODES)[number]["value"]>("appliances");
   const [method, setMethod] = useState<SlabMethod>("each");
   const { figure, clear } = useFigures(
-    { rate: "8", days: "30", used: "260", fixed: "100", tax: "5" },
+    {
+      rate: abroad ? "0.18" : "8",
+      days: "30",
+      used: abroad ? "600" : "260",
+      fixed: abroad ? "12" : "100",
+      tax: "5",
+    },
     { days: "30", fixed: "0", tax: "0" },
   );
   const appliances = useRows<ApplianceRow>(
@@ -67,9 +73,9 @@ const ElectricityCostCalculator = () => {
   );
   const slabs = useRows<SlabRow>(
     [
-      { upTo: "100", rate: "4" },
-      { upTo: "300", rate: "6" },
-      { upTo: "", rate: "8" },
+      { upTo: abroad ? "500" : "100", rate: abroad ? "0.15" : "4" },
+      { upTo: abroad ? "1000" : "300", rate: abroad ? "0.18" : "6" },
+      { upTo: "", rate: abroad ? "0.22" : "8" },
     ],
     { upTo: "", rate: "" },
     10,

@@ -38,6 +38,9 @@ describe("formatting", () => {
   it("uses each currency's own grouping and decimals", () => {
     expect(formatMoney(1234567.5, "GBP")).toBe("£1,234,567.50");
     expect(formatMoney(1234.6, "JPY")).toBe("¥1,235");
+    expect(formatMoney(1234.5, "EUR")).toBe("€1,234.50");
+    expect(formatMoney(1200, "AED")).toBe("AED\u00a01,200");
+    expect(formatMoney(1200, "ZAR")).toMatch(/^R\s?1,200$/);
   });
 
   it("formats numbers and percentages", () => {
@@ -57,6 +60,13 @@ describe("parseAmount", () => {
     ["-20", -20],
     ["−20", -20],
     ["5.", 5],
+    ["12,50", 12.5],
+    ["1.234,56", 1234.56],
+    ["1,234.56", 1234.56],
+    ["1,234", 1234],
+    ["1’234.50", 1234.5],
+    ["AED 1,200", 1200],
+    ["R 1,200", 1200],
   ])("reads %j", (text, expected) => {
     expect(parseAmount(text)).toBe(expected);
   });
@@ -86,6 +96,14 @@ describe("readNumber", () => {
     expect(readNumber("101", { max: 100 }).error).toBe("Must be 100 or less");
     expect(readNumber("1.5", { integer: true }).error).toBe(
       "Enter a whole number",
+    );
+  });
+
+  it("groups the digits of a limit the Indian way unless told otherwise", () => {
+    const rules = { max: 400_000 };
+    expect(readNumber("500000", rules).error).toBe("Must be 4,00,000 or less");
+    expect(readNumber("500000", { ...rules, locale: "en-US" }).error).toBe(
+      "Must be 400,000 or less",
     );
   });
 

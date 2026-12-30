@@ -8,6 +8,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { Stat } from "@/components/ui/stat";
 import { downloadText } from "@/lib/download";
+import { formatNumber } from "@/lib/money";
 
 import {
   InlineSelect,
@@ -38,10 +39,8 @@ const TYPE_LABELS: Record<ProfileType, string> = {
   empty: "Empty",
 };
 
-const number = new Intl.NumberFormat("en-IN", { maximumFractionDigits: 2 });
-
-/** Formats a statistic for display, with Indian digit grouping. */
-const show = (value: number) => number.format(value);
+/** Formats a statistic for display. */
+const show = (value: number) => formatNumber(value);
 
 /** A histogram of a numeric column: one hue, thin rounded bars, each with a hover readout. */
 const Histogram = ({

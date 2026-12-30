@@ -40,18 +40,24 @@ type Diner = { name: string; own: string };
 
 /** Splits a restaurant bill equally or by order, with tax and tip shared fairly. */
 const SplitBillCalculator = () => {
-  const { currency, setCurrency, symbol, exact } = useCurrency();
+  const { currency, setCurrency, abroad, symbol, exact } = useCurrency();
   const [mode, setMode] = useState<(typeof MODES)[number]["value"]>("equal");
   const [rounding, setRounding] = useState("0");
   const { figure, clear } = useFigures(
-    { bill: "2,415", tax: "115", tip: "0", people: "4", shared: "900" },
+    {
+      bill: abroad ? "126" : "2,415",
+      tax: abroad ? "9" : "115",
+      tip: abroad ? "15" : "0",
+      people: "4",
+      shared: abroad ? "36" : "900",
+    },
     { tax: "0", tip: "0", shared: "0" },
   );
   const diners = useRows<Diner>(
     [
-      { name: "Asha", own: "650" },
-      { name: "Ravi", own: "420" },
-      { name: "Meera", own: "330" },
+      { name: "Asha", own: abroad ? "34" : "650" },
+      { name: "Ravi", own: abroad ? "27" : "420" },
+      { name: "Meera", own: abroad ? "20" : "330" },
     ],
     { name: "", own: "" },
     20,

@@ -4,12 +4,18 @@ import { autoTable } from "jspdf-autotable";
 import { qrGrid, qrRuns } from "@/lib/qr";
 
 import { tidyText } from "./characters";
-import type { DocumentView, ViewFact, ViewParty, ViewTable } from "./types";
+import type {
+  DocumentView,
+  Paper,
+  ViewFact,
+  ViewParty,
+  ViewTable,
+} from "./types";
 
 /** Font files as binary strings, the form jsPDF embeds. */
 export type PdfFonts = { regular: string; bold: string };
 
-// Everything is in points; A4 is 595 × 842.
+// Everything is in points; A4 is 595 × 842 and US Letter 612 × 792.
 const MARGIN = 40;
 const FOOTER = 34;
 const GAP = 16;
@@ -32,10 +38,10 @@ type TextStyle = {
 };
 
 /** Wraps a jsPDF document with the few drawing steps the documents need, keeping track of the page it is on. */
-const createPen = (fonts: PdfFonts) => {
+const createPen = (fonts: PdfFonts, paper: Paper = "a4") => {
   const doc = new jsPDF({
     unit: "pt",
-    format: "a4",
+    format: paper,
     compress: true,
     putOnlyUsedFonts: true,
   });
@@ -279,6 +285,7 @@ const drawTotals = (pen: Pen, view: DocumentView, y: number): number => {
 
 /** Draws bank details and the UPI code on the left and the signature on the right, all on one page. */
 const drawClosing = (pen: Pen, view: DocumentView, y: number): number => {
+  if (view.signature.none && view.payment.length === 0 && !view.upi) return y;
   const { doc, width } = pen;
   const qrSize = 92;
   const bankHeight = view.payment.length * 14 + 18;
@@ -318,10 +325,19 @@ const drawClosing = (pen: Pen, view: DocumentView, y: number): number => {
     });
     end = Math.max(
       end,
-      drawFacts(pen, view.payment, bankX, heading + 1, 74, 130),
+      drawFacts(
+        pen,
+        view.payment,
+        bankX,
+        heading + 1,
+        74,
+        // Without a signature beside it, a long IBAN fits on one line.
+        view.signature.none ? 260 : 130,
+      ),
     );
   }
 
+  if (view.signature.none) return end;
   const signX = width - MARGIN;
   if (view.signature.stamp) {
     const side = 58;
@@ -445,7 +461,7 @@ type Part = { view: DocumentView; copy: string };
 /** Draws several short documents one below another, with a line to cut along, moving to a new page when one wouldn't fit. */
 const drawStack = (pen: Pen, parts: readonly Part[], fonts: PdfFonts) => {
   // Drawn on spare paper first: a receipt split over two pages is no use to anyone.
-  const spare = createPen(fonts);
+  const spare = createPen(fonts, parts[0].view.paper);
   /** Finds how tall a document is, or Infinity when it needs more than a page. */
   const measure = ({ view, copy }: Part): number => {
     spare.doc.addPage();
@@ -482,7 +498,7 @@ export const renderPdf = (
   copies: readonly string[],
   fonts: PdfFonts,
 ): jsPDF => {
-  const pen = createPen(fonts);
+  const pen = createPen(fonts, views[0].paper);
   const { doc, width } = pen;
   const { footer } = views[0];
   doc.setProperties({ title: tidyText(footer) });
