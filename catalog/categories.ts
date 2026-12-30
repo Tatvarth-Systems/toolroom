@@ -1849,6 +1849,34 @@ export const categories = [
           },
         ],
       },
+      {
+        slug: "water",
+        name: "Water testing",
+        title: "Water testing and treatment tools",
+        description:
+          "Work out hardness, scaling, ion balance, BOD, COD and chlorine doses, and compare a water report with Indian, WHO, US and EU limits. Free.",
+        intro: [
+          "For water labs, treatment plants and anyone who holds a borewell report and wonders what it means.",
+          "Begin with the check that the figures fit together. Then compare them with the limits, or see if the water will leave scale in the heater.",
+        ],
+        faq: [
+          {
+            question: "Which tests should I order for a private well?",
+            answer:
+              "Bacteria first, then pH, TDS, hardness, nitrate, fluoride and iron. Add arsenic, uranium or pesticides if they are known in your area. Your local water or health office can tell you.",
+          },
+          {
+            question: "Does TDS tell me if water is clean?",
+            answer:
+              "No. A TDS meter counts dissolved salts and can't see germs, pesticides or a trace of lead. It is handy for watching an RO unit, but it doesn't replace a lab test.",
+          },
+          {
+            question: "Are the limits here up to date?",
+            answer:
+              "The page of the checker names the edition and the day we looked. Limits change, so for permits, contracts and complaints use the official document of your country.",
+          },
+        ],
+      },
     ],
   },
   {

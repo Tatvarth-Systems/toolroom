@@ -3,9 +3,24 @@ import { describe, expect, it } from "vitest";
 import { content as acid } from "../acid-dilution-calculator/content";
 import { content as absorbance } from "../beer-lambert-calculator/content";
 import { toTransmittance } from "../beer-lambert-calculator/logic";
+import { content as bod } from "../bod-cod-calculator/content";
+import { planSample } from "../bod-cod-calculator/logic";
 import { content as buffers } from "../buffer-calculator/content";
 import { BUFFERS, planBuffer } from "../buffer-calculator/logic";
+import { content as chlorine } from "../chlorine-dose-calculator/content";
+import {
+  chlorineNeeded,
+  productNeeded,
+} from "../chlorine-dose-calculator/logic";
+import { content as standards } from "../drinking-water-standards-checker/content";
+import {
+  PARAMETERS,
+  STANDARDS,
+} from "../drinking-water-standards-checker/limits";
+import { writeLimit } from "../drinking-water-standards-checker/logic";
 import { content as water } from "../karl-fischer-calculator/content";
+import { content as scaling } from "../langelier-index-calculator/content";
+import { readScaling } from "../langelier-index-calculator/logic";
 import { content as molarity } from "../molarity-calculator/content";
 import { content as normality } from "../normality-calculator/content";
 import { massForNormality, REACTIONS } from "../normality-calculator/logic";
@@ -20,6 +35,10 @@ import {
 } from "../result-rounding-and-limit-checker/logic";
 import { content as titration } from "../titration-calculator/content";
 import { ASSAYS, gramsFound } from "../titration-calculator/logic";
+import { content as analysis } from "../water-analysis-checker/content";
+import { IONS } from "../water-analysis-checker/logic";
+import { content as hardness } from "../water-hardness-calculator/content";
+import { HARDNESS_UNITS } from "../water-hardness-calculator/logic";
 import { bottleMolarity, BOTTLES } from "./strengths";
 import { readSubstance } from "./substance";
 
@@ -122,5 +141,67 @@ describe("tables in the copy match the calculators", () => {
       expect(writeDecimal(value)).toBe(rounded);
       expect(decide(value, { lower, upper })).toBe(decision.toLowerCase());
     }
+  });
+
+  it("hardness: one value in every unit", () => {
+    const sizes = ["dh", "fh", "e", "gpg"].map(
+      (unit) => HARDNESS_UNITS.find(({ value }) => value === unit)!.size,
+    );
+    for (const [value, ...others] of rowsOf(hardness))
+      sizes.forEach((size, index) =>
+        expect((Number(value) / size).toFixed(size === 10 ? 0 : 1), value).toBe(
+          others[index],
+        ),
+      );
+  });
+
+  it("scaling: the example at two temperatures", () => {
+    const text = JSON.stringify(scaling);
+    const water = { ph: 7.6, solids: 395, calcium: 155, alkalinity: 190 };
+    for (const temperature of [25, 60])
+      expect(text).toContain(
+        `+${readScaling({ ...water, temperature }).langelier.toFixed(2)}`,
+      );
+  });
+
+  it("water analysis: equivalent weights", () => {
+    for (const [name, form, weight] of rowsOf(analysis)) {
+      const ion = IONS.find(({ label }) => label === name)!;
+      const { equivalent } = ion.forms.find(({ label }) => label === form)!;
+      expect(equivalent.toFixed(2), name).toBe(weight);
+    }
+  });
+
+  it("BOD: sample for a bottle", () => {
+    for (const [expected, least, most] of rowsOf(bod)) {
+      const plan = planSample(Number(expected), 300, 8);
+      expect(plan.least, expected).toBeCloseTo(Number(least), 9);
+      expect(plan.most, expected).toBeCloseTo(Number(most), 9);
+    }
+  });
+
+  it("drinking water: limits in four lists", () => {
+    for (const [name, ...limits] of rowsOf(standards)) {
+      const parameter = PARAMETERS.find(({ label }) => label === name)!;
+      expect(
+        STANDARDS.map(({ value }) => writeLimit(parameter, value)),
+        name,
+      ).toEqual(limits);
+    }
+  });
+
+  it("chlorine: product for 1,000 litres", () => {
+    for (const [dose, ...amounts] of rowsOf(chlorine))
+      [30, 65, 10].forEach((percent, index) =>
+        expect(
+          Number(
+            productNeeded(
+              chlorineNeeded(1000, Number.parseFloat(dose)),
+              percent,
+            ).toPrecision(3),
+          ),
+          dose,
+        ).toBe(Number.parseFloat(amounts[index])),
+      );
   });
 });

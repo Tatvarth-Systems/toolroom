@@ -324,6 +324,7 @@ Tools in `tools/chemistry/` share code in `tools/chemistry/_kit/`. People weigh 
 - `calibration-curve-calculator/logic.ts` fits lines and is tested against certified NIST datasets; use it for any other straight line fit.
 - `distribution.ts` gives Student's t for any confidence, tested against NIST's table.
 - To round a result as a standard asks, use the exact decimals in `result-rounding-and-limit-checker/logic.ts`, not `toFixed`, which turns 1.005 into 1.00. It also knows the rule that sends an exact 5 to the even digit.
+- Limits for drinking water are in `drinking-water-standards-checker/limits.ts`, with their editions and the date read. Summaries on the web often mix up the Indian amendments, so read the amendment itself.
 - Balancing is in `chemical-equation-balancer/logic.ts` and uses exact fractions.
 - Name the method that a tool follows, such as an ASTM number, but don't copy its text. Never call a mixture or a pair of chemicals safe.
 
@@ -395,6 +396,7 @@ These need a look on a schedule:
 | Phone numbering plans                 | The `libphonenumber-js` package                                                                       | Every quarter, with `pnpm update`        |
 | Concrete bags, weights of gravel      | `logic.ts` of `concrete-calculator` and `gravel-and-mulch-calculator` in `tools/calculators/`         | Every January                            |
 | Atomic weights                        | `tools/chemistry/_kit/atomic-weights.ts` (IUPAC's commission CIAAW) and the text of `periodic-table`  | Every January                            |
+| Drinking water limits                 | `limits.ts` and `content.ts` of `drinking-water-standards-checker` (IS edition at BIS, US lead 2027)  | January and July                         |
 | PPF rate and yearly limits            | `tools/calculators/ppf-calculator/logic.ts`                                                           | Every quarter                            |
 | NPS exit rules and tax-free share     | `tools/calculators/nps-calculator/logic.ts`                                                           | Every January and July                   |
 | HRA cities and landlord PAN limit     | `tools/calculators/hra-exemption-calculator/logic.ts`                                                 | Every April                              |

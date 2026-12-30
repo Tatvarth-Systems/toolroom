@@ -269,7 +269,7 @@ export const audiences = [
     name: "Lab and QC teams",
     title: "Free tools for labs and QC teams",
     description:
-      "Free calculators for analysts, QC chemists and plant staff: molar mass, reactions, yield and element data, with the steps shown. Nothing is uploaded.",
+      "Free calculators for analysts, QC chemists and plant staff: solutions, titration, quality control and water tests, with the steps shown. Nothing is uploaded.",
     intro: [
       "The sums on the bench are simple, but they have to be right every time, also at the end of a long shift. These tools show the working, so a colleague can check it at a glance.",
       "Nothing you enter leaves your device. That matters when a formula or a result belongs to a client.",
