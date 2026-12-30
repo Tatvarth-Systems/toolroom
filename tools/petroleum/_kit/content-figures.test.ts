@@ -1,11 +1,13 @@
 import { expect, it } from "vitest";
 
-import { formatNumber } from "@/lib/money";
+import { formatNumber, formatRupees } from "@/lib/money";
 
 import { content as annular } from "../annular-volume-calculator/content";
 import { ringVolume, triplexOutput } from "../annular-volume-calculator/logic";
 import { content as barrels } from "../barrels-to-tonnes-converter/content";
 import { convertAll, PRODUCTS } from "../barrels-to-tonnes-converter/logic";
+import { content as bill } from "../contractor-bill-calculator/content";
+import { payBill, RETENTION } from "../contractor-bill-calculator/logic";
 import { content as corroded } from "../corroded-pipe-strength-calculator/content";
 import { corrodedStrength } from "../corroded-pipe-strength-calculator/logic";
 import { content as decline } from "../decline-curve-calculator/content";
@@ -18,6 +20,10 @@ import { content as incidents } from "../incident-rate-calculator/content";
 import { likelyRange, ratesOf } from "../incident-rate-calculator/logic";
 import { content as fuelCost } from "../industrial-fuel-cost-calculator/content";
 import { FUELS } from "../industrial-fuel-cost-calculator/logic";
+import { content as leave } from "../leave-encashment-calculator/content";
+import { leavePay, taxFreeLeave } from "../leave-encashment-calculator/logic";
+import { content as damages } from "../liquidated-damages-calculator/content";
+import { damagesFor } from "../liquidated-damages-calculator/logic";
 import { content as lpg } from "../lpg-tank-calculator/content";
 import { fillingDensity, tankOf } from "../lpg-tank-calculator/logic";
 import { content as gas } from "../natural-gas-converter/content";
@@ -41,6 +47,9 @@ import { content as weight } from "../pipe-weight-calculator/content";
 import { buoyancy } from "../pipe-weight-calculator/logic";
 import { content as volume } from "../pipeline-volume-calculator/content";
 import { gasHeld } from "../pipeline-volume-calculator/logic";
+import { content as salary } from "../psu-salary-calculator/content";
+import { monthOf } from "../psu-salary-calculator/logic";
+import { IDA_HISTORY, IDA_NOW, SCALES } from "../psu-salary-calculator/rates";
 import { content as rou } from "../rou-compensation-calculator/content";
 import { compensation, LAND_UNITS } from "../rou-compensation-calculator/logic";
 import { content as dipChart } from "../tank-dip-chart-generator/content";
@@ -48,6 +57,8 @@ import { content as lorry } from "../tank-lorry-shortage-calculator/content";
 import { splitShortage } from "../tank-lorry-shortage-calculator/logic";
 import { content as stock } from "../tank-stock-calculator/content";
 import { stockOf } from "../tank-stock-calculator/logic";
+import { content as tender } from "../tender-l1-comparison/content";
+import { awardTender } from "../tender-l1-comparison/logic";
 import { boreArea, GRADES, steelWeight } from "./pipes";
 import { litresAt } from "./tank-shapes";
 import { fromBase } from "./units";
@@ -447,4 +458,103 @@ it("the incident text says what the tool says", () => {
     "6.55",
   ]);
   expect(fixed(likelyRange(0)[1] / 0.85, 2)).toBe("4.34");
+});
+
+it("the contractor bill text says what the tool says", () => {
+  const paid = payBill({
+    toDate: 4_250_000,
+    earlier: 3_000_000,
+    gst: 18,
+    retention: RETENTION,
+    retained: 0,
+    incomeTax: 2,
+    hasGstTds: true,
+    cess: "value",
+    advance: 125_000,
+    damages: 0,
+    other: 0,
+  });
+  expect(tables(bill)[0].map((row) => row[2])).toEqual(
+    [
+      paid.value,
+      paid.gst,
+      paid.retention,
+      paid.incomeTax,
+      paid.gstTds,
+      paid.cess,
+      125_000,
+      paid.net,
+    ].map(formatRupees),
+  );
+});
+
+it("the damages text says what the tool says", () => {
+  const terms = { value: 5_000_000, days: 23, weekly: 0.5, most: 5 };
+  expect(tables(damages)[0].map((row) => row.slice(1))).toEqual(
+    (["whole", "day", "drop"] as const).map((part) => {
+      const { weeks, amount } = damagesFor({ ...terms, part });
+      return [formatNumber(weeks, 2), formatRupees(amount)];
+    }),
+  );
+});
+
+it("the tender text says what the tool says", () => {
+  const rows = tables(tender)[0];
+  const awards = awardTender(
+    rows.map(([name, price]) => ({
+      id: name,
+      price: Number(price.replace(/[₹,]/g, "")),
+      isMse: name.includes("MSE"),
+      isLocal: name.includes("local"),
+      refuses: false,
+    })),
+    { quantity: 50, isDivisible: true, isWhole: true },
+  );
+  for (const [name, , , share] of rows)
+    expect(awards.find(({ id }) => id === name)?.quantity ?? 0).toBe(
+      Number(share),
+    );
+});
+
+it("the salary text says what the tool says", () => {
+  const [grades, history] = tables(salary);
+  expect(grades).toEqual(
+    SCALES.slice(1, 6).map(({ grade, from }) => {
+      const month = monthOf({
+        basic: from,
+        ida: IDA_NOW,
+        city: "X",
+        perks: 35,
+        fund: 12,
+        other: 0,
+      });
+      return [grade, ...[from, month.gross, month.net].map(formatRupees)];
+    }),
+  );
+  expect(history).toEqual(
+    IDA_HISTORY.map(([year, rates]) => [
+      String(year),
+      ...rates.map((rate) => fixed(rate, 1)),
+    ]),
+  );
+});
+
+it("the leave text says what the tool says", () => {
+  const pay = 180_000 * 1.591;
+  const paid = leavePay({ pay, earned: 270, half: 120, most: 300 });
+  const { limits, amount } = taxFreeLeave({
+    average: pay,
+    earnedDays: 270,
+    years: 32,
+    received: paid.forEarned,
+    claimed: 0,
+  });
+  expect(tables(leave)[0].map((row) => row[1])).toEqual(
+    [limits.leave, limits.months, limits.notified, limits.received].map(
+      formatRupees,
+    ),
+  );
+  expect([paid.day, paid.forHalf, paid.amount, amount].map(Math.round)).toEqual(
+    [9_546, 143_190, 2_720_610, 2_500_000],
+  );
 });

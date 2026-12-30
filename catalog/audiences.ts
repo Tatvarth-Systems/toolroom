@@ -343,6 +343,8 @@ export const audiences = [
       "petrol-pump-stock-variation-calculator",
       "natural-gas-converter",
       "incident-rate-calculator",
+      "contractor-bill-calculator",
+      "psu-salary-calculator",
       "annular-volume-calculator",
       "fuel-density-calculator",
     ],

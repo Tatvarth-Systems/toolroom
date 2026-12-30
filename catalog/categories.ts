@@ -2168,6 +2168,34 @@ export const categories = [
           },
         ],
       },
+      {
+        slug: "contracts-and-pay",
+        name: "Contracts and pay",
+        title: "Contract, tender and PSU pay calculators",
+        description:
+          "Contractor bills with GST, TDS and retention, damages for delay, L1 ranking with MSE preference, PSU salary with IDA, and leave encashment.",
+        intro: [
+          "Half of an officer's day has nothing to do with oil or gas: a bill to pass, a delayed contract, a tender to compare. And once a quarter, everybody asks about the new IDA.",
+          "No page asks for the name of a firm, a tender or a person. Bidders are called A, B and C, and pay is only a figure that stays in your browser.",
+        ],
+        faq: [
+          {
+            question: "Which country's rules do these pages follow?",
+            answer:
+              "India's, as read on the date shown on each page. The sheet for damages works for any contract that charges a percentage for each week of delay.",
+          },
+          {
+            question: "My company's manual differs. What now?",
+            answer:
+              "Your manual and the signed contract come first. Rates, caps, retention and limits are fields, so you can enter the ones that apply to you.",
+          },
+          {
+            question: "Will the rates be kept current?",
+            answer:
+              "Taxes, cess and IDA are read again on a fixed schedule. IDA changes every quarter, and its order often comes weeks late, so compare the rate with the latest one.",
+          },
+        ],
+      },
     ],
   },
   {
