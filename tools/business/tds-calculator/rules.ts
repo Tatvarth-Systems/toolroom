@@ -119,7 +119,7 @@ export const TDS_RULES: readonly TdsRule[] = [
   },
   {
     id: "individual-payer",
-    name: "Contractor or professional, paid by an individual or HUF",
+    name: "Contract, professional fee or commission, paid by an individual or HUF",
     group: "Services",
     section: "393(1), Sl. No. 6(ii)",
     oldSection: "194M",

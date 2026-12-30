@@ -2,8 +2,8 @@
  * National Pension System at a normal exit.
  *
  * Annuity shares and the ₹8 lakh and ₹12 lakh lines follow the exit rules changed in December 2025,
- * read in summaries of the regulation, not in the gazette. The 60% that is free of tax is in Schedule II
- * (Sl. No. 6) of the Income-tax Act, 2025. Checked on 28 December 2026.
+ * read in PFRDA's press release of 19 December 2025 and on npstrust.org.in on 30 December 2026. The 60%
+ * that is free of tax is in Schedule II (Sl. No. 6) of the Income-tax Act, 2025.
  */
 export type Sector = "private" | "government";
 
@@ -14,7 +14,7 @@ export const LEAST_ANNUITY: Readonly<Record<Sector, number>> = {
 };
 /** Up to this much, everything can be taken as money. */
 export const ALL_AS_MONEY = 800_000;
-/** Between the line above and this one, a separate limit of ₹6 lakh is reported. */
+/** Between the line above and this one, ₹6 lakh as money and the rest in units over 6 years is a second choice. */
 export const MIDDLE_BAND = 1_200_000;
 export const TAX_FREE_PERCENT = 60;
 

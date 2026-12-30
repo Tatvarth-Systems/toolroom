@@ -71,7 +71,7 @@ export const content = defineContent({
       heading: "Who can claim, and who can't",
       paragraphs: [
         "The right belongs to micro and small enterprises that make goods or provide services and hold a Udyam registration. Medium enterprises aren't covered. Retail and wholesale traders can get a Udyam number, but the government opened that to them for bank lending, and facilitation councils have turned down their delayed payment claims.",
-        "The buyer can be of any size. If a reminder with the interest worked out doesn't help, you can file a case with your state's facilitation council through the government's MSME Samadhaan portal.",
+        "The buyer can be of any size. If a reminder with the interest worked out doesn't help, you can file a case with your state's facilitation council through the government's MSME ODR portal, odr.msme.gov.in. It has replaced MSME Samadhaan for new cases.",
       ],
     },
     {

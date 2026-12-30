@@ -40,7 +40,7 @@ export const content = defineContent({
     {
       heading: "Night shifts",
       paragraphs: [
-        "If the finish is earlier than the start, the shift is taken to run past midnight. From 22:00 to 06:00 is 8 hours, or 7 hours 30 minutes with a half-hour break. Enter the shift under the day it began. A single shift can be up to 24 hours long.",
+        "If the finish is earlier than the start, the shift is taken to run past midnight. From 22:00 to 06:00 is 8 hours, or 7 hours 30 minutes with a half-hour break. Enter the shift under the day it began. A single shift has to be shorter than 24 hours.",
       ],
     },
     {

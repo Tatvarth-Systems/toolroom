@@ -31,7 +31,7 @@ export const meta = defineTool({
     "gstr-2b-reconciliation",
   ],
   addedAt: "2026-12-17",
-  updatedAt: "2026-12-17",
+  updatedAt: "2026-12-30",
   status: "stable",
   featured: true,
 });

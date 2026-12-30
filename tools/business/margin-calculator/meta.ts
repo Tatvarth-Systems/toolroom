@@ -30,7 +30,7 @@ export const meta = defineTool({
     "online-seller-profit-calculator",
   ],
   addedAt: "2026-12-17",
-  updatedAt: "2026-12-17",
+  updatedAt: "2026-12-30",
   status: "stable",
   featured: true,
 });

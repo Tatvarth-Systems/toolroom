@@ -20,7 +20,7 @@ export const content = defineContent({
       heading: "What the labour code changed",
       paragraphs: [
         "The Code on Social Security replaced the Payment of Gratuity Act on 21 November 2025. The formula stayed, but the meaning of wages is wider. If allowances and the employer's PF share are more than half of your pay, the part above half is added back to the wages.",
-        "The Labour Ministry's example: a total of ₹60,000 with ₹20,000 of basic pay means wages of ₹30,000. Tax writers who read its answers say the new wages apply to all your years of service, also those before the change.",
+        "The Labour Ministry's example: a total of ₹60,000 with ₹20,000 of basic pay means wages of ₹30,000. Its answers to common questions also say that the new wages apply to all your years of service, also those before the change.",
       ],
       table: {
         caption: "Gratuity after 10 years with whole pay of ₹60,000",
@@ -36,6 +36,7 @@ export const content = defineContent({
       heading: "How much service you need",
       paragraphs: [
         "The law covers establishments with ten or more employees. State rules can differ in detail for employers outside the central government's charge.",
+        "After a death and on a fixed-term contract, part years are paid pro rata. One year and three months count as 1.25 years.",
       ],
       table: {
         caption: "Service needed before gratuity is due",

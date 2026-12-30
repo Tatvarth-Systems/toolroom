@@ -2,9 +2,10 @@ import { roundTo } from "./money";
 
 /**
  * GST rates in everyday use, most common first. 18, 5 and 40 are the slabs set by the 56th GST Council
- * meeting from 22 September 2025; 3 covers gold and silver, 0.25 rough diamonds. Checked on 17 December 2026.
+ * meeting from 22 September 2025; 3 covers gold and silver, 0.25 rough diamonds
+ * and 1.5 other diamonds. Checked on 30 December 2026 in West Bengal's consolidated rate chart.
  */
-export const GST_RATES = [18, 5, 40, 3, 0.25, 0] as const;
+export const GST_RATES = [18, 5, 40, 3, 1.5, 0.25, 0] as const;
 
 /**
  * The two old slabs, still needed for older invoices. 28% ended for everything on 1 February 2026;

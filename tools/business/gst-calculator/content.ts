@@ -47,7 +47,7 @@ export const content = defineContent({
     {
       heading: "Which GST rate applies now",
       paragraphs: [
-        "Since 22 September 2025 most goods and services fall under 5% or 18%, with 40% for things like luxury cars, aerated drinks and tobacco. Gold and silver stay at 3%, and rough diamonds at 0.25%. Many basics, including fresh food and individual health and life insurance, carry no GST.",
+        "Since 22 September 2025 most goods and services fall under 5% or 18%, with 40% for things like luxury cars, aerated drinks and tobacco. Gold and silver stay at 3%, rough diamonds at 0.25% and cut diamonds at 1.5%. Many basics, including fresh food and individual health and life insurance, carry no GST.",
         "The old 12% and 28% slabs are in the list for bills dated before the change, and for credit notes against them. A few building materials, such as fly ash bricks, were kept at 12%. The exact rate depends on the HSN or SAC code, so check the code on your supplier's invoice if you are unsure.",
       ],
     },

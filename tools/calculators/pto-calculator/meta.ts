@@ -32,6 +32,6 @@ export const meta = defineTool({
     "staff-rota-maker",
   ],
   addedAt: "2026-12-28",
-  updatedAt: "2026-12-28",
+  updatedAt: "2026-12-30",
   status: "stable",
 });

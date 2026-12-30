@@ -26,7 +26,7 @@ describe("readUpiForm", () => {
     expect(bad.errors.id).toBeTruthy();
   });
 
-  it.each(["0", "-5", "abc"])("refuses %s as an amount", (amount) => {
+  it.each(["0", "0.001", "-5", "abc"])("refuses %s as an amount", (amount) => {
     const result = readUpiForm({ ...FORM, amount });
     expect(result.link).toBeUndefined();
     expect(result.errors.amount).toBeTruthy();

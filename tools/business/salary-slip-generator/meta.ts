@@ -32,6 +32,6 @@ export const meta = defineTool({
     "org-chart-maker",
   ],
   addedAt: "2026-12-17",
-  updatedAt: "2026-12-17",
+  updatedAt: "2026-12-30",
   status: "stable",
 });

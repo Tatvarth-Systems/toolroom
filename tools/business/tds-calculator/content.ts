@@ -76,7 +76,7 @@ export const content = defineContent({
     {
       heading: "Who has to deduct, and when",
       paragraphs: [
-        "For most payments, companies, firms and trusts deduct whatever their size. Individuals and HUFs deduct only if last year's turnover was over ₹1 crore in business or ₹50 lakh in a profession. Below that, you still deduct on monthly rent over ₹50,000, on property of ₹50 lakh or more, and on contractor or professional bills that pass ₹50 lakh in the year.",
+        "For most payments, companies, firms and trusts deduct whatever their size. Individuals and HUFs deduct only if last year's turnover was over ₹1 crore in business or ₹50 lakh in a profession. Below that, you still deduct on monthly rent over ₹50,000, on property of ₹50 lakh or more, and on contractor, professional or commission bills that pass ₹50 lakh in the year.",
         "Deduct when you pay or when you enter the bill in your books, whichever comes first. A bill booked in March and paid in April belongs to March.",
       ],
       formula: [

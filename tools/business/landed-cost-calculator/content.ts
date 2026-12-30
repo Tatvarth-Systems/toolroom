@@ -23,7 +23,7 @@ export const content = defineContent({
     {
       heading: "Duty isn't worked out the same way everywhere",
       paragraphs: [
-        "Some countries put duty on the goods alone. Others add freight and insurance first, so you pay duty on the shipping as well. This tool uses the rule of the country you pick.",
+        "Some countries put duty on the goods alone. Others add freight and insurance first, so you pay duty on the shipping as well. This tool uses the rule of the country you pick. In the UK and the EU, VAT also covers clearance, port and delivery costs up to the first address there.",
       ],
       table: {
         caption: "What duty and tax are charged on",
@@ -33,12 +33,12 @@ export const content = defineContent({
           [
             "United Kingdom",
             "Goods, freight, insurance",
-            "All of that and duty, 20%",
+            "All of that, duty and local costs, 20%",
           ],
           [
             "European Union",
             "Goods, freight, insurance",
-            "All of that and duty, rate by country",
+            "All of that, duty and local costs, rate by country",
           ],
           ["Canada", "Goods", "Goods and duty, 5% GST"],
           ["Australia", "Goods", "Goods, freight, insurance, duty, 10% GST"],
@@ -62,7 +62,7 @@ export const content = defineContent({
     {
       heading: "Tax you get back is still money you need",
       paragraphs: [
-        "A business that is registered for VAT or GST can usually claim the import tax back, so it isn't part of the cost. You still pay it first. The same 500 lamps sent to the UK at £8 each have £983.68 of import VAT. They cost £5,168.40 in the end, but you need £6,152.08 at first. If you can't claim, untick the box and the tax goes into the cost.",
+        "A business that is registered for VAT or GST can usually claim the import tax back, so it isn't part of the cost. You still pay it first. The same 500 lamps sent to the UK at £8 each have £1,033.68 of import VAT. They cost £5,168.40 in the end, but you need £6,202.08 at first. If you can't claim, untick the box and the tax goes into the cost.",
         "Once you know the cost, use the [margin calculator](/tools/margin-calculator) to set a price. If you need a volume for a freight quote, start with the [CBM calculator](/tools/cbm-calculator).",
       ],
     },

@@ -24,7 +24,7 @@ export const content = defineContent({
       heading: "The eight cities at 50%",
       paragraphs: [
         "Until March 2026 only Mumbai, Delhi, Kolkata and Chennai had the higher limit. Since 1 April 2026 Bengaluru, Hyderabad, Pune and Ahmedabad have it too.",
-        "The list names cities, not regions, so Noida, Gurugram, Thane and Navi Mumbai stay at 40%. The rule speaks of the place where you are employed. If you live in one city and work in another, ask your payroll team which one they use.",
+        "The list names cities, not regions, so Noida, Gurugram, Thane and Navi Mumbai stay at 40%. The rule's table goes by where the rented home is. Its wording also mentions the place of work, so if you live in one city and work in another, ask your payroll team which one they use.",
       ],
     },
     {

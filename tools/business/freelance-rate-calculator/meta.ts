@@ -32,6 +32,6 @@ export const meta = defineTool({
     "us-self-employment-tax-calculator",
   ],
   addedAt: "2026-12-17",
-  updatedAt: "2026-12-29",
+  updatedAt: "2026-12-30",
   status: "stable",
 });

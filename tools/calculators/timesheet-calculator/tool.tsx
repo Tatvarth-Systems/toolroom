@@ -215,9 +215,11 @@ const TimesheetCalculator = () => {
                 onChange={(event) => {
                   const next = event.target.value as Overtime["per"];
                   setPer(next);
-                  // A usual starting point for each: 8 hours a day or 48 a week.
+                  // A usual starting point for each: 8 hours a day, or 48 a week in India and 40 abroad.
                   if (next !== "none")
-                    after.props.onChange(next === "day" ? "8" : "48");
+                    after.props.onChange(
+                      next === "day" ? "8" : abroad ? "40" : "48",
+                    );
                 }}
                 className="h-10 w-full"
               >

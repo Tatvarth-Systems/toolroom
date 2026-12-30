@@ -31,6 +31,6 @@ export const meta = defineTool({
     "rent-receipt-generator",
   ],
   addedAt: "2026-12-17",
-  updatedAt: "2026-12-17",
+  updatedAt: "2026-12-30",
   status: "stable",
 });

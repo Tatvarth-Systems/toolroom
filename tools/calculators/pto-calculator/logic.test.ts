@@ -2,7 +2,13 @@ import { describe, expect, it } from "vitest";
 
 import { parseDay, toIsoDate } from "@/lib/dates";
 
-import { earnedByHours, earnedPerPeriod, growPto, paydayAt } from "./logic";
+import {
+  earnedByHours,
+  earnedPerPeriod,
+  growPto,
+  keepUnder,
+  paydayAt,
+} from "./logic";
 
 const day = (iso: string) => parseDay(iso)!;
 
@@ -26,6 +32,14 @@ describe("earnedPerPeriod", () => {
 describe("earnedByHours", () => {
   it("gives an hour for every 30", () => {
     expect(earnedByHours(120, 30)).toBe(4);
+  });
+});
+
+describe("keepUnder", () => {
+  it("tells how much is lost at the limit", () => {
+    expect(keepUnder(20, 24, 40)).toEqual({ earned: 16, lost: 4 });
+    expect(keepUnder(20, 48, 40)).toEqual({ earned: 0, lost: 20 });
+    expect(keepUnder(20, 24)).toEqual({ earned: 20, lost: 0 });
   });
 });
 

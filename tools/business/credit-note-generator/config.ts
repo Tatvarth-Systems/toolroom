@@ -21,7 +21,8 @@ const checkNote = (draft: DocumentDraft): string[] => {
   if (draft.date && draft.referenceDate > draft.date)
     problems.push("The invoice date is after the date of this note.");
   if (
-    draft.mode === "gst" &&
+    (draft.mode === "gst" ||
+      (draft.mode === "export" && draft.exportWithTax)) &&
     draft.variant !== "debit" &&
     deadline &&
     draft.date > deadline

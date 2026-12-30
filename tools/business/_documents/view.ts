@@ -10,6 +10,7 @@ import {
 } from "@/lib/money";
 import { buildUpiLink, isUpiId } from "@/lib/upi";
 
+import { unitPrice } from "../_billing/totals";
 import { partyState } from "./draft";
 import { readPacking } from "./packing";
 import { computeTotals, stateTaxName, type DocumentTotals } from "./totals";
@@ -220,7 +221,7 @@ const itemsTable = (
         code: line.code.trim(),
         quantity:
           `${formatNumber(computed.quantity, 3)} ${line.unit.trim()}`.trim(),
-        rate: formatAmount(roundTo(computed.unitRate), currency),
+        rate: unitPrice(computed.unitRate, currency),
         discount:
           computed.discount > 0
             ? `${formatNumber(computed.discount, 2)}%`

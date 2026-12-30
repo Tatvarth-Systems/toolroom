@@ -56,6 +56,22 @@ describe("findXirr", () => {
     ).toMatchObject({ hasOther: false });
   });
 
+  it("finds two answers that lie close together", () => {
+    // Worth nothing at 12% and 18%, and at 10% and 20%.
+    for (const [back, last, near] of [
+      [-2_300, 1_321.6, 0.12],
+      [-2_300, 1_320, 0.1],
+    ]) {
+      const flows = [
+        flow("2025-01-01", 1_000),
+        flow("2026-01-01", back),
+        flow("2027-01-01", last),
+      ];
+      expect(findXirr(flows)).toMatchObject({ hasOther: true });
+      expect(rateOf(flows)).toBeCloseTo(near, 6);
+    }
+  });
+
   it("says what is missing", () => {
     expect(findXirr([flow("2025-01-01", 100)])).toHaveProperty("error");
     expect(

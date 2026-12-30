@@ -75,7 +75,8 @@ const LeaveEncashmentCalculator = () => {
     paid && isLeaving
       ? taxFreeLeave({
           average: average.number || pay!,
-          earnedDays: paid.earnedDays,
+          // The law counts leave at credit, also days above the employer's limit.
+          earnedDays: earned.number!,
           years: years.number!,
           received: paid.forEarned,
           claimed: claimed.number ?? 0,

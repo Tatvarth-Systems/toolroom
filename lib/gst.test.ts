@@ -55,7 +55,7 @@ describe("removeGst", () => {
   });
 
   it("always adds back to the price, to the paisa", () => {
-    for (const rate of [0.25, 3, 5, 12, 18, 28, 40]) {
+    for (const rate of [0.25, 1.5, 3, 5, 12, 18, 28, 40]) {
       for (let paise = 1; paise < 60000; paise += 137) {
         const price = paise / 100;
         for (const supply of ["intra", "inter"] as const) {

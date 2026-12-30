@@ -126,6 +126,7 @@ const LandedCostCalculator = () => {
           dutyBase,
           taxRate: taxed ? (rate.value ?? 0) : 0,
           taxOnFreight: destination.taxOnFreight,
+          taxOnLocal: destination.taxOnLocal,
           reclaimTax: taxed && reclaim,
           // The limits of the fees are in dollars, so other currencies go without them.
           usFees: us && currency === "USD" ? fees : "none",
@@ -377,7 +378,7 @@ const LandedCostCalculator = () => {
                 ...(result.tax > 0
                   ? [
                       {
-                        label: `${destination.taxName} on ${destination.taxOnFreight ? "goods, freight, insurance and duty" : "goods and duty"}`,
+                        label: `${destination.taxName} on ${destination.taxOnLocal ? "goods, freight, insurance, duty and local costs" : destination.taxOnFreight ? "goods, freight, insurance and duty" : "goods and duty"}`,
                         sum: `${exact(result.taxValue)} × ${formatPercent(rate.value ?? 0)}`,
                         result: exact(result.tax),
                       },

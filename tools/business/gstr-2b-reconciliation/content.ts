@@ -13,7 +13,7 @@ export const content = defineContent({
       heading: "Why match every month",
       paragraphs: [
         "You can claim input tax credit only for invoices your supplier has reported, and GSTR-2B is the list of those. An invoice in your books that isn't in it means credit you have to wait for. An invoice in it that isn't in your books may be a bill nobody entered.",
-        "GSTR-2B is made around the 14th of the next month and doesn't change by itself later. That leaves a few days before GSTR-3B is due, which is when this comparison is worth most.",
+        "GSTR-2B is made around the 14th of the next month and doesn't change by itself later. If you accept or reject invoices in the Invoice Management System after that, generate it again and download the new file before you compare. That leaves a few days before GSTR-3B is due, which is when this comparison is worth most.",
       ],
     },
     {
@@ -109,7 +109,7 @@ export const content = defineContent({
     {
       question: "Should I use GSTR-2A or GSTR-2B?",
       answer:
-        "Use GSTR-2B for the claim, because it is fixed for the month. GSTR-2A keeps changing as suppliers file, which makes it useful for seeing if a missing invoice has arrived since.",
+        "Use GSTR-2B for the claim, because later filings by suppliers don't change it. GSTR-2A keeps changing as suppliers file, which makes it useful for seeing if a missing invoice has arrived since.",
     },
     {
       question: "How long can I still claim a missed invoice?",
