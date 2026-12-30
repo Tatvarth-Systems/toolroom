@@ -7,6 +7,7 @@ import {
   Clock,
   CodeXml,
   FileText,
+  FlaskConical,
   Folders,
   Globe2,
   Image as ImageIcon,
@@ -1696,6 +1697,268 @@ export const categories = [
           "Convert bytes, KB, MB, GB and bits, and switch numbers between binary, decimal and hex. Free digital unit converters in your browser.",
         intro: [
           "Translate file sizes and bandwidth units correctly, including the difference between KB and KiB, and convert numbers between bases.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "chemistry",
+    title: "Free chemistry calculators and lab tools",
+    name: "Chemistry tools",
+    shortName: "Chemistry",
+    description:
+      "Chemistry calculators for labs, plants and students: molar mass, balanced equations, limiting reagent and yield, and a periodic table. No sign-up.",
+    intro: [
+      "Weigh the right amount, balance the reaction and know what should come out. These tools do the sums that analysts, plant chemists and students repeat every day, and show each step so that a second person can check it.",
+      "Everything is worked out on your device. Formulas, recipes and results are not sent anywhere, so you can use figures from real work.",
+    ],
+    icon: FlaskConical,
+    tone: "violet",
+    faq: [
+      {
+        question: "Which atomic weights do the tools use?",
+        answer:
+          "The standard atomic weights published by IUPAC, including the changes of 2024 for gadolinium, lutetium and zirconium. For elements such as sulfur and chlorine, whose weight varies in nature, they use IUPAC's short value.",
+      },
+      {
+        question: "Can I use the results in a lab report?",
+        answer:
+          "Use them to work and to check, and copy the steps shown into your record. An accredited or regulated lab has to validate the calculation it reports from, whatever tool it uses.",
+      },
+      {
+        question: "Are my formulas and figures private?",
+        answer:
+          "Yes. The page does the sums in your browser. Nothing you type is uploaded or stored, and the tools go on working without a connection once a page is open.",
+      },
+      {
+        question: "Can I type names instead of formulas?",
+        answer:
+          "For more than 100 common lab chemicals, yes, also by trade name such as caustic soda or blue vitriol. For anything else, type the formula from the label or the safety data sheet.",
+      },
+    ],
+    groups: [
+      {
+        slug: "formulas-and-structures",
+        name: "Formulas and reactions",
+        title: "Molar mass, equations and periodic table",
+        description:
+          "Work out molar masses, balance chemical equations, find the limiting reagent and yield, and look up elements. Free tools with every step shown.",
+        intro: [
+          "Every recipe in chemistry starts with a formula. From it come the molar mass, the balanced equation and the amounts to weigh.",
+          "Type formulas the way you would write them, with brackets, water of crystallisation and charges. The tools show how they read them, so a typing mistake doesn't slip through.",
+        ],
+        faq: [
+          {
+            question: "How do I type a hydrate such as copper sulfate?",
+            answer:
+              "Write CuSO4.5H2O or CuSO4*5H2O. A full stop, an asterisk and the raised dot all work, and the page shows the formula it understood.",
+          },
+          {
+            question: "How do I type an ion?",
+            answer:
+              "Put the charge at the end after a ^ sign, such as SO4^2- or Fe^3+. For simple cases, NH4+ and OH- work without it.",
+          },
+          {
+            question: "In which order should I use these tools?",
+            answer:
+              "Balance the equation first, because the amounts depend on it. The stoichiometry calculator does that by itself and then works out masses and yield. Use the molar mass page when you only need one substance.",
+          },
+        ],
+      },
+      {
+        slug: "solutions",
+        name: "Solutions and dilutions",
+        title: "Molarity, dilution and buffer calculators",
+        description:
+          "Prepare molar and normal solutions, dilute stocks and concentrated acids, convert ppm and percent, and make buffers. Free, with bench steps.",
+        intro: [
+          "Most lab days start with a solution. These calculators tell you what to weigh or pipette, and in which order to mix it.",
+          "They count what quick sums forget: water of crystallisation, purity, density, and the way a buffer changes with strength and temperature.",
+        ],
+        faq: [
+          {
+            question: "Which calculator do I need for an acid from the bottle?",
+            answer:
+              "Use the acid dilution calculator. It starts from the percent and the density on the label. If you already know the molarity of your stock, the dilution calculator is enough.",
+          },
+          {
+            question: "Should I work with molarity or normality?",
+            answer:
+              "Follow your method. Normality is common in Indian labs and in water testing, molarity in newer standards. For acids and bases with one hydrogen ion, the two are equal.",
+          },
+          {
+            question: "Do I still have to standardise the solution?",
+            answer:
+              "Yes, if you titrate with it. The calculators give the right weight or volume, but purity, moisture and glassware bring small errors that only a standardisation shows.",
+          },
+        ],
+      },
+      {
+        slug: "titration-and-instruments",
+        name: "Titration and instruments",
+        title: "Titration and calibration calculators",
+        description:
+          "Work out titration results, calibration lines with LOD and LOQ, absorbance and Karl Fischer water content. Free, with repeats and RSD.",
+        intro: [
+          "The instrument or the burette gives a number, and these calculators turn it into a result you can report.",
+          "Enter repeated readings to see the mean and how far they spread. Every step is shown, so a reviewer can follow the sum.",
+        ],
+        faq: [
+          {
+            question: "Can I use the results in a report?",
+            answer:
+              "The sums are tested against published examples and certified data. Whether you may use a web page for reported results is up to your quality system, so check a few results with your approved worksheet first.",
+          },
+          {
+            question: "What does RSD tell me?",
+            answer:
+              "It is the standard deviation as a percentage of the mean. A low figure means that the readings agree. It doesn't prove that they are right, because a wrong titrant strength shifts all of them together.",
+          },
+          {
+            question: "How do I take off a blank?",
+            answer:
+              "Run the test without the sample and enter that reading as the blank. The calculators subtract it from every reading. If the instrument has done so already, leave the box empty.",
+          },
+        ],
+      },
+      {
+        slug: "lab-quality",
+        name: "Lab quality",
+        title: "Lab quality control tools",
+        description:
+          "Control charts with Westgard rules, measurement uncertainty, outlier tests, proficiency test scores and pass or fail against limits. Free.",
+        intro: [
+          "A result is only useful if you can trust it. These tools check repeats, watch a control sample over time and put a ± on your figure.",
+          "They follow the published guides that labs work with, such as those of Eurachem, ILAC and ISO, and show how each number came about.",
+        ],
+        faq: [
+          {
+            question: "Are these tools enough for ISO/IEC 17025?",
+            answer:
+              "They do the sums, but accreditation looks at your whole system. If you use a web page for reported results, validate it like any other software: check known examples and keep a record.",
+          },
+          {
+            question: "Which check should I start with?",
+            answer:
+              "Begin with a control sample and a control chart. It shows problems early, and after 20 results or so you have a good figure for the spread, which you also need for the uncertainty.",
+          },
+          {
+            question: "Do my results leave the computer?",
+            answer:
+              "No. Everything is worked out in your browser, and nothing is saved or sent. That also means you should keep your own copy of the data and the printed chart.",
+          },
+        ],
+      },
+      {
+        slug: "water",
+        name: "Water testing",
+        title: "Water testing and treatment tools",
+        description:
+          "Work out hardness, scaling, ion balance, BOD, COD and chlorine doses, and compare a water report with Indian, WHO, US and EU limits. Free.",
+        intro: [
+          "For water labs, treatment plants and anyone who holds a borewell report and wonders what it means.",
+          "Begin with the check that the figures fit together. Then compare them with the limits, or see if the water will leave scale in the heater.",
+        ],
+        faq: [
+          {
+            question: "Which tests should I order for a private well?",
+            answer:
+              "Bacteria first, then pH, TDS, hardness, nitrate, fluoride and iron. Add arsenic, uranium or pesticides if they are known in your area. Your local water or health office can tell you.",
+          },
+          {
+            question: "Does TDS tell me if water is clean?",
+            answer:
+              "No. A TDS meter counts dissolved salts and can't see germs, pesticides or a trace of lead. It is handy for watching an RO unit, but it doesn't replace a lab test.",
+          },
+          {
+            question: "Are the limits here up to date?",
+            answer:
+              "The page of the checker names the edition and the day we looked. Limits change, so for permits, contracts and complaints use the official document of your country.",
+          },
+        ],
+      },
+      {
+        slug: "oils-resins-and-fuels",
+        name: "Oils, resins and fuels",
+        title: "Oil, resin and fuel testing calculators",
+        description:
+          "Work out acid, saponification and hydroxyl values, epoxy mixing ratios, fuel density at 15°C and the viscosity index, with every step. Free.",
+        intro: [
+          "For oil mills, resin and coating plants, soap makers, fuel stations and lubricant labs.",
+          "The wet chemistry tools take a blank and repeated readings. The mixing tools turn a value on a data sheet into kilograms for your batch.",
+        ],
+        faq: [
+          {
+            question: "Which value do I need for my oil or resin?",
+            answer:
+              "Acid value shows free acid, saponification value the size of the fat molecules, and hydroxyl value the OH groups that react with isocyanate. Epoxy resins are sold by their EEW.",
+          },
+          {
+            question: "Do the results follow a standard method?",
+            answer:
+              "The formulas are those of the usual ISO, ASTM and Indian methods, and each page names them. How you weigh, heat and titrate is up to you, so work from your lab's own copy of the method.",
+          },
+          {
+            question: "Can I use a value from the internet for a batch?",
+            answer:
+              "Only for a first estimate. Natural oils and technical resins differ from lot to lot. For production, take the figure from the supplier's certificate or measure it.",
+          },
+        ],
+      },
+      {
+        slug: "pharma-and-production",
+        name: "Pharma and production",
+        title: "Pharma QC and batch production calculators",
+        description:
+          "Work out an HPLC assay, check system suitability, set nitrosamine and solvent limits, read MKT from a logger file and scale a batch. Free.",
+        intro: [
+          "For quality control, regulatory and production teams in pharma, cosmetics and chemicals.",
+          "Everything runs in your browser. Areas, formulas and logger files are never uploaded.",
+        ],
+        faq: [
+          {
+            question: "Are these tools validated for GMP work?",
+            answer:
+              "No. We test them against published examples, but a regulated lab must validate software for its own use. Treat them as a second check beside your approved system.",
+          },
+          {
+            question: "Which guidelines do the limits follow?",
+            answer:
+              "Solvents follow ICH Q3C, nitrosamines the EMA questions and answers with notes on FDA, and chromatography the harmonised pharmacopoeia chapter. Each page says what was read and when.",
+          },
+          {
+            question: "Can I keep my formulas and results?",
+            answer:
+              "Nothing is saved, neither with us nor in your browser. Copy the result or print the page, and sign it as your quality system asks.",
+          },
+        ],
+      },
+      {
+        slug: "safety-and-labels",
+        name: "Safety and labels",
+        title: "Chemical label and storage safety tools",
+        description:
+          "Print GHS hazard labels and reagent labels with use-by dates, see which chemicals to store apart, and check CAS numbers. Free, in your browser.",
+        intro: [
+          "For lab managers, store keepers and safety officers who need clear labels and a store without bad neighbours.",
+          "Lists of chemicals can be sensitive. These tools work on your device and send nothing.",
+        ],
+        faq: [
+          {
+            question: "Do these tools replace a safety data sheet?",
+            answer:
+              "No. They help you use one. The hazard codes, storage advice and first aid measures of a product come from its supplier, and the sheet always has the last word.",
+          },
+          {
+            question: "Which edition of the GHS do the labels use?",
+            answer:
+              "The wording of the UN's eleventh revised edition of 2025. Countries adopt editions at different times, so the text on your data sheet can differ slightly. Then use the words of the sheet.",
+          },
+          {
+            question: "Can I print on ready-made label sheets?",
+            answer:
+              "Yes, on common A4 and Letter layouts from 2 to 65 labels, or on plain paper to cut. Print at a scale of 100% and try plain paper first.",
+          },
         ],
       },
     ],

@@ -310,6 +310,32 @@ Tools in `tools/country-tools/` follow the rules of one country or of the EU. Se
 - `DocumentKind` takes a `dataFile` for documents where a file for programs matters more than the PDF. It can't be saved while `problems` lists anything.
 - Lists of numbers to check: `number-page.tsx` has the box, the verdict for one number and the table with CSV for many.
 
+### Shared parts for chemistry tools
+
+Tools in `tools/chemistry/` share code in `tools/chemistry/_kit/`. People weigh and mix by these numbers, so test every tool against a published worked example.
+
+- `formula.ts` reads every formula: brackets, hydrates and charges. Show `pretty` back to the visitor, so they see how it was read. Where a charge has two possible meanings, it asks instead of guessing.
+- `atomic-weights.ts` holds IUPAC's standard weights, `reagents.ts` the common chemicals with trade names. Compare a new CAS number with PubChem before adding it.
+- `amounts.ts` writes masses, moles and other measured figures with significant figures. `pick-row.tsx` shows examples to tap.
+- `substance.ts` with `substance-field.tsx` takes a formula, a name or a molar mass. `units.ts` with `amount-field.tsx` is a figure with its unit, `steps.tsx` the bench instructions and `safety-note.tsx` a warning beside the result.
+- `strengths.ts` holds the usual strength and density of bottled acids and alkalis. Always let people change them to match their label.
+- pKa values are in `buffer-calculator/logic.ts`, from NIST's review, and are corrected for strength and temperature. Its tests compare whole published tables.
+- `readings.tsx` is a list of repeated readings with two figures each, `statistics.ts` their mean and RSD.
+- `calibration-curve-calculator/logic.ts` fits lines and is tested against certified NIST datasets; use it for any other straight line fit.
+- `distribution.ts` gives Student's t for any confidence, tested against NIST's table.
+- To round a result as a standard asks, use the exact decimals in `result-rounding-and-limit-checker/logic.ts`, not `toFixed`, which turns 1.005 into 1.00. It also knows the rule that sends an exact 5 to the even digit.
+- Limits for drinking water are in `drinking-water-standards-checker/limits.ts`, with their editions and the date read. Summaries on the web often mix up the Indian amendments, so read the amendment itself.
+- Balancing is in `chemical-equation-balancer/logic.ts` and uses exact fractions.
+- `fuel-density-calculator` stays in beta until its results are compared with a printed table 53B. `viscosity-index-calculator/table.ts` holds the L and H values of ISO 2909; don't edit them by hand.
+- Limits for nitrosamines and residual solvents are in `impurity-limit-calculator/limits.ts`. EMA and FDA change theirs often, and they differ. The storage limits in `mean-kinetic-temperature-calculator/logic.ts` come from summaries of USP 1079.2, not from the chapter.
+- `mean-kinetic-temperature-calculator/logic.ts` also reads logger files. When a file is read wrongly, add its layout to the tests.
+- `area-field.tsx` is a line of repeated peak areas.
+- `label-sheet.ts` holds the sizes of label sheets and places drawn labels on them. A label is drawn once in millimetres and shrinks its letters until it fits.
+- `ghs-label-maker/hazards.ts` holds the H and P statements of the GHS, `symbols.ts` its signs. Labels never classify: codes come from the visitor's safety data sheet.
+- `chemical-storage-compatibility-checker/groups.ts` holds storage groups, pairs and known bad pairs. A chemical without a clear group stays out of the list, so that the page asks. It stays in beta until a safety officer has read it.
+- `structures.ts` reads and draws molecules with OpenChemLib. Load it only through `useBrowserModule`, and show drawings with `StructureImage`, never as markup. `smiles.ts` finds slips that the library passes over.
+- Name the method that a tool follows, such as an ASTM number, but don't copy its text. Never call a mixture or a pair of chemicals safe.
+
 ### Rates and rules
 
 - Take tax rates, limits and legal rules from official sources only, and leave out anything you can't confirm.
@@ -377,6 +403,12 @@ These need a look on a schedule:
 | Holidays in the US, UK and Canada     | The rules in the same file, and the texts of `printable-calendar` and `working-days-calculator`       | Every January                            |
 | Phone numbering plans                 | The `libphonenumber-js` package                                                                       | Every quarter, with `pnpm update`        |
 | Concrete bags, weights of gravel      | `logic.ts` of `concrete-calculator` and `gravel-and-mulch-calculator` in `tools/calculators/`         | Every January                            |
+| Atomic weights                        | `tools/chemistry/_kit/atomic-weights.ts` (IUPAC's commission CIAAW) and the text of `periodic-table`  | Every January                            |
+| Drinking water limits                 | `limits.ts` and `content.ts` of `drinking-water-standards-checker` (IS edition at BIS, US lead 2027)  | January and July                         |
+| Petrol and diesel density ranges      | `FUELS` and the copy of `fuel-density-calculator` (oil companies' Marketing Discipline Guidelines)    | Every January                            |
+| Nitrosamine and solvent limits        | `limits.ts` and `content.ts` of `impurity-limit-calculator` (EMA Q&A and Appendix 2, FDA, ICH Q3C)    | Every quarter                            |
+| GHS statements and label rules        | `hazards.ts` and `content.ts` of `ghs-label-maker` (UN edition, EU sizes, India's draft rules)        | Every January and July                   |
+| Storage groups and pairs              | `groups.ts` of `chemical-storage-compatibility-checker` (Georgia Tech, 49 CFR 177.848)                | Every January                            |
 | PPF rate and yearly limits            | `tools/calculators/ppf-calculator/logic.ts`                                                           | Every quarter                            |
 | NPS exit rules and tax-free share     | `tools/calculators/nps-calculator/logic.ts`                                                           | Every January and July                   |
 | HRA cities and landlord PAN limit     | `tools/calculators/hra-exemption-calculator/logic.ts`                                                 | Every April                              |

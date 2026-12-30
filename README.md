@@ -1,6 +1,6 @@
 # ToolRoom
 
-Free browser tools. Every tool runs locally in your browser, so your data never leaves your device.
+Free browser tools. Every tool runs locally in your browser, so your data never leaves your device. From PDF, image and office tools to calculators for money, tax and [chemistry labs](https://tools.tatvarthsystems.com/categories/chemistry).
 
 Live at [tools.tatvarthsystems.com](https://tools.tatvarthsystems.com). Built with Next.js (App Router) and Tailwind CSS, deployed to Cloudflare Workers with OpenNext.
 
@@ -71,6 +71,8 @@ LAME (writes MP3 files) is licensed under the GNU LGPL. `scripts/copy-pdf-assets
 Whisper base by OpenAI (turns speech into text), Transformers.js (both Apache License 2.0) and ONNX Runtime (MIT) are served from `public/speech/`. `scripts/fetch-speech-model.mts` fetches the model in one fixed version at build time, checks it and adds the licenses and a notice.
 
 The Outlook samples in `tools/files/_mail/fixtures/` come from Apache POI (Apache License 2.0) and the RAR samples in `tools/files/_kit/fixtures/` from libarchive (BSD). Both are used only in tests; each folder holds the license and the source.
+
+OpenChemLib (draws chemical structures) is licensed under the BSD 3-Clause License. It is part of the code of two pages; `scripts/copy-pdf-assets.mts` puts its license into `public/openchemlib/`.
 
 Fonts in `assets/fonts/` (Inter, used for share images) are licensed under the SIL Open Font License 1.1; see the license file alongside them.
 
