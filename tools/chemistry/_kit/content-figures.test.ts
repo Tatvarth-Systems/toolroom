@@ -3,6 +3,8 @@ import { describe, expect, it } from "vitest";
 import { content as acid } from "../acid-dilution-calculator/content";
 import { content as acidity } from "../acid-value-calculator/content";
 import { FATTY_ACIDS, toAcidValue } from "../acid-value-calculator/logic";
+import { content as batches } from "../batch-formula-calculator/content";
+import { planBatch } from "../batch-formula-calculator/logic";
 import { content as absorbance } from "../beer-lambert-calculator/content";
 import { toTransmittance } from "../beer-lambert-calculator/logic";
 import { content as bod } from "../bod-cod-calculator/content";
@@ -34,9 +36,14 @@ import {
   hydroxylPercent,
   isocyanateParts,
 } from "../hydroxyl-value-calculator/logic";
+import { content as impurities } from "../impurity-limit-calculator/content";
+import { INTAKES, SOLVENTS } from "../impurity-limit-calculator/limits";
+import { intakeToPpm } from "../impurity-limit-calculator/logic";
 import { content as water } from "../karl-fischer-calculator/content";
 import { content as scaling } from "../langelier-index-calculator/content";
 import { readScaling } from "../langelier-index-calculator/logic";
+import { content as kinetic } from "../mean-kinetic-temperature-calculator/content";
+import { meanKinetic } from "../mean-kinetic-temperature-calculator/logic";
 import { content as molarity } from "../molarity-calculator/content";
 import { content as normality } from "../normality-calculator/content";
 import { massForNormality, REACTIONS } from "../normality-calculator/logic";
@@ -55,6 +62,8 @@ import {
   middleOf,
   OILS,
 } from "../saponification-value-calculator/logic";
+import { content as suitability } from "../system-suitability-calculator/content";
+import { permittedRsd } from "../system-suitability-calculator/logic";
 import { content as titration } from "../titration-calculator/content";
 import { ASSAYS, gramsFound } from "../titration-calculator/logic";
 import { content as viscosity } from "../viscosity-index-calculator/content";
@@ -300,6 +309,71 @@ describe("tables in the copy match the calculators", () => {
     const text = JSON.stringify(fuel);
     for (const { value, range } of FUELS)
       if (range) expect(text, value).toContain(`${range[0]} to ${range[1]}`);
+  });
+
+  it("system suitability: permitted RSD", () => {
+    for (const [limit, ...figures] of rowsOf(suitability))
+      expect(
+        [3, 4, 5, 6].map((count) =>
+          permittedRsd(Number.parseFloat(limit), count)?.toFixed(2),
+        ),
+        limit,
+      ).toEqual(figures);
+  });
+
+  it("impurities: nitrosamines by dose, and solvents", () => {
+    const rows = rowsOf(impurities);
+    const nitrosamines = rows.filter(([name]) => name.endsWith(" ng"));
+    expect(nitrosamines).toHaveLength(6);
+    for (const [name, ...figures] of nitrosamines) {
+      const { intake } = INTAKES.find(
+        ({ label }) => label.replace(" a day", "") === name,
+      )!;
+      expect(
+        [10, 100, 500, 1000].map((dose) => String(intakeToPpm(intake!, dose))),
+        name,
+      ).toEqual(figures);
+    }
+    for (const [name, group, exposure, limit] of rows.slice(6)) {
+      const solvent = SOLVENTS.find((entry) => entry.name === name)!;
+      expect(
+        [
+          String(solvent.solventClass),
+          solvent.exposure ? `${solvent.exposure} mg` : "–",
+          `${solvent.ppm} ppm`,
+        ],
+        name,
+      ).toEqual([group, exposure, limit]);
+    }
+  });
+
+  it("mean kinetic temperature: warm spells", () => {
+    for (const [log, average, result] of rowsOf(kinetic)) {
+      const readings = [...log.matchAll(/(\d+) \w+ at (\d+)°C/g)].flatMap(
+        ([, count, celsius]) =>
+          Array.from({ length: Number(count) }, () => Number(celsius)),
+      );
+      const mean = readings.reduce((sum, t) => sum + t, 0) / readings.length;
+      expect(
+        [mean, meanKinetic(readings, 83.144)!].map((t) => `${t.toFixed(2)}°C`),
+        log,
+      ).toEqual([average, result]);
+    }
+  });
+
+  it("batch formula: weights by purity", () => {
+    for (const [purity, ...figures] of rowsOf(batches)) {
+      const plan = planBatch(
+        [{ name: "A", share: 1, purity: Number.parseFloat(purity) }],
+        1,
+        "parts",
+      );
+      const { weigh } = (plan as Exclude<typeof plan, string>).lines[0];
+      expect(
+        [weigh, weigh - 1].map((kg) => `${kg.toFixed(3)} kg`),
+        purity,
+      ).toEqual(figures);
+    }
   });
 
   it("viscosity index: examples", () => {

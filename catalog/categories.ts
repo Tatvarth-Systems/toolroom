@@ -1905,6 +1905,34 @@ export const categories = [
           },
         ],
       },
+      {
+        slug: "pharma-and-production",
+        name: "Pharma and production",
+        title: "Pharma QC and batch production calculators",
+        description:
+          "Work out an HPLC assay, check system suitability, set nitrosamine and solvent limits, read MKT from a logger file and scale a batch. Free.",
+        intro: [
+          "For quality control, regulatory and production teams in pharma, cosmetics and chemicals.",
+          "Everything runs in your browser. Areas, formulas and logger files are never uploaded.",
+        ],
+        faq: [
+          {
+            question: "Are these tools validated for GMP work?",
+            answer:
+              "No. We test them against published examples, but a regulated lab must validate software for its own use. Treat them as a second check beside your approved system.",
+          },
+          {
+            question: "Which guidelines do the limits follow?",
+            answer:
+              "Solvents follow ICH Q3C, nitrosamines the EMA questions and answers with notes on FDA, and chromatography the harmonised pharmacopoeia chapter. Each page says what was read and when.",
+          },
+          {
+            question: "Can I keep my formulas and results?",
+            answer:
+              "Nothing is saved, neither with us nor in your browser. Copy the result or print the page, and sign it as your quality system asks.",
+          },
+        ],
+      },
     ],
   },
   {

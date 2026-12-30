@@ -327,6 +327,9 @@ Tools in `tools/chemistry/` share code in `tools/chemistry/_kit/`. People weigh 
 - Limits for drinking water are in `drinking-water-standards-checker/limits.ts`, with their editions and the date read. Summaries on the web often mix up the Indian amendments, so read the amendment itself.
 - Balancing is in `chemical-equation-balancer/logic.ts` and uses exact fractions.
 - `fuel-density-calculator` stays in beta until its results are compared with a printed table 53B. `viscosity-index-calculator/table.ts` holds the L and H values of ISO 2909; don't edit them by hand.
+- Limits for nitrosamines and residual solvents are in `impurity-limit-calculator/limits.ts`. EMA and FDA change theirs often, and they differ. The storage limits in `mean-kinetic-temperature-calculator/logic.ts` come from summaries of USP 1079.2, not from the chapter.
+- `mean-kinetic-temperature-calculator/logic.ts` also reads logger files. When a file is read wrongly, add its layout to the tests.
+- `area-field.tsx` is a line of repeated peak areas.
 - Name the method that a tool follows, such as an ASTM number, but don't copy its text. Never call a mixture or a pair of chemicals safe.
 
 ### Rates and rules
@@ -399,6 +402,7 @@ These need a look on a schedule:
 | Atomic weights                        | `tools/chemistry/_kit/atomic-weights.ts` (IUPAC's commission CIAAW) and the text of `periodic-table`  | Every January                            |
 | Drinking water limits                 | `limits.ts` and `content.ts` of `drinking-water-standards-checker` (IS edition at BIS, US lead 2027)  | January and July                         |
 | Petrol and diesel density ranges      | `FUELS` and the copy of `fuel-density-calculator` (oil companies' Marketing Discipline Guidelines)    | Every January                            |
+| Nitrosamine and solvent limits        | `limits.ts` and `content.ts` of `impurity-limit-calculator` (EMA Q&A and Appendix 2, FDA, ICH Q3C)    | Every quarter                            |
 | PPF rate and yearly limits            | `tools/calculators/ppf-calculator/logic.ts`                                                           | Every quarter                            |
 | NPS exit rules and tax-free share     | `tools/calculators/nps-calculator/logic.ts`                                                           | Every January and July                   |
 | HRA cities and landlord PAN limit     | `tools/calculators/hra-exemption-calculator/logic.ts`                                                 | Every April                              |
