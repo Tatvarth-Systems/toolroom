@@ -38,6 +38,14 @@ export const DIMENSIONS = {
   density: both("kg/m³", "lb/ft³", 16.01846337),
   weight: both("kg/m", "lb/ft", 1.48816394),
   mass: both("t", "short ton", 0.90718474),
+  mud: both("g/cc", "ppg", 0.1198264273),
+  gradient: {
+    bar: { symbol: "bar/m", factor: 1 },
+    kgf: { symbol: "kg/cm² per m", factor: 0.980665 },
+    us: { symbol: "psi/ft", factor: 0.0689475729 / 0.3048 },
+  },
+  climb: both("m/min", "ft/min", 0.3048),
+  pump: both("l/min", "gpm", 3.785411784),
   small: both("litres", "gal", 3.785411784),
 } as const satisfies Record<string, Record<System, Unit>>;
 

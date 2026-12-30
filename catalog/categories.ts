@@ -2056,6 +2056,62 @@ export const categories = [
           },
         ],
       },
+      {
+        slug: "integrity-and-land",
+        name: "Integrity and land",
+        title: "Free pipeline integrity and ROU tools",
+        description:
+          "Check a cathodic protection survey, work out what a corroded pipe still carries by B31G, and estimate compensation for land under the right of user.",
+        intro: [
+          "Keeping a pipeline sound means many small checks: potentials at the test posts, metal loss in an open pit, and a fair sum for the people whose land the line crosses. These tools do the figures and show how they were reached.",
+          "They ask for no name of a line, a place or an owner. Leave such names out of files and figures that you paste.",
+        ],
+        faq: [
+          {
+            question: "Can I put the results into an official report?",
+            answer:
+              "You can attach them as a working. The limits of your own specification come first, and the engineer or authority in charge decides. Each page says where its method comes from.",
+          },
+          {
+            question: "What does Beta mean here?",
+            answer:
+              "The sums are tested, but no specialist from the field has reviewed the page yet. Compare the result with your usual method before you rely on it, and tell us if they differ.",
+          },
+          {
+            question: "Are survey files uploaded?",
+            answer:
+              "No. Excel and CSV files are opened by your browser on your own device. Follow the rules of your organisation about where such files may be opened.",
+          },
+        ],
+      },
+      {
+        slug: "wells",
+        name: "Wells",
+        title: "Free drilling and production calculators",
+        description:
+          "Calculators for wells: mud pressure and weight, annular volume with strokes and bottoms-up time, and decline curves with a forecast from Excel.",
+        intro: [
+          "For the rig, the mud lab and the production office. Work out what the mud holds back, when cuttings from the bit reach the shaker, and how long a well will go on producing.",
+          "Depths and volumes are in metres and m³ or in feet and barrels. Pages on pressure are for planning and learning and never replace a well control sheet.",
+        ],
+        faq: [
+          {
+            question: "Can I mix metres with inches?",
+            answer:
+              "Yes. Hole and pipe diameters are taken in inches, as on nearly every rig, while depths and volumes follow the units you choose.",
+          },
+          {
+            question: "Is there a tool for killing a well?",
+            answer:
+              "No, on purpose. A mistake there can cost lives. Use the approved kill sheet of your company and people who are certified for well control.",
+          },
+          {
+            question: "Do I have to name the well or field?",
+            answer:
+              "No. None of these pages asks for it. Depths, diameters and rates are enough, and they stay in your browser.",
+          },
+        ],
+      },
     ],
   },
   {

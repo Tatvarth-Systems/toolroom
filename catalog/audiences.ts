@@ -337,6 +337,8 @@ export const audiences = [
       "kml-converter",
       "geotagged-photos-to-kml",
       "pipe-weight-calculator",
+      "cathodic-protection-survey-checker",
+      "annular-volume-calculator",
       "fuel-density-calculator",
     ],
   },

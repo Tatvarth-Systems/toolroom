@@ -348,6 +348,7 @@ Shared parts are in `tools/petroleum/_kit/`:
 - `PlaceInput`, `SavePlaces` and `ShapeDrawing` are the file box, the download buttons and the drawing. There is no map behind a drawing, because map tiles would tell another server the place. `MapLink` opens Google Maps and says what that sends.
 - `useUnits` in `use-units.tsx` keeps figures with their units. Fields come back in metric units, rules are metric, and switching the system converts what was typed. Add a new quantity to `DIMENSIONS` in `units.ts`.
 - `PipeFields` picks a pipe size. `pipes.ts` holds sizes, grades and Barlow's formula, `gas.ts` the factor Z and standard volumes, and `water.ts` the IAPWS-IF97 equation for water, tested against its own check values.
+- `SheetInput` is a box for columns pasted from Excel, with a button that opens a file into it. It loads `sheet-rows.ts` only in the browser. `drawLines` in `line-chart.ts` draws lines, dots and limits with a straight or logarithmic axis.
 - Pages about pressure, tests and lifting show a `SafetyNote`, say that they are for checking, and never call a result safe.
 
 ### Rates and rules
@@ -424,6 +425,8 @@ These need a look on a schedule:
 | GHS statements and label rules        | `hazards.ts` and `content.ts` of `ghs-label-maker` (UN edition, EU sizes, India's draft rules)                        | Every January and July                   |
 | Storage groups and pairs              | `groups.ts` of `chemical-storage-compatibility-checker` (Georgia Tech, 49 CFR 177.848)                                | Every January                            |
 | Pipeline factors and test limits      | `LINES` in `pipe-pressure-calculator/logic.ts`, `LIMIT` in `hydrotest-calculator/logic.ts` and both texts (PNGRB T4S) | Every January and July                   |
+| Right of user compensation            | `logic.ts` and `content.ts` of `rou-compensation-calculator` (1962 Act, sections 9 to 11)                             | Every January and July                   |
+| CP criteria                           | `logic.ts` and `content.ts` of `cathodic-protection-survey-checker` (49 CFR 192 Appendix D, PNGRB T4S, SP0169)        | Every January                            |
 | PPF rate and yearly limits            | `tools/calculators/ppf-calculator/logic.ts`                                                                           | Every quarter                            |
 | NPS exit rules and tax-free share     | `tools/calculators/nps-calculator/logic.ts`                                                                           | Every January and July                   |
 | HRA cities and landlord PAN limit     | `tools/calculators/hra-exemption-calculator/logic.ts`                                                                 | Every April                              |

@@ -2,6 +2,14 @@ import { expect, it } from "vitest";
 
 import { formatNumber } from "@/lib/money";
 
+import { content as annular } from "../annular-volume-calculator/content";
+import { ringVolume, triplexOutput } from "../annular-volume-calculator/logic";
+import { content as corroded } from "../corroded-pipe-strength-calculator/content";
+import { corrodedStrength } from "../corroded-pipe-strength-calculator/logic";
+import { content as decline } from "../decline-curve-calculator/content";
+import { produced, rateAt, yearsTo } from "../decline-curve-calculator/logic";
+import { content as mud } from "../hydrostatic-pressure-calculator/content";
+import { columnPressure } from "../hydrostatic-pressure-calculator/logic";
 import { content as hydrotest } from "../hydrotest-calculator/content";
 import { barPerDegree, checkHold } from "../hydrotest-calculator/logic";
 import { content as pressure } from "../pipe-pressure-calculator/content";
@@ -10,7 +18,10 @@ import { content as weight } from "../pipe-weight-calculator/content";
 import { buoyancy } from "../pipe-weight-calculator/logic";
 import { content as volume } from "../pipeline-volume-calculator/content";
 import { gasHeld } from "../pipeline-volume-calculator/logic";
+import { content as rou } from "../rou-compensation-calculator/content";
+import { compensation, LAND_UNITS } from "../rou-compensation-calculator/logic";
 import { boreArea, GRADES, steelWeight } from "./pipes";
+import { fromBase } from "./units";
 
 type Content = {
   sections: readonly { table?: { rows: readonly (readonly string[])[] } }[];
@@ -112,4 +123,97 @@ it("the gas table fits the tool", () => {
         return `${formatNumber(held.volume, 0, "en-US")} SCM`;
       }),
     );
+});
+
+it("the corrosion table fits the tool", () => {
+  for (const [depth, ...cells] of tables(corroded)[0])
+    expect(cells).toEqual(
+      [50, 100, 200, 400].map((length) => {
+        const { original, modified } = corrodedStrength({
+          diameter: 457,
+          wall: 7.1,
+          yield: 360,
+          factor: 0.72,
+          depth: (7.1 * Number.parseInt(depth)) / 100,
+          length,
+        });
+        return `${fixed(original, 1)} / ${fixed(modified, 1)}`;
+      }),
+    );
+});
+
+it("the compensation table fits the tool", () => {
+  const values = [10e5, 25e5, 40e5, 100e5];
+  tables(rou)[0].forEach(([, market, user], index) => {
+    const result = compensation({
+      area: 1800,
+      value: values[index],
+      unit: LAND_UNITS[0].size,
+      percent: 10,
+      crops: [],
+      trees: [],
+      other: 0,
+      share: 100,
+      daysLate: 0,
+    });
+    expect([market, user]).toEqual(
+      [result.market, result.user].map(
+        (one) => `₹${formatNumber(one, 0, "en-IN")}`,
+      ),
+    );
+  });
+});
+
+it("the mud table fits the tool", () => {
+  for (const [weight, ...cells] of tables(mud)[0]) {
+    const value = Number(weight);
+    const gradient = columnPressure(value, 1);
+    expect(cells).toEqual([
+      fixed(fromBase(value, "mud", "us"), 2),
+      fixed(gradient, 4),
+      fixed(fromBase(gradient, "gradient", "us"), 3),
+      fixed(columnPressure(value, 1000), 1),
+      fixed(columnPressure(value, 3000), 1),
+    ]);
+  }
+});
+
+it("the volume and pump tables fit the tool", () => {
+  const [holes, pumps] = tables(annular);
+  const sizes = [
+    [6, 3.5],
+    [8.5, 5],
+    [8.681, 5],
+    [12.25, 5],
+    [12.415, 5],
+    [17.5, 5],
+  ];
+  holes.forEach(([, , ...cells], index) => {
+    const [hole, pipe] = sizes[index];
+    const ring = ringVolume(hole, pipe, 1);
+    expect(cells).toEqual([
+      fixed(ringVolume(hole, 0, 1) * 1000, 1),
+      fixed(ring * 1000, 1),
+      fixed(fromBase(ring, "volume", "us") * 0.3048, 4),
+    ]);
+  });
+  pumps.forEach(([, ...cells], index) => {
+    const output = triplexOutput(5 + index / 2, 12, 95);
+    expect(cells).toEqual([
+      fixed(output * 1000, 1),
+      fixed(fromBase(output, "volume", "us"), 4),
+    ]);
+  });
+});
+
+it("the decline table fits the tool", () => {
+  tables(decline)[0].forEach(([, ...cells], index) => {
+    const curve = { initial: 100, decline: 0.2, b: index / 2 };
+    const end = yearsTo(curve, 10);
+    expect(cells).toEqual([
+      ...[5, 10, 20].map((years) => fixed(rateAt(curve, years), 1)),
+      `${fixed(end, 1)} years`,
+      `${formatNumber(produced(curve, end), 0, "en-US")} m³`,
+    ]);
+  });
 });
