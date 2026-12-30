@@ -1,6 +1,7 @@
-import { updateCrc } from "../_kit/crc";
-import { Problem } from "../_kit/problems";
-import type { MadeFile, Report } from "../_kit/types";
+import { updateCrc } from "@/tools/files/_kit/crc";
+import { Problem } from "@/tools/files/_kit/problems";
+import type { MadeFile, Report } from "@/tools/files/_kit/types";
+
 import { SMALLEST, type DummyInput, type DummyKind } from "./logic";
 
 /** Pictures of 32 × 32 pixels that everything else is added to. */

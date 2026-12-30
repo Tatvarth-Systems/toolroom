@@ -9,8 +9,8 @@ export const meta = defineTool({
   description:
     "Cover faces, number plates, names and account numbers in a picture with a solid box, pixels or blur. The covered part is really gone. No upload.",
   tagline: "Hide faces, numbers and names before you share a picture.",
-  category: "security",
-  group: "privacy",
+  category: "image",
+  group: "edit",
   audiences: ["small-business", "educators", "writers"],
   keywords: [
     "blur image",

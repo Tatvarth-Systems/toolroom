@@ -1,9 +1,8 @@
 import { parse, stringify, TomlDate, TomlError } from "smol-toml";
 
 import { stringifyJson, type JsonIndent } from "@/tools/data/_table/format";
-
-import type { CodeResult } from "../_kit/code-result";
-import { parseJson } from "../json-formatter/logic";
+import type { CodeResult } from "@/tools/developer/_kit/code-result";
+import { parseJson } from "@/tools/developer/json-formatter/logic";
 
 /** The converted text, with sentences about anything that couldn't be carried over. */
 export type Converted = { output: string; notes: string[] };

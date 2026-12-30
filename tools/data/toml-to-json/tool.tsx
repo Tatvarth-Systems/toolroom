@@ -9,8 +9,7 @@ import { INDENT_OPTIONS, InlineSelect } from "@/tools/data/_table/controls";
 import { useDataSource } from "@/tools/data/_table/data-input";
 import type { JsonIndent } from "@/tools/data/_table/format";
 import { useBrowserModule } from "@/tools/data/_table/use-browser-module";
-
-import { CodeTool } from "../_kit/code-tool";
+import { CodeTool } from "@/tools/developer/_kit/code-tool";
 
 /** Loads the TOML library in the browser only, so the server bundle never carries it. */
 const loadLogic = () => (import.meta.env.SSR ? null : import("./logic"));

@@ -1,6 +1,9 @@
 import { formatDay, parseDay, toIsoDate, type DayNumber } from "@/lib/dates";
+import {
+  hoursText,
+  parseTime,
+} from "@/tools/calculators/timesheet-calculator/logic";
 import { weekdayOf, WEEKDAYS } from "@/tools/time/_kit/calendar";
-import { hoursText, parseTime } from "@/tools/time/timesheet-calculator/logic";
 
 import {
   colorOf,

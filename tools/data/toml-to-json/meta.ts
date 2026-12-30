@@ -10,8 +10,8 @@ export const meta = defineTool({
     "Convert TOML to JSON or JSON to TOML in your browser. Shows errors by line, keeps large numbers exact and handles dates, tables and arrays of tables.",
   tagline:
     "Convert config files such as Cargo.toml and pyproject.toml to JSON, and back.",
-  category: "developer",
-  group: "formatters",
+  category: "data",
+  group: "converters",
   audiences: ["developers"],
   keywords: [
     "toml to json",

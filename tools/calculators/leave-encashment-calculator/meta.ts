@@ -9,8 +9,8 @@ export const meta = defineTool({
   description:
     "Work out leave encashment for PSU and private staff in India: earned and half-pay leave, the 300-day limit, and the tax-free part up to ₹25 lakh.",
   tagline: "What your unused leave pays, and how much is tax-free.",
-  category: "petroleum",
-  group: "contracts-and-pay",
+  category: "calculators",
+  group: "salary-and-tax",
   audiences: ["oil-and-gas-teams", "hr-teams"],
   keywords: [
     "leave encashment calculator",

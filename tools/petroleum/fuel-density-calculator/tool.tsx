@@ -16,8 +16,8 @@ import { NumberField } from "@/components/ui/number-field";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { SelectField } from "@/components/ui/select-field";
 import { formatNumber } from "@/lib/money";
+import { formatFixed } from "@/tools/chemistry/_kit/amounts";
 
-import { formatFixed } from "../_kit/amounts";
 import {
   densityAt15,
   expansion,

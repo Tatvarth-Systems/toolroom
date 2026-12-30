@@ -9,8 +9,8 @@ export const meta = defineTool({
   description:
     "Pick random winners from a list of names, with backups, or split people into random teams. Fair, no repeats, and nothing leaves your browser.",
   tagline: "Pick names at random or split a class into teams, fairly.",
-  category: "text",
-  group: "generators",
+  category: "calculators",
+  group: "random",
   audiences: ["educators", "marketers", "small-business", "students"],
   keywords: [
     "random name picker",

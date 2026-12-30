@@ -2,9 +2,9 @@ import { crc32 } from "node:zlib";
 import { PDFDocument } from "@cantoo/pdf-lib";
 import { describe, expect, it } from "vitest";
 
+import { listZip, unpackZip } from "@/tools/files/_kit/zip-read";
 import { splitImage } from "@/tools/security/_kit/image-parts";
 
-import { listZip, unpackZip } from "../_kit/zip-read";
 import { planDummies, readSize, SMALLEST, type DummyKind } from "./logic";
 import { makeDummies, makeDummy } from "./make";
 

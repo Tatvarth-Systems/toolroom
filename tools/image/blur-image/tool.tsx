@@ -6,15 +6,15 @@ import { Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { OptionBar } from "@/tools/data/_table/controls";
-
-import { paintCovers, type CoverStyle } from "../_kit/cover";
+import { paintCovers, type CoverStyle } from "@/tools/security/_kit/cover";
 import {
   CoverButtons,
   CoverEditor,
   PhotoDrop,
   PhotoSave,
-} from "../_kit/cover-editor";
-import { useCovers } from "../_kit/use-covers";
+} from "@/tools/security/_kit/cover-editor";
+import { useCovers } from "@/tools/security/_kit/use-covers";
+
 import {
   DEFAULT_LOOK,
   isReversible,

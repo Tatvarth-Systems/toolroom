@@ -9,8 +9,8 @@ export const meta = defineTool({
   description:
     "Turn a hydrometer reading of petrol, diesel or crude into density at 15\u00b0C, compare it with the invoice, or see what to expect today. With API gravity.",
   tagline: "Correct a density reading to 15\u00b0C and check it.",
-  category: "chemistry",
-  group: "oils-resins-and-fuels",
+  category: "petroleum",
+  group: "fuel-stock",
   audiences: ["lab-teams", "oil-and-gas-teams", "students"],
   keywords: [
     "density at 15 degree calculator",

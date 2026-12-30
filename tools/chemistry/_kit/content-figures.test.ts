@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
 
+import { content as fuel } from "@/tools/petroleum/fuel-density-calculator/content";
+import {
+  FUELS,
+  readingAt,
+} from "@/tools/petroleum/fuel-density-calculator/logic";
+
 import { content as acid } from "../acid-dilution-calculator/content";
 import { content as acidity } from "../acid-value-calculator/content";
 import { FATTY_ACIDS, toAcidValue } from "../acid-value-calculator/logic";
@@ -35,8 +41,6 @@ import {
   AMINES,
   partsPerHundred,
 } from "../epoxy-hardener-ratio-calculator/logic";
-import { content as fuel } from "../fuel-density-calculator/content";
-import { FUELS, readingAt } from "../fuel-density-calculator/logic";
 import { content as hazards } from "../ghs-label-maker/content";
 import { HAZARDS } from "../ghs-label-maker/hazards";
 import { SYMBOLS } from "../ghs-label-maker/symbols";

@@ -9,8 +9,8 @@ export const meta = defineTool({
   description:
     "Make test files of an exact size: PDF, JPG, PNG, ZIP, TXT or raw data, from a few bytes to 10 GB. Test upload limits with one byte less or more.",
   tagline: "Files of exactly the size you need, for testing uploads.",
-  category: "files",
-  group: "split-and-compare",
+  category: "data",
+  group: "generators",
   audiences: ["developers", "designers"],
   keywords: [
     "dummy file generator",

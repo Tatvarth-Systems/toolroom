@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 
-import { listen, measureSound } from "../_kit/listen";
+import { listen, measureSound } from "@/tools/media/_kit/listen";
 
 /** Draws the wave of a microphone and reports its loudest moment of the last three seconds. */
 export const Scope = ({

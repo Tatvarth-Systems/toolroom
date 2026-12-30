@@ -14,8 +14,8 @@ import {
 } from "@/tools/data/_table/controls";
 import { DataInput, useDataSource } from "@/tools/data/_table/data-input";
 import { WholeNumberInput } from "@/tools/developer/_kit/whole-number-input";
+import { formatNumber, plural } from "@/tools/text/_kit/format";
 
-import { formatNumber, plural } from "../_kit/format";
 import { makeGroups, pickWinners, readEntries, type GroupBy } from "./logic";
 
 type Mode = "winners" | "groups";

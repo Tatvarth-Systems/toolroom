@@ -7,15 +7,15 @@ import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { cn } from "@/lib/utils";
 import { OptionBar, StatusLine } from "@/tools/data/_table/controls";
+import { DeviceSelect } from "@/tools/media/_kit/device-select";
+import { openMicrophone } from "@/tools/media/_kit/devices";
+import { LevelMeter } from "@/tools/media/_kit/level-meter";
+import type { Recording } from "@/tools/media/_kit/recorder";
+import { useCountIn } from "@/tools/media/_kit/use-count-in";
+import { useDevice, useDeviceList } from "@/tools/media/_kit/use-device";
+import { useFileUrl } from "@/tools/media/_kit/use-file-url";
+import { useRecorder } from "@/tools/media/_kit/use-recorder";
 
-import { DeviceSelect } from "../_kit/device-select";
-import { openMicrophone } from "../_kit/devices";
-import { LevelMeter } from "../_kit/level-meter";
-import type { Recording } from "../_kit/recorder";
-import { useCountIn } from "../_kit/use-count-in";
-import { useDevice, useDeviceList } from "../_kit/use-device";
-import { useFileUrl } from "../_kit/use-file-url";
-import { useRecorder } from "../_kit/use-recorder";
 import { judge } from "./judge";
 import { Scope } from "./scope";
 

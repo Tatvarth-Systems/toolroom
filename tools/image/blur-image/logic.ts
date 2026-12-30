@@ -1,4 +1,4 @@
-import type { Cover, CoverStyle } from "../_kit/cover";
+import type { Cover, CoverStyle } from "@/tools/security/_kit/cover";
 
 export type Look = Pick<Cover, "style" | "round">;
 

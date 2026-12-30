@@ -9,8 +9,8 @@ export const meta = defineTool({
   description:
     "Check in seconds whether your microphone works, how loud it is and how you sound to others. Compare several microphones. Nothing is sent.",
   tagline: "See whether your microphone works, and hear how others hear you.",
-  category: "media",
-  group: "record",
+  category: "device-tests",
+  group: "screen-and-sound",
   audiences: ["educators", "students", "small-business", "marketers"],
   keywords: [
     "microphone test",

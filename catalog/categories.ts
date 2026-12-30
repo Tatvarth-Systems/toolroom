@@ -38,7 +38,7 @@ export const categories = [
     description:
       "Free text tools to count words, change case, clean up, sort and extract text, convert Markdown and Kruti Dev Hindi, and more. All in your browser, kept private.",
     intro: [
-      "Count words, characters and SMS segments, score how readable a draft is, fix letter case, strip extra spaces and line breaks, sort and deduplicate lists, and pull email addresses, links and amounts out of a page. Write and convert Markdown, make placeholder text and URL slugs, pick random winners, turn old Kruti Dev Hindi into Unicode that works on every phone, translate Morse code, spell names with the NATO alphabet and have text read aloud by your own device. Every tool works on whatever you paste in and gives you the result instantly.",
+      "Count words, characters and SMS segments, score how readable a draft is, fix letter case, strip extra spaces and line breaks, sort and deduplicate lists, and pull email addresses, links and amounts out of a page. Write and convert Markdown, make placeholder text and URL slugs, turn old Kruti Dev Hindi into Unicode that works on every phone, translate Morse code, spell names with the NATO alphabet and have text read aloud by your own device. Every tool works on whatever you paste in and gives you the result instantly.",
       "Nothing you type is uploaded. Each tool runs entirely in your browser, which makes them safe for unpublished drafts, client documents, customer lists and anything else you would rather keep to yourself.",
     ],
     icon: Type,
@@ -225,16 +225,17 @@ export const categories = [
         name: "Generators",
         title: "Text generators",
         description:
-          "Generate placeholder text and URL slugs, repeat text and pick random names from a list. Free text generators that work instantly in your browser.",
+          "Generate placeholder text in Latin or Hindi, turn titles into URL slugs and repeat text up to any length. Free text generators in your browser.",
         intro: [
-          "Create lorem ipsum for a layout, a clean URL slug for a page, repeated text to test a field's limit, or a fair random pick from a list of names for a giveaway or a classroom.",
-          "Placeholder text comes in Latin or Hindi, slugs turn Hindi and accented titles into plain English letters, and draws use your browser's cryptographic random numbers, so every name has the same chance. Lists of names you paste never leave your device.",
+          "Create lorem ipsum for a layout, a clean URL slug for a page, or repeated text to test a field's limit.",
+          "Placeholder text comes in Latin or Hindi, slugs turn Hindi and accented titles into plain English letters, and the repeater stops at the exact number of characters you ask for. Nothing you type leaves your device.",
+          "To draw names from a list, use the Random Picker among the calculators for random numbers and chance.",
         ],
         faq: [
           {
-            question: "Is the random name picker fair for giveaways?",
+            question: "How do I test the character limit of a form field?",
             answer:
-              "Yes. The whole list is shuffled with your browser's cryptographic random numbers, so every entry has the same chance. Repeated names count once unless you choose otherwise.",
+              "Give the Text Repeater a short text and the number of characters you need. It repeats the text and stops at exactly that length, ready to paste into the field.",
           },
           {
             question: "Can I make URL slugs for many pages at once?",
@@ -347,10 +348,10 @@ export const categories = [
         name: "Formatters and validators",
         title: "Code formatters and validators",
         description:
-          "Format, validate and minify JSON, XML, SQL, HTML and CSS, or convert TOML. Free tools that run locally, so your code never leaves your browser.",
+          "Format, validate and minify JSON, XML, SQL, HTML and CSS. Free tools that run locally, so your code never leaves your browser.",
         intro: [
           "Beautify unreadable payloads, validate syntax with errors pinned to the line, and minify code for production. Paste in API responses and config files without sending them to a server.",
-          "A converter lives here as well: TOML to JSON for config files.",
+          "To turn TOML, YAML or XML into JSON, use the format converters in the data tools.",
         ],
         faq: [
           {
@@ -542,7 +543,7 @@ export const categories = [
       {
         question: "Which formats do the data tools handle?",
         answer:
-          "CSV and other delimited text such as TSV, Excel workbooks (.xlsx, .xls and .ods), JSON and JSON Lines, XML, YAML, HTML tables and vCard contact files. Some tools also write SQL, Markdown and HTML, and the chart maker saves PNG and SVG images.",
+          "CSV and other delimited text such as TSV, Excel workbooks (.xlsx, .xls and .ods), JSON and JSON Lines, XML, YAML, TOML, HTML tables and vCard contact files. Some tools also write SQL, Markdown and HTML, and the chart maker saves PNG and SVG images.",
       },
       {
         question: "How large a file can I work with?",
@@ -566,9 +567,9 @@ export const categories = [
         name: "Format converters",
         title: "CSV, Excel, JSON, SQL and contact converters",
         description:
-          "Convert CSV, Excel, JSON, XML, YAML, SQL, HTML tables and VCF contacts in your browser. Free data converters with no uploads; files stay on your device.",
+          "Convert CSV, Excel, JSON, XML, YAML, TOML, SQL, HTML tables and VCF contacts in your browser. Free data converters; files stay on your device.",
         intro: [
-          "Move data between formats for imports, APIs, configs and spreadsheets. Convert CSV to JSON and back, open an Excel workbook as CSV or build one from CSV files, switch a file's separator for Excel, turn YAML into JSON, or read an XML feed as JSON.",
+          "Move data between formats for imports, APIs, configs and spreadsheets. Convert CSV to JSON and back, open an Excel workbook as CSV or build one from CSV files, switch a file's separator for Excel, turn YAML or TOML into JSON, or read an XML feed as JSON.",
           "Some converters write data for a particular destination: SQL statements for a database, Markdown or HTML tables for documents and web pages, and vCard files for moving contacts between a spreadsheet and a phone.",
           "Files are read locally by your browser, which makes these converters safe for exports that contain personal data. Each one shows what it couldn't read instead of silently dropping it.",
         ],
@@ -709,9 +710,10 @@ export const categories = [
         name: "Test data",
         title: "Mock and test data generators",
         description:
-          "Generate realistic fake data for testing: names, emails, phone numbers, addresses and Indian formats such as PIN, PAN and GSTIN. CSV, JSON or SQL.",
+          "Generate realistic fake names, phone numbers and orders, also with PAN and GSTIN, as CSV, JSON or SQL, or make dummy files of an exact size.",
         intro: [
           "Fill a demo, a test database or a spreadsheet template with realistic records instead of real customer data. Values are random and generated in your browser.",
+          "To test an upload form instead of a table, make a dummy file of exactly the size you need and see whether the limit holds.",
         ],
         faq: [
           {
@@ -857,9 +859,9 @@ export const categories = [
         name: "Edit and mark",
         title: "Edit photos and remove backgrounds online",
         description:
-          "Edit photos, remove backgrounds, add text, watermarks and borders, and annotate screenshots in your browser. Free, with no uploads and no account.",
+          "Edit photos, remove backgrounds, blur faces, add text, watermarks and borders, and annotate screenshots in your browser. Free, with no uploads.",
         intro: [
-          "Brighten a dark photo, cut out a person, write on it, sign it with your logo or put a border around it. For screenshots there are arrows, numbered steps and covers for private parts.",
+          "Brighten a dark photo, cut out a person, blur a face in the background, write on it, sign it with your logo or put a border around it. For screenshots there are arrows, numbered steps and covers for private parts.",
           "What you see is what you save: the preview and the file are made by the same steps, at the full size of your picture.",
         ],
         faq: [
@@ -1297,7 +1299,7 @@ export const categories = [
           "Cut a large file into parts and put it together again, or check whether two files or two folders are the same. Free tools that work without uploading.",
         intro: [
           "Some files are too large for a USB stick, a mailbox or an upload form. Cut them into parts here, and put parts that you received together again. The result is checked, so you know that nothing got lost on the way.",
-          "Other tools answer questions of their own: are these two files really the same, is the backup of a folder complete, and does an upload form keep to its limit? They never change your originals.",
+          "Other tools answer questions of their own: are these two files really the same, and is the backup of a folder complete? They never change your originals.",
         ],
         faq: [
           {
@@ -1547,20 +1549,20 @@ export const categories = [
         name: "Salary and tax",
         title: "Salary, income tax and PF calculators",
         description:
-          "Compare tax regimes, turn a CTC into in-hand pay, and work out HRA, gratuity and PF with the 2026-27 rules. Free, and your pay stays private.",
+          "Compare tax regimes, turn a CTC into in-hand pay, and work out HRA, PF, gratuity and leave encashment for 2026-27. Free, and your pay stays private.",
         intro: [
-          "Work out what an offer really pays, which tax regime costs you less, how much of your HRA is tax-free and what PF and gratuity add up to.",
+          "Work out what an offer really pays, which tax regime costs you less, how much of your HRA is tax-free and what PF, gratuity and unused leave add up to.",
           "The rules for India changed a lot in 2026: a new Income-tax Act, new labour codes and a higher PF ceiling. Each page says which rules it uses and when they were last checked.",
         ],
       },
       {
         slug: "pay-and-leave",
         name: "Pay and leave",
-        title: "Hourly pay, overtime and PTO calculators",
+        title: "Timesheet, overtime and PTO calculators",
         description:
-          "Turn an hourly wage into a salary, work out overtime at time and a half or double time, and see how much paid leave you will have. Free and private.",
+          "Add up a timesheet, turn an hourly wage into a salary, work out overtime pay and see how much paid leave you will have. Free and private.",
         intro: [
-          "Questions about pay come up at every new job and every long week: what an hourly wage makes in a year, what the extra hours should bring in, and how many days off you can take by summer.",
+          "Questions about pay come up at every new job and every long week: what an hourly wage makes in a year, how many hours the week had, what the extra ones should bring in, and how many days off you can take by summer.",
           "These calculators work in any currency and show gross pay, before tax. Where a country's law sets the rule, such as overtime in the United States, the page names the source.",
         ],
         faq: [
@@ -1636,11 +1638,28 @@ export const categories = [
       {
         slug: "random",
         name: "Random & chance",
-        title: "Random number, dice and coin tools",
+        title: "Random number, name and dice pickers",
         description:
-          "Draw random numbers with or without repeats, roll any dice and flip a coin. Fair tools that use your browser's secure random numbers.",
+          "Draw random numbers, pick names from a list or split a class into teams, roll any dice and flip a coin. Fair, free and private in your browser.",
         intro: [
-          "Settle a choice, pick a roll number or play a board game when the dice are lost. Every result is drawn on your device, and each outcome has the same chance.",
+          "Settle a choice, draw a winner, put a class into teams or play a board game when the dice are lost. Every result is drawn on your device, and each outcome has the same chance.",
+        ],
+        faq: [
+          {
+            question: "Is the random name picker fair for giveaways?",
+            answer:
+              "Yes. The whole list is shuffled with your browser's cryptographic random numbers, so every entry has the same chance. Repeated names count once unless you choose otherwise.",
+          },
+          {
+            question: "Which tool do I use for comments under a post?",
+            answer:
+              "The Giveaway Picker among the social tools. It reads pasted comments, applies your rules, such as a hashtag or one entry each, and gives a code that others can check.",
+          },
+          {
+            question: "Are the names I paste stored?",
+            answer:
+              "No. Lists of names stay in your browser and are never sent anywhere, so you can use a real class list or customer list.",
+          },
         ],
       },
     ],
@@ -1886,12 +1905,12 @@ export const categories = [
       },
       {
         slug: "oils-resins-and-fuels",
-        name: "Oils, resins and fuels",
-        title: "Oil, resin and fuel testing calculators",
+        name: "Oils and resins",
+        title: "Oil and resin testing calculators",
         description:
-          "Work out acid, saponification and hydroxyl values, epoxy mixing ratios, fuel density at 15°C and the viscosity index, with every step. Free.",
+          "Work out acid, saponification and hydroxyl values, epoxy mixing ratios and the viscosity index of a lubricant, with every step shown. Free.",
         intro: [
-          "For oil mills, resin and coating plants, soap makers, fuel stations and lubricant labs.",
+          "For oil mills, resin and coating plants, soap makers and lubricant labs. The density of petrol and diesel at 15°C is among the oil and gas tools.",
           "The wet chemistry tools take a blank and repeated readings. The mixing tools turn a value on a data sheet into kilograms for your batch.",
         ],
         faq: [
@@ -2123,9 +2142,9 @@ export const categories = [
         name: "Fuel stock and pumps",
         title: "Free fuel stock and petrol pump calculators",
         description:
-          "Fuel stock calculators: tank dip to KL at 15°C and tonnes, barrels to tonnes, tank lorry shortage, dip charts, and petrol pump stock and shift sheets.",
+          "Tank dip to KL at 15°C and tonnes, fuel density at 15°C, barrels to tonnes, tank lorry shortage, dip charts, and petrol pump stock and shift sheets.",
         intro: [
-          "For the depot, the forecourt and the diesel tank behind the factory. Turn a dip into litres and tonnes, find out if a lorry really came short, and close a shift before the next one starts.",
+          "For the depot, the forecourt and the diesel tank behind the factory. Turn a dip into litres and tonnes, correct a density reading to 15°C, find out if a lorry really came short, and close a shift before the next one starts.",
           "Fuel grows and shrinks with the temperature, and most quarrels about litres begin there. Where it matters, these pages bring both sides to 15°C and show each step.",
         ],
         faq: [
@@ -2179,10 +2198,10 @@ export const categories = [
         name: "Contracts and pay",
         title: "Contract, tender and PSU pay calculators",
         description:
-          "Contractor bills with GST, TDS and retention, damages for delay, L1 ranking with MSE preference, PSU salary with IDA, and leave encashment.",
+          "Contractor bills with GST, TDS and retention, damages for delay, L1 ranking with MSE preference, and PSU salary with IDA, perks and arrears.",
         intro: [
           "Half of an officer's day has nothing to do with oil or gas: a bill to pass, a delayed contract, a tender to compare. And once a quarter, everybody asks about the new IDA.",
-          "No page asks for the name of a firm, a tender or a person. Bidders are called A, B and C, and pay is only a figure that stays in your browser.",
+          "No page asks for the name of a firm, a tender or a person. Bidders are called A, B and C, and pay is only a figure that stays in your browser. Leave encashment and gratuity are among the salary calculators.",
         ],
         faq: [
           {
@@ -2212,7 +2231,7 @@ export const categories = [
     description:
       "Free date and time tools: count days and working days, convert time zones, plan meetings, and run timers. Instant results in your browser.",
     intro: [
-      "Find the days between two dates, count working days, add up a timesheet, convert time zones, plan a meeting across countries, or start a timer for a class or a study session.",
+      "Find the days between two dates, count working days, add hours and minutes, convert time zones, plan a meeting across countries, or start a timer for a class or a study session.",
       "Every calculation uses your device's clock and runs locally, so results are instant and nothing is sent anywhere.",
     ],
     icon: Clock,
@@ -2245,9 +2264,9 @@ export const categories = [
         name: "Date calculators",
         title: "Date calculators",
         description:
-          "Count the days between dates, add hours and minutes, find working days and week numbers, and total a timesheet. Free, in your browser.",
+          "Count the days between dates, add hours and minutes, and find working days and week numbers. Free date calculators that run in your browser.",
         intro: [
-          "Plan deadlines, notice periods and schedules by counting days, weeks and working days between any two dates.",
+          "Plan deadlines, notice periods and schedules by counting days, weeks and working days between any two dates. To add up hours worked, use the Timesheet Calculator in the pay and leave calculators.",
         ],
       },
       {
@@ -2402,10 +2421,10 @@ export const categories = [
         name: "Privacy",
         title: "Privacy tools for photos, IDs and text",
         description:
-          "Mask and watermark ID copies, remove the location from photos, and hide personal details in pictures, texts and links. Nothing is uploaded.",
+          "Mask and watermark ID copies, remove the location from photos, and take personal details out of texts and links. Nothing is uploaded.",
         intro: [
           "Every day we hand over more than we mean to. A copy of an ID goes to a hotel, a landlord and a phone shop. A photo carries the exact place it was taken. A letter pasted into an AI chat has names and account numbers in it.",
-          "These tools take out what the other side doesn't need, before you send it. Mask and watermark an ID, clean photos, black out part of a screenshot, or replace the names in a text. All of it happens on your device, so private things don't have to visit a website to be made safe.",
+          "These tools take out what the other side doesn't need, before you send it. Mask and watermark an ID, clean photos, or replace the names in a text. To cover a face or a number in any other picture, use Blur Image in the image tools. All of it happens on your device, so private things don't have to visit a website to be made safe.",
         ],
         faq: [
           {
@@ -3302,10 +3321,10 @@ export const categories = [
     name: "Device tests",
     shortName: "Devices",
     description:
-      "Test your keyboard, mouse, screen, speakers and typing speed in the browser. Find dead keys, dead pixels and swapped speakers. No download.",
+      "Test your keyboard, mouse, screen, speakers, microphone and typing speed in the browser. Find dead keys, dead pixels and swapped speakers.",
     intro: [
-      "Something is wrong with a computer, but is it the device, the cable or the program? Five short tests answer that. They also help before you buy a used laptop, or before you send one back.",
-      "There is nothing to install and nothing to allow. The pages see which keys, buttons and touches arrive while you test, and forget them when you close the tab.",
+      "Something is wrong with a computer, but is it the device, the cable or the program? A few short tests answer that. They also help before you buy a used laptop, or before you send one back.",
+      "There is nothing to install, and only the microphone test asks for permission. The pages see which keys, buttons and touches arrive while you test, and forget them when you close the tab.",
     ],
     icon: MonitorCheck,
     tone: "lime",
@@ -3323,12 +3342,12 @@ export const categories = [
       {
         question: "Do the tests work on phones and tablets?",
         answer:
-          "The screen, touch and speaker tests do. The keyboard and mouse tests need a real keyboard or mouse, which you can also connect to many tablets.",
+          "The screen, touch, speaker and microphone tests do. The keyboard and mouse tests need a real keyboard or mouse, which you can also connect to many tablets.",
       },
       {
         question: "Is anything recorded?",
         answer:
-          "No. Keys, clicks and results are only shown to you. Nothing is stored on the device or sent anywhere.",
+          "Keys, clicks and results are only shown to you. The microphone test can record a few seconds so that you hear yourself, and forgets them when you leave. Nothing is sent anywhere.",
       },
     ],
     groups: [
@@ -3363,11 +3382,11 @@ export const categories = [
       {
         slug: "screen-and-sound",
         name: "Screen and sound",
-        title: "Screen, touch and speaker tests",
+        title: "Screen, speaker and microphone tests",
         description:
-          "Look for dead pixels, light patches and ghosting, test a touch screen and check left, right and wiring of speakers. Free and without an app.",
+          "Look for dead pixels and light patches, test a touch screen, check left and right of your speakers and hear your microphone. Free, without an app.",
         intro: [
-          "Faults of a screen hide until the wrong moment, and swapped speakers can go unnoticed for years. Full pictures and clear signals bring both to light.",
+          "Faults of a screen hide until the wrong moment, and swapped speakers can go unnoticed for years. Full pictures and clear signals bring both to light. The microphone test shows how others hear you, before the call starts.",
           "Turn the brightness up and the volume down before you start. For the black picture, a dark room helps.",
         ],
         faq: [
@@ -3382,9 +3401,9 @@ export const categories = [
               "Yes, if it has a browser or is connected to a computer. Switch off sharpening and other picture improvements first, because they change the patterns.",
           },
           {
-            question: "How do I test my microphone and camera?",
+            question: "How do I test my camera?",
             answer:
-              "The Microphone Test and the Webcam Recorder are among the audio and video tools. Both show at once whether the device works, and ask for permission before.",
+              "Open the Webcam Recorder among the audio and video tools. It asks for permission and then shows at once whether the camera works.",
           },
         ],
       },
@@ -3526,10 +3545,10 @@ export const categories = [
         name: "Record",
         title: "Screen, webcam and voice recorders",
         description:
-          "Record your screen, webcam or voice in the browser and save it as MP4 or MP3. Test your microphone first. No watermark, no app and no upload.",
+          "Record your screen, webcam or voice in the browser and save it as a video or audio file such as MP4 or MP3. No watermark, no app and no upload.",
         intro: [
           "For the lesson, the greeting and the idea that has to be kept at once. Press a button, allow the device and record. What you make is a file on your own computer or phone, not a link to a server.",
-          "Camera, microphone and screen start only when you press the button, and they are switched off when you finish or leave the page.",
+          "Camera, microphone and screen start only when you press the button, and they are switched off when you finish or leave the page. For an important recording, run the Microphone Test among the device tests first.",
         ],
         faq: [
           {

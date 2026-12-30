@@ -18,8 +18,8 @@ import { SegmentedControl } from "@/components/ui/segmented-control";
 import { SelectField } from "@/components/ui/select-field";
 import { TextField } from "@/components/ui/text-field";
 import { formatNumber } from "@/lib/money";
+import { parseTime } from "@/tools/calculators/timesheet-calculator/logic";
 
-import { parseTime } from "../timesheet-calculator/logic";
 import {
   clockOf,
   moveClock,

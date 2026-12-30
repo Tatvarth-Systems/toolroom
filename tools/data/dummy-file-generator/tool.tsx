@@ -11,10 +11,10 @@ import { SelectField } from "@/components/ui/select-field";
 import { downloadBlob } from "@/lib/download";
 import { StatusLine } from "@/tools/data/_table/controls";
 import { formatBytes, formatCount } from "@/tools/data/_table/format";
+import { MadeFiles } from "@/tools/files/_kit/made-files";
+import { Progress } from "@/tools/files/_kit/progress";
+import { useJob } from "@/tools/files/_kit/use-job";
 
-import { MadeFiles } from "../_kit/made-files";
-import { Progress } from "../_kit/progress";
-import { useJob } from "../_kit/use-job";
 import {
   largest,
   planDummies,

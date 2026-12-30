@@ -1,6 +1,11 @@
 import { expect, it } from "vitest";
 
 import { formatNumber, formatRupees } from "@/lib/money";
+import { content as leave } from "@/tools/calculators/leave-encashment-calculator/content";
+import {
+  leavePay,
+  taxFreeLeave,
+} from "@/tools/calculators/leave-encashment-calculator/logic";
 
 import { content as annular } from "../annular-volume-calculator/content";
 import { ringVolume, triplexOutput } from "../annular-volume-calculator/logic";
@@ -20,8 +25,6 @@ import { content as incidents } from "../incident-rate-calculator/content";
 import { likelyRange, ratesOf } from "../incident-rate-calculator/logic";
 import { content as fuelCost } from "../industrial-fuel-cost-calculator/content";
 import { FUELS } from "../industrial-fuel-cost-calculator/logic";
-import { content as leave } from "../leave-encashment-calculator/content";
-import { leavePay, taxFreeLeave } from "../leave-encashment-calculator/logic";
 import { content as damages } from "../liquidated-damages-calculator/content";
 import { damagesFor } from "../liquidated-damages-calculator/logic";
 import { content as lpg } from "../lpg-tank-calculator/content";

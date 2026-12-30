@@ -9,8 +9,8 @@ export const meta = defineTool({
   description:
     "Add up hours worked from start and finish times, with breaks, night shifts, overtime and pay. See hours and minutes, and decimal hours for payroll.",
   tagline: "Add up hours worked, with breaks, night shifts and pay.",
-  category: "time",
-  group: "dates",
+  category: "calculators",
+  group: "pay-and-leave",
   audiences: ["small-business", "students", "hr-teams"],
   keywords: [
     "hours calculator",

@@ -1,6 +1,5 @@
 import { randomIndex, shuffle } from "@/tools/developer/_kit/random";
-
-import { lineKey, splitLines } from "../_kit/lines";
+import { lineKey, splitLines } from "@/tools/text/_kit/lines";
 
 /** Reads one entry per line, trimmed and without blanks; with `unique`, a name entered twice counts once. */
 export const readEntries = (
