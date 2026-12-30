@@ -60,6 +60,7 @@ cloudflare-env.d.ts
 /public/cutout
 /public/7zip
 /public/media
+/public/openchemlib
 
 # speech model and its program (scripts/fetch-speech-model.mts)
 /public/speech

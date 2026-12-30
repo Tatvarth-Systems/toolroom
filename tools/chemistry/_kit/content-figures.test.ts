@@ -11,6 +11,13 @@ import { content as bod } from "../bod-cod-calculator/content";
 import { planSample } from "../bod-cod-calculator/logic";
 import { content as buffers } from "../buffer-calculator/content";
 import { BUFFERS, planBuffer } from "../buffer-calculator/logic";
+import { content as cas } from "../cas-number-validator/content";
+import { checkCas } from "../cas-number-validator/logic";
+import { content as storage } from "../chemical-storage-compatibility-checker/content";
+import {
+  GROUP_BY_NAME,
+  ruleOf,
+} from "../chemical-storage-compatibility-checker/groups";
 import { content as chlorine } from "../chlorine-dose-calculator/content";
 import {
   chlorineNeeded,
@@ -30,6 +37,9 @@ import {
 } from "../epoxy-hardener-ratio-calculator/logic";
 import { content as fuel } from "../fuel-density-calculator/content";
 import { FUELS, readingAt } from "../fuel-density-calculator/logic";
+import { content as hazards } from "../ghs-label-maker/content";
+import { HAZARDS } from "../ghs-label-maker/hazards";
+import { SYMBOLS } from "../ghs-label-maker/symbols";
 import { content as hydroxyl } from "../hydroxyl-value-calculator/content";
 import {
   equivalentWeight,
@@ -40,6 +50,8 @@ import { content as impurities } from "../impurity-limit-calculator/content";
 import { INTAKES, SOLVENTS } from "../impurity-limit-calculator/limits";
 import { intakeToPpm } from "../impurity-limit-calculator/logic";
 import { content as water } from "../karl-fischer-calculator/content";
+import { content as bottles } from "../lab-solution-label-maker/content";
+import { expiryOf } from "../lab-solution-label-maker/logic";
 import { content as scaling } from "../langelier-index-calculator/content";
 import { readScaling } from "../langelier-index-calculator/logic";
 import { content as kinetic } from "../mean-kinetic-temperature-calculator/content";
@@ -62,6 +74,8 @@ import {
   middleOf,
   OILS,
 } from "../saponification-value-calculator/logic";
+import { content as smiles } from "../smiles-viewer/content";
+import { readSmiles } from "../smiles-viewer/logic";
 import { content as suitability } from "../system-suitability-calculator/content";
 import { permittedRsd } from "../system-suitability-calculator/logic";
 import { content as titration } from "../titration-calculator/content";
@@ -383,6 +397,65 @@ describe("tables in the copy match the calculators", () => {
         procedure,
         index,
       ]);
+    }
+  });
+
+  it("GHS signs: codes, names and statements", () => {
+    for (const [name, sign, example] of rowsOf(hazards)) {
+      const number = Number(sign.slice(-1));
+      expect(SYMBOLS[number as keyof typeof SYMBOLS].name).toBe(name);
+      const [code, ...words] = example.split(" ");
+      const hazard = HAZARDS.find((one) => one.code === code)!;
+      expect(hazard.text, code).toBe(words.join(" "));
+      expect(hazard.pictograms, code).toContain(number);
+    }
+  });
+
+  it("CAS numbers: names in the table and in the example", () => {
+    for (const [name, number] of rowsOf(cas))
+      expect(checkCas(number), name).toMatchObject({ state: "valid", name });
+    expect(checkCas("7723-18-5")).toMatchObject({ expected: 4 });
+  });
+
+  it("solution label: use-by date", () => {
+    const rows = Object.fromEntries(rowsOf(bottles));
+    expect(expiryOf("2026-12-30", 3, "months")).toBe(rows["Use by"]);
+  });
+
+  it("storage: what to keep away from each group", () => {
+    const groups = {
+      "Inorganic acid": [
+        "acid",
+        ["base", "organicAcid", "solvent", "cyanide", "sulfide", "bleach"],
+      ],
+      "Nitric and perchloric acid": [
+        "oxidizingAcid",
+        ["solvent", "organicAcid", "base", "combustible"],
+      ],
+      Oxidizer: ["oxidizer", ["solvent", "organicAcid", "toxicOrganic"]],
+      Hypochlorite: [
+        "bleach",
+        ["acid", "oxidizingAcid", "organicAcid", "solvent"],
+      ],
+      Alkali: ["base", ["acid", "oxidizingAcid", "organicAcid", "solvent"]],
+      "Oxygen cylinder": ["oxidizingGas", ["flammableGas", "solvent"]],
+    } as const;
+    for (const [name] of rowsOf(storage)) {
+      const [group, others] = groups[name as keyof typeof groups];
+      for (const other of others)
+        expect(ruleOf(group, other)?.level, `${name} ${other}`).toBe("apart");
+    }
+    expect(GROUP_BY_NAME.size).toBeGreaterThan(165);
+  });
+
+  it("SMILES: formulas of the examples", () => {
+    const examples = rowsOf(smiles).flatMap(([, , text]) => {
+      const [line, formula] = text.split(" is ");
+      return [{ line, formula }];
+    });
+    for (const { line, formula } of examples) {
+      const entry = readSmiles(line, true);
+      expect("facts" in entry && entry.facts.formula, line).toBe(formula);
     }
   });
 });

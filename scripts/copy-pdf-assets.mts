@@ -6,8 +6,8 @@
  * public/heic, unchanged and with its license, as the LGPL asks. The engine and the model that find
  * people in photos go to public/cutout. The 7-Zip engine for archives goes to public/7zip, unchanged
  * and with its licenses. The MP3 and FLAC encoders and the noise remover go to
- * public/media, also unchanged. Runs before dev
- * and build.
+ * public/media, also unchanged. The license of OpenChemLib, which is bundled, goes to
+ * public/openchemlib. Runs before dev and build.
  * Output is gitignored.
  * Usage: node scripts/copy-pdf-assets.mts
  */
@@ -146,3 +146,8 @@ copy(
     [join(root, "scripts", "media-notice.txt"), "NOTICE.txt"],
   ],
 );
+
+const structures = join(modules, "openchemlib");
+copy("Structure library license", "openchemlib", versionOf(structures), [
+  [join(structures, "LICENSE"), "LICENSE.txt"],
+]);

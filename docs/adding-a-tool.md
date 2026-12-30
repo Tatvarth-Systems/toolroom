@@ -330,6 +330,10 @@ Tools in `tools/chemistry/` share code in `tools/chemistry/_kit/`. People weigh 
 - Limits for nitrosamines and residual solvents are in `impurity-limit-calculator/limits.ts`. EMA and FDA change theirs often, and they differ. The storage limits in `mean-kinetic-temperature-calculator/logic.ts` come from summaries of USP 1079.2, not from the chapter.
 - `mean-kinetic-temperature-calculator/logic.ts` also reads logger files. When a file is read wrongly, add its layout to the tests.
 - `area-field.tsx` is a line of repeated peak areas.
+- `label-sheet.ts` holds the sizes of label sheets and places drawn labels on them. A label is drawn once in millimetres and shrinks its letters until it fits.
+- `ghs-label-maker/hazards.ts` holds the H and P statements of the GHS, `symbols.ts` its signs. Labels never classify: codes come from the visitor's safety data sheet.
+- `chemical-storage-compatibility-checker/groups.ts` holds storage groups, pairs and known bad pairs. A chemical without a clear group stays out of the list, so that the page asks. It stays in beta until a safety officer has read it.
+- `structures.ts` reads and draws molecules with OpenChemLib. Load it only through `useBrowserModule`, and show drawings with `StructureImage`, never as markup. `smiles.ts` finds slips that the library passes over.
 - Name the method that a tool follows, such as an ASTM number, but don't copy its text. Never call a mixture or a pair of chemicals safe.
 
 ### Rates and rules
@@ -403,6 +407,8 @@ These need a look on a schedule:
 | Drinking water limits                 | `limits.ts` and `content.ts` of `drinking-water-standards-checker` (IS edition at BIS, US lead 2027)  | January and July                         |
 | Petrol and diesel density ranges      | `FUELS` and the copy of `fuel-density-calculator` (oil companies' Marketing Discipline Guidelines)    | Every January                            |
 | Nitrosamine and solvent limits        | `limits.ts` and `content.ts` of `impurity-limit-calculator` (EMA Q&A and Appendix 2, FDA, ICH Q3C)    | Every quarter                            |
+| GHS statements and label rules        | `hazards.ts` and `content.ts` of `ghs-label-maker` (UN edition, EU sizes, India's draft rules)        | Every January and July                   |
+| Storage groups and pairs              | `groups.ts` of `chemical-storage-compatibility-checker` (Georgia Tech, 49 CFR 177.848)                | Every January                            |
 | PPF rate and yearly limits            | `tools/calculators/ppf-calculator/logic.ts`                                                           | Every quarter                            |
 | NPS exit rules and tax-free share     | `tools/calculators/nps-calculator/logic.ts`                                                           | Every January and July                   |
 | HRA cities and landlord PAN limit     | `tools/calculators/hra-exemption-calculator/logic.ts`                                                 | Every April                              |

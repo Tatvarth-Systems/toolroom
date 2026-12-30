@@ -1933,6 +1933,34 @@ export const categories = [
           },
         ],
       },
+      {
+        slug: "safety-and-labels",
+        name: "Safety and labels",
+        title: "Chemical label and storage safety tools",
+        description:
+          "Print GHS hazard labels and reagent labels with use-by dates, see which chemicals to store apart, and check CAS numbers. Free, in your browser.",
+        intro: [
+          "For lab managers, store keepers and safety officers who need clear labels and a store without bad neighbours.",
+          "Lists of chemicals can be sensitive. These tools work on your device and send nothing.",
+        ],
+        faq: [
+          {
+            question: "Do these tools replace a safety data sheet?",
+            answer:
+              "No. They help you use one. The hazard codes, storage advice and first aid measures of a product come from its supplier, and the sheet always has the last word.",
+          },
+          {
+            question: "Which edition of the GHS do the labels use?",
+            answer:
+              "The wording of the UN's eleventh revised edition of 2025. Countries adopt editions at different times, so the text on your data sheet can differ slightly. Then use the words of the sheet.",
+          },
+          {
+            question: "Can I print on ready-made label sheets?",
+            answer:
+              "Yes, on common A4 and Letter layouts from 2 to 65 labels, or on plain paper to cut. Print at a scale of 100% and try plain paper first.",
+          },
+        ],
+      },
     ],
   },
   {
