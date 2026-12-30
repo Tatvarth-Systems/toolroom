@@ -96,3 +96,26 @@ describe("projectPlan", () => {
     expect(matched.years[0].employer).toBeCloseTo(375_000 * 0.03, 6);
   });
 });
+
+it("weighs the match against the legal limits", () => {
+  const upTo = (percent: number, share: number) => [
+    { percent: share, upTo: percent },
+  ];
+  const capped = projectPlan({
+    ...example,
+    pay: 500_000,
+    contribution: 5,
+    match: upTo(6, 50),
+  });
+  expect(capped.years[0].employer).toBe(11_250);
+  expect(capped.missedMatch).toBe(0);
+  expect(capped.cappedMatch).toBe(0);
+  const limited = projectPlan({
+    ...example,
+    pay: 300_000,
+    contribution: 10,
+    match: upTo(10, 100),
+  });
+  expect(limited.missedMatch).toBe(0);
+  expect(limited.cappedMatch).toBeCloseTo(30_000 - limited.years[0].own, 6);
+});

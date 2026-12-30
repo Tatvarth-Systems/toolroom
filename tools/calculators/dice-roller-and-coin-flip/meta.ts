@@ -26,6 +26,6 @@ export const meta = defineTool({
   icon: Dices,
   related: ["random-number-generator", "random-picker", "stopwatch"],
   addedAt: "2026-12-22",
-  updatedAt: "2026-12-22",
+  updatedAt: "2026-12-30",
   status: "stable",
 });

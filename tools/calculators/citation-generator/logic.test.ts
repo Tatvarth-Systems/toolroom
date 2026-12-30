@@ -58,7 +58,7 @@ describe("APA", () => {
       "Ahmed, S. (2012). *On being included: Racism and diversity in institutional life*. Duke University Press.",
     );
     expect(cite(SAMPLES.journal, "apa")).toBe(
-      "Soto, C. J., & John, O. P. (2017). The next Big Five Inventory (BFI-2). *Journal of Personality and Social Psychology*, *113*(1), 117–143.",
+      "Soto, C. J., & John, O. P. (2017). The next Big Five Inventory (BFI-2): Developing and assessing a hierarchical model with 15 facets to enhance bandwidth, fidelity, and predictive power. *Journal of Personality and Social Psychology*, *113*(1), 117–143.",
     );
     expect(cite(SAMPLES.video, "apa")).toBe(
       "Hepper, P. (2009, August 7). *Fetal alcohol damage* [Video]. YouTube. https://youtu.be/vywUOQFo0JI",
@@ -95,7 +95,7 @@ describe("APA", () => {
   });
   it("handles chapters, editions, no author and no date", () => {
     expect(cite({ ...SAMPLES.chapter, edition: "2" }, "apa")).toBe(
-      "Franklin, A. W. (2012). Management of the problem. In S. M. Smith (Ed.), *The maltreatment of children* (2nd ed., pp. 83–95). MTP.",
+      "Franklin, A. W. (1978). Management of the problem. In S. M. Smith (Ed.), *The maltreatment of children* (2nd ed., pp. 83–94). MTP.",
     );
     expect(
       cite(
@@ -175,7 +175,7 @@ describe("MLA", () => {
         "mla",
       ),
     ).toBe(
-      "A1, Jo, et al. “Management of the problem.” *The maltreatment of children*, edited by S. M. Smith, U of Chicago P, 2012, pp. 83-95.",
+      "A1, Jo, et al. “Management of the problem.” *The maltreatment of children*, edited by S. M. Smith, U of Chicago P, 1978, pp. 83-94.",
     );
     expect(cite({ ...SAMPLES.video, accessed: access }, "mla")).toBe(
       "Hepper, Paul. “Fetal alcohol damage.” *YouTube*, 7 Aug. 2009, youtu.be/vywUOQFo0JI. Accessed 4 Jan. 2027.",
@@ -247,7 +247,7 @@ describe("Chicago", () => {
     expect(
       starred(inText(SAMPLES.chapter, "chicago-notes", "84")[0].text),
     ).toBe(
-      "A. W. Franklin, “Management of the problem,” in *The maltreatment of children*, ed. S. M. Smith (MTP, 2012), 84.",
+      "A. W. Franklin, “Management of the problem,” in *The maltreatment of children*, ed. S. M. Smith (MTP, 1978), 84.",
     );
     const yale: Source = {
       ...blankSource("web"),
@@ -280,7 +280,7 @@ describe("Chicago", () => {
       "*Atlantic*, December 28, 2014. https",
     );
     expect(cite(SAMPLES.chapter, "chicago-notes")).toBe(
-      "Franklin, A. W. “Management of the problem.” In *The maltreatment of children*, edited by S. M. Smith. MTP, 2012.",
+      "Franklin, A. W. “Management of the problem.” In *The maltreatment of children*, edited by S. M. Smith. MTP, 1978.",
     );
   });
 });
@@ -288,7 +288,7 @@ describe("Chicago", () => {
 describe("Harvard", () => {
   it("matches published examples", () => {
     expect(cite(SAMPLES.chapter, "harvard")).toBe(
-      "Franklin, A.W. (2012) ‘Management of the problem’, in S.M. Smith (ed.), *The maltreatment of children*. MTP, pp. 83–95.",
+      "Franklin, A.W. (1978) ‘Management of the problem’, in S.M. Smith (ed.) *The maltreatment of children*. MTP, pp. 83–94.",
     );
     expect(
       cite(
@@ -412,7 +412,7 @@ describe("small parts", () => {
     expect(shortRange("395-401", "mla")).toBe("395-401");
     expect(shortRange("103–104", "chicago")).toBe("103–4");
     expect(shortRange("100-104", "chicago")).toBe("100–104");
-    expect(shortRange("83-95", "chicago")).toBe("83–95");
+    expect(shortRange("83-94", "chicago")).toBe("83–94");
     expect(shortRange("321-328", "chicago")).toBe("321–28");
   });
   it("puts titles in sentence case without spoiling DNA", () => {
@@ -444,4 +444,13 @@ describe("small parts", () => {
     expect(toHtml(text)).toContain("<i>&lt;img src=x&gt; &amp; co</i>");
     expect(listHtml([text])).not.toContain("<img");
   });
+});
+
+it("names an organisation once in MLA when it is also the publisher", () => {
+  expect(cite(SAMPLES.web, "mla")).toBe(
+    "“Drinking-water.” *World Health Organization*, 13 Sept. 2023, www.who.int/news-room/fact-sheets/detail/drinking-water.",
+  );
+  expect(toPlain(inText(SAMPLES.web, "mla")[0].text)).toBe(
+    "(“Drinking-water”)",
+  );
 });

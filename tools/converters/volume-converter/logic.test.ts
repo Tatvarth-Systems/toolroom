@@ -60,3 +60,9 @@ describe("typed volumes", () => {
     expect(readMeasure("5 gallons", VOLUME_UNITS, litre).error).toBeTruthy();
   });
 });
+
+it.each([["750 mL", "ml"]])("reads the unit in %s", (text, id) =>
+  expect(
+    readMeasure(text, VOLUME_UNITS, VOLUME_UNITS[0]).measure?.unit.id,
+  ).toBe(id),
+);

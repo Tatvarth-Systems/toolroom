@@ -172,3 +172,12 @@ describe("holidaysBetween", () => {
     }
   });
 });
+
+it("has the UK's single-year bank holidays", () => {
+  expect(weekdaysOff("gb-eng", 2022).join(" ")).toBe(
+    "01-03 04-15 04-18 05-02 06-02 06-03 08-29 09-19 12-26 12-27",
+  );
+  expect(weekdaysOff("gb-nir", 2023)).toContain("05-08");
+  expect(weekdaysOff("gb-sct", 2026)).toContain("06-15");
+  expect(weekdaysOff("gb-eng", 2026)).not.toContain("06-15");
+});

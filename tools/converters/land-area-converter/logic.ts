@@ -94,6 +94,8 @@ const BISWA: Part = { id: "biswa", name: "Biswa", perBigha: 20 };
 // Bigha sizes, checked 22 December 2026.
 // West Bengal (14,400 sq ft, 20 katha): FAQ of the Directorate of Registration, wbregistration.gov.in.
 // Bihar (20 katha of about 1,361 sq ft near Patna, 20 dhur each): Revenue Glossary, biharbhumi.bihar.gov.in.
+// Assam (14,400 sq ft, 5 katha of 2,880, lecha or lessa of 144): Glossary of Revenue Terms, lbsnaa.gov.in,
+// read 30 December 2026.
 // The rest have no official table we could find. They are the sizes in common use, the page says so,
 // and visitors can type their own.
 export const REGIONS: readonly Region[] = [
@@ -143,6 +145,12 @@ export const REGIONS: readonly Region[] = [
 
 export const CUSTOM_REGION = "custom";
 
+/** Other spellings of the local units. */
+const LOCAL_SPELLINGS: Readonly<Record<string, readonly string[]>> = {
+  katha: ["kattha", "cottah"],
+  lecha: ["lessa"],
+};
+
 /** Lists every land unit for a region; `customBigha` is the size typed for a region of one's own. */
 export const landUnits = (
   regionId: string,
@@ -170,7 +178,7 @@ export const landUnits = (
         part.id,
         bigha / part.perBigha,
         system,
-        part.id === "katha" ? ["kattha", "cottah"] : [],
+        LOCAL_SPELLINGS[part.id] ?? [],
         part.name,
       ),
     ),

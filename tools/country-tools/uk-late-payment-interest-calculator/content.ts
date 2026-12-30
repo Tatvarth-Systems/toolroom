@@ -33,6 +33,7 @@ export const content = defineContent({
           ["July to December 2025", "4.25%", "12.25%"],
           ["January to June 2026", "3.75%", "11.75%"],
           ["July to December 2026", "3.75%", "11.75%"],
+          ["January to June 2027", "4%", "12%"],
         ],
       },
     },

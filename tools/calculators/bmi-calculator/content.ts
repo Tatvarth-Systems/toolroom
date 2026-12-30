@@ -18,8 +18,9 @@ export const content = defineContent({
     {
       heading: "Why there are two sets of ranges",
       paragraphs: [
-        "People from South Asia tend to carry more body fat, especially around the waist, than Europeans with the same BMI. Diabetes and heart disease also begin at a lower BMI. In 2009 a group of Indian experts therefore set lower limits, with overweight from 23 and obesity from 25. The international limits are 25 and 30.",
+        "People from South Asia tend to carry more body fat, especially around the waist, than Europeans with the same BMI. Diabetes and heart disease also begin at a lower BMI. In 2009 a group of Indian experts therefore set lower limits, with overweight from 23 and obesity from 25. The international limits are 25 and 30. For underweight, both columns use the WHO's 18.5.",
         "So a BMI of 23.5 is overweight by the Indian ranges and healthy by the international ones. If your family comes from India, Pakistan, Bangladesh, Sri Lanka or Nepal, the lower limits are the better guide.",
+        "In 2025 Indian specialists proposed going further. They count a BMI above 23 as the first stage of obesity, and look at the waist and at related illness for the second. This page keeps the 2009 bands, so ask your doctor which ones they use.",
       ],
       table: {
         caption: "Adult BMI ranges",
@@ -66,7 +67,7 @@ export const content = defineContent({
     {
       question: "What is a normal BMI for Indians?",
       answer:
-        "18.5 to 22.9 for adults, by the Indian guidelines. The international range goes up to 24.9.",
+        "18.5 to 22.9 for adults. The upper limit comes from Indian guidelines and the lower one from the WHO. The international range goes up to 24.9.",
     },
     {
       question: "Is BMI different for men and women?",

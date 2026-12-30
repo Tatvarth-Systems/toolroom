@@ -333,6 +333,19 @@ const siteUnlessAuthor = ({ authors, container }: Source): string =>
     ? ""
     : container;
 
+/** Tells whether an organisation is both the only author and the site or publisher, which MLA names only once. */
+const publishesItself = ({
+  kind,
+  authors,
+  container,
+  publisher,
+}: Source): boolean =>
+  (kind === "web" || kind === "book") &&
+  authors.length === 1 &&
+  !authors[0].first &&
+  authors[0].last.toLowerCase() ===
+    (kind === "web" ? container : publisher).toLowerCase();
+
 /** Writes the APA reference. */
 const apa = (source: Source): string => {
   const { kind, authors, title, container, date, pages, link } = source;
@@ -426,7 +439,7 @@ const mla = (source: Source): string => {
     ", ",
   );
   return join([
-    !channel && stop(mlaAuthors(authors)),
+    !channel && !publishesItself(source) && stop(mlaAuthors(authors)),
     alone ? stop(italic(title)) : quoted(title, "."),
     stop(details),
     accessed.year &&
@@ -517,7 +530,7 @@ const harvard = (source: Source): string => {
     book: join([edition && `${edition} edn.`, stop(publisher)]),
     chapter: join([
       stop(
-        `in ${join([editors.length > 0 && `${series(editorNames, "and", false)} (${editors.length > 1 ? "eds" : "ed."})`, italic(container)], ", ")}`,
+        `in ${join([editors.length > 0 && `${series(editorNames, "and", false)} (${editors.length > 1 ? "eds" : "ed."})`, italic(container)])}`,
       ),
       edition && `${edition} edn.`,
       stop(join([publisher, range], ", ")),
@@ -625,7 +638,7 @@ export const inText = (source: Source, style: StyleId, page = ""): InText[] => {
     const channel =
       kind === "video" && authors.length === 1 && !authors[0].first;
     const who =
-      authors.length && !channel
+      authors.length && !channel && !publishesItself(ready)
         ? mentioned(authors, "and", 2)
         : kind === "book"
           ? italic(shortTitle(title))

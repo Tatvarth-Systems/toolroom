@@ -31,7 +31,7 @@ export const meta = defineTool({
     "freelance-rate-calculator",
   ],
   addedAt: "2026-12-29",
-  updatedAt: "2026-12-29",
+  updatedAt: "2026-12-30",
   status: "stable",
   country: "GB",
 });

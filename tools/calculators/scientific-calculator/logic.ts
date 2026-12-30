@@ -56,8 +56,11 @@ const tokenise = (text: string): Token[] => {
     // An e is a power of ten only when digits follow it: 2e3 is 2000, 2e is 2 × 2.718.
     const number = /^(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?/.exec(rest);
     const name = NAMES.find((candidate) => rest.startsWith(candidate));
-    if (space) at += space[0].length;
-    else if (number) {
+    if (space) {
+      at += space[0].length;
+      if (tokens.at(-1)?.type === "number" && /^[\d.]/.test(source.slice(at)))
+        throw sumError("There is a space inside a number, or a missing sign");
+    } else if (number) {
       tokens.push({ type: "number", text: number[0] });
       at += number[0].length;
     } else if (name) {
@@ -168,7 +171,10 @@ const apply = (
 const power = (base: number, exponent: number): number => {
   if (base === 0 && exponent < 0) throw sumError("You can't divide by 0");
   const result = base ** exponent;
-  if (Number.isNaN(result)) throw sumError("That power has no real answer");
+  if (Number.isNaN(result))
+    throw sumError(
+      "A negative number can't take a fractional power. For an odd root, put the minus outside, as in -(8^(1/3))",
+    );
   return result;
 };
 
@@ -314,9 +320,10 @@ export const evaluate = (
   }
 };
 
-/** Writes an answer to 12 significant digits, in a form that can be typed back in. */
+/** Writes an answer to 12 significant digits, or a whole number below 10¹⁵ in full, in a form that can be typed back in. */
 export const formatAnswer = (value: number): string => {
   const size = Math.abs(value);
+  if (Number.isInteger(value) && size < 1e15) return String(value);
   const rounded = Number(value.toPrecision(12));
   if (size !== 0 && (size >= 1e15 || size < 1e-6)) {
     const [mantissa, exponent] = rounded.toExponential().split("e");

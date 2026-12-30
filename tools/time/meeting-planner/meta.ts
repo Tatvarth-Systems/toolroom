@@ -25,6 +25,6 @@ export const meta = defineTool({
   icon: CalendarClock,
   related: ["time-zone-converter", "world-clock", "working-days-calculator"],
   addedAt: "2026-12-22",
-  updatedAt: "2026-12-22",
+  updatedAt: "2026-12-30",
   status: "stable",
 });

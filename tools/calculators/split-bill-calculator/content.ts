@@ -3,7 +3,7 @@ import { defineContent } from "@/catalog/types";
 export const content = defineContent({
   howTo: [
     "Enter the final amount on the bill, with tax and after any discount.",
-    "Add a tip if you are leaving one. If the bill already has a service charge, leave it at 0.",
+    "Add a tip if you are leaving one, and the tax on the bill, so the tip is worked out without it. If the bill already has a service charge, leave it at 0.",
     "To split equally, enter the number of people and choose how to round.",
     "To split by order, enter what each person had at menu prices, and the total of the shared dishes.",
     "Copy the shares and send them to the group.",
@@ -16,7 +16,7 @@ export const content = defineContent({
         "Asha had ₹650 of her own, Ravi ₹420 and Meera ₹330, and they shared starters worth ₹900. That is ₹300 each, so the menu total is ₹2,300. The bill came to ₹2,415 with tax. Every ₹1 on the menu cost ₹1.05 on the bill, so Asha pays ₹997.50, Ravi ₹756 and Meera ₹661.50.",
       ],
       formula: [
-        "Share = (Own items + part of shared dishes) × Bill ÷ Menu total",
+        "Share = (Own items + part of shared dishes) × (Bill + tip) ÷ Menu total",
       ],
     },
     {
@@ -63,7 +63,7 @@ export const content = defineContent({
     {
       question: "Should I tip if there is a service charge?",
       answer:
-        "It isn't expected, since the service charge plays the same part. Set the tip to 0 unless you want to leave extra.",
+        "It isn't expected, since the service charge plays the same part. Set the tip to 0 unless you want to leave extra. In India a restaurant can't make a service charge compulsory, so you may ask for it to be taken off.",
     },
     {
       question: "Some of us didn't drink. How do we handle that?",

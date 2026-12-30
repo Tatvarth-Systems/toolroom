@@ -60,6 +60,7 @@ describe("withCupsAndSpoons", () => {
     [280, "metric", "1 cup + 2 tbsp"],
     [0.1, "us", "a pinch"],
     [1.25, "metric", "1/4 tsp"],
+    [0.62, "us", "1/8 tsp"],
   ] as const)("writes %d ml (%s) as %s", (ml, cupSize, text) =>
     expect(withCupsAndSpoons(ml, cupSize)).toBe(text),
   );

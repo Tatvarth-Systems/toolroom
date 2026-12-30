@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { convert, unitById } from "../_kit/units";
+import { convert, readMeasure, unitById } from "../_kit/units";
 import { LENGTH_UNITS, lengthExtras, tapeInches } from "./logic";
 
 /** Converts between two unit ids. */
@@ -52,3 +52,9 @@ describe("lengthExtras", () => {
     expect(lengthExtras(5000)).toEqual([]);
   });
 });
+
+it.each([["1 μm", "um"]])("reads the unit in %s", (text, id) =>
+  expect(
+    readMeasure(text, LENGTH_UNITS, LENGTH_UNITS[0]).measure?.unit.id,
+  ).toBe(id),
+);

@@ -55,3 +55,12 @@ describe("typed pressures", () => {
     ).toBeTruthy();
   });
 });
+
+it.each([
+  ["30 inH2O", "inh2o"],
+  ["120 mm Hg", "mmhg"],
+])("reads the unit in %s", (text, id) =>
+  expect(
+    readMeasure(text, PRESSURE_UNITS, PRESSURE_UNITS[0]).measure?.unit.id,
+  ).toBe(id),
+);

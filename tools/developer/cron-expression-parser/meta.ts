@@ -26,6 +26,6 @@ export const meta = defineTool({
   icon: CalendarClock,
   related: ["unix-timestamp-converter", "regex-tester", "crontab-to-systemd"],
   addedAt: "2026-12-22",
-  updatedAt: "2026-12-22",
+  updatedAt: "2026-12-30",
   status: "stable",
 });

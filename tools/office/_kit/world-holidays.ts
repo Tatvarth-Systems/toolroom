@@ -85,9 +85,30 @@ const unitedStates = (year: number): PublicHoliday[] =>
     { day: at(year, 12, 25), name: "Christmas Day" },
   ].flatMap(observed);
 
+type UkPart = "england" | "scotland" | "ireland";
+
+/** Bank holidays the UK added for a single year, from the list on GOV.UK. */
+const UK_EXTRA: readonly (Holiday & { year: number; only?: UkPart })[] = [
+  { year: 2022, month: 6, date: 3, name: "Platinum Jubilee bank holiday" },
+  {
+    year: 2022,
+    month: 9,
+    date: 19,
+    name: "State Funeral of Queen Elizabeth II",
+  },
+  { year: 2023, month: 5, date: 8, name: "Coronation of King Charles III" },
+  {
+    year: 2026,
+    month: 6,
+    date: 15,
+    name: "World Cup bank holiday",
+    only: "scotland",
+  },
+];
+
 /** Lists the bank holidays of a part of the UK, as GOV.UK does. */
 const unitedKingdom =
-  (part: "england" | "scotland" | "ireland") =>
+  (part: UkPart) =>
   (year: number): PublicHoliday[] => {
     const easter = easterSunday(year);
     const isScotland = part === "scotland";
@@ -101,7 +122,14 @@ const unitedKingdom =
       { day: easter - 2, name: "Good Friday" },
       ...(isScotland ? [] : [{ day: easter + 1, name: "Easter Monday" }]),
       { day: nth(year, 5, 1, 1), name: "Early May bank holiday" },
-      { day: lastMonday(year, 5), name: "Spring bank holiday" },
+      {
+        // Moved in 2022 to sit next to the Platinum Jubilee.
+        day: year === 2022 ? at(2022, 6, 2) : lastMonday(year, 5),
+        name: "Spring bank holiday",
+      },
+      ...UK_EXTRA.filter(
+        (extra) => extra.year === year && (extra.only ?? part) === part,
+      ).map(({ month, date, name }) => ({ day: at(year, month, date), name })),
       ...(isIreland
         ? [{ day: at(year, 7, 12), name: "Battle of the Boyne" }]
         : []),
@@ -236,7 +264,8 @@ const australia = (state: keyof typeof AUSTRALIAN_STATES) =>
 /**
  * Public holidays by region. Rules for the US, the UK and Canada give any year, as long as the law stays
  * as it is; Australia and India are lists for one year. Sources: OPM, GOV.UK, the Canada Labour Code page,
- * the labour standards of the provinces, the Fair Work Ombudsman, DoPT. Checked on 29 December 2026.
+ * the labour standards of the provinces, the Fair Work Ombudsman, DoPT. Checked on 30 December 2026.
+ * Victoria's Friday before the AFL Grand Final is missing until the 2027 fixture is published.
  */
 export const REGIONS = [
   { value: "us", label: "United States, federal", list: unitedStates },

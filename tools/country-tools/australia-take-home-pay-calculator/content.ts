@@ -57,7 +57,8 @@ export const content = defineContent({
     {
       heading: "What the tax return changes",
       paragraphs: [
-        "Two things don't show in your pay. The low income tax offset is worth up to $700 and fades out at about $66,667. The Medicare levy surcharge costs single people without private hospital cover 1% to 1.5% once they earn more than $105,000. The page tells you when either applies.",
+        "Three things don't show in your pay. The low income tax offset is worth up to $700 and fades out at about $66,667. The Medicare levy surcharge costs single people without private hospital cover 1% to 1.5% once they earn more than $105,000. The page tells you when either applies.",
+        "The third is new for 2026–27. You can claim a standard deduction of up to $1,000 for work expenses without having spent the money or kept receipts. It isn't counted here, and any work expenses you claim in the usual way reduce it.",
       ],
     },
   ],

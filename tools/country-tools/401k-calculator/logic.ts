@@ -80,6 +80,28 @@ export type PlanResult = {
   firstWanted: number;
   /** Match given up in the first year by putting in too little. */
   missedMatch: number;
+  /** Share of pay that brings in all the match the limits allow in the first year. */
+  matchNeeds: number;
+  /** Match lost in the first year because the limit on the employee's own deposits comes first. */
+  cappedMatch: number;
+};
+
+/** Works out what the employer adds in a year; `prices` lifts this year's limits for a later one. */
+const employerShare = (
+  own: number,
+  salary: number,
+  match: PlanInput["match"],
+  prices: number,
+): number => {
+  const counted = Math.min(salary, LIMITS.pay * prices);
+  const share = counted > 0 ? (own / counted) * 100 : 0;
+  return Math.min(
+    (counted * matchPercent(share, match)) / 100,
+    Math.max(
+      0,
+      LIMITS.total * prices - Math.min(own, LIMITS.deferral * prices),
+    ),
+  );
 };
 
 /** Grows a 401(k) year by year with monthly deposits, until the year before retirement ends. */
@@ -107,15 +129,7 @@ export const projectPlan = ({
     const salary = pay * (1 + raise / 100) ** index;
     const limit = (LIMITS.deferral + catchUpAt(age + index)) * prices;
     const own = Math.min((salary * contribution) / 100, limit);
-    const counted = Math.min(salary, LIMITS.pay * prices);
-    const share = salary > 0 ? (own / counted) * 100 : 0;
-    const employer = Math.min(
-      (counted * matchPercent(share, match)) / 100,
-      Math.max(
-        0,
-        LIMITS.total * prices - Math.min(own, LIMITS.deferral * prices),
-      ),
-    );
+    const employer = employerShare(own, salary, match, prices);
     const grown = total * yearly + (own + employer) * depositGrowth;
     years.push({
       year: LIMITS.year + index,
@@ -133,6 +147,16 @@ export const projectPlan = ({
   const sum = (key: "own" | "employer" | "growth"): number =>
     years.reduce((all, row) => all + row[key], 0);
   const counted = Math.min(pay, LIMITS.pay);
+  const firstLimit = LIMITS.deferral + catchUpAt(age);
+  // The most that is worth putting in for the match alone, and what it brings.
+  const enough = Math.min((counted * full) / 100, firstLimit);
+  const best = employerShare(enough, pay, match, 1);
+  const now = employerShare(
+    Math.min((pay * contribution) / 100, firstLimit),
+    pay,
+    match,
+    1,
+  );
   return {
     years,
     own: sum("own"),
@@ -140,13 +164,13 @@ export const projectPlan = ({
     growth: sum("growth"),
     balance: total,
     inTodaysMoney: total / (1 + inflation / 100) ** (retireAt - age),
-    firstLimit: LIMITS.deferral + catchUpAt(age),
+    firstLimit,
     firstWanted: (pay * contribution) / 100,
-    missedMatch: Math.max(
+    missedMatch: Math.max(0, best - now),
+    matchNeeds: pay > 0 ? (enough / pay) * 100 : 0,
+    cappedMatch: Math.max(
       0,
-      (counted *
-        (matchPercent(full, match) - matchPercent(contribution, match))) /
-        100,
+      (counted * matchPercent(full, match)) / 100 - best,
     ),
   };
 };

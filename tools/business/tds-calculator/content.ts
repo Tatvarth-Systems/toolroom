@@ -39,7 +39,7 @@ export const content = defineContent({
       heading: "194C and 194J are now section 393",
       paragraphs: [
         "The Income-tax Act, 2025 replaced the 1961 Act on 1 April 2026. The familiar 194 series is gone, and nearly all TDS apart from salary now sits in the tables of section 393. A contractor payment, once 194C, is section 393(1), serial number 6(i). The chart below gives the old and new places side by side.",
-        "The figures here were read from the Act and the Finance Act, 2026 and last checked on 17 December 2026. They cover payments to people resident in India.",
+        "The figures here were read from the Act and the Finance Act, 2026 and last checked on 30 December 2026. They cover payments to people resident in India.",
       ],
       table: {
         caption: "TDS rates and limits for 2026-27, payments to residents",

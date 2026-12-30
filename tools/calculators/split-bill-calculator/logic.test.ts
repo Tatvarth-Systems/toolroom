@@ -57,3 +57,12 @@ describe("splitByOrder", () => {
     });
   });
 });
+
+it("tips on the amount before tax when splitting by order too", () => {
+  const answer = splitByOrder([650, 420, 330], 900, 2415, 10, 115);
+  expect(answer.tip).toBe(230);
+  expect(answer.shares.reduce((sum, share) => sum + share, 0)).toBeCloseTo(
+    2645,
+    2,
+  );
+});

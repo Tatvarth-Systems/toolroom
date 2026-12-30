@@ -26,6 +26,6 @@ export const meta = defineTool({
   icon: Gauge,
   related: ["length-converter", "temperature-converter", "area-converter"],
   addedAt: "2026-12-22",
-  updatedAt: "2026-12-22",
+  updatedAt: "2026-12-30",
   status: "stable",
 });

@@ -56,6 +56,7 @@ export const WEIGHT_UNITS: readonly Unit[] = [
     plural: "Tonnes (metric tons)",
     symbol: "t",
     aliases: ["tonnes", "metric ton", "metric tons", "mt"],
+    exactAliases: ["Mg"],
     factor: 1000,
     system: "Metric",
   },

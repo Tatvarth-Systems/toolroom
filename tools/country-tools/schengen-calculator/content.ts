@@ -29,7 +29,7 @@ export const content = defineContent({
     {
       heading: "Which countries count",
       paragraphs: [
-        "Bulgaria and Romania joined in full in January 2025, so days there count now. Ireland and Cyprus are in the EU but not in the Schengen area, so days there don't. Cyprus wants to join, but had no date when this page was checked on December 29, 2026.",
+        "Bulgaria and Romania joined in full in January 2025, so days there count now. Ireland and Cyprus are in the EU but not in the Schengen area, so days there don't. Cyprus wants to join. The European Commission said in December 2026 that it is ready, but there was no date yet when this page was checked on December 30, 2026.",
       ],
       table: {
         caption: "Countries in the Schengen area",
@@ -47,7 +47,7 @@ export const content = defineContent({
     {
       heading: "The border now counts for you",
       paragraphs: [
-        "Since April 2026, the Entry/Exit System records your face, fingerprints and dates at every border and has replaced passport stamps. An overstay shows up by itself. It can mean a fine, a ban on coming back, or trouble with the next visa.",
+        "Since April 2026, the Entry/Exit System records when you enter and leave, usually with a photo and fingerprints, and has replaced passport stamps. An overstay shows up by itself. It can mean a fine, a ban on coming back, or trouble with the next visa.",
         "The time on a residence permit or a national long-stay visa isn't part of the 90 days, so leave those visits out. Some countries also have older agreements with single states that allow more. Ask the embassy in writing before you rely on one.",
       ],
     },
@@ -82,7 +82,7 @@ export const content = defineContent({
     {
       question: "Do I need ETIAS?",
       answer:
-        "Not yet. The travel permit for visitors who need no visa is planned for 2027 and will cost €20. It doesn't change the 90 days. The official EU site will name the start date.",
+        "Not yet. The travel permit for visitors who need no visa is planned for the second quarter of 2027 and will cost €20. It doesn't change the 90 days. The official EU site will name the start date.",
     },
     {
       question: "Is this result official?",

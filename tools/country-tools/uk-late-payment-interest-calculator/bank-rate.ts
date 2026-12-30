@@ -34,5 +34,5 @@ export const BANK_RATE_CHANGES = [
   { from: "2026-11-05", rate: 4 },
 ] as const;
 
-/** Last day the list above is known to be complete for: the day before the 17 December 2026 decision. */
-export const BANK_RATE_CHECKED_ON = "2026-12-16";
+/** Last day the list above is known to be complete for. On 17 December 2026 the rate was held at 4%, and the next decision is on 4 February 2027. */
+export const BANK_RATE_CHECKED_ON = "2026-12-31";

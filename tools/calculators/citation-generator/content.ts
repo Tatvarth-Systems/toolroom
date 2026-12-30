@@ -36,9 +36,9 @@ export const content = defineContent({
     {
       heading: "The same article in every style",
       paragraphs: [
-        "APA: Soto, C. J., & John, O. P. (2017). The next Big Five Inventory (BFI-2). Journal of Personality and Social Psychology, 113(1), 117–143.",
-        "MLA: Soto, Christopher J., and Oliver P. John. “The next Big Five Inventory (BFI-2).” Journal of Personality and Social Psychology, vol. 113, no. 1, 2017, pp. 117-43.",
-        "Harvard: Soto, C.J. and John, O.P. (2017) ‘The next Big Five Inventory (BFI-2)’, Journal of Personality and Social Psychology, 113(1), pp. 117–143.",
+        "APA: Soto, C. J., & John, O. P. (2017). The next Big Five Inventory (BFI-2): Developing and assessing a hierarchical model with 15 facets to enhance bandwidth, fidelity, and predictive power. Journal of Personality and Social Psychology, 113(1), 117–143.",
+        "MLA: Soto, Christopher J., and Oliver P. John. “The next Big Five Inventory (BFI-2): Developing and assessing a hierarchical model with 15 facets to enhance bandwidth, fidelity, and predictive power.” Journal of Personality and Social Psychology, vol. 113, no. 1, 2017, pp. 117-43.",
+        "Harvard: Soto, C.J. and John, O.P. (2017) ‘The next Big Five Inventory (BFI-2): Developing and assessing a hierarchical model with 15 facets to enhance bandwidth, fidelity, and predictive power’, Journal of Personality and Social Psychology, 113(1), pp. 117–143.",
         "The parts are the same. The order, the punctuation and the way names are cut short are what markers look at.",
       ],
     },

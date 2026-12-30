@@ -12,7 +12,7 @@ export const content = defineContent({
     {
       heading: "Holidays for the US, UK, Canada and Australia",
       paragraphs: [
-        "Choose your country or region and its public holidays are printed on their days: US federal holidays, bank holidays for England and Wales, Scotland or Northern Ireland, the statutory holidays of Canada and its four largest provinces, and the holidays of each Australian state. Those for the US, the UK and Canada follow the rules in the law, so they are right for other years too. Australian dates are here for 2027.",
+        "Choose your country or region and its public holidays are printed on their days: US federal holidays, bank holidays for England and Wales, Scotland or Northern Ireland, the statutory holidays of Canada and its four largest provinces, and the holidays of each Australian state. Those for the US, the UK and Canada follow the rules in the law, so they are right for other years too. Australian dates are here for 2027, without Victoria's Friday before the AFL Grand Final, whose date wasn't yet known in December 2026.",
         "If a holiday falls on a weekend, the calendar shows both the day itself and the day off. Christmas Day 2027 is a Saturday. American offices close on Friday the 24th, while people in the UK and Australia have Monday the 27th and Tuesday the 28th off.",
       ],
       table: {

@@ -23,7 +23,8 @@ export type Rule = {
 /**
  * Checked on 29 December 2026. USPS: Domestic Mail Manual 123 and 223, as revised on 12 July 2026
  * (divisor 139, sides rounded up, over 1,728 cubic inches, at most 70 lb). UPS: ups.com, shipping
- * dimensions and weight, and its freight calculator for the metric pair. DHL Express: dhl.com.
+ * dimensions and weight (139 and 166, sides rounded up, read again on 30 December), and its freight
+ * calculator for the metric pair. DHL Express: dhl.com.
  * FedEx: Service Guide 2026 (139, any fraction of an inch rounded up). Air freight: the usual 6,000 of IATA.
  */
 export const RULES: readonly Rule[] = [

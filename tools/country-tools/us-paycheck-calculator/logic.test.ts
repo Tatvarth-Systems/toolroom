@@ -61,8 +61,8 @@ describe("federalTax", () => {
       federalTax(661_475, 2027, "single") - federalTax(661_375, 2027, "single"),
     ).toBeCloseTo(37, 6);
     expect(topRate(0, 2027, "single")).toBe(0);
-    expect(topRate(12_800, 2027, "single")).toBe(10);
-    expect(topRate(12_801, 2027, "single")).toBe(12);
+    expect(topRate(12_799, 2027, "single")).toBe(10);
+    expect(topRate(12_800, 2027, "single")).toBe(12);
     expect(topRate(1e7, 2027, "single")).toBe(37);
   });
 });

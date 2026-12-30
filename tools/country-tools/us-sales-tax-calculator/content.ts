@@ -30,7 +30,7 @@ export const content = defineContent({
     {
       heading: "Sales tax in every state",
       paragraphs: [
-        "Alaska, Delaware, Montana, New Hampshire and Oregon have no state sales tax, though Alaskan towns may charge their own. On average, Louisiana is highest. State rates are those of July 1, 2026, and we found no change planned for January 1, 2027. South Dakota is due to go back to 4.5% on July 1, 2027.",
+        "Alaska, Delaware, Montana, New Hampshire and Oregon have no state sales tax, though Alaskan towns may charge their own. On average, Louisiana is highest. State rates are those of July 1, 2026, and we found no change planned for January 1, 2027. South Dakota is due to go back to 4.5% on July 1, 2027, and Washington, DC goes up to 7% on October 1, 2027.",
       ],
       table: {
         caption:

@@ -29,7 +29,7 @@ export const meta = defineTool({
     "discount-impact-calculator",
   ],
   addedAt: "2026-12-17",
-  updatedAt: "2026-12-17",
+  updatedAt: "2026-12-30",
   status: "stable",
   country: "CA",
 });

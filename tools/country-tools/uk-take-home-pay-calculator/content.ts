@@ -92,7 +92,7 @@ export const content = defineContent({
     {
       question: "What will change in April 2027?",
       answer:
-        "Student loan thresholds are reviewed each April, and Scotland has proposed wider tax bands for 2027/28 that were not yet law when this page was checked in December 2026. This page covers pay until 5 April 2027.",
+        "Student loan thresholds move: £28,005 for Plan 1, £26,025 for Plan 5, and no change at £29,385 for Plan 2 and £21,000 for postgraduate loans. Scotland has proposed wider tax bands for 2027/28 that were not yet law when this page was checked in December 2026. This page covers pay until 5 April 2027.",
     },
     {
       question: "Do I pay National Insurance after State Pension age?",

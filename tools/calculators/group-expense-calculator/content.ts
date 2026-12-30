@@ -73,7 +73,7 @@ export const content = defineContent({
     {
       question: "What if someone already paid part of it back?",
       answer:
-        "Add it as an expense. The person who paid back is the payer, and only the person who received the money is ticked.",
+        "Add it as an expense. The person who paid back is the payer, and only the person who received the money is ticked. The final payments are then right, though the total spent also includes the repayment.",
     },
     {
       question: "Can I mix currencies?",

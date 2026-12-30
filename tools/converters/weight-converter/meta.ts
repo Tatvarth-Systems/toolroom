@@ -27,6 +27,6 @@ export const meta = defineTool({
   icon: Weight,
   related: ["volume-converter", "length-converter", "temperature-converter"],
   addedAt: "2026-12-22",
-  updatedAt: "2026-12-22",
+  updatedAt: "2026-12-30",
   status: "stable",
 });

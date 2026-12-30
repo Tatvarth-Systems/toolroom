@@ -25,8 +25,8 @@ export const content = defineContent({
     {
       heading: "VAT rates in the EU",
       paragraphs: [
-        "EU law sets a floor of 15% for the standard rate. Above that, each country decides. Luxembourg has the lowest with 17% and Hungary the highest with 27%. The table was checked on 29 December 2026.",
-        "The reduced rates cover different goods in each country, and the lists are long. Restaurant meals can have a lower rate in one place and the full one across the border. Check the official list before you price a product. Some islands and border regions have rates of their own that aren't shown here.",
+        "EU law sets a floor of 15% for the standard rate. Above that, each country decides. Luxembourg has the lowest with 17% and Hungary the highest with 27%. The table was checked on 30 December 2026.",
+        "The reduced rates cover different goods in each country, and the lists are long. Restaurant meals can have a lower rate in one place and the full one across the border. Some countries also charge 0% on a few things, such as prescription medicines in Hungary, and the table leaves that out. Check the official list before you price a product. Some islands and border regions have rates of their own that aren't shown here.",
       ],
       table: {
         caption: "Standard and reduced VAT rates by country",

@@ -103,10 +103,56 @@ const zoneFormat = (zone: string): Intl.DateTimeFormat => {
   return format;
 };
 
+/**
+ * Places that gave up changing their clocks in 2026, or put it off, with a zone that has the new time.
+ * Browsers with older time zone data don't know it. From the news of tzdb 2026b to 2026f, read on 30
+ * December 2026. Remove an entry if the place changes its clocks again.
+ */
+const NEW_TIMES: readonly {
+  zones: readonly string[];
+  from: number;
+  until?: number;
+  same: string;
+}[] = [
+  {
+    zones: ["America/Vancouver"],
+    from: Date.UTC(2026, 10, 1),
+    same: "Etc/GMT+7",
+  },
+  {
+    zones: ["America/Edmonton", "America/Yellowknife", "America/Inuvik"],
+    from: Date.UTC(2026, 10, 1),
+    same: "Etc/GMT+6",
+  },
+  {
+    zones: ["America/Winnipeg"],
+    from: Date.UTC(2026, 10, 1),
+    same: "Etc/GMT+5",
+  },
+  {
+    zones: ["Africa/Casablanca", "Africa/El_Aaiun"],
+    from: Date.UTC(2026, 8, 20, 1),
+    same: "UTC",
+  },
+  {
+    zones: ["America/Havana"],
+    from: Date.UTC(2026, 10, 1),
+    until: Date.UTC(2027, 10, 7, 5),
+    same: "Etc/GMT+4",
+  },
+];
+
+/** Swaps a zone for one with the right time, where a browser's own data may be too old to know it. */
+export const upToDateZone = (ms: number, zone: string): string =>
+  NEW_TIMES.find(
+    ({ zones, from, until = Infinity }) =>
+      zones.includes(zone) && ms >= from && ms < until,
+  )?.same ?? zone;
+
 /** Splits a moment into its calendar parts in a time zone. */
 const zoneParts = (ms: number, zone: string): Record<string, number> =>
   Object.fromEntries(
-    zoneFormat(zone)
+    zoneFormat(upToDateZone(ms, zone))
       .formatToParts(ms)
       .map(({ type, value }) => [
         type,

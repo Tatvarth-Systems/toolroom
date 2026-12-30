@@ -28,6 +28,6 @@ export const meta = defineTool({
   icon: Divide,
   related: ["ratio-calculator", "hcf-lcm-calculator", "percentage-calculator"],
   addedAt: "2026-12-22",
-  updatedAt: "2026-12-22",
+  updatedAt: "2026-12-30",
   status: "stable",
 });

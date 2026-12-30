@@ -64,7 +64,7 @@ const findProblem = (cleaned: string): string => {
 
 /** Checks one entry. */
 export const checkAbn = (entry: string): Omit<AbnRow, "repeated"> => {
-  const cleaned = entry.replace(/^\s*abn\b/i, "").replace(/[\s.:-]/g, "");
+  const cleaned = entry.replace(/^\s*abn/i, "").replace(/[\s.:-]/g, "");
   if (passesCheck(cleaned)) {
     return {
       abn: spaced(cleaned),

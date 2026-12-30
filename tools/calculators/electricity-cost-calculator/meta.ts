@@ -25,6 +25,6 @@ export const meta = defineTool({
   icon: Plug,
   related: ["power-converter", "energy-converter", "fuel-cost-calculator"],
   addedAt: "2026-12-22",
-  updatedAt: "2026-12-22",
+  updatedAt: "2026-12-30",
   status: "stable",
 });

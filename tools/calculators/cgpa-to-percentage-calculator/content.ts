@@ -19,7 +19,12 @@ export const content = defineContent({
         head: ["Rule", "Used by", "CGPA 7", "CGPA 8.2"],
         rows: [
           ["CGPA × 9.5", "CBSE's old Class 10 grades", "66.5%", "77.9%"],
-          ["CGPA × 10", "Anna University, VTU 2022 scheme", "70%", "82%"],
+          [
+            "CGPA × 10",
+            "Anna University, VTU 2022 and 2025 schemes",
+            "70%",
+            "82%",
+          ],
           [
             "(CGPA − 0.75) × 10",
             "VTU 2015, 2017 and 2018 schemes",
@@ -33,7 +38,7 @@ export const content = defineContent({
     {
       heading: "Your year of admission can matter",
       paragraphs: [
-        "Universities change their rules. VTU used one formula for its 2015, 2017 and 2018 schemes and another in its 2022 regulations, so two graduates of the same college may need different sums. We checked the rules listed here on the institutions' own websites in December 2026. Yours may have changed since, so confirm it before you rely on the result.",
+        "Universities change their rules. VTU took off 0.75 in its 2015, 2017 and 2018 schemes, and again in the draft of its 2021 regulations. Since the 2022 scheme it simply multiplies by 10, so two graduates of the same college may need different sums. We checked the rules listed here on the institutions' own websites in December 2026. Yours may have changed since, so confirm it before you rely on the result.",
       ],
     },
     {

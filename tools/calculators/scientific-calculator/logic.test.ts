@@ -68,7 +68,7 @@ describe("evaluate", () => {
     ["2.5!", /whole number/],
     ["171!", /too large/],
     ["10^400", /too large/],
-    ["(-8)^(1/3)", /no real/],
+    ["(-8)^(1/3)", /odd root/],
     ["2 + 3)", /too many/],
     ["2 $ 3", /"\$"/],
     ["nCr(5)", /two numbers/],
@@ -89,4 +89,11 @@ describe("evaluate", () => {
     expect(evaluate("1+".repeat(300) + "1").ok).toBe(false);
     expect(evaluate("(".repeat(500)).ok).toBe(false);
   });
+});
+
+it("shows whole numbers in full and refuses a space inside a number", () => {
+  expect(answer("1234567 * 7654321")).toBe("9449772114007");
+  expect(answer("2^40")).toBe("1099511627776");
+  expect(answer("1 000 + 5")).toMatch(/space inside a number/);
+  expect(answer("2 + 3 pi")).toBe(answer("2+3pi"));
 });

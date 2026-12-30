@@ -40,6 +40,7 @@ export const content = defineContent({
       paragraphs: [
         "If your hours change all the time, or you have weeks without work, holiday builds up as you go: 12.07% of the hours in each pay period. It is rounded to the nearest hour, and half an hour counts as a whole one. Work 30 hours in a week and you earn 4 hours of holiday, because 30 × 12.07% is 3.62.",
         "Where does 12.07% come from? A year has 52 weeks. Take off 5.6 weeks of holiday and 46.4 are left to work. Dividing 5.6 by 46.4 gives 12.07%.",
+        "This method is the law in England, Scotland and Wales. Northern Ireland hasn't adopted it. Casual workers there get 5.6 weeks in proportion, and the Labour Relations Agency explains how to work it out.",
       ],
     },
     {

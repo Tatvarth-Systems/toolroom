@@ -64,3 +64,10 @@ describe("landUnits", () => {
     expect(measure?.unit.id).toBe("acre");
   });
 });
+
+it("reads lessa as another spelling of lecha", () => {
+  const units = landUnits("assam");
+  expect(readMeasure("5 lessa", units, units[0]).measure?.unit.id).toBe(
+    "lecha",
+  );
+});

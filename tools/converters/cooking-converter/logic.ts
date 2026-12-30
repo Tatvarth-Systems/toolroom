@@ -169,6 +169,7 @@ export const cookingUnits = (
       plural: "Millilitres",
       symbol: "ml",
       aliases: ["milliliter", "milliliters"],
+      exactAliases: ["mL"],
       factor: density,
       system: volume,
     },
@@ -227,11 +228,12 @@ const CUP_MARKS = [
 ] as const;
 const QUARTERS = ["", "1/4", "1/2", "3/4"];
 
-/** Writes a volume with the cups and spoons in a drawer, to the nearest quarter teaspoon. */
+/** Writes a volume with the cups and spoons in a drawer, to the nearest quarter teaspoon, or an eighth for less than that. */
 export const withCupsAndSpoons = (ml: number, cupSize: CupSize): string => {
   const set = CUP_SETS[cupSize];
   const pinch = set.teaspoon / 4;
-  if (ml < pinch / 2) return "a pinch";
+  if (ml < pinch / 4) return "a pinch";
+  if (ml < pinch * 0.75) return "1/8 tsp";
   let left = Math.round(ml / pinch);
   /** Takes as many whole quarter teaspoons as a measure holds. */
   const size = (measure: number) => Math.round(measure / pinch);

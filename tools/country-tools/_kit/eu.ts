@@ -68,7 +68,7 @@ export const EU_COUNTRIES: readonly EuCountry[] = [
     standard: 19,
     reduced: [
       { rate: 9, use: "hotels, restaurant meals" },
-      { rate: 5, use: "food, medicines" },
+      { rate: 5, use: "some food, medicines" },
       { rate: 3, use: "books and some other goods" },
     ],
   },
@@ -149,7 +149,7 @@ export const EU_COUNTRIES: readonly EuCountry[] = [
     standard: 27,
     reduced: [
       { rate: 18, use: "some dairy and baked goods" },
-      { rate: 5, use: "medicines, books, some basic food" },
+      { rate: 5, use: "books, some basic food" },
     ],
   },
   {

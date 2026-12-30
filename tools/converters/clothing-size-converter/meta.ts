@@ -26,6 +26,6 @@ export const meta = defineTool({
   icon: Shirt,
   related: ["shoe-size-converter", "length-converter"],
   addedAt: "2026-12-29",
-  updatedAt: "2026-12-29",
+  updatedAt: "2026-12-30",
   status: "stable",
 });

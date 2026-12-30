@@ -50,6 +50,7 @@ export const content = defineContent({
       heading: "Where the rules come from",
       paragraphs: [
         "Your browser has a copy of the international time zone database, with every country's clock changes. The conversion uses that copy on your device. Governments sometimes change their rules at short notice, so keep your browser up to date and check again for dates far ahead.",
+        "In 2026 British Columbia, Alberta, Manitoba and the Northwest Territories stopped changing their clocks, and Morocco moved to UTC for good. Older browsers don't know that yet, so this page corrects those places itself. Some towns in British Columbia keep a different time from Vancouver.",
       ],
     },
   ],
