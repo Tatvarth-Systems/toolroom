@@ -1,4 +1,4 @@
-import { formatNumber } from "@/lib/money";
+import { formatNumber, numberLocale } from "@/lib/money";
 
 const SUPERSCRIPTS = "⁰¹²³⁴⁵⁶⁷⁸⁹";
 
@@ -53,3 +53,14 @@ export const formatMolar = (molar: number, figures = 4): string => {
   if (size && size < 0.1) return `${formatFigures(molar * 1000, figures)} mM`;
   return `${formatFigures(molar, figures)} M`;
 };
+
+/** Writes a number with closing zeros, as labs do for burette readings and strengths: 24.60. */
+export const formatFixed = (
+  value: number,
+  least: number,
+  most = least,
+): string =>
+  value.toLocaleString(numberLocale(), {
+    minimumFractionDigits: least,
+    maximumFractionDigits: most,
+  });

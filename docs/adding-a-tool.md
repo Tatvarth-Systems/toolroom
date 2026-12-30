@@ -320,6 +320,8 @@ Tools in `tools/chemistry/` share code in `tools/chemistry/_kit/`. People weigh 
 - `substance.ts` with `substance-field.tsx` takes a formula, a name or a molar mass. `units.ts` with `amount-field.tsx` is a figure with its unit, `steps.tsx` the bench instructions and `safety-note.tsx` a warning beside the result.
 - `strengths.ts` holds the usual strength and density of bottled acids and alkalis. Always let people change them to match their label.
 - pKa values are in `buffer-calculator/logic.ts`, from NIST's review, and are corrected for strength and temperature. Its tests compare whole published tables.
+- `readings.tsx` is a list of repeated readings with two figures each, `statistics.ts` their mean and RSD.
+- `calibration-curve-calculator/logic.ts` fits lines and is tested against certified NIST datasets; use it for any other straight line fit.
 - Balancing is in `chemical-equation-balancer/logic.ts` and uses exact fractions.
 - Name the method that a tool follows, such as an ASTM number, but don't copy its text. Never call a mixture or a pair of chemicals safe.
 

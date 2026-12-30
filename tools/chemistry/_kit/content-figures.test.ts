@@ -1,11 +1,16 @@
 import { describe, expect, it } from "vitest";
 
 import { content as acid } from "../acid-dilution-calculator/content";
+import { content as absorbance } from "../beer-lambert-calculator/content";
+import { toTransmittance } from "../beer-lambert-calculator/logic";
 import { content as buffers } from "../buffer-calculator/content";
 import { BUFFERS, planBuffer } from "../buffer-calculator/logic";
+import { content as water } from "../karl-fischer-calculator/content";
 import { content as molarity } from "../molarity-calculator/content";
 import { content as normality } from "../normality-calculator/content";
 import { massForNormality, REACTIONS } from "../normality-calculator/logic";
+import { content as titration } from "../titration-calculator/content";
+import { ASSAYS, gramsFound } from "../titration-calculator/logic";
 import { bottleMolarity, BOTTLES } from "./strengths";
 import { readSubstance } from "./substance";
 
@@ -69,5 +74,30 @@ describe("tables in the copy match the calculators", () => {
         second,
       );
     }
+  });
+
+  it("titration: mg for 1 mL of 0.1 N", () => {
+    for (const [name, , weight, milligrams] of rowsOf(titration)) {
+      const { formula, factor } = ASSAYS.find(
+        (assay) => assay.name === name.toLowerCase(),
+      )!;
+      const mass = readSubstance(formula).mass!;
+      expect((mass / factor).toFixed(2), name).toBe(weight);
+      expect((gramsFound(1, 0.1, mass, factor) * 1000).toFixed(3), name).toBe(
+        milligrams,
+      );
+    }
+  });
+
+  it("absorbance: light that passes", () => {
+    for (const [reading, light] of rowsOf(absorbance))
+      expect(`${toTransmittance(Number(reading)).toFixed(2)}%`).toBe(light);
+  });
+
+  it("water: sample for 15 mg", () => {
+    for (const [percent, , sample] of rowsOf(water))
+      expect(
+        (Number.parseFloat(percent) / 100) * Number.parseFloat(sample) * 1000,
+      ).toBeCloseTo(15, 9);
   });
 });

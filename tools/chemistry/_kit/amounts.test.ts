@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import {
   formatFigures,
+  formatFixed,
   formatMass,
   formatMolar,
   formatMoles,
@@ -41,5 +42,13 @@ describe("formatVolume and formatMolar", () => {
     expect(formatMolar(0.1)).toBe("0.1 M");
     expect(formatMolar(0.05)).toBe("50 mM");
     expect(formatMolar(2.5e-8)).toBe("25 nM");
+  });
+});
+
+describe("formatFixed", () => {
+  it("keeps closing zeros", () => {
+    expect(formatFixed(24.6, 2, 3)).toBe("24.60");
+    expect(formatFixed(24.605, 2, 3)).toBe("24.605");
+    expect(formatFixed(0.1, 4)).toBe("0.1000");
   });
 });

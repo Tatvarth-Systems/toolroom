@@ -293,12 +293,12 @@ export const audiences = [
       },
     ],
     featured: [
-      "molar-mass-calculator",
       "molarity-calculator",
       "acid-dilution-calculator",
+      "titration-calculator",
+      "calibration-curve-calculator",
       "buffer-calculator",
-      "dilution-calculator",
-      "stoichiometry-calculator",
+      "karl-fischer-calculator",
     ],
   },
   {

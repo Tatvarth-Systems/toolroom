@@ -1793,6 +1793,34 @@ export const categories = [
           },
         ],
       },
+      {
+        slug: "titration-and-instruments",
+        name: "Titration and instruments",
+        title: "Titration and calibration calculators",
+        description:
+          "Work out titration results, calibration lines with LOD and LOQ, absorbance and Karl Fischer water content. Free, with repeats and RSD.",
+        intro: [
+          "The instrument or the burette gives a number, and these calculators turn it into a result you can report.",
+          "Enter repeated readings to see the mean and how far they spread. Every step is shown, so a reviewer can follow the sum.",
+        ],
+        faq: [
+          {
+            question: "Can I use the results in a report?",
+            answer:
+              "The sums are tested against published examples and certified data. Whether you may use a web page for reported results is up to your quality system, so check a few results with your approved worksheet first.",
+          },
+          {
+            question: "What does RSD tell me?",
+            answer:
+              "It is the standard deviation as a percentage of the mean. A low figure means that the readings agree. It doesn't prove that they are right, because a wrong titrant strength shifts all of them together.",
+          },
+          {
+            question: "How do I take off a blank?",
+            answer:
+              "Run the test without the sample and enter that reading as the blank. The calculators subtract it from every reading. If the instrument has done so already, leave the box empty.",
+          },
+        ],
+      },
     ],
   },
   {
