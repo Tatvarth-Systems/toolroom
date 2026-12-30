@@ -1,6 +1,7 @@
 import {
   BriefcaseBusiness,
   ChartColumn,
+  FlaskConical,
   GraduationCap,
   Landmark,
   Megaphone,
@@ -130,6 +131,8 @@ export const audiences = [
       "percentage-calculator",
       "cgpa-to-percentage-calculator",
       "attendance-calculator",
+      "molar-mass-calculator",
+      "chemical-equation-balancer",
       "merge-pdf",
       "compress-pdf-to-size",
       "compress-powerpoint",
@@ -168,6 +171,7 @@ export const audiences = [
       "word-counter",
       "random-picker",
       "countdown-timer",
+      "periodic-table",
       "ocr-pdf",
       "pdf-pages-per-sheet",
       "kruti-dev-to-unicode",
@@ -258,6 +262,41 @@ export const audiences = [
       "extract-images-from-pdf",
       "video-compressor",
       "add-subtitles-to-video",
+    ],
+  },
+  {
+    slug: "lab-teams",
+    name: "Lab and QC teams",
+    title: "Free tools for labs and QC teams",
+    description:
+      "Free calculators for analysts, QC chemists and plant staff: molar mass, reactions, yield and element data, with the steps shown. Nothing is uploaded.",
+    intro: [
+      "The sums on the bench are simple, but they have to be right every time, also at the end of a long shift. These tools show the working, so a colleague can check it at a glance.",
+      "Nothing you enter leaves your device. That matters when a formula or a result belongs to a client.",
+    ],
+    icon: FlaskConical,
+    faq: [
+      {
+        question: "Do these tools replace our lab software or method?",
+        answer:
+          "No. They are quick calculators for planning and checking. Your approved method, your records and your licensed copy of the standard decide what you report.",
+      },
+      {
+        question: "Can we use them on a computer without internet?",
+        answer:
+          "The page has to load once. After that the calculators work without a connection until you close the tab, because all sums are done on the device.",
+      },
+      {
+        question: "Is client data safe here?",
+        answer:
+          "Figures and formulas stay in the browser. They are not sent to a server and not stored, so closing the tab removes them.",
+      },
+    ],
+    featured: [
+      "molar-mass-calculator",
+      "stoichiometry-calculator",
+      "chemical-equation-balancer",
+      "periodic-table",
     ],
   },
   {

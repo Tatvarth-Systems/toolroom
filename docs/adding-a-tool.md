@@ -310,6 +310,16 @@ Tools in `tools/country-tools/` follow the rules of one country or of the EU. Se
 - `DocumentKind` takes a `dataFile` for documents where a file for programs matters more than the PDF. It can't be saved while `problems` lists anything.
 - Lists of numbers to check: `number-page.tsx` has the box, the verdict for one number and the table with CSV for many.
 
+### Shared parts for chemistry tools
+
+Tools in `tools/chemistry/` share code in `tools/chemistry/_kit/`. People weigh and mix by these numbers, so test every tool against a published worked example.
+
+- `formula.ts` reads every formula: brackets, hydrates and charges. Show `pretty` back to the visitor, so they see how it was read. Where a charge has two possible meanings, it asks instead of guessing.
+- `atomic-weights.ts` holds IUPAC's standard weights, `reagents.ts` the common chemicals with trade names. Compare a new CAS number with PubChem before adding it.
+- `amounts.ts` writes masses, moles and other measured figures with significant figures. `pick-row.tsx` shows examples to tap.
+- Balancing is in `chemical-equation-balancer/logic.ts` and uses exact fractions.
+- Name the method that a tool follows, such as an ASTM number, but don't copy its text. Never call a mixture or a pair of chemicals safe.
+
 ### Rates and rules
 
 - Take tax rates, limits and legal rules from official sources only, and leave out anything you can't confirm.
@@ -377,6 +387,7 @@ These need a look on a schedule:
 | Holidays in the US, UK and Canada     | The rules in the same file, and the texts of `printable-calendar` and `working-days-calculator`       | Every January                            |
 | Phone numbering plans                 | The `libphonenumber-js` package                                                                       | Every quarter, with `pnpm update`        |
 | Concrete bags, weights of gravel      | `logic.ts` of `concrete-calculator` and `gravel-and-mulch-calculator` in `tools/calculators/`         | Every January                            |
+| Atomic weights                        | `tools/chemistry/_kit/atomic-weights.ts` (IUPAC's commission CIAAW) and the text of `periodic-table`  | Every January                            |
 | PPF rate and yearly limits            | `tools/calculators/ppf-calculator/logic.ts`                                                           | Every quarter                            |
 | NPS exit rules and tax-free share     | `tools/calculators/nps-calculator/logic.ts`                                                           | Every January and July                   |
 | HRA cities and landlord PAN limit     | `tools/calculators/hra-exemption-calculator/logic.ts`                                                 | Every April                              |

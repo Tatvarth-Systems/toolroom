@@ -7,6 +7,7 @@ import {
   Clock,
   CodeXml,
   FileText,
+  FlaskConical,
   Folders,
   Globe2,
   Image as ImageIcon,
@@ -1696,6 +1697,72 @@ export const categories = [
           "Convert bytes, KB, MB, GB and bits, and switch numbers between binary, decimal and hex. Free digital unit converters in your browser.",
         intro: [
           "Translate file sizes and bandwidth units correctly, including the difference between KB and KiB, and convert numbers between bases.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "chemistry",
+    title: "Free chemistry calculators and lab tools",
+    name: "Chemistry tools",
+    shortName: "Chemistry",
+    description:
+      "Chemistry calculators for labs, plants and students: molar mass, balanced equations, limiting reagent and yield, and a periodic table. No sign-up.",
+    intro: [
+      "Weigh the right amount, balance the reaction and know what should come out. These tools do the sums that analysts, plant chemists and students repeat every day, and show each step so that a second person can check it.",
+      "Everything is worked out on your device. Formulas, recipes and results are not sent anywhere, so you can use figures from real work.",
+    ],
+    icon: FlaskConical,
+    tone: "violet",
+    faq: [
+      {
+        question: "Which atomic weights do the tools use?",
+        answer:
+          "The standard atomic weights published by IUPAC, including the changes of 2024 for gadolinium, lutetium and zirconium. For elements such as sulfur and chlorine, whose weight varies in nature, they use IUPAC's short value.",
+      },
+      {
+        question: "Can I use the results in a lab report?",
+        answer:
+          "Use them to work and to check, and copy the steps shown into your record. An accredited or regulated lab has to validate the calculation it reports from, whatever tool it uses.",
+      },
+      {
+        question: "Are my formulas and figures private?",
+        answer:
+          "Yes. The page does the sums in your browser. Nothing you type is uploaded or stored, and the tools go on working without a connection once a page is open.",
+      },
+      {
+        question: "Can I type names instead of formulas?",
+        answer:
+          "For more than 100 common lab chemicals, yes, also by trade name such as caustic soda or blue vitriol. For anything else, type the formula from the label or the safety data sheet.",
+      },
+    ],
+    groups: [
+      {
+        slug: "formulas-and-structures",
+        name: "Formulas and reactions",
+        title: "Molar mass, equations and periodic table",
+        description:
+          "Work out molar masses, balance chemical equations, find the limiting reagent and yield, and look up elements. Free tools with every step shown.",
+        intro: [
+          "Every recipe in chemistry starts with a formula. From it come the molar mass, the balanced equation and the amounts to weigh.",
+          "Type formulas the way you would write them, with brackets, water of crystallisation and charges. The tools show how they read them, so a typing mistake doesn't slip through.",
+        ],
+        faq: [
+          {
+            question: "How do I type a hydrate such as copper sulfate?",
+            answer:
+              "Write CuSO4.5H2O or CuSO4*5H2O. A full stop, an asterisk and the raised dot all work, and the page shows the formula it understood.",
+          },
+          {
+            question: "How do I type an ion?",
+            answer:
+              "Put the charge at the end after a ^ sign, such as SO4^2- or Fe^3+. For simple cases, NH4+ and OH- work without it.",
+          },
+          {
+            question: "In which order should I use these tools?",
+            answer:
+              "Balance the equation first, because the amounts depend on it. The stoichiometry calculator does that by itself and then works out masses and yield. Use the molar mass page when you only need one substance.",
+          },
         ],
       },
     ],
