@@ -1,4 +1,4 @@
-import { readExif } from "@/tools/security/_kit/exif";
+import { readExif, type Exif } from "@/tools/security/_kit/exif";
 import { readFormat, splitImage } from "@/tools/security/_kit/image-parts";
 
 import type { Report } from "./types";
@@ -120,15 +120,12 @@ export const dateFromName = (name: string): number | undefined => {
   return time < Date.now() + 86_400_000 ? time : undefined;
 };
 
-/** Reads when a photo or video was taken; undefined when it doesn't say so. */
-export const readPhotoDate = async (
-  file: File,
-): Promise<number | undefined> => {
+/** Reads the camera details of a photo; undefined when it has none. */
+export const readPhotoExif = async (file: File): Promise<Exif | undefined> => {
   try {
-    if (VIDEO.test(file.name)) return await readVideoDate(file);
     if (RAW.test(file.name)) {
       const head = await file.slice(0, RAW_HEAD).arrayBuffer();
-      return cameraTime(readExif(new Uint8Array(head)).values.Taken);
+      return readExif(new Uint8Array(head));
     }
     if (!PHOTO.test(file.name)) return undefined;
     const head = new Uint8Array(await file.slice(0, JPEG_HEAD).arrayBuffer());
@@ -141,9 +138,22 @@ export const readPhotoDate = async (
         : splitImage(new Uint8Array(await file.arrayBuffer())).parts.find(
             ({ kind }) => kind === "exif",
           )?.body;
-    return exif && cameraTime(readExif(exif).values.Taken);
+    return exif && readExif(exif);
   } catch {
-    // A damaged photo has no date that could be trusted.
+    // Details of a damaged photo can't be trusted.
+    return undefined;
+  }
+};
+
+/** Reads when a photo or video was taken; undefined when it doesn't say so. */
+export const readPhotoDate = async (
+  file: File,
+): Promise<number | undefined> => {
+  try {
+    if (VIDEO.test(file.name)) return await readVideoDate(file);
+    return cameraTime((await readPhotoExif(file))?.values.Taken);
+  } catch {
+    // A damaged video has no date that could be trusted.
     return undefined;
   }
 };

@@ -2,6 +2,7 @@ import {
   BriefcaseBusiness,
   ChartColumn,
   FlaskConical,
+  Fuel,
   GraduationCap,
   Landmark,
   Megaphone,
@@ -299,6 +300,53 @@ export const audiences = [
       "calibration-curve-calculator",
       "buffer-calculator",
       "control-chart-maker",
+    ],
+  },
+  {
+    slug: "oil-and-gas-teams",
+    name: "Oil and gas teams",
+    title: "Free tools for oil and gas officers and staff",
+    description:
+      "Free tools for officers, field staff and contractors in oil and gas: chainage to GPS, KML and Excel, pig tracking, hydrotests, tank stock and fuel density.",
+    intro: [
+      "For the officer whose crew needs a point on the map, the engineer checking a contractor's file, and the sales officer standing on a plot. Each tool does one such job, without an account and without an app to install.",
+      "The tools ask only for the figures that a sum needs, never for names of people, lines or sites, and nothing you enter leaves your device.",
+    ],
+    icon: Fuel,
+    faq: [
+      {
+        question: "Can I open these tools on an office computer?",
+        answer:
+          "In most offices, yes. They are ordinary web pages with nothing to install. If your network blocks the site, ask your IT team, who can see in the browser that no data is sent.",
+      },
+      {
+        question: "Are the tools made for one company or country?",
+        answer:
+          "No. They use general formulas and open file formats. Many examples come from India, where the makers work, and a tool that follows the rules of one country says so.",
+      },
+      {
+        question: "What should I not enter?",
+        answer:
+          "Anything your organisation restricts, such as full pipeline routes or drawings of a site. No tool needs them. Two markers or a few figures are enough to get the answer.",
+      },
+    ],
+    featured: [
+      "chainage-calculator",
+      "pig-tracking-calculator",
+      "hydrotest-calculator",
+      "kml-converter",
+      "geotagged-photos-to-kml",
+      "pipe-weight-calculator",
+      "cathodic-protection-survey-checker",
+      "tank-stock-calculator",
+      "tank-lorry-shortage-calculator",
+      "petrol-pump-stock-variation-calculator",
+      "natural-gas-converter",
+      "incident-rate-calculator",
+      "contractor-bill-calculator",
+      "psu-salary-calculator",
+      "annular-volume-calculator",
+      "fuel-density-calculator",
     ],
   },
   {

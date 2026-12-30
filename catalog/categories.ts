@@ -9,6 +9,7 @@ import {
   FileText,
   FlaskConical,
   Folders,
+  Fuel,
   Globe2,
   Image as ImageIcon,
   Megaphone,
@@ -1958,6 +1959,240 @@ export const categories = [
             question: "Can I print on ready-made label sheets?",
             answer:
               "Yes, on common A4 and Letter layouts from 2 to 65 labels, or on plain paper to cut. Print at a scale of 100% and try plain paper first.",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "petroleum",
+    title: "Free oil and gas calculators and field tools",
+    name: "Oil and gas tools",
+    shortName: "Oil and gas",
+    description:
+      "Tools for oil and gas officers, field staff and contractors: chainage to GPS, coordinates, KML and Excel, plot areas and site photos. Nothing is uploaded.",
+    intro: [
+      "An alarm names a chainage, a report comes in UTM, a contractor sends a KMZ and the office wants Excel. These tools settle such jobs in a minute, for officers and staff of oil and gas companies and for the people who work with them.",
+      "No tool asks for the name of a person, a pipeline, a site or a vendor. Everything is worked out on your device, and a point goes to a map service only if you press the link to it.",
+    ],
+    icon: Fuel,
+    tone: "amber",
+    faq: [
+      {
+        question: "Are my locations and files uploaded?",
+        answer:
+          "No. Files are read and sums are done in your browser. The pages show drawings without a street map, because loading a map would tell its server where the place is.",
+      },
+      {
+        question: "Can I use these tools with restricted data?",
+        answer:
+          "Follow the rules of your organisation. The tools need only a few figures or markers and never a full route or the name of a site, but restricted files belong on approved computers and programs.",
+      },
+      {
+        question: "Do the results replace the company's own systems?",
+        answer:
+          "No. They are for quick answers and for checking a figure by hand. Records, approvals and custody figures come from your company's systems, standards and certified instruments.",
+      },
+      {
+        question: "Do they work outside India?",
+        answer:
+          "Yes. Positions, files and distances work everywhere. Where a tool follows the rules or units of one country, its page says so.",
+      },
+    ],
+    groups: [
+      {
+        slug: "field-locations",
+        name: "Field locations",
+        title: "Free tools for chainage, coordinates and KML",
+        description:
+          "Convert chainage to GPS, change coordinates between DMS, decimal and UTM, turn KMZ into Excel, measure plots and map site photos.",
+        intro: [
+          "Offices think in chainage and sheets, phones in latitude and longitude, and Google Earth in KML. These tools translate between them, for a single point or a whole list.",
+          "They use WGS 84, the system of GPS, and show the result as a plain drawing so that a slip is easy to see.",
+        ],
+        faq: [
+          {
+            question: "Which tool finds a km point on the map?",
+            answer:
+              "The chainage calculator. Give it the nearest known marker on each side, and it finds the position in between, along with how far the line may bend away.",
+          },
+          {
+            question: "How exact are positions from a phone?",
+            answer:
+              "About 5 m in the open, and worse near buildings and under trees. That is enough to find a place, but not to mark a boundary or to decide where to dig.",
+          },
+          {
+            question: "Can I work without internet in the field?",
+            answer:
+              "Yes, once the page has loaded. Open the tool before you leave and keep the tab open. Only the link to Google Maps needs a connection.",
+          },
+        ],
+      },
+      {
+        slug: "pipelines",
+        name: "Pipelines",
+        title: "Free pipeline calculators for engineers",
+        description:
+          "Pipeline calculators for operations, testing and stores: pig arrival, line fill, allowed pressure, hydrotest correction, and weight and buoyancy of pipe.",
+        intro: [
+          "Someone has to be at the valve when the pig comes, sign a pressure test or order the trucks. These calculators give the figure and the steps behind it, so that it can go into the record.",
+          "They work in bar, kg/cm² or US units, and the figures you have typed are converted when you switch. They are for checking and don't replace the design or the engineer who approves it.",
+        ],
+        faq: [
+          {
+            question: "Which standards do the pipeline calculators follow?",
+            answer:
+              "The usual formulas of ASME B31.4 and B31.8, with limits from India's PNGRB and the American 49 CFR. Each page names what it uses and when we read it.",
+          },
+          {
+            question: "Is the pressure by gauge or absolute?",
+            answer:
+              "All fields take gauge pressure, as you read it on site. Where a formula needs absolute pressure, the page adds the air pressure at sea level.",
+          },
+          {
+            question: "Do I need the name or route of the pipeline?",
+            answer:
+              "No. Size, wall, length and a few readings are enough. None of these pages asks for a name, and nothing you type is sent anywhere.",
+          },
+        ],
+      },
+      {
+        slug: "integrity-and-land",
+        name: "Integrity and land",
+        title: "Free pipeline integrity and ROU tools",
+        description:
+          "Check a cathodic protection survey, work out what a corroded pipe still carries by B31G, and estimate compensation for land under the right of user.",
+        intro: [
+          "Keeping a pipeline sound means many small checks: potentials at the test posts, metal loss in an open pit, and a fair sum for the people whose land the line crosses. These tools do the figures and show how they were reached.",
+          "They ask for no name of a line, a place or an owner. Leave such names out of files and figures that you paste.",
+        ],
+        faq: [
+          {
+            question: "Can I put the results into an official report?",
+            answer:
+              "You can attach them as a working. The limits of your own specification come first, and the engineer or authority in charge decides. Each page says where its method comes from.",
+          },
+          {
+            question: "What does Beta mean here?",
+            answer:
+              "The sums are tested, but no specialist from the field has reviewed the page yet. Compare the result with your usual method before you rely on it, and tell us if they differ.",
+          },
+          {
+            question: "Are survey files uploaded?",
+            answer:
+              "No. Excel and CSV files are opened by your browser on your own device. Follow the rules of your organisation about where such files may be opened.",
+          },
+        ],
+      },
+      {
+        slug: "wells",
+        name: "Wells",
+        title: "Free drilling and production calculators",
+        description:
+          "Calculators for wells: mud pressure and weight, annular volume with strokes and bottoms-up time, and decline curves with a forecast from Excel.",
+        intro: [
+          "For the rig, the mud lab and the production office. Work out what the mud holds back, when cuttings from the bit reach the shaker, and how long a well will go on producing.",
+          "Depths and volumes are in metres and m³ or in feet and barrels. Pages on pressure are for planning and learning and never replace a well control sheet.",
+        ],
+        faq: [
+          {
+            question: "Can I mix metres with inches?",
+            answer:
+              "Yes. Hole and pipe diameters are taken in inches, as on nearly every rig, while depths and volumes follow the units you choose.",
+          },
+          {
+            question: "Is there a tool for killing a well?",
+            answer:
+              "No, on purpose. A mistake there can cost lives. Use the approved kill sheet of your company and people who are certified for well control.",
+          },
+          {
+            question: "Do I have to name the well or field?",
+            answer:
+              "No. None of these pages asks for it. Depths, diameters and rates are enough, and they stay in your browser.",
+          },
+        ],
+      },
+      {
+        slug: "fuel-stock",
+        name: "Fuel stock and pumps",
+        title: "Free fuel stock and petrol pump calculators",
+        description:
+          "Fuel stock calculators: tank dip to KL at 15°C and tonnes, barrels to tonnes, tank lorry shortage, dip charts, and petrol pump stock and shift sheets.",
+        intro: [
+          "For the depot, the forecourt and the diesel tank behind the factory. Turn a dip into litres and tonnes, find out if a lorry really came short, and close a shift before the next one starts.",
+          "Fuel grows and shrinks with the temperature, and most quarrels about litres begin there. Where it matters, these pages bring both sides to 15°C and show each step.",
+        ],
+        faq: [
+          {
+            question: "Which tables do these pages use for temperature?",
+            answer:
+              "The equations of 1980 behind ASTM tables 53 and 54, for refined products and for crude oil. The dealer guidelines in India name table 53B for the density check.",
+          },
+          {
+            question: "Do the pages work outside India?",
+            answer:
+              "Dips, tonnes, barrels and lorry checks work anywhere. The stock variation page uses the limits of India's public sector oil companies, and the shift page writes amounts in rupees.",
+          },
+          {
+            question: "Can I use the results for billing or tax?",
+            answer:
+              "Use them to check a figure. Billing and tax need certified charts, stamped measures and the tables named in your contract or by the authority.",
+          },
+        ],
+      },
+      {
+        slug: "gas-and-safety",
+        name: "Gas and safety",
+        title: "Free gas, LPG and safety calculators",
+        description:
+          "Natural gas units and bills, fuel cost by useful heat, LPG tank stock, PESO licence limits for stored fuel, and incident rates such as LTIFR and TRIR.",
+        intro: [
+          "For the officer who sells gas to a factory, the plant that stores fuel, and the person who has to send the HSE report by the first of the month.",
+          "Prices, taxes and contract terms are always yours to fill in. Where a rule sets a limit, the page names the rule and the date on which it was read.",
+        ],
+        faq: [
+          {
+            question: "Are gas and fuel prices kept up to date here?",
+            answer:
+              "No price is fetched from the internet. The prices in the fields are examples. Type in the ones from your own bill, quote or contract.",
+          },
+          {
+            question: "Which of these pages apply only to India?",
+            answer:
+              "The licence check follows India's Petroleum Rules. The others work anywhere, although gas bills and fuel costs are written in rupees. Incident rates can follow IS 3786, IOGP or US OSHA.",
+          },
+          {
+            question: "Can I send a result to an authority?",
+            answer:
+              "Use the pages to prepare and to check. A licence application, a statutory accident report or a tank inspection needs the official form and a responsible person.",
+          },
+        ],
+      },
+      {
+        slug: "contracts-and-pay",
+        name: "Contracts and pay",
+        title: "Contract, tender and PSU pay calculators",
+        description:
+          "Contractor bills with GST, TDS and retention, damages for delay, L1 ranking with MSE preference, PSU salary with IDA, and leave encashment.",
+        intro: [
+          "Half of an officer's day has nothing to do with oil or gas: a bill to pass, a delayed contract, a tender to compare. And once a quarter, everybody asks about the new IDA.",
+          "No page asks for the name of a firm, a tender or a person. Bidders are called A, B and C, and pay is only a figure that stays in your browser.",
+        ],
+        faq: [
+          {
+            question: "Which country's rules do these pages follow?",
+            answer:
+              "India's, as read on the date shown on each page. The sheet for damages works for any contract that charges a percentage for each week of delay.",
+          },
+          {
+            question: "My company's manual differs. What now?",
+            answer:
+              "Your manual and the signed contract come first. Rates, caps, retention and limits are fields, so you can enter the ones that apply to you.",
+          },
+          {
+            question: "Will the rates be kept current?",
+            answer:
+              "Taxes, cess and IDA are read again on a fixed schedule. IDA changes every quarter, and its order often comes weeks late, so compare the rate with the latest one.",
           },
         ],
       },
