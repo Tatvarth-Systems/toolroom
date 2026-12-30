@@ -36,3 +36,20 @@ export const formatMoles = (moles: number, figures = 5): string =>
   moles && Math.abs(moles) < 0.1
     ? `${formatFigures(moles * 1000, figures)} mmol`
     : `${formatFigures(moles, figures)} mol`;
+
+/** Writes a volume given in litres in µL, mL or L. */
+export const formatVolume = (litres: number, figures = 4): string => {
+  const size = Math.abs(litres);
+  if (size && size < 1e-3) return `${formatFigures(litres * 1e6, figures)} µL`;
+  if (size < 1) return `${formatFigures(litres * 1000, figures)} mL`;
+  return `${formatFigures(litres, figures)} L`;
+};
+
+/** Writes a strength given in mol/L in nM, µM, mM or M. */
+export const formatMolar = (molar: number, figures = 4): string => {
+  const size = Math.abs(molar);
+  if (size && size < 1e-6) return `${formatFigures(molar * 1e9, figures)} nM`;
+  if (size && size < 1e-3) return `${formatFigures(molar * 1e6, figures)} µM`;
+  if (size && size < 0.1) return `${formatFigures(molar * 1000, figures)} mM`;
+  return `${formatFigures(molar, figures)} M`;
+};

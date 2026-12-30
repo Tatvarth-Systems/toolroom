@@ -27,9 +27,9 @@ export const meta = defineTool({
   icon: Weight,
   related: [
     "stoichiometry-calculator",
+    "molarity-calculator",
     "chemical-equation-balancer",
     "periodic-table",
-    "weight-converter",
   ],
   addedAt: "2026-12-30",
   updatedAt: "2026-12-30",

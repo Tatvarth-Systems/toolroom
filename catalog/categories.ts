@@ -1765,6 +1765,34 @@ export const categories = [
           },
         ],
       },
+      {
+        slug: "solutions",
+        name: "Solutions and dilutions",
+        title: "Molarity, dilution and buffer calculators",
+        description:
+          "Prepare molar and normal solutions, dilute stocks and concentrated acids, convert ppm and percent, and make buffers. Free, with bench steps.",
+        intro: [
+          "Most lab days start with a solution. These calculators tell you what to weigh or pipette, and in which order to mix it.",
+          "They count what quick sums forget: water of crystallisation, purity, density, and the way a buffer changes with strength and temperature.",
+        ],
+        faq: [
+          {
+            question: "Which calculator do I need for an acid from the bottle?",
+            answer:
+              "Use the acid dilution calculator. It starts from the percent and the density on the label. If you already know the molarity of your stock, the dilution calculator is enough.",
+          },
+          {
+            question: "Should I work with molarity or normality?",
+            answer:
+              "Follow your method. Normality is common in Indian labs and in water testing, molarity in newer standards. For acids and bases with one hydrogen ion, the two are equal.",
+          },
+          {
+            question: "Do I still have to standardise the solution?",
+            answer:
+              "Yes, if you titrate with it. The calculators give the right weight or volume, but purity, moisture and glassware bring small errors that only a standardisation shows.",
+          },
+        ],
+      },
     ],
   },
   {

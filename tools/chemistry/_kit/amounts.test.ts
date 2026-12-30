@@ -1,6 +1,12 @@
 import { describe, expect, it } from "vitest";
 
-import { formatFigures, formatMass, formatMoles } from "./amounts";
+import {
+  formatFigures,
+  formatMass,
+  formatMolar,
+  formatMoles,
+  formatVolume,
+} from "./amounts";
 
 describe("formatFigures", () => {
   it("keeps significant figures and not decimals", () => {
@@ -24,5 +30,16 @@ describe("formatMass and formatMoles", () => {
     expect(formatMass(1500)).toBe("1.5 kg");
     expect(formatMoles(0.05)).toBe("50 mmol");
     expect(formatMoles(2)).toBe("2 mol");
+  });
+});
+
+describe("formatVolume and formatMolar", () => {
+  it("choose a unit that reads well", () => {
+    expect(formatVolume(0.00005)).toBe("50 µL");
+    expect(formatVolume(0.0083)).toBe("8.3 mL");
+    expect(formatVolume(2)).toBe("2 L");
+    expect(formatMolar(0.1)).toBe("0.1 M");
+    expect(formatMolar(0.05)).toBe("50 mM");
+    expect(formatMolar(2.5e-8)).toBe("25 nM");
   });
 });

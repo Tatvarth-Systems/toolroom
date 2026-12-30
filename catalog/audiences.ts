@@ -294,9 +294,11 @@ export const audiences = [
     ],
     featured: [
       "molar-mass-calculator",
+      "molarity-calculator",
+      "acid-dilution-calculator",
+      "buffer-calculator",
+      "dilution-calculator",
       "stoichiometry-calculator",
-      "chemical-equation-balancer",
-      "periodic-table",
     ],
   },
   {
