@@ -9,8 +9,8 @@ export const meta = defineTool({
   description:
     "Turn your Google review link into a card with a QR code. Print it for the counter, the table or to hand out, in English, Hindi, Marathi or your own words.",
   tagline: "A card for your counter that opens your Google review page.",
-  category: "social",
-  group: "links",
+  category: "business",
+  group: "qr-and-barcodes",
   audiences: ["small-business", "marketers"],
   keywords: [
     "google review qr code",

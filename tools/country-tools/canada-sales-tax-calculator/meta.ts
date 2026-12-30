@@ -9,8 +9,8 @@ export const meta = defineTool({
   description:
     "Add or remove GST, HST, PST, RST and QST for any Canadian province or territory, with each tax shown on its own line. Free, quick and private.",
   tagline: "Add or remove GST, HST, PST or QST for any province or territory.",
-  category: "business",
-  group: "tax-by-country",
+  category: "country-tools",
+  group: "canada-australia-uae",
   audiences: ["small-business", "finance"],
   keywords: [
     "canada sales tax calculator",

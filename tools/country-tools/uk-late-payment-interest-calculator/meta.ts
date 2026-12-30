@@ -10,8 +10,8 @@ export const meta = defineTool({
     "Work out statutory interest and the £40, £70 or £100 fixed sum on an overdue UK invoice, then copy a ready message to send. Free and private.",
   tagline:
     "Find the interest and fixed sum you can claim on an overdue UK invoice.",
-  category: "business",
-  group: "tax-by-country",
+  category: "country-tools",
+  group: "united-kingdom",
   audiences: [
     "small-business",
     "finance",

@@ -10,8 +10,8 @@ export const meta = defineTool({
     "Add 10% GST, or take one-eleventh out of a price, in Australian dollars. Keeps GST-free items apart and says if you need a tax invoice. Free.",
   tagline:
     "Add 10% GST or find the GST in a price, with GST-free items kept apart.",
-  category: "business",
-  group: "tax-by-country",
+  category: "country-tools",
+  group: "canada-australia-uae",
   audiences: ["small-business", "finance"],
   keywords: [
     "gst calculator australia",

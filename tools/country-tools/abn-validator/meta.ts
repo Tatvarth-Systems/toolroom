@@ -9,8 +9,8 @@ export const meta = defineTool({
   description:
     "Check an ABN's 11 digits with the official formula, or paste a whole supplier list and get a CSV. Works in your browser, so nothing is uploaded.",
   tagline: "Check one ABN or a whole supplier list, and find mistyped digits.",
-  category: "business",
-  group: "tax-by-country",
+  category: "country-tools",
+  group: "canada-australia-uae",
   audiences: ["small-business", "finance", "developers", "data-analysts"],
   keywords: [
     "abn validator",

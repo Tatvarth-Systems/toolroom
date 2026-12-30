@@ -10,7 +10,7 @@ export const meta = defineTool({
     "Make Code 128, EAN-13 and UPC-A barcodes with name and price, then print label sheets or save PNG and SVG. Paste a whole list. Free, no sign-up.",
   tagline: "Barcodes for your products, as a picture or a sheet of labels.",
   category: "business",
-  group: "invoicing",
+  group: "qr-and-barcodes",
   audiences: ["small-business"],
   keywords: [
     "barcode generator",

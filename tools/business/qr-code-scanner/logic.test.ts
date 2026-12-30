@@ -1,8 +1,11 @@
 import { describe, expect, it } from "vitest";
 
 import { qrGrid } from "@/lib/qr";
+import {
+  contactPayload,
+  wifiPayload,
+} from "@/tools/business/qr-code-generator/logic";
 
-import { contactPayload, wifiPayload } from "../qr-code-generator/logic";
 import { readPixels } from "./decode";
 import { readCode } from "./logic";
 

@@ -9,8 +9,8 @@ export const meta = defineTool({
   description:
     "Scan a QR code with your camera, or from a screenshot or photo. See where a link really goes before you open it. Pictures never leave your device.",
   tagline: "Read a QR code from a picture or your camera, safely.",
-  category: "social",
-  group: "links",
+  category: "business",
+  group: "qr-and-barcodes",
   audiences: ["small-business", "marketers"],
   keywords: [
     "qr code scanner",

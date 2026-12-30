@@ -10,8 +10,8 @@ export const meta = defineTool({
     "Work out US self-employment tax on 1099 or freelance profit for 2026 and 2027, with the Social Security limit, W-2 wages and quarterly amounts.",
   tagline:
     "See what you owe in Social Security and Medicare on 1099 or freelance profit.",
-  category: "business",
-  group: "tax-by-country",
+  category: "country-tools",
+  group: "united-states",
   audiences: [
     "small-business",
     "finance",

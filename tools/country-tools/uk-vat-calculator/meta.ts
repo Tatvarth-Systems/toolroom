@@ -9,8 +9,8 @@ export const meta = defineTool({
   description:
     "Add VAT to a price, take it out, or work back from the VAT alone. Covers the UK's 20%, 5% and 0% rates and shows each step. Free and private.",
   tagline: "Add or remove UK VAT, or find the price from the VAT alone.",
-  category: "business",
-  group: "tax-by-country",
+  category: "country-tools",
+  group: "united-kingdom",
   audiences: ["small-business", "finance"],
   keywords: [
     "vat calculator uk",

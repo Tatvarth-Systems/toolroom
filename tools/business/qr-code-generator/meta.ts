@@ -9,8 +9,8 @@ export const meta = defineTool({
   description:
     "Make a QR code for a link, Wi-Fi, a contact or plain text. Free PNG and SVG downloads that never expire, with no sign-up and nothing uploaded.",
   tagline: "Make QR codes that never expire, for links, Wi-Fi and contacts.",
-  category: "social",
-  group: "links",
+  category: "business",
+  group: "qr-and-barcodes",
   audiences: ["marketers", "small-business"],
   keywords: [
     "qr code generator",

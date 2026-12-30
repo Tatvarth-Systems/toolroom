@@ -2489,7 +2489,7 @@ export const categories = [
     intro: [
       "Price a product, check a GST amount, raise an invoice or find out how long your cash will last. These are the sums and documents that come up every week when you run a shop, an agency or a one-person business.",
       "Each calculator shows its working, so you can check the method and explain the number to a client or your accountant. Your figures stay in your browser, which means you can use real prices and real customer details.",
-      "Many of them follow Indian rules, such as GST, TDS and UPI. Others work anywhere: invoices and estimates in any currency, customs papers and shipping costs. There are also separate tools for taxes in the UK, the US, Canada and Australia.",
+      "Many of them follow Indian rules, such as GST, TDS and UPI. Others work anywhere: invoices and estimates in any currency, customs papers, shipping costs, QR codes and barcodes. VAT, sales tax and pay in the UK, the US, Europe, Canada and Australia have tools of their own among the tools by country.",
     ],
     icon: Briefcase,
     tone: "stone",
@@ -2521,7 +2521,7 @@ export const categories = [
           "A small business doesn't always need billing software. Sometimes you need one correct invoice this afternoon, a quotation before the customer calls someone else, or a challan before the van leaves. These tools are for that.",
           "The invoice, estimate and commercial invoice generators work in any country, with VAT, sales tax or no tax, on A4 or US Letter. The others follow Indian practice: GSTIN checks, HSN codes, CGST and SGST or IGST, lakh and crore, and UPI.",
           "They also work together. An estimate becomes an invoice, and an invoice becomes a customs invoice. In the Indian set, a quotation can become a proforma or an invoice, and an invoice can become a receipt, a packing slip, a challan or a credit note, without typing the details again.",
-          "Some jobs around the business need paper too: labels for the shelf, a claim after a work trip, or a year of rent receipts for payroll. Those are here as well.",
+          "Some jobs around the business need paper too: a claim after a work trip, a salary slip, or a year of rent receipts for payroll. Those are here as well.",
           "Documents carry your name and nobody else's. There is no watermark, no account and no limit. Your customers' details stay in your browser, and nothing is saved unless you ask for it.",
         ],
         faq: [
@@ -2556,6 +2556,7 @@ export const categories = [
         intro: [
           "Tax sums are simple until one detail goes wrong: GST taken off a price the wrong way, TDS missed because earlier bills weren't counted, or a GSTIN with one letter mistyped. These tools deal with those details and show the working, so you can check it or pass it to your accountant.",
           "Rates come from government sources and each page says when they were last checked. The tools help you get the figures right, but they don't replace professional advice on a disputed or unusual case.",
+          "These pages are for India. VAT, GST and sales tax of other countries are among the tools by country.",
         ],
         faq: [
           {
@@ -2689,31 +2690,36 @@ export const categories = [
         ],
       },
       {
-        slug: "tax-by-country",
-        name: "Tax tools by country",
-        title: "UK, US, Canada and Australia tax tools",
+        slug: "qr-and-barcodes",
+        name: "QR codes and barcodes",
+        title: "QR code and barcode generators",
         description:
-          "Tax calculators made for one country at a time: UK VAT and late payment interest, US self-employment tax, Canadian sales tax and Australian GST.",
+          "Make QR codes for links, Wi-Fi, contacts, UPI payments and Google reviews, print product barcodes and read any QR code. Free, and they never expire.",
         intro: [
-          "Tax rules don't travel well, so each tool here is built for a single country, with that country's rates, wording and currency. Useful if you run a business there, or invoice clients who do.",
-          "Every rate was read from that country's own tax office or government site, and the pages say when. Where a rule has exceptions, the page tells you which ones to check before you rely on the figure.",
+          "A code saves people typing: the menu on the table, the Wi-Fi in the waiting room, the UPI ID at the counter, the price label on the shelf. These tools make each of them, ready for a screen or for print.",
+          "Every code holds its content itself. No service sits in between that could count scans, show ads or switch the code off after a trial, so a card printed today still works in years.",
+          "The scanner goes the other way. It reads a code from your camera or a screenshot and shows where it leads before you open anything.",
         ],
         faq: [
           {
-            question:
-              "Do I charge foreign tax when I invoice a client abroad from India?",
+            question: "Should I use a QR code or a barcode?",
             answer:
-              "Usually not on services to a business client. You follow Indian export rules, and the client deals with tax at their end. Selling goods or digital products to consumers abroad can be different, so check that country's rules.",
+              "A QR code for people with a phone, because it can hold a link, a contact or a payment. A barcode for products and stock, because tills and warehouse scanners read it and it only needs to hold a number.",
           },
           {
-            question: "What is the difference between VAT, GST and sales tax?",
+            question: "Do the codes expire?",
             answer:
-              "VAT and GST are the same idea: businesses charge tax at each step and claim back what they paid. A plain sales tax, like PST in some Canadian provinces, is charged once on the final sale and can't be claimed back.",
+              "No. The content is written into the pattern itself. A code stops being useful only if the page, number or account it leads to goes away.",
           },
           {
-            question: "How current are the rates?",
+            question: "How large should I print a QR code?",
             answer:
-              "They were checked in December 2026 on official sites, including GOV.UK, the Bank of England, the IRS, the Canada Revenue Agency and business.gov.au. Check again if you're reading this long after that.",
+              "About a tenth of the distance it is scanned from: 3 cm on a table card, 20 cm on a wall two metres away. Keep the empty margin around it, and try it with your own phone before you print many.",
+          },
+          {
+            question: "Can I change a code after printing it?",
+            answer:
+              "No, the pattern is fixed. If the address may change one day, make the code for a page on your own site, and change what that page shows.",
           },
         ],
       },
@@ -2736,12 +2742,23 @@ export const categories = [
       {
         question: "Which countries are covered?",
         answer:
-          "The United States, the United Kingdom, the European Union and the Schengen area, Canada, Australia and the United Arab Emirates. More tax tools for some of them are in the business section, and the calculators have tools for India.",
+          "The United States, the United Kingdom, the European Union and the Schengen area, Canada, Australia and the United Arab Emirates. Tools for India are among the business tools and the calculators.",
       },
       {
         question: "Are the results official?",
         answer:
           "No. They are a careful estimate or a check of the format. For a tax return, a border crossing or a large payment, confirm with the authority or the bank. Each page links or names the right one.",
+      },
+      {
+        question: "What is the difference between VAT, GST and sales tax?",
+        answer:
+          "VAT and GST are the same idea: businesses charge tax at each step and claim back what they paid. A plain sales tax, like PST in some Canadian provinces, is charged once on the final sale and can't be claimed back.",
+      },
+      {
+        question:
+          "Do I charge foreign tax when I invoice a client abroad from India?",
+        answer:
+          "Usually not on services to a business client. You follow Indian export rules, and the client deals with tax at their end. Selling goods or digital products to consumers abroad can be different, so check that country's rules.",
       },
       {
         question: "Is what I type sent anywhere?",
@@ -2755,7 +2772,7 @@ export const categories = [
         name: "United States",
         title: "US calculators: paycheck, mortgage, tax",
         description:
-          "Work out US take-home pay, a full mortgage payment, sales tax in any state, 401(k) growth, mileage claims and tax residency days. Free and private.",
+          "Work out US take-home pay, self-employment tax, a full mortgage payment, sales tax in any state, 401(k) growth and mileage claims. Free and private.",
         intro: [
           "Money in the US comes with lines that surprise you. A salary shrinks on payday, a mortgage grows by tax and insurance, and the price on the shelf isn't the price at the register. These calculators show each line, so you can see where the difference comes from.",
           "Federal figures come from the IRS and cover 2026 and 2027. State rules differ too much to copy all of them, so where they matter, you enter your own state's or city's rate and the page tells you where to find it.",
@@ -2774,19 +2791,20 @@ export const categories = [
           {
             question: "Which one is for freelancers?",
             answer:
-              "The self-employment tax calculator in the business section, together with the mileage calculator here. The paycheck calculator is for employees, because nobody withholds tax from freelance income.",
+              "The self-employment tax calculator, together with the mileage calculator. The paycheck calculator is for employees, because nobody withholds tax from freelance income.",
           },
         ],
       },
       {
         slug: "united-kingdom",
         name: "United Kingdom",
-        title: "UK calculators: salary, stamp duty, holiday",
+        title: "UK calculators: salary, VAT, stamp duty",
         description:
-          "Work out UK take-home pay, stamp duty in all four nations, holiday entitlement, redundancy pay and the full cost of an employee. Free and private.",
+          "Work out UK take-home pay, VAT, stamp duty, holiday entitlement, redundancy pay, the cost of an employee and interest on late invoices. Free and private.",
         intro: [
           "The UK has one payroll system but not one set of rules. Income Tax differs in Scotland, the tax on buying a home differs in Scotland and Wales, and redundancy limits differ in Northern Ireland. These calculators ask where you are and use the right figures.",
           "They answer both sides of the desk: what an employee takes home, is owed and may take off, and what the same person costs the employer. Figures come from GOV.UK and the Scottish and Welsh governments, for the tax year that ends on 5 April 2027.",
+          "For businesses there are also a VAT calculator and one for the interest and fixed sum you can claim when a customer pays late.",
         ],
         faq: [
           {
@@ -2800,9 +2818,9 @@ export const categories = [
               "Yes. You choose the nation where it makes a difference. Holiday rules and National Insurance are the same everywhere, so those pages don't ask.",
           },
           {
-            question: "Where are the VAT and late payment calculators?",
+            question: "Can a small business charge interest on a late invoice?",
             answer:
-              "In the business section, under tax by country. They came first and kept their address. Both are for UK businesses and use the current rates.",
+              "Yes, when the customer is a business. The law allows interest at 8% above the Bank of England base rate plus a fixed sum, unless your contract sets another substantial remedy. The late payment calculator works out both.",
           },
         ],
       },
@@ -2840,10 +2858,10 @@ export const categories = [
         name: "Canada, Australia and UAE",
         title: "Canada, Australia and UAE calculators",
         description:
-          "Work out Canadian mortgages and paycheques, Australian take-home pay with HELP and super, and end-of-service gratuity in the UAE. Free and private.",
+          "Canadian mortgages, paycheques and sales tax, Australian take-home pay, GST and ABN checks, and end-of-service gratuity in the UAE. Free and private.",
         intro: [
           "Three countries where many people arrive for a job and have to learn the pay system fast. What does a $90,000 package mean once super is taken out? Which province leaves you with more? How much gratuity is due after six years in Dubai?",
-          "These calculators answer with the current rules of each country, and say where a rule is unclear or not covered. The figures come from the Canada Revenue Agency, Australian government sources and the UAE government portal.",
+          "These calculators answer with the current rules of each country, and say where a rule is unclear or not covered. Businesses find GST, HST, PST and QST for Canada, and GST and an ABN check for Australia. The figures come from the Canada Revenue Agency, Australian government sources and the UAE government portal.",
         ],
         faq: [
           {
@@ -2857,9 +2875,10 @@ export const categories = [
               "In the mortgage calculator, yes. The take-home pay calculator leaves Quebec out, because the province has its own income tax, pension plan and parental insurance.",
           },
           {
-            question: "Where are the sales tax calculators?",
+            question:
+              "Can the ABN validator tell me if a supplier is registered?",
             answer:
-              "GST, HST and PST for Canada and GST for Australia are in the business section, under tax by country. The ABN validator for Australian business numbers is there too.",
+              "No. It finds mistyped numbers, one at a time or in a whole list, by their check digits. Whether an ABN is active and who holds it is shown only by the official ABN Lookup of the Australian government.",
           },
         ],
       },
@@ -2959,12 +2978,13 @@ export const categories = [
       {
         slug: "links",
         name: "Links and tracking",
-        title: "UTM, WhatsApp, share and QR link tools",
+        title: "UTM, WhatsApp, YouTube and share links",
         description:
-          "Build UTM links, WhatsApp chat links, YouTube links with a start time and share links, or turn any link into a QR code. Free and made in your browser.",
+          "Build UTM links for campaigns, WhatsApp chat links, YouTube links with a start time and share links for ten platforms. Free and made in your browser.",
         intro: [
           "Make links that do more: open a chat, start a video at the right second, fill in a post or tell your statistics where a visitor came from.",
           "Every link leads straight to its target. There is no shortener in between that could count clicks, show ads or stop working one day.",
+          "To put a link on paper, turn it into a code with the QR Code Generator in the business tools.",
         ],
         faq: [
           {
@@ -2980,7 +3000,7 @@ export const categories = [
           {
             question: "Are my links or phone numbers stored?",
             answer:
-              "No. Links and QR codes are put together in your browser. What you type isn't sent to us.",
+              "No. Links are put together in your browser. What you type isn't sent to us.",
           },
         ],
       },
