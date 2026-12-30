@@ -11,7 +11,7 @@ export const meta = defineTool({
   tagline: "Correct a density reading to 15\u00b0C and check it.",
   category: "chemistry",
   group: "oils-resins-and-fuels",
-  audiences: ["lab-teams", "students"],
+  audiences: ["lab-teams", "oil-and-gas-teams", "students"],
   keywords: [
     "density at 15 degree calculator",
     "petrol density conversion table",

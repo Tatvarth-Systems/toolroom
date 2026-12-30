@@ -336,6 +336,17 @@ Tools in `tools/chemistry/` share code in `tools/chemistry/_kit/`. People weigh 
 - `structures.ts` reads and draws molecules with OpenChemLib. Load it only through `useBrowserModule`, and show drawings with `StructureImage`, never as markup. `smiles.ts` finds slips that the library passes over.
 - Name the method that a tool follows, such as an ASTM number, but don't copy its text. Never call a mixture or a pair of chemicals safe.
 
+### Oil and gas tools
+
+Shared parts are in `tools/petroleum/_kit/`:
+
+- Never ask for sensitive input: no names of people, pipelines, stations, wells, vendors or tenders, and no employee numbers, PAN or bank details. Use plain labels such as Point 1. Tools that open any map file say that restricted routes don't belong there.
+- Samples are made up and lie on open farmland. Never use a real route, not even a public one.
+- `geodesy.ts` measures distances and areas on WGS 84 and converts UTM. Its tests hold values from PROJ.
+- `coordinates.ts` reads a position in any usual form and writes it in four. `readPosition` returns the reason when it can't. Add new spellings to its tests.
+- `read-places.ts` and `write-places.ts` handle KML, GPX, GeoJSON and rows. `place-files.ts` opens KMZ and Excel and is heavy, so load it only through `loadPlaceFiles` in `use-places.ts`.
+- `PlaceInput`, `SavePlaces` and `ShapeDrawing` are the file box, the download buttons and the drawing. There is no map behind a drawing, because map tiles would tell another server the place. `MapLink` opens Google Maps and says what that sends.
+
 ### Rates and rules
 
 - Take tax rates, limits and legal rules from official sources only, and leave out anything you can't confirm.

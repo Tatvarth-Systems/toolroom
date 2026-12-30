@@ -9,6 +9,7 @@ import {
   FileText,
   FlaskConical,
   Folders,
+  Fuel,
   Globe2,
   Image as ImageIcon,
   Megaphone,
@@ -1958,6 +1959,72 @@ export const categories = [
             question: "Can I print on ready-made label sheets?",
             answer:
               "Yes, on common A4 and Letter layouts from 2 to 65 labels, or on plain paper to cut. Print at a scale of 100% and try plain paper first.",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "petroleum",
+    title: "Free oil and gas calculators and field tools",
+    name: "Oil and gas tools",
+    shortName: "Oil and gas",
+    description:
+      "Tools for oil and gas officers, field staff and contractors: chainage to GPS, coordinates, KML and Excel, plot areas and site photos. Nothing is uploaded.",
+    intro: [
+      "An alarm names a chainage, a report comes in UTM, a contractor sends a KMZ and the office wants Excel. These tools settle such jobs in a minute, for officers and staff of oil and gas companies and for the people who work with them.",
+      "No tool asks for the name of a person, a pipeline, a site or a vendor. Everything is worked out on your device, and a point goes to a map service only if you press the link to it.",
+    ],
+    icon: Fuel,
+    tone: "amber",
+    faq: [
+      {
+        question: "Are my locations and files uploaded?",
+        answer:
+          "No. Files are read and sums are done in your browser. The pages show drawings without a street map, because loading a map would tell its server where the place is.",
+      },
+      {
+        question: "Can I use these tools with restricted data?",
+        answer:
+          "Follow the rules of your organisation. The tools need only a few figures or markers and never a full route or the name of a site, but restricted files belong on approved computers and programs.",
+      },
+      {
+        question: "Do the results replace the company's own systems?",
+        answer:
+          "No. They are for quick answers and for checking a figure by hand. Records, approvals and custody figures come from your company's systems, standards and certified instruments.",
+      },
+      {
+        question: "Do they work outside India?",
+        answer:
+          "Yes. Positions, files and distances work everywhere. Where a tool follows the rules or units of one country, its page says so.",
+      },
+    ],
+    groups: [
+      {
+        slug: "field-locations",
+        name: "Field locations",
+        title: "Free tools for chainage, coordinates and KML",
+        description:
+          "Convert chainage to GPS, change coordinates between DMS, decimal and UTM, turn KMZ into Excel, measure plots and map site photos.",
+        intro: [
+          "Offices think in chainage and sheets, phones in latitude and longitude, and Google Earth in KML. These tools translate between them, for a single point or a whole list.",
+          "They use WGS 84, the system of GPS, and show the result as a plain drawing so that a slip is easy to see.",
+        ],
+        faq: [
+          {
+            question: "Which tool finds a km point on the map?",
+            answer:
+              "The chainage calculator. Give it the nearest known marker on each side, and it finds the position in between, along with how far the line may bend away.",
+          },
+          {
+            question: "How exact are positions from a phone?",
+            answer:
+              "About 5 m in the open, and worse near buildings and under trees. That is enough to find a place, but not to mark a boundary or to decide where to dig.",
+          },
+          {
+            question: "Can I work without internet in the field?",
+            answer:
+              "Yes, once the page has loaded. Open the tool before you leave and keep the tab open. Only the link to Google Maps needs a connection.",
           },
         ],
       },

@@ -1,6 +1,6 @@
 # ToolRoom
 
-Free browser tools. Every tool runs locally in your browser, so your data never leaves your device. From PDF, image and office tools to calculators for money, tax and [chemistry labs](https://tools.tatvarthsystems.com/categories/chemistry).
+Free browser tools. Every tool runs locally in your browser, so your data never leaves your device. From PDF, image and office tools to calculators for money, tax and [chemistry labs](https://tools.tatvarthsystems.com/categories/chemistry), and field tools for [oil and gas](https://tools.tatvarthsystems.com/categories/petroleum).
 
 Live at [tools.tatvarthsystems.com](https://tools.tatvarthsystems.com). Built with Next.js (App Router) and Tailwind CSS, deployed to Cloudflare Workers with OpenNext.
 
