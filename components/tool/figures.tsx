@@ -5,6 +5,7 @@ import { Eraser } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { readNumber, type NumberRules } from "@/lib/money";
+import { cn } from "@/lib/utils";
 
 /**
  * Keeps a calculator's typed figures. `figure(key, rules)` gives the number read from a field along
@@ -70,11 +71,14 @@ export const FigureTable = ({
   head,
   rows,
   note,
+  wrapColumn,
 }: {
   caption: string;
   head: readonly string[];
   rows: readonly (readonly string[])[];
   note?: ReactNode;
+  /** Index of a column of sentences, set left and wrapped so that phones show it whole. */
+  wrapColumn?: number;
 }) => (
   <section
     aria-label={caption}
@@ -92,11 +96,14 @@ export const FigureTable = ({
       <table className="w-full text-right font-mono text-[13px] whitespace-nowrap tabular-nums">
         <thead className="sticky top-0 bg-surface text-xs text-muted">
           <tr>
-            {head.map((cell) => (
+            {head.map((cell, index) => (
               <th
                 key={cell}
                 scope="col"
-                className="px-4 py-2 font-medium first:text-left"
+                className={cn(
+                  "px-4 py-2 font-medium first:text-left",
+                  index === wrapColumn && "text-left",
+                )}
               >
                 {cell}
               </th>
@@ -107,7 +114,14 @@ export const FigureTable = ({
           {rows.map((row, line) => (
             <tr key={line}>
               {row.map((cell, index) => (
-                <td key={index} className="px-4 py-1.5 first:text-left">
+                <td
+                  key={index}
+                  className={cn(
+                    "px-4 py-1.5 first:text-left",
+                    index === wrapColumn &&
+                      "min-w-44 text-left whitespace-normal",
+                  )}
+                >
                   {cell}
                 </td>
               ))}

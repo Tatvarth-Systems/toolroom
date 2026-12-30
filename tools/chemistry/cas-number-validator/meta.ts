@@ -8,7 +8,7 @@ export const meta = defineTool({
   seoTitle: "CAS Number Validator: Check Digit for One or a Whole List",
   description:
     "Check CAS Registry Numbers for typing mistakes. Paste one number or a list of thousands from Excel, and see the right check digit and doubles.",
-  tagline: "Find mistyped CAS numbers in a list of any length.",
+  tagline: "Find mistyped CAS numbers in lists of up to 5,000.",
   category: "chemistry",
   group: "safety-and-labels",
   audiences: ["lab-teams", "students", "educators"],

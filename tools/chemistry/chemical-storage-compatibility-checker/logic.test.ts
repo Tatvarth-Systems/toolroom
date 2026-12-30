@@ -94,6 +94,19 @@ describe("compare", () => {
       expect(levelOf(one, other), `${one} ${other}`).toBe("apart");
   });
 
+  it("gives each strong acid its own reason with permanganate", () => {
+    const reasons = [
+      ["Hydrochloric acid", /^Hydrochloric acid gives off chlorine/],
+      ["Sulphuric acid", /^Concentrated sulfuric acid/],
+      ["Nitric acid", /^Strong acid makes/],
+    ] as const;
+    for (const [acid, reason] of reasons) {
+      const [first, second] = place(acid, "Potassium permanganate");
+      expect(compare(first, second)).toMatchObject({ level: "apart" });
+      expect(compare(second, first)?.reason).toMatch(reason);
+    }
+  });
+
   it("asks for trays where leaks must not meet", () => {
     expect(levelOf("Hydrochloric acid", "Nitric acid")).toBe("tray");
     expect(levelOf("Sodium hydroxide", "Hydrogen peroxide")).toBe("tray");

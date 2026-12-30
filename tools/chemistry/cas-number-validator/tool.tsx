@@ -104,14 +104,15 @@ const CasNumberValidator = () => {
         <>
           <FigureTable
             caption="Results"
-            head={["CAS number", "Result", "Name", "Note"]}
+            head={["CAS number", "Note", "Result", "Name"]}
+            wrapColumn={1}
             rows={results
               .slice(0, SHOWN)
               .map(({ number, typed, state, name, note, repeats }) => [
                 number || typed.slice(0, 40),
+                repeats > 1 ? `${note}; ${repeats} times in the list` : note,
                 STATES[state],
                 name ?? "–",
-                repeats > 1 ? `${note}; ${repeats} times in the list` : note,
               ])}
             note={
               results.length > SHOWN

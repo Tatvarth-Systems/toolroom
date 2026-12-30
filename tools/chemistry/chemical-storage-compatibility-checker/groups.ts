@@ -440,11 +440,23 @@ export const SPECIALS: readonly Special[] = [
   },
   {
     one: /permanganate/,
+    other: /hydrochloric/,
+    level: "apart",
+    reason: "Hydrochloric acid gives off chlorine with permanganate",
+  },
+  {
+    one: /permanganate/,
+    other: /sulfuric/,
+    level: "apart",
+    reason:
+      "Concentrated sulfuric acid forms an explosive compound with permanganate",
+  },
+  {
+    one: /permanganate/,
     other: NONE,
     groups: STRONG_ACIDS,
     level: "apart",
-    reason:
-      "Hydrochloric acid gives chlorine and strong sulfuric acid an explosive compound with permanganate",
+    reason: "Strong acid makes permanganate an even stronger oxidizer",
   },
   {
     one: /chromate|bromate|iodate|chlorate$/,
