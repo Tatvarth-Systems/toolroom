@@ -12,7 +12,7 @@ export const meta = defineTool({
     "See what a long link contains, change any part and drop the tracking.",
   category: "developer",
   group: "web",
-  audiences: ["developers"],
+  audiences: ["developers", "marketers"],
   keywords: [
     "url parser",
     "query string parser",

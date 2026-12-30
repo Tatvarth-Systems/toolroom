@@ -11,7 +11,7 @@ export const meta = defineTool({
   tagline: "Write a JSONPath query and see what it matches as you type.",
   category: "data",
   group: "json",
-  audiences: ["developers"],
+  audiences: ["developers", "data-analysts"],
   keywords: [
     "jsonpath tester",
     "jsonpath online",

@@ -11,7 +11,7 @@ export const meta = defineTool({
   tagline: "Mark a copy of your ID with whom it is for, before you send it.",
   category: "security",
   group: "privacy",
-  audiences: ["small-business"],
+  audiences: ["small-business", "job-seekers"],
   keywords: [
     "watermark id proof",
     "add watermark to id card",

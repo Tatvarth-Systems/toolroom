@@ -11,7 +11,7 @@ export const meta = defineTool({
   tagline: "Lock PDFs with a password before you send them.",
   category: "pdf",
   group: "security",
-  audiences: ["small-business", "finance", "educators"],
+  audiences: ["small-business", "finance", "educators", "hr-teams"],
   keywords: [
     "protect pdf",
     "password protect pdf",

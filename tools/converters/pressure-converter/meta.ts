@@ -12,7 +12,7 @@ export const meta = defineTool({
     "Convert psi, bar, kPa, kg/cm² and mmHg for tyres, weather or the lab.",
   category: "converters",
   group: "science",
-  audiences: ["students", "educators"],
+  audiences: ["students", "educators", "lab-teams", "oil-and-gas-teams"],
   keywords: [
     "pressure converter",
     "psi to bar",

@@ -11,7 +11,7 @@ export const meta = defineTool({
   tagline: "Rank loaded prices and see who may match L1.",
   category: "petroleum",
   group: "contracts-and-pay",
-  audiences: ["oil-and-gas-teams"],
+  audiences: ["oil-and-gas-teams", "small-business"],
   keywords: [
     "l1 comparison statement",
     "comparative statement of quotations",

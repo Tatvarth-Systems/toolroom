@@ -11,7 +11,7 @@ export const meta = defineTool({
   tagline: "Make QR codes that never expire, for links, Wi-Fi and contacts.",
   category: "business",
   group: "qr-and-barcodes",
-  audiences: ["marketers", "small-business"],
+  audiences: ["marketers", "small-business", "educators"],
   keywords: [
     "qr code generator",
     "free qr code generator",

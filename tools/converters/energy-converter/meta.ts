@@ -12,7 +12,7 @@ export const meta = defineTool({
     "Convert calories, kilojoules, kWh and BTU without mixing up calories.",
   category: "converters",
   group: "science",
-  audiences: ["students", "educators"],
+  audiences: ["students", "educators", "oil-and-gas-teams"],
   keywords: [
     "energy converter",
     "kcal to kj",

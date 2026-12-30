@@ -11,7 +11,7 @@ export const meta = defineTool({
   tagline: "Work out sales commission at a flat rate or in slabs.",
   category: "business",
   group: "pricing",
-  audiences: ["small-business", "finance", "marketers"],
+  audiences: ["small-business", "finance", "marketers", "hr-teams"],
   keywords: [
     "commission calculator",
     "sales commission calculator",

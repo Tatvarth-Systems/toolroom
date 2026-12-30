@@ -12,7 +12,7 @@ export const meta = defineTool({
     "Totals, counts and averages by group, like a spreadsheet pivot table.",
   category: "data",
   group: "analysis",
-  audiences: ["data-analysts", "small-business", "marketers"],
+  audiences: ["data-analysts", "small-business", "marketers", "finance"],
   keywords: [
     "pivot table online",
     "csv pivot table",

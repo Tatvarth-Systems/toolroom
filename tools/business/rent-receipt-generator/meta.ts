@@ -12,7 +12,7 @@ export const meta = defineTool({
     "A receipt for every month of rent, ready for your landlord to sign.",
   category: "business",
   group: "invoicing",
-  audiences: ["finance"],
+  audiences: ["finance", "hr-teams"],
   keywords: [
     "rent receipt generator",
     "rent receipt for hra",

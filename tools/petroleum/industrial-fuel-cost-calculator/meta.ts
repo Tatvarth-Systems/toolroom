@@ -11,7 +11,7 @@ export const meta = defineTool({
   tagline: "What a unit of useful heat costs with each fuel.",
   category: "petroleum",
   group: "gas-and-safety",
-  audiences: ["oil-and-gas-teams"],
+  audiences: ["oil-and-gas-teams", "small-business"],
   keywords: [
     "png vs lpg cost comparison",
     "furnace oil vs natural gas cost",

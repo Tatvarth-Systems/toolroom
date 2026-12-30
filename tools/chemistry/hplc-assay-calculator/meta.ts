@@ -11,7 +11,7 @@ export const meta = defineTool({
   tagline: "From peak areas to % assay, with every dilution shown.",
   category: "chemistry",
   group: "pharma-and-production",
-  audiences: ["lab-teams", "students", "educators"],
+  audiences: ["lab-teams", "students"],
   keywords: [
     "hplc assay calculation formula",
     "percent label claim calculation",

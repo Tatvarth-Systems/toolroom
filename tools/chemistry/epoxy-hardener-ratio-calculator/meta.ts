@@ -11,7 +11,7 @@ export const meta = defineTool({
   tagline: "Resin to hardener by weight or volume, fillers included.",
   category: "chemistry",
   group: "oils-resins-and-fuels",
-  audiences: ["lab-teams", "students", "educators"],
+  audiences: ["lab-teams", "students"],
   keywords: [
     "epoxy hardener ratio calculator",
     "eew ahew calculation",

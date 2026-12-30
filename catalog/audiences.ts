@@ -217,6 +217,7 @@ export const audiences = [
       "thread-splitter",
       "text-cleaner",
       "pdf-to-word",
+      "diff-checker",
       "office-metadata-remover",
       "audio-to-text",
     ],
@@ -476,7 +477,7 @@ export const audiences = [
     name: "HR and office managers",
     title: "Free tools for HR and office managers",
     description:
-      "Free HR tools: staff rotas, organisation charts, leave, overtime, take-home pay, salary slips and gratuity. Employee data stays on your device.",
+      "Free HR tools: staff rotas, organisation charts, leave, overtime, take-home pay, salary slips, letters and gratuity. Employee data stays on your device.",
     intro: [
       "The sheets and sums behind a team: who works when, who reports to whom, what an offer pays out and what somebody is owed when they leave.",
       "Employee data deserves care. These tools read your lists in the browser and send nothing to a server, so you can use real names and real pay.",
@@ -518,7 +519,7 @@ export const audiences = [
     description:
       "Free tools for your job search: write a resume, compare it with the ad, work out your take-home pay and shrink files for upload forms. No account needed.",
     intro: [
-      "From the first draft of a resume to the question of what an offer pays out each month, whether it says $28 an hour, £40,000 a year or 8 lakh CTC. These tools cover the parts of a job search that take an evening each.",
+      "From the first draft of a resume to the question of what an offer pays out each month, whether it says $28 an hour, £40,000 a year or 8 lakh CTC. These tools cover the parts of a job search that take an evening each, also the photo, the signature and the PDF that a form wants in an exact size.",
       "Your resume, salary and documents are personal. They are handled in your browser and never sent to a server, a recruiter or a mailing list.",
     ],
     icon: BriefcaseBusiness,
@@ -530,6 +531,8 @@ export const audiences = [
       "uk-take-home-pay-calculator",
       "in-hand-salary-calculator",
       "compress-pdf-to-size",
+      "passport-photo-maker",
+      "exam-photo-resizer",
       "typing-test",
       "merge-pdf",
       "email-signature-generator",

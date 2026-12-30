@@ -11,7 +11,7 @@ export const meta = defineTool({
   tagline: "Paste a list of names and get the folders, with subfolders.",
   category: "files",
   group: "organize",
-  audiences: ["small-business", "educators"],
+  audiences: ["small-business", "educators", "hr-teams"],
   keywords: [
     "create multiple folders at once",
     "bulk folder creator",

@@ -11,7 +11,13 @@ export const meta = defineTool({
   tagline: "See whether your microphone works, and hear how others hear you.",
   category: "device-tests",
   group: "screen-and-sound",
-  audiences: ["educators", "students", "small-business", "marketers"],
+  audiences: [
+    "educators",
+    "students",
+    "small-business",
+    "marketers",
+    "job-seekers",
+  ],
   keywords: [
     "microphone test",
     "mic test",

@@ -11,7 +11,7 @@ export const meta = defineTool({
   tagline: "Know the tax on a home before you make an offer.",
   category: "country-tools",
   group: "united-kingdom",
-  audiences: ["finance", "small-business"],
+  audiences: ["finance"],
   keywords: [
     "stamp duty calculator",
     "sdlt calculator",

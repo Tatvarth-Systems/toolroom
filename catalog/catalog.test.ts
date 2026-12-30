@@ -357,6 +357,19 @@ describe("catalog getters", () => {
     expect(errors).toEqual([]);
   });
 
+  it("only feature tools that list the role themselves", () => {
+    const errors = problems(audiences as readonly Audience[], (audience) =>
+      (audience.featured ?? []).map(
+        (slug) =>
+          !toolMetas
+            .find((tool) => tool.slug === slug)
+            ?.audiences.some((role) => role === audience.slug) &&
+          `${audience.slug}: featured tool "${slug}" doesn't list this role`,
+      ),
+    );
+    expect(errors).toEqual([]);
+  });
+
   it("build a search index with unique ids and in-site links", () => {
     const index = getSearchIndex();
     const ids = index.map((entry) => entry.id);

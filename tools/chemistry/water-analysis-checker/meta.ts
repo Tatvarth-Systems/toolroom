@@ -11,7 +11,7 @@ export const meta = defineTool({
   tagline: "Find out if the figures of a water report fit together.",
   category: "chemistry",
   group: "water",
-  audiences: ["lab-teams", "students", "educators"],
+  audiences: ["lab-teams", "students"],
   keywords: [
     "ion balance calculator",
     "cation anion balance water",

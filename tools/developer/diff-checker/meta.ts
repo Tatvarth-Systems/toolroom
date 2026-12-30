@@ -11,7 +11,7 @@ export const meta = defineTool({
   tagline: "Find every difference between two versions, down to the word.",
   category: "developer",
   group: "testers",
-  audiences: ["developers"],
+  audiences: ["developers", "writers", "students"],
   keywords: [
     "diff checker",
     "text compare",

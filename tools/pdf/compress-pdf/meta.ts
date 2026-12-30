@@ -11,7 +11,13 @@ export const meta = defineTool({
   tagline: "Shrink a PDF, and see the difference before you save it.",
   category: "pdf",
   group: "compress",
-  audiences: ["students", "small-business", "finance", "marketers"],
+  audiences: [
+    "students",
+    "small-business",
+    "finance",
+    "marketers",
+    "job-seekers",
+  ],
   keywords: [
     "compress pdf",
     "reduce pdf size",

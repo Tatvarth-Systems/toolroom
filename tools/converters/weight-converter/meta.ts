@@ -11,7 +11,7 @@ export const meta = defineTool({
   tagline: "Convert kg, pounds, ounces, stone, quintals and tola in one go.",
   category: "converters",
   group: "everyday",
-  audiences: ["students", "small-business", "educators"],
+  audiences: ["students", "small-business", "educators", "lab-teams"],
   keywords: [
     "weight converter",
     "kg to lbs",

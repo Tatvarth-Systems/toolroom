@@ -11,7 +11,7 @@ export const meta = defineTool({
   tagline: "Switch between Celsius, Fahrenheit and Kelvin and see the working.",
   category: "converters",
   group: "everyday",
-  audiences: ["students", "educators"],
+  audiences: ["students", "educators", "lab-teams"],
   keywords: [
     "temperature converter",
     "celsius to fahrenheit",

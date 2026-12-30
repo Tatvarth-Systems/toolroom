@@ -12,7 +12,7 @@ export const meta = defineTool({
     "One picture with photo and signature, for forms with a single upload.",
   category: "image",
   group: "forms",
-  audiences: ["students", "small-business"],
+  audiences: ["students", "small-business", "job-seekers"],
   keywords: [
     "join photo and signature",
     "merge photo and signature",

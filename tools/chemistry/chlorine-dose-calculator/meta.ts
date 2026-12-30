@@ -11,7 +11,7 @@ export const meta = defineTool({
   tagline: "Bleaching powder or hypochlorite for any tank, step by step.",
   category: "chemistry",
   group: "water",
-  audiences: ["lab-teams", "students"],
+  audiences: ["lab-teams"],
   keywords: [
     "bleaching powder dose for water tank",
     "chlorine dosage calculator",

@@ -11,7 +11,7 @@ export const meta = defineTool({
   tagline: "Draw, type or photograph your signature and put it on the page.",
   category: "pdf",
   group: "edit",
-  audiences: ["small-business", "finance", "students"],
+  audiences: ["small-business", "finance", "students", "job-seekers"],
   keywords: [
     "sign pdf",
     "sign pdf online",

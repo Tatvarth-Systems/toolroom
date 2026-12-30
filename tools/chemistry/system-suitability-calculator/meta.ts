@@ -11,7 +11,7 @@ export const meta = defineTool({
   tagline: "Plates, tailing, resolution and RSD against your limits.",
   category: "chemistry",
   group: "pharma-and-production",
-  audiences: ["lab-teams", "students", "educators"],
+  audiences: ["lab-teams", "students"],
   keywords: [
     "system suitability parameters hplc",
     "theoretical plates calculator",

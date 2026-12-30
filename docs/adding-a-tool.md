@@ -15,6 +15,11 @@ Category (e.g. Developer)            /categories/developer
 - **Planned tools** live in [`catalog/planned.ts`](../catalog/planned.ts) and show as "Coming soon" in their group. When a live tool ships with the same slug, its planned entry disappears automatically.
 - Category, group and tool slugs are all URLs. **Never rename one** after it ships. If a group has to go, move its tools and add a permanent redirect for its page and its share image in [`next.config.ts`](../next.config.ts), as was done for `business/tax-by-country`.
 
+### Which roles?
+
+- List a role in `audiences` if people in it would use the tool for their work, not only because they could. Most tools have two to four.
+- A tool that a role features has to list that role; a test checks it.
+
 ### Which group?
 
 - Look for the tool's closest siblings and put it beside them. If someone who needs the tool would search the group's name, it fits.

@@ -11,7 +11,7 @@ export const meta = defineTool({
   tagline: "Cut a photo to passport size, check the head, print a full sheet.",
   category: "image",
   group: "forms",
-  audiences: ["students", "small-business"],
+  audiences: ["students", "small-business", "job-seekers"],
   keywords: [
     "passport photo maker",
     "passport size photo",

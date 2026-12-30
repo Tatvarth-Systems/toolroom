@@ -11,7 +11,7 @@ export const meta = defineTool({
   tagline: "How well an oil keeps its thickness when it gets hot.",
   category: "chemistry",
   group: "oils-resins-and-fuels",
-  audiences: ["lab-teams", "students", "educators"],
+  audiences: ["lab-teams", "students", "oil-and-gas-teams"],
   keywords: [
     "viscosity index calculator",
     "astm d2270 calculator",

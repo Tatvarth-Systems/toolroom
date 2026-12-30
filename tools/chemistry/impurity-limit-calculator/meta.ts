@@ -11,7 +11,7 @@ export const meta = defineTool({
   tagline: "Nitrosamine and solvent limits in ppm for your dose.",
   category: "chemistry",
   group: "pharma-and-production",
-  audiences: ["lab-teams", "students", "educators"],
+  audiences: ["lab-teams", "students"],
   keywords: [
     "nitrosamine limit calculation ppm",
     "ndma limit ppm calculation",

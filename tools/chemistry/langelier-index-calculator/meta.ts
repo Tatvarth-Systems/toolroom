@@ -11,7 +11,7 @@ export const meta = defineTool({
   tagline: "See if water tends to form scale or to dissolve it.",
   category: "chemistry",
   group: "water",
-  audiences: ["lab-teams", "students", "educators"],
+  audiences: ["lab-teams", "students"],
   keywords: [
     "langelier saturation index calculator",
     "lsi calculator water",

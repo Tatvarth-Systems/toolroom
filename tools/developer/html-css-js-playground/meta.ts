@@ -12,7 +12,7 @@ export const meta = defineTool({
     "Try out an idea for a web page without a project, an account or an install.",
   category: "developer",
   group: "testers",
-  audiences: ["developers"],
+  audiences: ["developers", "students", "educators"],
   keywords: [
     "html css js playground",
     "html editor online",

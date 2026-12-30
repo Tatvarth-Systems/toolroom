@@ -12,7 +12,7 @@ export const meta = defineTool({
     "See exactly which rows and cells changed between two versions of a file.",
   category: "data",
   group: "analysis",
-  audiences: ["data-analysts", "developers", "small-business"],
+  audiences: ["data-analysts", "developers", "small-business", "finance"],
   keywords: [
     "compare two csv files",
     "csv diff",

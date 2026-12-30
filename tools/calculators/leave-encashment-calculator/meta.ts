@@ -11,7 +11,7 @@ export const meta = defineTool({
   tagline: "What your unused leave pays, and how much is tax-free.",
   category: "calculators",
   group: "salary-and-tax",
-  audiences: ["oil-and-gas-teams", "hr-teams"],
+  audiences: ["oil-and-gas-teams", "hr-teams", "job-seekers"],
   keywords: [
     "leave encashment calculator",
     "leave encashment tax exemption",

@@ -11,7 +11,7 @@ export const meta = defineTool({
   tagline: "Take words and pictures out of a PDF, not just out of sight.",
   category: "pdf",
   group: "security",
-  audiences: ["small-business", "finance", "writers"],
+  audiences: ["small-business", "finance", "writers", "hr-teams"],
   keywords: [
     "redact pdf",
     "black out text in pdf",

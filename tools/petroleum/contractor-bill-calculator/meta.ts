@@ -11,7 +11,7 @@ export const meta = defineTool({
   tagline: "Net payable on a running bill, after every deduction.",
   category: "petroleum",
   group: "contracts-and-pay",
-  audiences: ["oil-and-gas-teams", "finance"],
+  audiences: ["oil-and-gas-teams", "finance", "small-business"],
   keywords: [
     "ra bill calculation",
     "contractor bill deductions",

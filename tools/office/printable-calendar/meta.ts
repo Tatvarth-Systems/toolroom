@@ -11,7 +11,7 @@ export const meta = defineTool({
   tagline: "Print a calendar with holidays and your own dates.",
   category: "office",
   group: "printables",
-  audiences: ["small-business", "educators", "students"],
+  audiences: ["small-business", "educators", "students", "hr-teams"],
   keywords: [
     "printable calendar 2027",
     "calendar 2027 with holidays",

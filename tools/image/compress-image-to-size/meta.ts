@@ -11,7 +11,7 @@ export const meta = defineTool({
   tagline: "Get a photo under the KB limit of a form, at its best quality.",
   category: "image",
   group: "compress",
-  audiences: ["students", "small-business", "educators"],
+  audiences: ["students", "small-business", "educators", "job-seekers"],
   keywords: [
     "compress image to 50kb",
     "compress image to 20kb",

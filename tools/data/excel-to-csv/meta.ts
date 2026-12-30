@@ -12,7 +12,7 @@ export const meta = defineTool({
     "Turn any sheet of an Excel workbook into CSV or JSON, without opening Excel.",
   category: "data",
   group: "converters",
-  audiences: ["data-analysts", "small-business", "developers"],
+  audiences: ["data-analysts", "small-business", "developers", "finance"],
   keywords: [
     "excel to csv",
     "xlsx to csv",

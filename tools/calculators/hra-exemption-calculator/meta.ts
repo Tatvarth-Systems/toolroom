@@ -12,7 +12,7 @@ export const meta = defineTool({
     "See how much of your HRA is tax-free, and what rent is worth claiming.",
   category: "calculators",
   group: "salary-and-tax",
-  audiences: ["finance"],
+  audiences: ["finance", "job-seekers", "hr-teams"],
   keywords: [
     "hra exemption calculator",
     "hra calculator",

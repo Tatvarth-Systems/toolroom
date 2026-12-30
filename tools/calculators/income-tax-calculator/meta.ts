@@ -11,7 +11,7 @@ export const meta = defineTool({
   tagline: "See your tax in both regimes and which one costs you less.",
   category: "calculators",
   group: "salary-and-tax",
-  audiences: ["finance", "small-business"],
+  audiences: ["finance", "small-business", "job-seekers", "hr-teams"],
   keywords: [
     "income tax calculator",
     "income tax calculator 2026-27",

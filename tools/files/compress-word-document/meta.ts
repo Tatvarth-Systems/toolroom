@@ -11,7 +11,7 @@ export const meta = defineTool({
   tagline: "Word file too big? Fit its photos to the page.",
   category: "files",
   group: "office",
-  audiences: ["students", "small-business"],
+  audiences: ["students", "small-business", "job-seekers"],
   keywords: [
     "compress word document",
     "compress docx",

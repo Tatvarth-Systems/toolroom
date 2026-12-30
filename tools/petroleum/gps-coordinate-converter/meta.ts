@@ -12,7 +12,7 @@ export const meta = defineTool({
     "Decimal degrees, minutes and seconds, and UTM, for one point or a list.",
   category: "petroleum",
   group: "field-locations",
-  audiences: ["oil-and-gas-teams", "students"],
+  audiences: ["oil-and-gas-teams", "students", "data-analysts"],
   keywords: [
     "gps coordinate converter",
     "dms to decimal degrees",
