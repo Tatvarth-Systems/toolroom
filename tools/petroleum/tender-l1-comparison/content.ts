@@ -12,7 +12,7 @@ export const content = defineContent({
     {
       heading: "When the price bids are open",
       paragraphs: [
-        "Four envelopes, one item, 50 pieces. The lowest price comes from a trader with imported goods. Behind are an Indian maker, a small enterprise and another Indian maker. Who gets the order? Two government orders give rights to those behind L1, and until 2023 every office combined them in its own way.",
+        "Four envelopes, one item, 50 pieces. The lowest price comes from a supplier whose goods have only 30% local content. Behind are an Indian maker, a small enterprise and another Indian maker. Who gets the order? Two government orders give rights to those behind L1, and until 2023 every office combined them in its own way.",
         "In May 2023 the Department of Expenditure settled it with a memorandum and an example. This page follows it. In our own sample, the small enterprise gets 13 pieces, the lower Indian maker 19 and L1 keeps 18, all at the price of L1.",
       ],
       table: {
@@ -46,7 +46,7 @@ export const content = defineContent({
     {
       heading: "The order in which they come",
       paragraphs: [
-        "If L1 is both an MSE and a Class-I local supplier, the matter ends there. If L1 is one of the two, only the other group is asked. If L1 is neither, MSEs come first and local suppliers get half of the rest. Shares are rounded up to the next whole piece, as in the memorandum.",
+        "If L1 is both an MSE and a Class-I local supplier, the matter ends there. If L1 is one of the two, only the other group is asked. If L1 is neither, MSEs come first and local suppliers get half of the rest. Each bidder's share is rounded up to the next whole piece, as in the government's examples, so two MSEs who share 25 pieces get 13 each.",
         "For an item that can't be split, a bidder who is both an MSE and local comes first of all, even before a cheaper one who is only one of them. After that, an L1 who is one of the two keeps the order. This surprises many committees.",
       ],
     },
@@ -93,7 +93,7 @@ export const content = defineContent({
     {
       question: "Why is this tool marked Beta?",
       answer:
-        "No procurement specialist has reviewed it yet. It matches the example in the government's memorandum, but use it to check your own work, not to replace it.",
+        "No procurement specialist has reviewed it yet. It matches the examples in the government's memorandum and in its Goods Manual, but use it to check your own work, not to replace it.",
     },
   ],
 });

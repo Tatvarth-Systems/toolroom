@@ -302,11 +302,15 @@ export const pkAt = ({ pk, heat, capacity }: Step, celsius: number): number => {
   return pk - change / Math.LN10;
 };
 
+/** Ionic strength at which the Davies term is largest. Beyond it the equation turns the wrong way, so the term is held. */
+const DAVIES_PEAK = 0.394;
+
 /** Gives the logarithm of an activity coefficient per squared charge, by the Davies equation. */
 const daviesTerm = (ionic: number, celsius: number): number => {
   const a = 0.4918 + 6.614e-4 * celsius + 4.975e-6 * celsius ** 2;
-  const root = Math.sqrt(ionic);
-  return a * (root / (1 + root) - 0.3 * ionic);
+  const held = Math.min(ionic, DAVIES_PEAK);
+  const root = Math.sqrt(held);
+  return a * (root / (1 + root) - 0.3 * held);
 };
 
 /** Gives the ion product of water as a pK at a temperature (25 °C: 13.995, enthalpy 55.81 kJ/mol). */

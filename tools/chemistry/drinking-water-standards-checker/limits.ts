@@ -452,7 +452,11 @@ export const PARAMETERS: readonly Parameter[] = [
     id: "chloramines",
     label: "Chloramines (as Cl₂)",
     unit: "mg/L",
-    limits: { is: { max: 4 }, epa: { max: 4 } },
+    limits: {
+      is: { max: 4 },
+      who: { max: 3, note: "WHO's figure is for monochloramine." },
+      epa: { max: 4 },
+    },
   },
   {
     id: "bromate",

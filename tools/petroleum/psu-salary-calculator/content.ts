@@ -61,7 +61,7 @@ export const content = defineContent({
     {
       heading: "House rent rises with IDA",
       paragraphs: [
-        "The pay order of August 2017 set house rent at 24%, 16% and 8% for large, middle and small cities. It rose to 27%, 18% and 9% when IDA crossed 25%, and to 30%, 20% and 10% above 50%. The last step came with 51.8% in October 2025. If your slip still shows 27%, ask.",
+        "An order of August 2017 set house rent at 24%, 16% and 8% for large, middle and small cities. It rose to 27%, 18% and 9% when IDA crossed 25%, and to 30%, 20% and 10% above 50%. The last step came with 51.8% in October 2025. If your slip still shows 27%, ask.",
         "Income tax depends on your whole year. Take the yearly gross pay to the [income tax calculator](/tools/income-tax-calculator).",
       ],
     },

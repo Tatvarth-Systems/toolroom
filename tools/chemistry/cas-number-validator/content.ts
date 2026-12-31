@@ -49,7 +49,7 @@ export const content = defineContent({
     {
       heading: "What the check can and can't find",
       paragraphs: [
-        "It finds any single wrong digit in most places and nearly every swap of two neighbours. It doesn't tell you that a number has really been given out, or that it belongs to the name beside it. For that, look the number up on CAS Common Chemistry or PubChem. For about 120 common lab chemicals, the page shows the name that goes with the number, so you can compare it yourself.",
+        "It finds about nine in ten single wrong digits and nearly every swap of two neighbours. It doesn't tell you that a number has really been given out, or that it belongs to the name beside it. For that, look the number up on CAS Common Chemistry or PubChem. For about 120 common lab chemicals, the page shows the name that goes with the number, so you can compare it yourself.",
         "Excel can turn some CAS numbers into dates. Format the column as text before you paste. Numbers that lost their hyphens are read as well, along with long dashes and leading zeros.",
       ],
     },

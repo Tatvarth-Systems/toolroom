@@ -1,8 +1,8 @@
 /** Ends of a lying tank. The depth of one end is a share of the diameter. */
 export const ENDS = [
   { value: "flat", label: "Flat", depth: 0 },
-  // ASME flanged and dished ends hold 0.0847 D³ each, as much as an ellipsoid of this depth.
-  { value: "dished", label: "Dished", depth: 0.0847 * (6 / Math.PI) },
+  // ASME flanged and dished ends (crown as wide as the tank, knuckle 6%) hold 0.081 D³ each, by integration.
+  { value: "dished", label: "Dished", depth: 0.081 * (6 / Math.PI) },
   { value: "elliptical", label: "Elliptical, 2:1", depth: 0.25 },
   { value: "round", label: "Half a ball", depth: 0.5 },
 ] as const;

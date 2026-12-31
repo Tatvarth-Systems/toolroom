@@ -30,6 +30,15 @@ describe("volume factors", () => {
     expect(expansion(777.5, "products")).toBeCloseTo(0.0010708, 7);
   });
 
+  it("passes from petrol to jet fuel without a jump at 787.5 kg/m³", () => {
+    expect(volumeFactor(778, 30, "products")).toBeCloseTo(0.98395, 5);
+    expect(volumeFactor(785, 40, "products")).toBeCloseTo(0.97517, 5);
+    expect(expansion(787.499, "products")).toBeCloseTo(
+      expansion(787.5, "products"),
+      6,
+    );
+  });
+
   it("matches Measurement Canada's table for diesel", () => {
     // Volume correction factors for 840 kg/m³ at 15°C, July 2018.
     for (const [celsius, factor] of [

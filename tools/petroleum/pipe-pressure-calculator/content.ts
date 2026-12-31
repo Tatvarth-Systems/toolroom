@@ -23,12 +23,12 @@ export const content = defineContent({
     {
       heading: "Design factors by location class",
       paragraphs: [
-        "More people nearby means a lower factor and a thicker wall. India's rules for natural gas pipelines, the American rules and ASME B31.8 use the same four figures. Lines for crude oil and fuels use 0.72 throughout.",
-        "Crossings, bridges, stations and places where people gather have lower factors than the plain line in classes 1 and 2. A hard road crossed without casing in class 1 needs 0.60, for example. Enter such a value under Other factor.",
+        "More people nearby means a lower factor and a thicker wall. India's rules for natural gas pipelines and the American rules use the same four figures. ASME B31.8 adds 0.80 for the emptiest part of class 1. Lines for crude oil and fuels use 0.72, but PNGRB asks for 0.60 where they cross a railway without casing and 0.50 on bridges.",
+        "Crossings, bridges, stations and places where people gather have lower factors than the plain line in classes 1 and 2. A hard road crossed without casing in class 1 needs 0.60, for example. Since an amendment of November 2026, gas lines on railway land in India and close to it need 0.40 in every class. Enter such a value under Other factor.",
       ],
       table: {
         caption:
-          "Factors and least test pressure in India (PNGRB, text of July 2025)",
+          "Factors and least test pressure in India (PNGRB, as amended in November 2026)",
         head: [
           "Location class",
           "Typical place",

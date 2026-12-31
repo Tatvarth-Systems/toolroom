@@ -7,6 +7,7 @@ import { ADVICE, HAZARDS } from "./hazards";
 import {
   drawLabel,
   labelText,
+  needsMarkInUs,
   pictogramsOf,
   readAdvice,
   readHazards,
@@ -76,6 +77,23 @@ describe("signs and signal word", () => {
     expect(pictogramsOf(pick("H350 H317"))).toEqual([7, 8]);
   });
 
+  it("shows no exclamation mark beside the skull, except in the US", () => {
+    for (const codes of ["H301 H317", "H301 H319", "H331 H317 H319"]) {
+      expect(pictogramsOf(pick(codes))).toEqual([6]);
+      expect(needsMarkInUs(pick(codes))).toBe(true);
+    }
+    expect(needsMarkInUs(pick("H301 H312"))).toBe(false);
+    expect(needsMarkInUs(pick("H315"))).toBe(false);
+  });
+
+  it("knows both signal words of H242", () => {
+    const [heating] = readHazards("H242").found;
+    expect(variantsOf(heating).map(({ signal }) => signal)).toEqual([
+      "Danger",
+      "Warning",
+    ]);
+  });
+
   it("has no signal word for the weaker water hazards", () => {
     expect(signalOf(pick("H411"))).toBeUndefined();
     expect(signalOf(pick("H400 H411"))).toBe("Warning");
@@ -87,6 +105,11 @@ describe("advice", () => {
     expect(labelText(ADVICE["P303+P361+P353"])).toBe(
       "IF ON SKIN (or hair): Take off immediately all contaminated clothing. Rinse skin with water.",
     );
+    expect(labelText(ADVICE.P411)).toContain("... °C/...°F");
+    expect(labelText(ADVICE.P310)).toBe(
+      "Immediately call a POISON CENTER/doctor.",
+    );
+    expect(readAdvice("P301+P310").unknown).toEqual([]);
     expect(labelText(ADVICE.P280)).not.toContain("...");
   });
 
@@ -140,7 +163,11 @@ describe("drawLabel", () => {
   });
 
   it("starts from a fifteenth of the label", () => {
-    expect(usualSide({ width: 74, height: 52 })).toBeCloseTo(16, 1);
+    expect(usualSide({ width: 74, height: 52 })).toBe(16);
+    // The EU asks for 23, 32 and 46 mm on its larger labels.
+    expect(usualSide({ width: 105, height: 74 })).toBe(23);
+    expect(usualSide({ width: 148, height: 105 })).toBe(32);
+    expect(usualSide({ width: 210, height: 148 })).toBe(46);
   });
 
   it("escapes what people type", () => {

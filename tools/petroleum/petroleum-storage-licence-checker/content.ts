@@ -59,7 +59,7 @@ export const content = defineContent({
       heading: "Which form, and from whom",
       paragraphs: [
         "The district authority licenses small stores in drums: Form XII for class A up to 300 litres and Form XIII for class B up to 25,000. The rest goes to PESO. Form XIV is for tanks with a pump that fuels motor vehicles, such as a consumer pump in a transport yard. Form XV is for other tanks, and Form XVI for larger stores in drums.",
-        "Furnace oil up to 45,000 litres needs no licence, but rules remain: a steel tank, a wall around tanks above 5,000 litres, and a report to PESO before you store more than 5,000 litres. And it must not share a place with another class.",
+        "Furnace oil up to 45,000 litres needs no licence, but rules remain: a steel tank, a wall around tanks above 5,000 litres, and a one-time approval of your plans by PESO before you store more than 5,000 litres. And it must not share a place with another class.",
         "A draft of September 2026 would let the district fire officer, in place of the district authority, issue the no-objection certificate. It leaves these limits as they are. LPG and other gases in tanks follow the pressure vessel rules; for their filling limit, see the [LPG tank calculator](/tools/lpg-tank-calculator).",
       ],
     },

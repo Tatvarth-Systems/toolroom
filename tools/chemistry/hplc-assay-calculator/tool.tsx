@@ -20,6 +20,7 @@ import { spreadOf } from "../_kit/statistics";
 import {
   contentOf,
   onDriedBasis,
+  roundLike,
   standardStrength,
   strengthOf,
   type Solution,
@@ -151,8 +152,12 @@ const HplcAssayCalculator = () => {
         : undefined;
   const isDried = isRaw && Boolean(loss.number);
   const result = asIs && isDried ? onDriedBasis(asIs, loss.number ?? 0) : asIs;
-  const isBelow = Boolean(result && low.number && result < low.number);
-  const isAbove = Boolean(result && high.number && result > high.number);
+  const isBelow = Boolean(
+    result && low.number && roundLike(result, low.props.value) < low.number,
+  );
+  const isAbove = Boolean(
+    result && high.number && roundLike(result, high.props.value) > high.number,
+  );
   const hasLimit = Boolean(low.number || high.number);
   const isBadLimit = Boolean(
     low.number && high.number && low.number > high.number,
@@ -329,7 +334,7 @@ const HplcAssayCalculator = () => {
                     ? "Below the lower limit"
                     : isAbove
                       ? "Above the upper limit"
-                      : "Within the limits you entered"
+                      : "Within the limits, rounded to their decimals"
                   : undefined
               }
             />

@@ -27,6 +27,7 @@ import {
   MOST_RESULTS,
   readResults,
   RULES,
+  scoreOf,
   type RuleId,
 } from "./logic";
 
@@ -81,7 +82,7 @@ const ControlChartMaker = () => {
     Boolean(limits.deviation);
   const [center, spread] = [limits?.mean ?? 0, limits?.deviation ?? 0];
   const scores = isReady
-    ? results.map(({ value }) => (value - center) / spread)
+    ? results.map(({ value }) => scoreOf(value, center, spread))
     : [];
   const broken = checkRules(scores, rules, Number(perRun));
   const flagged = results

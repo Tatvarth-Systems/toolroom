@@ -58,12 +58,37 @@ describe("items that can be split", () => {
     ]);
   });
 
+  it("matches the examples in the Goods Manual of 2024", () => {
+    const rules = { ...SPLIT, quantity: 100 };
+    const bids = (b = "l", c = "m", d = "ml") => [
+      bid("A", 100),
+      bid("B", 110, b),
+      bid("C", 112, c),
+      bid("D", 115, d),
+    ];
+    expect(short(bids(), rules)).toEqual(["C 13", "D 13", "B 37", "A 37"]);
+    expect(short(bids("lx"), rules)).toEqual(["C 13", "D 13", "D 37", "A 37"]);
+    expect(short(bids("l", "m", "mlx"), rules)).toEqual([
+      "C 25",
+      "B 38",
+      "A 37",
+    ]);
+  });
+
+  it("stops at the quarter when many MSEs share a few pieces", () => {
+    const many = ["B", "C", "D", "E"].map((id) => bid(id, 105, "m"));
+    expect(short([bid("A", 100), ...many], { ...SPLIT, quantity: 4 })).toEqual([
+      "B 1",
+      "A 3",
+    ]);
+  });
+
   it("shares the quarter between several MSEs and loses nothing", () => {
     const awards = awardTender(
       [bid("A", 100), bid("B", 105, "m"), bid("C", 108, "m")],
       SPLIT,
     );
-    expect(awards.map(({ quantity }) => quantity)).toEqual([7, 6, 37]);
+    expect(awards.map(({ quantity }) => quantity)).toEqual([7, 7, 36]);
     const tonnes = awardTender(ANNEXURE, { ...SPLIT, isWhole: false });
     expect(tonnes.map(({ quantity }) => quantity)).toEqual([
       12.5, 18.75, 18.75,

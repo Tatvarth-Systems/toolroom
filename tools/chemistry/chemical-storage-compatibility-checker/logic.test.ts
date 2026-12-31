@@ -94,6 +94,44 @@ describe("compare", () => {
       expect(levelOf(one, other), `${one} ${other}`).toBe("apart");
   });
 
+  it("keeps apart what reacts although the groups look harmless", () => {
+    const pairs = [
+      ["Sodium metal", "Methanol"],
+      ["Sodium metal", "Chloroform"],
+      ["Lithium aluminium hydride", "Ethanol"],
+      ["Sodium metal", "Thionyl chloride"],
+      ["Oxygen", "Sodium metal"],
+      ["Potassium chlorate", "Ammonium chloride"],
+      ["Potassium chlorate", "Ammonium nitrate"],
+      ["Potassium permanganate", "Ammonium sulfate"],
+      ["Sodium azide", "Lead nitrate"],
+      ["Sodium azide", "Copper sulfate"],
+      ["Sodium azide", "Bleach"],
+      ["Hydrogen peroxide", "Mercury"],
+      ["Hydrogen peroxide", "Silver nitrate"],
+      ["Ammonia", "Mercury"],
+      ["Acetylene", "Copper sulfate"],
+      ["Calcium oxide", "Water"],
+      ["Sodium nitrite", "Potassium thiocyanate"],
+      ["Potassium permanganate", "Sodium metabisulfite"],
+      ["Nitric acid", "Urea"],
+      ["Sodium chlorate", "Glycine"],
+      ["White phosphorus", "Butyllithium"],
+      ["Butyllithium", "Water"],
+      ["Perchloric acid", "Sulfuric acid"],
+    ];
+    for (const [one, other] of pairs) {
+      expect(levelOf(one, other), `${one} ${other}`).toBe("apart");
+      expect(levelOf(other, one), `${other} ${one}`).toBe("apart");
+    }
+    expect(levelOf("Nitric acid", "Hydrogen peroxide")).toBe("tray");
+    expect(levelOf("Sodium hydroxide", "Ammonium chloride")).toBe("tray");
+  });
+
+  it("lets white phosphorus stay under water", () => {
+    expect(levelOf("White phosphorus", "Water")).toBeUndefined();
+  });
+
   it("gives each strong acid its own reason with permanganate", () => {
     const reasons = [
       ["Hydrochloric acid", /^Hydrochloric acid gives off chlorine/],

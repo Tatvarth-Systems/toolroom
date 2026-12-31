@@ -46,7 +46,17 @@ it("stops holding money back at the limit", () => {
   expect(near.retention).toBe(15_000);
   expect(near.isRetentionFull).toBe(true);
   expect(payBill({ ...BILL, retentionLimit: 20_000 }).retention).toBe(0);
-  expect(payBill({ ...BILL, retentionLimit: 60_000 }).isRetentionFull).toBe(
+  expect(payBill({ ...BILL, retentionLimit: 60_001 }).isRetentionFull).toBe(
     false,
   );
+});
+
+it("notices when a bill fills the limit exactly", () => {
+  const exact = payBill({ ...BILL, retentionLimit: 1e9 });
+  const full = payBill({
+    ...BILL,
+    retentionLimit: BILL.retained + exact.retention,
+  });
+  expect(full.retention).toBe(exact.retention);
+  expect(full.isRetentionFull).toBe(true);
 });

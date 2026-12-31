@@ -85,6 +85,26 @@ describe("reading a history", () => {
     expect(pickPoints(rows, false).points).toHaveLength(2);
   });
 
+  it("finds the well behind exact monthly totals", () => {
+    const curve = { initial: 100, decline: 0.3, b: 0 };
+    const text = Array.from({ length: 36 }, (_, month) => {
+      const [from, to] = [month, month + 1].map(
+        (one) => (Date.UTC(2023, one, 1) - Date.UTC(2023, 0, 1)) / 86_400_000,
+      );
+      const total =
+        produced(curve, to / 365.25) - produced(curve, from / 365.25);
+      return `1/${(month % 12) + 1}/${2023 + Math.floor(month / 12)}\t${total}`;
+    }).join("\n");
+    const { points, startDay } = pickPoints(
+      readHistory(text, true).rows,
+      false,
+    );
+    const fit = fitCurve(points, 0);
+    expect(startDay).toBe(15.5);
+    expect(rateAt(fit, -startDay / 365.25)).toBeCloseTo(100, 1);
+    expect(fit.decline).toBeCloseTo(0.3, 3);
+  });
+
   it("turns monthly totals into rates and takes bare figures as months", () => {
     expect(
       readHistory("Jan-25\t3100\nFeb-25\t2800\nMar-25\t3100", true).rows[1]

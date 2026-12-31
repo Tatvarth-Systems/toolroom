@@ -442,6 +442,10 @@ describe("tables in the copy match the calculators", () => {
         ["acid", "oxidizingAcid", "organicAcid", "solvent"],
       ],
       Alkali: ["base", ["acid", "oxidizingAcid", "organicAcid", "solvent"]],
+      "Reacts with water": [
+        "water",
+        ["acid", "oxidizingAcid", "organicAcid", "base", "solvent", "oxidizer"],
+      ],
       "Oxygen cylinder": ["oxidizingGas", ["flammableGas", "solvent"]],
     } as const;
     for (const [name] of rowsOf(storage)) {

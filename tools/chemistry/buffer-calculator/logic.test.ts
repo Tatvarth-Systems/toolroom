@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { readSubstance } from "../_kit/substance";
-import { BUFFERS, phAt, phOf, pkAt, planBuffer } from "./logic";
+import { BUFFERS, phAt, phOf, pkAt, planBuffer, stateAt } from "./logic";
 
 /** Finds a buffer by its id. */
 const buffer = (id: string) => BUFFERS.find(({ value }) => value === id)!;
@@ -138,4 +138,11 @@ describe("temperature", () => {
       ).toBeLessThan(0.08);
     }
   });
+});
+
+it("doesn't let the pKa of strong phosphate climb above that of a thin one", () => {
+  const phosphate = BUFFERS.find(({ value }) => value === "phosphate")!;
+  const pkOf = (molar: number) => stateAt(phosphate, 7.4, molar, 25).pks[1];
+  expect(pkOf(0.5)).toBeLessThan(pkOf(0.1));
+  expect(pkOf(2)).toBeLessThan(pkOf(0.1));
 });

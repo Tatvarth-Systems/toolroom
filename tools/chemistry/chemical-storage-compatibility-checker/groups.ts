@@ -40,7 +40,9 @@ type Entry = [
  * storage matrix of Georgia Tech's safety office, pairs marked "tray" the "O" entries for corrosives
  * and oxidizers in the US transport table (49 CFR 177.848), and oxygen the US rule for cylinders
  * (29 CFR 1910.253). Hypochlorite, cyanide and sulfide are split off because acid frees a toxic gas
- * from them. Read on 2026-12-30.
+ * from them. The matrix leaves water-reactive chemicals beside solvents open; Cornell's list of incompatible
+ * chemicals and PubChem's safety pages for sodium and lithium aluminium hydride keep them apart. Read on
+ * 2026-12-31.
  */
 const ENTRIES: readonly Entry[] = [
   [["cyanide"], ACIDS, "apart", "Acid frees hydrogen cyanide, a deadly gas"],
@@ -93,7 +95,7 @@ const ENTRIES: readonly Entry[] = [
   ],
   [
     ["oxidizingGas"],
-    [...BURNS, "flammableGas"],
+    [...BURNS, "flammableGas", "water"],
     "apart",
     "Oxygen feeds a fire. The US rule asks for 20 ft (6.1 m) or a fire-resistant wall 5 ft high",
   ],
@@ -159,6 +161,12 @@ const ENTRIES: readonly Entry[] = [
   ],
   [["base"], ["water"], "apart", "Alkali solutions contain water"],
   [
+    ["water"],
+    ["solvent", "combustible", "flammableGas"],
+    "apart",
+    "Reactive metals and hydrides react violently with alcohols and chlorinated solvents, and water can't be used on a fire",
+  ],
+  [
     ["toxic", "cyanide", "sulfide"],
     ["solvent", "toxicOrganic"],
     "apart",
@@ -180,10 +188,10 @@ const ENTRIES: readonly Entry[] = [
     ["acid"],
     ["oxidizingAcid"],
     "tray",
-    "Nitric with hydrochloric acid gives off toxic gases, so use separate trays",
+    "Nitric acid gives off toxic gases with hydrochloric acid, so use separate trays",
   ],
   [
-    ["acid", "base"],
+    ["acid", "oxidizingAcid", "base"],
     ["oxidizer"],
     "tray",
     "Corrosives and oxidizers must not meet in a leak",
@@ -426,6 +434,83 @@ const NONE = /^$/;
 /** Well-known pairs that the groups alone would miss or understate. */
 export const SPECIALS: readonly Special[] = [
   {
+    one: /^(sodium|potassium|lithium)$|hydride/,
+    other: /thionyl chloride|acetyl chloride/,
+    level: "apart",
+    reason: "Reactive metals and hydrides react violently with acid chlorides",
+  },
+  {
+    one: /^white phosphorus$/,
+    other: /butyllithium/,
+    level: "apart",
+    reason: "One is kept under water, the other must never meet water",
+  },
+  {
+    one: /perchloric/,
+    other: /sulfuric/,
+    level: "apart",
+    reason:
+      "Concentrated sulfuric acid takes the water out of perchloric acid, which can then explode",
+  },
+  {
+    one: /chlorate$|permanganate/,
+    other: /^ammonium/,
+    level: "apart",
+    reason: "Ammonium salts form explosive mixtures with this oxidizer",
+  },
+  {
+    one: /sodium azide/,
+    other: /^lead|^silver|^mercury|^copper/,
+    level: "apart",
+    reason: "Azide forms explosive solids with heavy metals",
+  },
+  {
+    one: /sodium azide/,
+    other: NONE,
+    groups: ["oxidizer", "bleach"],
+    level: "apart",
+    reason: "Oxidizers react violently with azide",
+  },
+  {
+    one: /sulfite|thiosulfate|thiocyanate|ferrocyanide/,
+    other: NONE,
+    groups: ["oxidizer", "bleach"],
+    level: "apart",
+    reason: "This salt is a reducer and can react violently with oxidizers",
+  },
+  {
+    // Organic solids that are harmless otherwise.
+    one: /^glycine$|^tris$|^urea$|acetate|citrate|oxalate|phthalate|edta/,
+    other: NONE,
+    groups: ["oxidizer", "bleach", "oxidizingAcid"],
+    level: "apart",
+    reason: "Oxidizers can set organic chemicals on fire",
+  },
+  {
+    one: /hydrogen peroxide/,
+    other: /^mercury|^silver|^lead|chromate|^iodine$/,
+    level: "apart",
+    reason: "Metals, their salts and iodine can break peroxide down violently",
+  },
+  {
+    one: /^ammonia$|^acetylene$/,
+    other: /^mercury|^silver|^copper/,
+    level: "apart",
+    reason: "It can form explosive solids with this metal or its salts",
+  },
+  {
+    one: /^calcium oxide$/,
+    other: /^water$/,
+    level: "apart",
+    reason: "Quicklime and water give off enough heat to start a fire",
+  },
+  {
+    one: /^(sodium|potassium|calcium) (hydroxide|oxide)$|^barium hydroxide/,
+    other: /^ammonium/,
+    level: "tray",
+    reason: "Strong alkali frees ammonia gas from ammonium salts",
+  },
+  {
     one: /hypochlorite/,
     other: /^ammoni|^urea$|amine/,
     level: "apart",
@@ -527,8 +612,9 @@ export const SPECIALS: readonly Special[] = [
   },
   {
     one: /^water$/,
-    other: NONE,
-    groups: ["water", "pyrophoric"],
+    // White phosphorus is the odd one: it is kept under water.
+    other: /butyllithium/,
+    groups: ["water"],
     level: "apart",
     reason: "Reacts with water",
   },

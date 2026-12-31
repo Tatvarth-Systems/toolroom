@@ -73,7 +73,7 @@ export const content = defineContent({
     {
       question: "Why is my batch heavier than planned?",
       answer:
-        "Because ingredients below 100% bring water or other matter along. Leave the share of the water or solvent blank, and the page reduces it by what came in with the others.",
+        "Because ingredients below 100% bring water or other matter along. Work with shares in percent and leave the one of the water or solvent blank. The page then reduces it by what came in with the others.",
     },
     {
       question: "Can I use litres?",

@@ -20,12 +20,13 @@ export const BARREL = 158.987294928;
 
 /**
  * Finds how much a liquid expands for each °C, from its density at 15°C. The constants are those of API
- * Standard 2540 (ASTM D1250-80, Tables 53A, 53B, 54A and 54B) as ABB's Flow-X manual prints them.
+ * Standard 2540 (ASTM D1250-80, Tables 53A, 53B, 54A and 54B) as ABB's Flow-X manual prints them. The
+ * transition from petrol to jet fuel ends at 787.5 kg/m³, as in OMNI's manual: there both equations meet.
  */
 export const expansion = (at15: number, table: FuelTable): number => {
   if (table === "crude") return 613.9723 / at15 ** 2;
   if (at15 < 770) return 346.4228 / at15 ** 2 + 0.4388 / at15;
-  if (at15 < 778) return 2680.3206 / at15 ** 2 - 0.00336312;
+  if (at15 < 787.5) return 2680.3206 / at15 ** 2 - 0.00336312;
   if (at15 < 839) return 594.5418 / at15 ** 2;
   return 186.9696 / at15 ** 2 + 0.4862 / at15;
 };

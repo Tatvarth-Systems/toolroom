@@ -32,6 +32,8 @@ const ALIASES: Readonly<Record<string, string>> = {
   "potassium metal": "potassium",
   "lithium metal": "lithium",
   "n-hexane": "hexane",
+  "lead nitrate": "lead(ii) nitrate",
+  "ammonium hydroxide": "ammonia",
   "hydrogen gas": "hydrogen",
   "oxygen gas": "oxygen",
 };

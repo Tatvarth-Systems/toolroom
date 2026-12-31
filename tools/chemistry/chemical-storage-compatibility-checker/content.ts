@@ -35,6 +35,7 @@ export const content = defineContent({
           ["Oxidizer", "Solvent, organic acid, organic poison"],
           ["Hypochlorite", "Every acid, ammonia, solvent"],
           ["Alkali", "Every acid, solvent"],
+          ["Reacts with water", "Water, acid, alkali, solvent, oxidizer"],
           ["Oxygen cylinder", "Fuel gas, solvent"],
         ],
       },
@@ -42,7 +43,7 @@ export const content = defineContent({
     {
       heading: "Pairs that have hurt people",
       paragraphs: [
-        "Bleach and acid give off chlorine. Bleach and ammonia form chloramines. Both happen in washrooms and water plants as well as in labs. Acid on cyanide or sulfide frees a gas that can kill in minutes. Nitric acid with acetone or alcohol can ignite or burst its bottle. Permanganate and glycerol catch fire on their own after a short delay. Chloroform and strong alkali react violently. The page knows these by name and names the reason.",
+        "Bleach and acid give off chlorine. Bleach and ammonia form chloramines. Both happen in washrooms and water plants as well as in labs. Acid on cyanide or sulfide frees a gas that can kill in minutes. Nitric acid with acetone or alcohol can ignite or burst its bottle. Permanganate and glycerol catch fire on their own after a short delay. Chloroform and strong alkali react violently, and so do sodium metal and chloroform. Sodium azide forms explosive solids with lead and copper. The page knows these by name and names the reason.",
       ],
     },
     {

@@ -1,8 +1,8 @@
 import { BARREL } from "../_kit/volume-correction";
 
 /**
- * KL in a tonne, from the conversion table in PPAC's Snapshot of India's Oil and Gas data (February
- * 2023), read on 2026-12-30.
+ * KL in a tonne, from the conversion table in PPAC's Snapshot of India's Oil and Gas data (November
+ * 2026), read on 2026-12-31.
  */
 export const PRODUCTS = [
   { value: "crude", label: "Crude oil", kl: 1.17 },

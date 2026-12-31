@@ -77,7 +77,7 @@ export const content = defineContent({
     {
       question: "How do I check that my tests work?",
       answer:
-        "For COD, dissolve 425 mg of dried potassium hydrogen phthalate in a litre: it should read 500 mg/L. For BOD, a 2% dilution of the glucose and glutamic acid solution should give 200 ± 37 mg/L.",
+        "For COD, dissolve 425 mg of dried potassium hydrogen phthalate in a litre: it should read 500 mg/L. For BOD, a 2% dilution of the glucose and glutamic acid solution should give 198 ± 30.5 mg/L after 5 days at 20°C. India's 1993 text for 3 days at 27°C asks for 200 ± 37 mg/L.",
     },
     {
       question: "When do I need seed?",

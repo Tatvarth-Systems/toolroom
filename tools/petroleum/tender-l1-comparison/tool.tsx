@@ -132,7 +132,7 @@ const TenderL1Comparison = () => {
           ? [
               {
                 level: "advice" as const,
-                text: "One bidder gets both shares. The memorandum doesn't deal with this case, so have it decided and recorded.",
+                text: "One bidder gets both shares, as an MSE and as a local supplier. The Goods Manual of 2024 provides for this.",
               },
             ]
           : []),

@@ -120,7 +120,9 @@ const ContractorBillCalculator = () => {
           ? [
               {
                 level: "advice" as const,
-                text: "The limit for retention is reached with this bill.",
+                text: paid.retention
+                  ? "The limit for retention is reached with this bill."
+                  : "The limit for retention was reached before this bill.",
               },
             ]
           : []),

@@ -33,6 +33,26 @@ describe("temperature and pressure", () => {
     expect(result.isWithin).toBe(true);
   });
 
+  it("explains a larger change as well as many small steps do", () => {
+    for (const [startCelsius, endCelsius] of [
+      [28, 25],
+      [20, 22],
+    ]) {
+      let bar = 123;
+      const step = (endCelsius - startCelsius) / 1000;
+      for (let count = 0; count < 1000; count += 1)
+        bar += barPerDegree(pipe, bar, startCelsius + count * step).rate * step;
+      const result = checkHold(pipe, {
+        startBar: 123,
+        endBar: bar,
+        startCelsius,
+        endCelsius,
+        length: 20,
+      });
+      expect(Math.abs(result.unexplained)).toBeLessThan(0.02);
+    }
+  });
+
   it("show a leak when nothing explains the drop", () => {
     const result = checkHold(pipe, {
       startBar: 120,
@@ -46,7 +66,7 @@ describe("temperature and pressure", () => {
     // The same water drained on purpose gives the same drop.
     const air = checkAir(pipe, {
       length: 20,
-      gauge: 119,
+      gauge: 119.5,
       celsius: 25,
       drop: 1,
       drained: result.litres,

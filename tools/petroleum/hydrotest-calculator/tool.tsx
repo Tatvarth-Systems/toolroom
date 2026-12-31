@@ -391,7 +391,7 @@ const HydrotestCalculator = () => {
             steps={[
               {
                 label: "B: water swells more than steel, in millionths per °C",
-                sum: `at ${formatNumber(endBar.number!, 1)} bar and ${formatNumber(endTemperature.number!, 1)} °C`,
+                sum: `halfway between start and end, at ${formatNumber((startBar.number! + endBar.number!) / 2, 1)} bar and ${formatNumber((startTemperature.number! + endTemperature.number!) / 2, 2)} °C`,
                 result: millionths(hold.b),
               },
               {

@@ -91,7 +91,7 @@ export const content = defineContent({
     {
       question: "Does it read shapefiles or DWG?",
       answer:
-        "No. Export the layer as KML or GeoJSON in your GIS or CAD program first. Every common one can do that.",
+        "No. Export the layer as KML or GeoJSON in your GIS or CAD program first. Most GIS programs can do that. In CAD it depends on the edition.",
     },
   ],
 });
