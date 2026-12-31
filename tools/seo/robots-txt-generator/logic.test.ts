@@ -142,6 +142,23 @@ describe("testPath", () => {
   });
 });
 
+describe("rules in other scripts and whole addresses", () => {
+  it("compares rules by their encoded length", () => {
+    const file = readRobots("User-agent: *\nDisallow: /चाय\nAllow: /*.html");
+    expect(testPath(file, "Googlebot", "/चाय/a.html").allowed).toBe(false);
+  });
+  it("takes the path of a pasted address", () => {
+    const text = writeRobots({
+      access: "all",
+      blocked: "https://example.com/cart\ncheckout",
+      allowed: "",
+      bots: [],
+      sitemaps: "",
+    });
+    expect(text).toContain("Disallow: /cart\nDisallow: /checkout");
+  });
+});
+
 describe("readRobots", () => {
   it("shares rules between names in a row, also across a sitemap line", () => {
     const { groups, sitemaps } = readRobots(

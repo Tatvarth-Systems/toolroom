@@ -136,6 +136,33 @@ describe("writeRedirects", () => {
   });
 });
 
+describe("rules that would get in each other's way", () => {
+  it("puts an address with a query before the bare one", () => {
+    const list = "/p.php /shop\n/p.php?id=12 /shop/kettle";
+    for (const format of ["apache", "next"] as const) {
+      const { text } = convert(format, list);
+      expect(text.indexOf("kettle")).toBeGreaterThan(0);
+      expect(text.indexOf("kettle")).toBeLessThan(text.lastIndexOf("/shop"));
+    }
+  });
+
+  it("leaves out a second domain with the same path", () => {
+    const list =
+      "https://old1.com/a https://new.com/x\nhttps://old2.com/a https://new.com/y";
+    for (const format of ["redirects-file", "shopify"] as const) {
+      const { text, left } = convert(format, list);
+      expect(text).not.toContain("https://new.com/y");
+      expect(left).toHaveLength(1);
+    }
+  });
+
+  it("knows what a port does", () => {
+    const list = "https://old.com:8080/a https://new.com/x";
+    expect(convert("next", list).text).not.toContain("8080");
+    expect(convert("cloudflare-bulk", list).left).toHaveLength(1);
+  });
+});
+
 describe("writeSiteMove", () => {
   const move = readSiteMove("example.com", "old.example", true)!;
 

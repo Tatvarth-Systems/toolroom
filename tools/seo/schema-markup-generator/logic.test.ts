@@ -75,6 +75,15 @@ describe("readHours", () => {
 describe("small readers", () => {
   it("reads prices, durations and zones", () => {
     expect(readPrice("₹1,250.50")).toBe(1250.5);
+    for (const [text, price] of [
+      ["249,50", 249.5],
+      ["49,90 €", 49.9],
+      ["1.250,50", 1250.5],
+      ["1,250", 1250],
+      ["₹1,25,000.50", 125000.5],
+      ["1.250.000", 1250000],
+    ] as const)
+      expect(readPrice(text), text).toBe(price);
     expect(readPrice("free")).toBeUndefined();
     expect(asDuration("90")).toBe("PT1H30M");
     expect(asDuration("60")).toBe("PT1H");
@@ -131,6 +140,15 @@ describe("output", () => {
 });
 
 describe("checkSchema", () => {
+  it("lets the last breadcrumb stand without its address", () => {
+    const kind = KINDS.find(({ value }) => value === "breadcrumb")!;
+    /** Tells whether Google's demands are met. */
+    const isFine = (steps: string) =>
+      checkSchema(kind, { steps }).every(({ level }) => level !== "missing");
+    expect(isFine("Tea | https://a.example/tea\nChai")).toBe(true);
+    expect(isFine("Tea\nChai | https://a.example/chai")).toBe(false);
+  });
+
   /** Changes some values of an example and lists the problems. */
   const problems = (value: string, change: Record<string, string>) =>
     checkSchema(kind(value), { ...kind(value).example, ...change })

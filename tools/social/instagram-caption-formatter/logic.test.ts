@@ -33,6 +33,14 @@ describe("formatCaption", () => {
 });
 
 describe("pullTags", () => {
+  it("leaves the word when a tag ends a sentence", () => {
+    expect(pullTags("We bake fresh #sourdough.").rest).toBe(
+      "We bake fresh sourdough.",
+    );
+    expect(pullTags("We love #Pune!").rest).toBe("We love Pune!");
+    expect(pullTags("Great day! #sun #fun").rest.trim()).toBe("Great day!");
+  });
+
   it("keeps links whole", () => {
     expect(pullTags("https://a.example/#x #y").rest.trim()).toBe(
       "https://a.example/#x",

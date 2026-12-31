@@ -54,7 +54,7 @@ export const content = defineContent({
     {
       question: "How do I turn upside-down text back to normal?",
       answer:
-        "Paste it into the box. The first row turns it again, which brings back the original. The Fancy Text Remover does the same with one button.",
+        "Paste it into the box. The first row turns it again, which brings back the original. The Fancy Text Remover offers a button for it when it recognizes a turned text.",
     },
     {
       question: "Why do some capitals look odd?",

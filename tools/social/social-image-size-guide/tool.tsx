@@ -16,6 +16,7 @@ import { isOpen, usePictures } from "@/tools/image/_kit/use-pictures";
 
 import {
   IMAGE_SIZES,
+  limitText,
   shapeText,
   SIZE_PLATFORMS,
   type ImageSize,
@@ -87,7 +88,7 @@ const SizeRow = ({
           <p className="text-xs text-muted">
             {shapeText(size)}
             {size.isRound && ", cut to a circle"}
-            {size.most && `, up to ${formatBytes(size.most)}`}
+            {size.most && `, up to ${limitText(size.most)}`}
             {" · "}
             {size.source ? (
               <ExternalLink

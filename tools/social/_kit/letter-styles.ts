@@ -150,18 +150,30 @@ const SIGNS_BACK: ReadonlyMap<string, string> = new Map(
   pairs(`${DIGITS}+-=()`, (name) => SIGNS.has(name)),
 );
 
+/** Counts the marks on a letter without the lines that this kit draws, each taken once. */
+export const countAccents = (marks: string): number =>
+  marks.length -
+  Object.values(LINES).filter((line) => marks.includes(line)).length;
+
+/** Small capitals that can't be mistaken for anything else. The one for q is also a letter of Navajo. */
+const SMALL_CAPITALS = /[ᴀʙᴄᴅᴇꜰɢʜɪᴊᴋʟᴍɴᴏᴘʀꜱᴛᴜᴠᴡʏᴢ]/u;
+
 const ALL_LINES = new RegExp(`[${Object.values(LINES).join("")}]`, "gu");
 
 /** Turns styled letters back into plain ones and takes out lines through or around them. */
-export const toPlain = (text: string, withSigns = false): string =>
-  Array.from(
+export const toPlain = (text: string, withSigns = false): string => {
+  const isSmall = SMALL_CAPITALS.test(text);
+  return Array.from(
     // An accent or a sign such as ≠ may be stored in two parts, which belong together.
     text.normalize("NFC").replace(ALL_LINES, ""),
     (letter) =>
-      BACK.get(letter) ??
-      (withSigns ? SIGNS_BACK.get(letter) : undefined) ??
-      letter,
+      letter === "ǫ" && !isSmall
+        ? letter
+        : (BACK.get(letter) ??
+          (withSigns ? SIGNS_BACK.get(letter) : undefined) ??
+          letter),
   ).join("");
+};
 
 /** Tells whether text contains styled letters or lines. */
 export const hasStyle = (text: string): boolean =>

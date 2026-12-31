@@ -1,6 +1,7 @@
 /**
  * Sources that Google Analytics sorts into a channel by name. From "GA4 default channel group
  * sources and categories", linked at https://support.google.com/analytics/answer/9756891, read on 2026-12-24.
+ * Written in small letters, because the rules ignore case.
  */
 export const CHANNEL_SOURCES = {
   social: new Set(
@@ -8,8 +9,8 @@ export const CHANNEL_SOURCES = {
 43things.com
 51.com
 5ch.net
-Hatena
-ImageShack
+hatena
+imageshack
 academia.edu
 activerain
 activerain.com
@@ -729,8 +730,8 @@ yandex.uz
 zen.yandex.ru`.split("\n"),
   ),
   shopping: new Set(
-    `Google Shopping
-IGShopping
+    `google shopping
+igshopping
 aax-us-east.amazon-adsystem.com
 aax.amazon-adsystem.com
 alibaba

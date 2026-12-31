@@ -1,7 +1,7 @@
 import type { CountRule } from "./count";
 
 /** When all figures below were last compared with their sources. */
-export const PLATFORMS_CHECKED = "2026-12-24";
+export const PLATFORMS_CHECKED = "2026-12-31";
 
 /**
  * How sure a figure is:
@@ -88,7 +88,7 @@ export const TEXT_LIMITS = [
     basis: "reported",
   },
   {
-    // The limit for videos sent through TikTok's own interface for apps.
+    // The limit for videos sent through TikTok's own interface for apps. The page didn't open on 2026-12-31.
     id: "tiktok",
     platform: "TikTok",
     part: "Video caption",
@@ -197,7 +197,7 @@ export const textLimit = (id: TextLimitId): TextLimit =>
   TEXT_LIMITS.find((entry) => entry.id === id) as TextLimit;
 
 /**
- * Most hashtags and mentions on one Instagram post.
+ * Most hashtags and mentions on one Instagram post. The reference for apps still named 30 hashtags on 2026-12-31.
  * Hashtags: https://help.instagram.com/351460621611097 ("You can use up to 5 tags on a post").
  * Mentions: the reference of the Instagram API, as for the caption above.
  */

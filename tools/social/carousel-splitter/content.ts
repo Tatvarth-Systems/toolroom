@@ -34,7 +34,7 @@ export const content = defineContent({
     {
       heading: "What the platforms allow",
       paragraphs: [
-        "Instagram takes [up to 20 photos and videos](https://help.instagram.com/269314186824048) in one post, and the shape you choose there applies to all of them. That is why this tool stops at 20. Other apps have limits of their own, which are often lower, so check them before you design a long story.",
+        "Instagram takes [up to 20 photos and videos](https://help.instagram.com/269314186824048) in one post, and the shape you choose there applies to all of them. Newer versions of the app are reported to allow mixed shapes, but a picture that runs on needs one shape. This tool stops at 20 for that reason. Other apps have limits of their own, which are often lower, so check them before you design a long story.",
         "On LinkedIn, documents are the usual way to get pages to swipe through. Put the slides into one file with [Images to PDF](/tools/images-to-pdf) and upload that. This page isn't connected to any of these platforms. It hands you ordinary picture files.",
       ],
     },

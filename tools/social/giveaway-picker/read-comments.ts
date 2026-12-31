@@ -23,6 +23,11 @@ const BUTTON =
   /^(?:reply|like|edited|pinned.*|see translation|translate.*|read more|show less|(?:view|hide|show).*repl(?:y|ies).*|[\d,.]+[km]? (?:likes?|repl(?:y|ies)))$/i;
 const COUNT = /^[\d,.]+[km]?$/i;
 
+/** Longest line that is taken for a name with spaces, such as "Asha Rao". */
+const LONGEST_NAME = 60;
+/** Lines per time from which on a time is part of what people wrote and not of the page. */
+const MOST_PER_TIME = 8;
+
 /** Takes the @ and spaces off a name. */
 const cleanName = (name: string): string => name.trim().replace(/^@/, "");
 
@@ -44,8 +49,45 @@ const readTable = (text: string): Comment[] | undefined => {
   }));
 };
 
+/** Tells whether a line could be a name with spaces in it. */
+const isFullName = (line: string): boolean =>
+  line.length <= LONGEST_NAME &&
+  !/^@|:/.test(line) &&
+  !BUTTON.test(line) &&
+  !COUNT.test(line) &&
+  !TIME_LINE.test(line);
+
+/** Reads comments whose time stands below them, as on Facebook: name, comment, time. Returns nothing for other lists. */
+const readTimeLast = (all: readonly string[]): Comment[] | undefined => {
+  const lines = all.filter((line) => !BUTTON.test(line));
+  const times = lines.filter((line) => TIME_LINE.test(line)).length;
+  if (
+    !times ||
+    times * MOST_PER_TIME < lines.length ||
+    !TIME_LINE.test(lines.at(-1) ?? "") ||
+    TIME_LINE.test(lines[1] ?? "") ||
+    lines.some((line) => !TIME_LINE.test(line) && NAME_AND_TIME.test(line))
+  )
+    return undefined;
+  const comments: Comment[] = [];
+  let parts: string[] = [];
+  for (const line of lines) {
+    if (!TIME_LINE.test(line)) {
+      parts.push(line);
+      continue;
+    }
+    const [name, ...rest] = parts;
+    if (name) comments.push({ name: cleanName(name), text: rest.join(" ") });
+    parts = [];
+  }
+  return comments;
+};
+
 /** Reads comments copied from a page, where a name is followed by "2d" or "3 days ago". */
 const readPage = (lines: readonly string[]): Comment[] | undefined => {
+  const isPage =
+    lines.filter((line) => TIME_LINE.test(line)).length * MOST_PER_TIME >=
+    lines.length;
   const comments: Comment[] = [];
   let times = 0;
   let parts: string[] = [];
@@ -63,7 +105,10 @@ const readPage = (lines: readonly string[]): Comment[] | undefined => {
       times += 1;
       close();
       comments.push({ name: cleanName(together[1]), text: "" });
-    } else if (HANDLE.test(line) && !COUNT.test(line) && TIME_LINE.test(next)) {
+    } else if (
+      TIME_LINE.test(next) &&
+      ((HANDLE.test(line) && !COUNT.test(line)) || (isPage && isFullName(line)))
+    ) {
       times += 1;
       close();
       comments.push({ name: cleanName(line), text: "" });
@@ -100,7 +145,7 @@ export const readComments = (
   const lines = splitLines(text)
     .map((line) => line.trim())
     .filter(Boolean);
-  const page = readPage(lines);
+  const page = readTimeLast(lines) ?? readPage(lines);
   if (page) return { layout: "page", comments: page };
   return {
     layout: "lines",

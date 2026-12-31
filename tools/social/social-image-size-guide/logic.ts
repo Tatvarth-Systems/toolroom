@@ -1,7 +1,6 @@
-import { formatBytes } from "@/tools/data/_table/format";
 import type { Size } from "@/tools/image/_kit/size-plan";
 
-import { fitTo, type ImageSize } from "../_kit/image-sizes";
+import { fitTo, limitText, type ImageSize } from "../_kit/image-sizes";
 
 export type Verdict = { level: "good" | "advice" | "problem"; text: string };
 
@@ -20,7 +19,7 @@ export const judge = (
     scale > 1.05 && `has to be enlarged ${scale.toFixed(1)} times`,
     size.most &&
       picture.bytes > size.most &&
-      `the file is larger than ${formatBytes(size.most)}`,
+      `the file is larger than ${limitText(size.most)}`,
   ].filter((part) => typeof part === "string");
   if (!parts.length)
     return {

@@ -30,6 +30,6 @@ export const meta = defineTool({
     "youtube-banner-maker",
   ],
   addedAt: "2026-12-24",
-  updatedAt: "2026-12-24",
+  updatedAt: "2026-12-30",
   status: "stable",
 });

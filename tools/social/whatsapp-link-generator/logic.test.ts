@@ -29,6 +29,19 @@ describe("readPhone", () => {
     expect(readPhone("+44 (0)7700 900123", INDIA).number).toBe("447700900123");
   });
 
+  it("checks complete numbers too", () => {
+    expect(readPhone("+91 98765 4321", INDIA).warning).toContain("10 digits");
+    expect(readPhone("+91 098765 43210", INDIA)).toEqual({
+      number: "919876543210",
+    });
+    expect(readPhone("+61 412 345 67", INDIA).warning).toContain("Australia");
+  });
+
+  it("keeps the zero of an Italian landline", () =>
+    expect(readPhone("06 1234 5678", country("Italy")).number).toBe(
+      "390612345678",
+    ));
+
   it("points out numbers with the wrong length", () => {
     expect(readPhone("98765 4321", INDIA).warning).toContain("10 digits");
     expect(readPhone("12", INDIA).error).toBeTruthy();

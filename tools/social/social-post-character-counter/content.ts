@@ -14,7 +14,7 @@ export const content = defineContent({
       paragraphs: [
         "Platforms don't agree on what a character is, so one post can fit in one place and be too long in another, even at the same limit. X gives each emoji the weight of two characters, and does the same for Chinese, Japanese and Korean letters. Every link counts as 23 there, whether it is short or fills three lines. In Hindi, X counts vowel signs on their own, which makes `नमस्ते` six characters.",
         "Threads follows another idea: its rules for apps count an emoji by its size in bytes, so a single 😀 takes four. Bluesky counts what you see, so a family emoji made of seven parts is one. Mastodon counts links as 23 and leaves out the server name of a mention. This counter applies each of these rules to the same text at the same time.",
-        "Some platforms publish a limit but not how they count. For those the tool uses the way that gives the highest number. If the bar says your text fits, there should be no surprise when you post it.",
+        "Some platforms publish a limit but not how they count. For those the tool takes most emoji for two characters or more, which is on the careful side. If the bar says your text fits, a surprise is unlikely when you post it.",
       ],
       table: {
         caption: "How the same text counts on four platforms",

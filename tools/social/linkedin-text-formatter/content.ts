@@ -47,7 +47,7 @@ export const content = defineContent({
     {
       question: "Why do some letters stay plain?",
       answer:
-        "Unicode has bold and italic forms only for the 26 English letters, and bold ones for digits. Accented letters and other alphabets have none, so they are left as they are.",
+        "Unicode has bold and italic forms only for the 26 English letters and Greek, and bold ones for digits. Accented letters and other alphabets have none, and this tool leaves Greek alone, so they are left as they are.",
     },
     {
       question: "Why do I see boxes instead of letters?",

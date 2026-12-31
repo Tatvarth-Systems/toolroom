@@ -26,6 +26,6 @@ export const meta = defineTool({
   icon: Keyboard,
   related: ["mouse-tester", "typing-test", "screen-tester", "microphone-test"],
   addedAt: "2026-12-28",
-  updatedAt: "2026-12-28",
+  updatedAt: "2026-12-30",
   status: "stable",
 });

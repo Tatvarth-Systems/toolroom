@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { flipText } from "../_kit/flip";
 import { glitchText } from "../_kit/glitch";
+import { applyLine } from "../_kit/letter-styles";
 import { DEFAULT_REMOVER_OPTIONS, looksFlipped, makePlain } from "./logic";
 
 /** Cleans with the usual options. */
@@ -20,6 +21,19 @@ describe("makePlain", () => {
   it("takes piles of marks off, but keeps accents", () => {
     expect(plain(glitchText("Glitch", 3))).toBe("Glitch");
     expect(plain("café Tiếng Việt ≠ ñ")).toBe("café Tiếng Việt ≠ ñ");
+  });
+
+  it("keeps accents under one or more lines", () => {
+    for (const text of ["Tiếng Việt", "ẹ̀kọ́", "Résumé of José", "a ≠ b"]) {
+      const struck = applyLine(text, "strike");
+      expect(plain(struck)).toBe(text.normalize("NFC"));
+      expect(plain(applyLine(struck, "underline"))).toBe(text.normalize("NFC"));
+    }
+  });
+
+  it("takes a small capital q for one only among small capitals", () => {
+    expect(plain("Diné bizaad: hózhǫ́ ǫ")).toBe("Diné bizaad: hózhǫ́ ǫ");
+    expect(plain("ǫᴜɪᴄᴋ")).toBe("quick");
   });
 
   it("leaves other scripts, emoji and signs alone", () => {

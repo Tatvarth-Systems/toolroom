@@ -75,6 +75,20 @@ describe("readYoutube", () => {
   });
 });
 
+describe("embed addresses without a video", () => {
+  it("reads a playlist and a live channel", () => {
+    expect(
+      readYoutube(`https://www.youtube.com/embed/videoseries?list=${LIST}`),
+    ).toEqual({ kind: "playlist", id: LIST });
+    const channel = `UC${"a".repeat(22)}`;
+    expect(
+      readYoutube(
+        `https://www.youtube.com/embed/live_stream?channel=${channel}`,
+      ),
+    ).toEqual({ kind: "channel", path: `channel/${channel}` });
+  });
+});
+
 describe("times", () => {
   it("reads and writes them", () => {
     expect(readTime("2:30")).toBe(150);

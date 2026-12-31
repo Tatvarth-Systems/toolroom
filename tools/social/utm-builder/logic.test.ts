@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 
+import { CHANNEL_SOURCES } from "./channel-sources";
 import {
   buildLinks,
   channelOf,
@@ -60,6 +61,14 @@ describe("tidyValue", () => {
 });
 
 describe("channelOf", () => {
+  it("ignores capitals, as Google does", () => {
+    for (const list of Object.values(CHANNEL_SOURCES))
+      for (const source of list) expect(source).toBe(source.toLowerCase());
+    expect(
+      channelOf({ source: "IGShopping", medium: "Social", campaign: "" }),
+    ).toBe("Organic Shopping");
+  });
+
   it.each([
     ["facebook", "post", "", "Organic Social"],
     ["x", "social", "", "Organic Social"],

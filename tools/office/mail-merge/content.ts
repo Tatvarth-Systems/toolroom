@@ -67,7 +67,7 @@ export const content = defineContent({
     {
       question: "Is my list of people uploaded?",
       answer:
-        "No. The template and the list are read on your device, and the letters are made there. You can switch off your internet connection once the page has loaded and it still works.",
+        "No. The template and the list are read on your device, and the letters are made there. Once you have opened your files and seen a preview, you can even switch off your internet connection.",
     },
     {
       question: "Can I get PDF files?",

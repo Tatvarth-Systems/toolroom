@@ -26,6 +26,6 @@ export const meta = defineTool({
   icon: Grid3x3,
   related: ["printable-planner", "timetable-maker", "print-size-calculator"],
   addedAt: "2026-12-28",
-  updatedAt: "2026-12-28",
+  updatedAt: "2026-12-30",
   status: "stable",
 });

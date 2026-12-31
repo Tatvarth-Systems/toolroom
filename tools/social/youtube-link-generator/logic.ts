@@ -37,6 +37,9 @@ export const writeTime = (total: number): string => {
     : `${minutes}:${tail}`;
 };
 
+/** Words in the place of an ID that are as long as one. */
+const NOT_IDS: ReadonlySet<string> = new Set(["videoseries", "live_stream"]);
+
 /** Finds out which video, playlist or channel a link leads to. */
 export const readYoutube = (text: string): Target | undefined => {
   const input = text.trim();
@@ -62,7 +65,10 @@ export const readYoutube = (text: string): Target | undefined => {
     return { kind: "channel", path: decodeURI(parts[0]) };
   else if (/^(?:channel|c|user)$/.test(parts[0] ?? "") && parts[1])
     return { kind: "channel", path: `${parts[0]}/${parts[1]}` };
-  if (id && VIDEO_ID.test(id))
+  const channel = url.searchParams.get("channel");
+  if (id === "live_stream" && channel && /^UC[\w-]{22}$/.test(channel))
+    return { kind: "channel", path: `channel/${channel}` };
+  if (id && VIDEO_ID.test(id) && !NOT_IDS.has(id))
     return {
       kind: "video",
       id,

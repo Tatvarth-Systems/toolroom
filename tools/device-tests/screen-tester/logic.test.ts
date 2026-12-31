@@ -24,6 +24,17 @@ describe("refresh rate", () => {
     expect(refreshRate(frames(143.9))).toBe(144);
     expect(refreshRate(frames(200))).toBe(200);
   });
+  it("tells close rates apart", () => {
+    for (const rate of [70, 72, 75, 165, 170, 175, 180, 280, 360])
+      expect(refreshRate(frames(rate))).toBe(rate);
+  });
+  it("copes with whole milliseconds and skipped frames", () => {
+    for (const rate of [60, 120, 144, 240]) {
+      const times = frames(rate).map(Math.round);
+      expect(refreshRate(times)).toBe(rate);
+      expect(refreshRate(times.filter((_, index) => index % 20))).toBe(rate);
+    }
+  });
   it("needs enough frames", () =>
     expect(refreshRate(frames(60, 10))).toBeUndefined());
 });

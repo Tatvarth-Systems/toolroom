@@ -32,6 +32,6 @@ export const meta = defineTool({
     "open-graph-preview",
   ],
   addedAt: "2026-12-28",
-  updatedAt: "2026-12-28",
+  updatedAt: "2026-12-30",
   status: "stable",
 });

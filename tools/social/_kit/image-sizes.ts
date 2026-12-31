@@ -34,6 +34,9 @@ const PINTEREST =
   "https://help.pinterest.com/en/business/article/pinterest-product-specs";
 const MASTODON = "https://docs.joinmastodon.org/user/profile/";
 
+/** Writes a file limit the way the platforms do, such as 50 MB. */
+export const limitText = (bytes: number): string => `${bytes / MB} MB`;
+
 /** Picture sizes of each platform. Review them every January and July, together with the limits in `platforms.ts`. */
 export const IMAGE_SIZES: readonly ImageSize[] = [
   {
@@ -362,6 +365,8 @@ export const IMAGE_SIZES: readonly ImageSize[] = [
     kind: "cover",
     width: 1500,
     height: 500,
+    most: 1 * MB,
+    note: "Only the file size is an official limit.",
     basis: "reported",
   },
 ];

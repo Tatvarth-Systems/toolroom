@@ -73,6 +73,12 @@ export const releaseKey = (
   };
 };
 
+/** Notes a key that is pressed and let go at once, as Caps Lock on a Mac, which reports only that the lock went on or off. */
+export const tapKey = (
+  test: KeyTest,
+  key: { code: string; key: string; time: number },
+): KeyTest => releaseKey(pressKey(test, key), key);
+
 /** Lets go of all keys, as when the visitor leaves the window. */
 export const releaseAll = (test: KeyTest): KeyTest =>
   test.held.length ? { ...test, held: [] } : test;

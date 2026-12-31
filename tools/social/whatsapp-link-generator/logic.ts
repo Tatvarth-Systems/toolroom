@@ -1,4 +1,4 @@
-import type { Country } from "./countries";
+import { COUNTRIES, type Country } from "./countries";
 
 export type Phone = {
   /** Country code and number, digits only, as wa.me wants them. */
@@ -12,6 +12,15 @@ export type Phone = {
 const LONGEST = 15;
 const SHORTEST = 7;
 
+/** Finds the country of a complete number. The chosen one comes first, as some share a code. */
+const countryOf = (number: string, chosen: Country): Country | undefined =>
+  [chosen, ...COUNTRIES.toSorted((a, b) => b.code.length - a.code.length)].find(
+    ({ code }) => number.startsWith(code),
+  );
+
+/** Italian landlines keep their first zero when they are called from abroad. */
+const KEEPS_ZERO = "39";
+
 /** Reads a phone number in any usual spelling and writes it with the country code. */
 export const readPhone = (text: string, country: Country): Phone => {
   const typed = text.trim().replace(/^tel:/i, "");
@@ -22,9 +31,16 @@ export const readPhone = (text: string, country: Country): Phone => {
   // In +44 (0)20 the zero is only for calls inside the country.
   const digits = typed.replace(/\(0\)/g, "").replace(/\D/g, "");
   let number: string;
-  if (isFull) number = digits.replace(/^00/, "");
-  else {
-    const local = digits.replace(/^0+/, "");
+  let from: Country | undefined = country;
+  if (isFull) {
+    number = digits.replace(/^00/, "");
+    from = countryOf(number, country);
+    // +91 098765 43210 has the zero for calls inside the country as well.
+    if (from?.digits && number.length === from.code.length + from.digits + 1)
+      number = from.code + number.slice(from.code.length).replace(/^0/, "");
+  } else {
+    const local =
+      country.code === KEEPS_ZERO ? digits : digits.replace(/^0+/, "");
     const hasCode =
       country.digits !== undefined &&
       local.startsWith(country.code) &&
@@ -33,12 +49,12 @@ export const readPhone = (text: string, country: Country): Phone => {
   }
   if (number.length < SHORTEST) return { error: "This number is too short" };
   if (number.length > LONGEST) return { error: "This number is too long" };
-  const length = number.length - country.code.length;
+  const length = number.length - (from?.code.length ?? 0);
   return {
     number,
     warning:
-      !isFull && country.digits !== undefined && length !== country.digits
-        ? `Mobile numbers in ${country.name} have ${country.digits} digits, this one has ${length}. Check it before you share the link.`
+      from?.digits !== undefined && length !== from.digits
+        ? `Mobile numbers in ${from.name} have ${from.digits} digits, this one has ${length}. Check it before you share the link.`
         : undefined,
   };
 };

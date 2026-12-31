@@ -20,7 +20,7 @@ export const content = defineContent({
       paragraphs: [
         "The clean slant has no serifs and matches the look of phone apps. The other one has serifs and resembles a printed novel. Both exist in bold as well, and one row adds an underline for titles.",
         "Look closely at the serif version and you may notice that the `h` comes from elsewhere. When Unicode added the italic alphabet, a slanted `h` already existed as the sign for Planck's constant in physics, `ℎ`. So the place in the alphabet was left empty, and everyone uses the physicist's letter. This generator does the same, while simpler ones leave a hole or a box in the middle of the word.",
-        "There are no italic digits in Unicode. A year or a price stays upright, and the note under each row reminds you.",
+        "There are no italic digits in Unicode. A year or a price stays upright, and a note under the rows reminds you.",
       ],
     },
     {

@@ -35,7 +35,7 @@ export const content = defineContent({
       heading: "Tiny text in a bio",
       paragraphs: [
         "Small capitals are the most readable of the three and look calm next to normal text. They suit a tagline or the name of a place. Raised text is popular as a whisper after a sentence, ˡⁱᵏᵉ ᵗʰⁱˢ, and hard to read for anyone with weak eyesight, so don't hide conditions or prices in it. If your advertising needs small print, write it in normal letters.",
-        "In lowered text, half of the alphabet is missing, and words come out as a mix of sizes. The note under the row lists the letters concerned, so you can choose another word. Screen readers treat all of these letters poorly. To switch a whole text to normal capitals, use the [Case Converter](/tools/case-converter). To find out what a strange small letter is, paste it into the [Unicode Inspector](/tools/unicode-inspector).",
+        "In lowered text, a third of the small letters and all capitals are missing, and words come out as a mix of sizes. The note under the row lists the letters concerned, so you can choose another word. Screen readers treat all of these letters poorly. To switch a whole text to normal capitals, use the [Case Converter](/tools/case-converter). To find out what a strange small letter is, paste it into the [Unicode Inspector](/tools/unicode-inspector).",
       ],
     },
   ],
@@ -59,7 +59,7 @@ export const content = defineContent({
     {
       question: "Why do some letters stay large in subscript?",
       answer:
-        "Unicode has lowered forms for only 17 letters. For b, c, d, f, g and some others there is none, so they stay in normal size.",
+        "Unicode long had lowered forms for only 17 small letters. In 2026 it added w, y and z, but few fonts can show them yet, so they stay in normal size here. For b, c, d, f, g and q there is none.",
     },
     {
       question: "Is small text good for terms and conditions?",

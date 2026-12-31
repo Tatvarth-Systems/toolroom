@@ -29,14 +29,14 @@ export const content = defineContent({
     {
       heading: "What each server can do",
       paragraphs: [
-        "Old shop systems use addresses such as `/product.php?id=12`. The part after the question mark is where many rules fail, because simple redirect formats only look at the path. Apache, Nginx and Next.js can look at it. The `_redirects` file and Cloudflare's bulk list can't. Lines that a format can't express are listed separately here instead of being dropped in silence.",
+        "Old shop systems use addresses such as `/product.php?id=12`. The part after the question mark is where many rules fail, because simple redirect formats only look at the path. Apache, Nginx and Next.js can look at it. The `_redirects` file on Cloudflare Pages and Cloudflare's bulk list can't. Netlify can in its own `_redirects` file, but with a different kind of rule that this page doesn't write. Lines that a format can't express are listed separately here instead of being dropped in silence.",
         "Every rule matches one exact page. The plain `Redirect` command of Apache works on beginnings: a rule for /shop also catches /shop/tea, which surprises many people. The rules written here don't do that. They do accept the address with and without a slash at the end.",
       ],
     },
     {
       heading: "Moving a whole domain",
       paragraphs: [
-        "Choose Whole site to send http to https, www to the bare domain or an old domain to a new one. Everything leads to the final address in a single step and the path is kept. Two separate rules, first to https and then to www, would make each visitor wait twice.",
+        "Choose Whole site to send http to https, www to the bare domain or an old domain to a new one. Everything leads to the final address in a single step and the path is kept. For Next.js and Cloudflare, the step from http to https is a setting of the host. Two separate rules, first to https and then to www, would make each visitor wait twice.",
         "The old domain has to stay registered and needs a valid certificate, or browsers show a warning before the redirect can work. If the single pages have new addresses as well, use the [Redirect Mapper](/tools/redirect-mapper) to pair them first.",
       ],
     },

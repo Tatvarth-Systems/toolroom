@@ -13,7 +13,7 @@ export const content = defineContent({
       heading: "See the page the way a visitor does",
       paragraphs: [
         "Somebody who opens your profile for the first time sees nine to twelve small pictures at once and decides in a moment whether to stay. Single posts can be good and still clash there: three dark photos side by side, or the same face four times. Such things only show up when the pictures lie next to each other.",
-        "The grid here uses the tall 3:4 previews that Instagram introduced in early 2025, according to press reports. Square and wide pictures lose something at the sides. Tap a post and move the slider to find a good part. You then set the same part in the app when you post, as this page has no connection to it.",
+        "The grid here uses the tall 3:4 previews that Instagram introduced in early 2025, according to press reports. Square and wide pictures lose something at the sides. Tap a post and move the slider to find a good part. You then set the same part in the app when you post, as this page has no connection to it. Newer versions of the app can also reorder posts and change the shown part later, according to press reports.",
       ],
     },
     {

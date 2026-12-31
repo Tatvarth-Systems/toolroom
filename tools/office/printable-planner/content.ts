@@ -58,7 +58,7 @@ export const content = defineContent({
     {
       question: "Can I make a planner for a whole month?",
       answer:
-        "Yes. Choose Day and up to 31 pages, or Week and five pages. For a view of the whole month on one page, use the [printable calendar](/tools/printable-calendar).",
+        "Yes. Choose Day and up to 31 pages, or Week and five pages, or six for a month that touches six weeks. For a view of the whole month on one page, use the [printable calendar](/tools/printable-calendar).",
     },
     {
       question: "Are there pages without dates?",

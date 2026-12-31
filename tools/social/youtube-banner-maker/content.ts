@@ -6,7 +6,7 @@ export const content = defineContent({
     "Write the name of your channel and one short line about it.",
     "Choose a color, a gradient or a wide photo with a calm middle.",
     "Look at the previews for computer, tablet, phone and TV.",
-    "Download the banner and add it in YouTube Studio under the settings of your channel.",
+    "Download the banner and add it in YouTube Studio under Customization, Profile.",
   ],
   sections: [
     {

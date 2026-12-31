@@ -39,6 +39,18 @@ const formatNotes = (
     format === "redirects-file" &&
       lines.some((line) => line.length > 1000) &&
       "Cloudflare skips lines with more than 1,000 characters.",
+    format === "redirects-file" &&
+      lines.some((line) => /\s30[78]$/.test(line)) &&
+      "Netlify doesn't support 307 and 308 in this file. Choose 302 or 301 there.",
+    format === "redirects-file" &&
+      lines.some((line) => {
+        const [from, to] = line.split(/\s+/);
+        return from.replace(/\/$/, "") === to.replace(/\/$/, "");
+      }) &&
+      "Netlify ignores a redirect that only adds or removes the slash at the end. Its setting Pretty URLs does that.",
+    format === "next" &&
+      isMove &&
+      "These rules cover other domains only. Next.js doesn't send http to https itself: your host or the proxy in front of it has to.",
     format === "next" &&
       "Next.js answers with 308 instead of 301, and with 307 instead of 302. Google treats them alike.",
     format === "next" &&
@@ -104,7 +116,7 @@ export const RedirectOutput = ({
         mime={info.mime}
         placeholder={
           isImpossible
-            ? "This format works on paths only and can't redirect a whole domain. Choose another one, or set the domain in the admin of your host."
+            ? "This format can't redirect a whole domain, except on Netlify, where you write such a rule by hand. Choose another one, or set the domain in the admin of your host."
             : "The rules appear here"
         }
       />
@@ -115,7 +127,7 @@ export const RedirectOutput = ({
             " Name the file .htaccess on the server, because browsers can't save that name."}
         </p>
       )}
-      {written.text && notes.length > 0 && (
+      {(written.text || (move && !isImpossible)) && notes.length > 0 && (
         <ul className="space-y-1 text-sm">
           {notes.map((note) => (
             <li key={note}>{note}</li>

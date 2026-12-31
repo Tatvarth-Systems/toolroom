@@ -5,7 +5,7 @@ import {
 import { graphemes } from "@/tools/text/_kit/segment";
 
 import { flipText } from "../_kit/flip";
-import { toPlain } from "../_kit/letter-styles";
+import { countAccents, toPlain } from "../_kit/letter-styles";
 
 export type RemoverOptions = {
   /** Also turn ², ₂ and ① into digits. */
@@ -27,7 +27,7 @@ export type Plain = {
 
 /** Marks above or below one letter from which on it is decoration in any language. */
 const PILE = 3;
-const PILED = new RegExp(`(\\P{M})[\\u0300-\\u036f\\u0489]{${PILE},}`, "gu");
+const PILED = new RegExp(`(\\P{M})([\\u0300-\\u036f\\u0489]{${PILE},})`, "gu");
 const EAST_ASIAN =
   /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/u;
 
@@ -38,7 +38,12 @@ export const makePlain = (
 ): Plain => {
   let plain = toPlain(
     // Marks piled up come first, or composing would join one of them with its letter.
-    text.normalize("NFD").replace(PILED, "$1"),
+    // Lines come off later and don't count, so that struck-out Vietnamese keeps its accents.
+    text
+      .normalize("NFD")
+      .replace(PILED, (whole, letter: string, marks: string) =>
+        countAccents(marks) < PILE ? whole : letter,
+      ),
     signs,
   )
     // Letters in dark boxes may carry the sign that shows them as emoji.

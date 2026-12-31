@@ -13,7 +13,7 @@ export const content = defineContent({
       heading: "The signs behind the formatting",
       paragraphs: [
         "WhatsApp formats a message by looking for certain signs around your words. Put an asterisk on both sides and the words turn bold once the message is sent. This page adds the signs for you and shows the result next to the box, so you can check a long message before it goes to a customer or a group of five hundred.",
-        "The signs have to touch the words. `*Sale*` turns bold, while `* Sale *` stays as it is, which is the most common reason why formatting fails. The buttons keep spaces outside the signs, and mark each line on its own, since formatting such as bold doesn't run on into the next line.",
+        "The signs have to touch the words. `*Sale*` turns bold, while `* Sale *` doesn't, which is the most common reason why formatting fails. At the start of a line, an asterisk with a space behind it even begins a list. The buttons keep spaces outside the signs, and mark each line on its own, since formatting such as bold doesn't run on into the next line.",
       ],
       table: {
         caption: "Formatting that WhatsApp's help page lists",
@@ -70,7 +70,7 @@ export const content = defineContent({
     {
       question: "Can I turn formatting off?",
       answer:
-        "No, WhatsApp says that it can't be disabled. If you need to show an asterisk as it is, put a space next to it or put the text in backticks.",
+        "No, WhatsApp says that it can't be disabled. If you need to show an asterisk as it is, put the text in backticks. In the middle of a line a space next to the asterisk is enough.",
     },
     {
       question: "Is my message sent through this site?",

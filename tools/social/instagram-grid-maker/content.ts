@@ -36,7 +36,7 @@ export const content = defineContent({
       heading: "Before you post nine times",
       paragraphs: [
         "Followers see each piece on its own in their feed. A corner of blue sky says nothing there, so give every piece something to look at, or write a caption that explains it. Some people prefer a single row, which needs only three posts.",
-        "Plan what comes next as well. One new post moves every piece on by one place, and the picture falls apart until two more follow. Pinned posts move it too. If you usually post one at a time, a [carousel](/tools/carousel-splitter) shows a wide picture without that problem.",
+        "Plan what comes next as well. One new post moves every piece on by one place, and the picture falls apart until two more follow. Since June 2026 you can also repair it by hand: according to press reports, holding a post on your profile offers Reorder grid. Pinned posts move it too. If you usually post one at a time, a [carousel](/tools/carousel-splitter) shows a wide picture without that problem.",
         "This page isn't connected to Instagram and never asks for your account. It only makes the files, and you publish them in the app.",
       ],
     },
@@ -56,7 +56,7 @@ export const content = defineContent({
     {
       question: "Why do the pieces look shifted on my profile?",
       answer:
-        "Usually because the number of newer posts can't be divided by three, or because a post is pinned. Add posts until it lines up again, or unpin the post.",
+        "Usually because the number of newer posts can't be divided by three, or because a post is pinned. Add posts until it lines up again, unpin the post, or hold a post on your profile and choose Reorder grid, if your app has it.",
     },
     {
       question: "Should I choose 3:4, 4:5 or square?",

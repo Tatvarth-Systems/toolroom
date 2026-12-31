@@ -42,6 +42,30 @@ describe("readUrlList", () => {
     ]);
   });
 
+  it("keeps commas and semicolons that belong to an address", () => {
+    /** Reads one line as address and rest. */
+    const read = (line: string) => {
+      const [{ url, rest }] = readUrlList(line).urls;
+      return [url, rest];
+    };
+    for (const url of [
+      "https://example.com/a,b",
+      "https://example.com/x;y=1",
+      "https://example.com/p?ids=1,2",
+    ]) {
+      expect(read(url)).toEqual([url, ""]);
+      expect(read(`${url},2027-01-05`)).toEqual([url, "2027-01-05"]);
+      expect(read(`${url} 2027-01-05`)).toEqual([url, "2027-01-05"]);
+    }
+    expect(read("https://example.com/a,Tea and cups")).toEqual([
+      "https://example.com/a",
+      "Tea and cups",
+    ]);
+    expect(
+      readUrlList("Address,Title\nhttps://example.com/a,Tea").urls[0],
+    ).toMatchObject({ url: "https://example.com/a", rest: "Tea" });
+  });
+
   it("drops fragments and encodes other scripts", () => {
     expect(readUrlList("https://example.com/चाय#top").urls[0].url).toBe(
       "https://example.com/%E0%A4%9A%E0%A4%BE%E0%A4%AF",

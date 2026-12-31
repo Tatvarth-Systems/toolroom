@@ -147,6 +147,15 @@ const unitedKingdom =
 
 type Province = "federal" | "ontario" | "quebec" | "bc" | "alberta";
 
+/** Adds the Monday off for a holiday that moves when it falls on a Sunday. */
+const movedFromSunday = (day: DayNumber, name: string): PublicHoliday[] =>
+  weekdayOf(day)
+    ? [{ day, name }]
+    : [
+        { day, name },
+        { day: day + 1, name: `${name} (observed)` },
+      ];
+
 /** Lists the holidays that the labour law of a province, or of the federal sector, gives. */
 const canada =
   (place: Province) =>
@@ -164,12 +173,17 @@ const canada =
         day: at(year, 5, 24) - ((weekdayOf(at(year, 5, 24)) + 6) % 7),
         name: isQuebec ? "Patriots' Day" : "Victoria Day",
       },
-      ...only(["quebec"], at(year, 6, 24), "Quebec National Holiday"),
-      { day: at(year, 7, 1), name: "Canada Day" },
+      // National Holiday Act, section 5: the 25th for all who don't usually work on Sundays.
+      ...(isQuebec
+        ? movedFromSunday(at(year, 6, 24), "Quebec National Holiday")
+        : []),
+      // Holidays Act, section 2(2): 2 July throughout Canada when the 1st is a Sunday.
+      ...movedFromSunday(at(year, 7, 1), "Canada Day"),
       ...only(["bc"], nth(year, 8, 1, 1), "B.C. Day"),
       { day: nth(year, 9, 1, 1), name: "Labour Day" },
       ...only(
-        ["federal", "bc"],
+        // A holiday in British Columbia since 2023.
+        year < 2023 ? ["federal"] : ["federal", "bc"],
         at(year, 9, 30),
         "National Day for Truth and Reconciliation",
       ),

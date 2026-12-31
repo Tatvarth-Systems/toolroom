@@ -96,7 +96,10 @@ const checkTags = (page: PageFacts): Check[] => {
   const add = (level: Check["level"], text: string) =>
     checks.push({ level, text });
   const blocked = page.robots.find((value) =>
-    /\b(?:noindex|none)\b/.test(value),
+    // In max-image-preview:none, the word is only the value of another rule.
+    /(?:^|[\s,])(?:noindex|none)(?=[\s,]|$)/.test(
+      value.replace(/:\s*[\w-]+/g, ""),
+    ),
   );
   if (blocked)
     add(

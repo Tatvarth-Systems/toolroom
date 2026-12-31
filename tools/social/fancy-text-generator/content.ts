@@ -12,7 +12,7 @@ export const content = defineContent({
       heading: "Not fonts, but other letters",
       paragraphs: [
         "When you change a font in a document, the letters stay the same and only their look changes. Most apps for posts and chats don't offer that. The styles here take another road. Unicode, the list of characters that all devices share, holds many extra alphabets made for mathematics, phonetics and East Asian typesetting. This page swaps your letters for their twins in those alphabets, and since they are characters like any others, they survive copying and pasting.",
-        "That also explains the gaps. Unicode has bold digits but no italic ones, and small raised letters for nearly every letter except `q`. If a style has no form for a letter you typed, the letter stays as it is, and a note under the row tells you which ones. Hindi, Arabic and other alphabets have no such twins at all.",
+        "That also explains the gaps. Unicode has bold digits but no italic ones, and small raised letters for nearly every letter except `q`. If a style has no form for a letter you typed, the letter stays as it is, and a note under the row tells you which ones. Hindi and most other alphabets have no such twins at all.",
       ],
     },
     {

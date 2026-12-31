@@ -41,7 +41,7 @@ export const content = defineContent({
     {
       heading: "Why Google may show something else",
       paragraphs: [
-        "Google can also rewrite a title. That happens when the title is blank, very long, the same on many pages, or doesn't match the main heading. If your result looks different from the preview, compare the title with the heading first. The [On-Page SEO Checker](/tools/on-page-seo-checker) shows both.",
+        "Google can also rewrite a title. That happens when the title is blank, out of date, the same on many pages, or doesn't match the main heading. If your result looks different from the preview, compare the title with the heading first. The [On-Page SEO Checker](/tools/on-page-seo-checker) shows both.",
         "Changes take time as well. Google has to visit the page again before a new title appears, which can take days or weeks.",
       ],
     },

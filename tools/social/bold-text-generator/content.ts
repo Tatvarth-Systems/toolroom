@@ -11,7 +11,7 @@ export const content = defineContent({
     {
       heading: "Bold where there is no bold button",
       paragraphs: [
-        "Facebook posts, Instagram captions and posts on X give you a plain box and nothing else. Pressing Ctrl+B does nothing there. What does work is pasting letters that are bold by nature. Unicode has them for mathematics, where a bold v and a normal v mean different things. This page exchanges every letter from A to Z, in both sizes, and every digit.",
+        "Facebook posts, Instagram captions and posts on X give you a plain box and nothing else. Pressing Ctrl+B does nothing there. Only the longer posts of X Premium subscribers have bold and italics of their own. What does work is pasting letters that are bold by nature. Unicode has them for mathematics, where a bold v and a normal v mean different things. This page exchanges every letter from A to Z, in both sizes, and every digit.",
         "There are two main families. Letters without serifs look close to the fonts of phone apps, so a single bold word blends into the sentence. Letters with serifs look like print, which suits a quote or a title. Both have bold digits, which makes them useful for prices, dates and phone numbers that people should notice.",
       ],
     },
@@ -58,7 +58,7 @@ export const content = defineContent({
     {
       question: "Can I make bold letters with accents or in Hindi?",
       answer:
-        "No. Unicode has bold forms only for the letters A to Z, a few Greek ones and digits. Letters such as é or न stay as you typed them.",
+        "No. Unicode has bold forms only for the letters A to Z, the Greek alphabet and digits, and this tool leaves Greek as it is. Letters such as é or न stay as you typed them.",
     },
     {
       question: "Will everyone see the bold letters?",
