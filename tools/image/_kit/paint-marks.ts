@@ -157,9 +157,19 @@ const paintArea = (context: Context, mark: AreaMark): void => {
     context.globalCompositeOperation = isDark(context, mark)
       ? "screen"
       : "multiply";
-  if (kind === "highlight" || kind === "cover")
-    context.fillRect(x, y, width, height);
-  else {
+  if (kind === "highlight") context.fillRect(x, y, width, height);
+  else if (kind === "cover") {
+    // Whole pixels of the saved picture, or what lies under the edge would shine through.
+    const { a: scale } = context.getTransform();
+    const left = Math.floor(x * scale) / scale;
+    const top = Math.floor(y * scale) / scale;
+    context.fillRect(
+      left,
+      top,
+      Math.ceil((x + width) * scale) / scale - left,
+      Math.ceil((y + height) * scale) / scale - top,
+    );
+  } else {
     context.beginPath();
     if (kind === "oval")
       context.ellipse(

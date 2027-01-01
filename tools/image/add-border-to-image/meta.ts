@@ -25,6 +25,6 @@ export const meta = defineTool({
   icon: Frame,
   related: ["circle-crop", "image-resizer", "photo-editor", "image-cropper"],
   addedAt: "2026-12-23",
-  updatedAt: "2026-12-23",
+  updatedAt: "2026-12-30",
   status: "stable",
 });

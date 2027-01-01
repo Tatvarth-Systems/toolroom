@@ -4,7 +4,7 @@ import { plainText, type Cue } from "./cues";
 export type Entry = Cue & { id: number };
 
 /** Characters a second that most people can still read. Common guides ask for 17 to 20. */
-const FASTEST = 21;
+const FASTEST = 20;
 /** Characters in a line that fit on every screen. */
 const WIDEST = 42;
 

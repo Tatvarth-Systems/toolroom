@@ -8,7 +8,7 @@ export const meta = defineTool({
   seoTitle: "AVIF to JPG Converter: Also Saves PNG, No Upload",
   description:
     "Convert AVIF pictures to JPG or PNG when an editor, form or office program refuses them. Set the quality, convert many at once and keep files private.",
-  tagline: "Turns the newest web format into the most common one.",
+  tagline: "Turns a modern web format into the most common one.",
   category: "image",
   group: "convert",
   audiences: ["writers", "marketers", "designers", "students"],
@@ -29,6 +29,6 @@ export const meta = defineTool({
     "image-converter",
   ],
   addedAt: "2026-12-23",
-  updatedAt: "2026-12-23",
+  updatedAt: "2026-12-30",
   status: "stable",
 });

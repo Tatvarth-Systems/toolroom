@@ -9,6 +9,7 @@ import { useBrowserModule } from "@/tools/data/_table/use-browser-module";
 import { describeDuration } from "../_kit/guess-time";
 import { SecretField } from "../_kit/secret-field";
 import { StrengthMeter } from "../_kit/strength-meter";
+import { useEarlyStrength } from "../_kit/use-early-strength";
 import { adviceFor, readOwnWords } from "./logic";
 
 /** Loads the checker and its word lists in the browser only. */
@@ -22,6 +23,7 @@ const PasswordStrengthChecker = () => {
   const [password, setPassword] = useState("");
   const [shown, setShown] = useState(false);
   const [own, setOwn] = useState("");
+  useEarlyStrength();
   const checker = useBrowserModule(password ? loadStrength : loadNothing);
   const typed = useDeferredValue(password);
   const ownWords = useMemo(() => readOwnWords(own), [own]);

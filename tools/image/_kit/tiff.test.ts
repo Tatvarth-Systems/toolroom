@@ -87,6 +87,14 @@ describe("readTiff", () => {
       tags: [[284, 2]],
     });
     await expect(readTiff(layers)).rejects.toThrow(Problem);
+    const lab = { colors: 3, pixels: [1, 2, 3, 4, 5, 6] };
+    await expect(readTiff(tiff({ ...lab, tags: [[262, 8]] }))).rejects.toThrow(
+      "Lab",
+    );
+    const packed = { colors: 4, pixels: [1, 2, 3, 4, 5, 6, 7, 8] };
+    await expect(
+      readTiff(tiff({ ...packed, tags: [[259, 7]] })),
+    ).rejects.toThrow("JPEG");
     await expect(
       readTiff(tiff({ colors: 1, pixels: [1, 2] }), 5),
     ).rejects.toThrow(Problem);

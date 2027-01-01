@@ -37,7 +37,7 @@ export const content = defineContent({
     {
       heading: "Fonts and languages",
       paragraphs: [
-        "There are seven fonts: a plain one, a classic one with serifs, a typewriter and four kinds of handwriting. They cover Latin, Greek and Cyrillic letters. For Hindi, Tamil, Arabic, Chinese and others, as well as for emoji, the browser takes a font from your device. The text then looks right, but may look a little different on another device while you edit. In the saved picture it is fixed.",
+        "There are eight fonts: a plain one, a classic one with serifs, a typewriter, a heavy one for headlines and four kinds of handwriting. The first three cover Latin, Greek and Cyrillic letters, the others mainly Latin ones. For letters that a font doesn't have, such as Tamil, Arabic, Chinese and others, as well as for emoji, the browser takes a font from your device. The text then looks right, but may look a little different on another device while you edit. In the saved picture it is fixed.",
       ],
     },
   ],

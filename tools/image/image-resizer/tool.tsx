@@ -64,6 +64,11 @@ const ImageResizer = () => {
   const { resize, dpi, errors } = readOrder(settings);
   const { mode, width, height } = settings;
 
+  // These two always meet both numbers, so small pictures are enlarged anyway.
+  const reachesBoth =
+    Boolean(width && height) &&
+    (settings.fit === "fill" || settings.fit === "stretch");
+
   /** Changes some of the settings. */
   const change = (part: Partial<Settings>) =>
     setSettings((current) => ({ ...current, ...part }));
@@ -182,7 +187,7 @@ const ImageResizer = () => {
             onChange={(fit) => change({ fit })}
           />
         )}
-        {mode === "pixels" && (
+        {mode === "pixels" && !reachesBoth && (
           <Checkbox
             label="Enlarge small pictures"
             checked={settings.enlarge}

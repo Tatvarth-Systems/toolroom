@@ -54,16 +54,35 @@ const cleanTags = (text: string): string =>
 /** Takes out all formatting. */
 export const plainText = (text: string): string => text.replace(TAGS, "");
 
+/** Characters that web subtitles often spell out, by name. */
+const ENTITIES: Readonly<Record<string, string>> = {
+  amp: "&",
+  lt: "<",
+  gt: ">",
+  quot: '"',
+  apos: "'",
+  nbsp: "\u00a0",
+  lrm: "\u200e",
+  rlm: "\u200f",
+  hellip: "…",
+  ndash: "–",
+  mdash: "—",
+  lsquo: "‘",
+  rsquo: "’",
+  ldquo: "“",
+  rdquo: "”",
+};
+
 /** Turns the spelled-out characters of web subtitles into real ones. */
 const readEntities = (text: string): string =>
-  text
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">")
-    .replace(/&nbsp;/g, "\u00a0")
-    .replace(/&(?:lrm|rlm);/g, (name) =>
-      name === "&lrm;" ? "\u200e" : "\u200f",
-    )
-    .replace(/&amp;/g, "&");
+  text.replace(
+    /&(?:#(\d{1,7})|#x([\da-f]{1,6})|([a-z]+));/gi,
+    (whole, decimal?: string, hex?: string, name?: string) => {
+      if (name) return ENTITIES[name] ?? whole;
+      const code = decimal ? Number(decimal) : parseInt(hex!, 16);
+      return code > 0 && code <= 0x10ffff ? String.fromCodePoint(code) : whole;
+    },
+  );
 
 /** Reads one text of a web subtitle. A named speaker is written in front. */
 const readWebText = (text: string): string =>
@@ -71,7 +90,9 @@ const readWebText = (text: string): string =>
     cleanTags(
       text
         .replace(/<v(?:\.[^\s>]*)?\s+([^>]+)>/gi, "$1: ")
-        .replace(/<\d[\d:.]*>/g, ""),
+        .replace(/<\d[\d:.]*>/g, "")
+        // Formatting may carry a class, such as <i.foreign>.
+        .replace(/<([ibu])[.\s][^>]*>/gi, "<$1>"),
     ),
   );
 
@@ -209,6 +230,12 @@ const readAss = (lines: readonly string[]): ReadCues => {
   return { format: "ass", cues, issues };
 };
 
+/** Reads a time of a song. Its minutes go on counting after an hour, unlike those of other formats. */
+const readSongClock = (text: string): number | undefined => {
+  const found = /^(\d+):(\d{1,2}(?:\.\d{1,3})?)$/.exec(text);
+  return found ? Number(found[1]) * 60 + Number(found[2]) : readClock(text);
+};
+
 /** Reads LRC, the format for lyrics. Each line is shown until the next one begins. */
 const readLrc = (lines: readonly string[]): ReadCues => {
   let offset = 0;
@@ -222,7 +249,7 @@ const readLrc = (lines: readonly string[]): ReadCues => {
       .replace(/<\d+:\d+(?:[.:]\d+)?>/g, "")
       .trim();
     for (const [, time] of times) {
-      const start = readClock(time);
+      const start = readSongClock(time);
       if (start !== undefined) found.push({ start, text });
     }
   }

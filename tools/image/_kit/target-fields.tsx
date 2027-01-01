@@ -3,7 +3,7 @@
 import { NumberField } from "@/components/ui/number-field";
 
 import { readLimit } from "../compress-image-to-size/logic";
-import type { Target } from "./target";
+import { ROOMY, type Target } from "./target";
 import { readWhole } from "./whole-number";
 
 export type TargetText = {
@@ -17,9 +17,10 @@ export type TargetText = {
 export const readTarget = (text: TargetText) => {
   const width = readWhole(text.width, 10, 6000);
   const height = readWhole(text.height, 10, 6000);
-  const limit = text.most.trim()
-    ? readLimit(text.most, text.least, "KB")
-    : undefined;
+  const limit =
+    text.most.trim() || text.least.trim()
+      ? readLimit(text.most.trim() || String(ROOMY), text.least, "KB")
+      : undefined;
   const errors = {
     width: width.error,
     height: height.error,
@@ -32,7 +33,7 @@ export const readTarget = (text: TargetText) => {
           width: width.value,
           height: height.value,
           ...(limit && {
-            most: Number(text.most.replace(/[\s,]/g, "")),
+            most: Number(text.most.replace(/[\s,]/g, "")) || undefined,
             least: Number(text.least.replace(/[\s,]/g, "")) || undefined,
           }),
         }

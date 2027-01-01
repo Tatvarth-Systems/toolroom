@@ -28,6 +28,6 @@ export const meta = defineTool({
   icon: Guitar,
   related: ["metronome", "tone-generator", "pitch-changer", "voice-recorder"],
   addedAt: "2026-12-25",
-  updatedAt: "2026-12-25",
+  updatedAt: "2026-12-30",
   status: "stable",
 });

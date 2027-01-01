@@ -49,6 +49,13 @@ describe("editor", () => {
         },
       ),
     ).toHaveLength(3);
+    // Twenty characters a second are still fine.
+    expect(
+      checkEntry({ id: 1, start: 0, end: 2, text: "a".repeat(40) }),
+    ).toEqual([]);
+    expect(
+      checkEntry({ id: 1, start: 0, end: 2, text: "a".repeat(41) }),
+    ).toHaveLength(1);
     expect(checkEntry({ id: 1, start: 2, end: 1, text: "" })).toEqual([
       "It ends before it begins.",
       "It is empty.",

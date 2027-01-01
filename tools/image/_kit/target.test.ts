@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { EXAMS, PASSPORTS } from "./photo-rules";
 import { recipeFor, sizeText } from "./target";
+import { readTarget } from "./target-fields";
 
 const crop = { x: 0, y: 0, width: 300, height: 100 };
 
@@ -28,6 +29,18 @@ describe("recipeFor", () => {
 
   it("has no limit when the form names none", () => {
     expect(recipeFor({ width: 10, height: 10 }, crop).limit).toBeUndefined();
+  });
+});
+
+it("readTarget keeps a smallest size that stands alone", () => {
+  const text = { width: "300", height: "100", least: "100", most: "" };
+  const { target, errors } = readTarget(text);
+  expect(Object.values(errors).some(Boolean)).toBe(false);
+  expect(target).toMatchObject({ least: 100, most: undefined });
+  expect(recipeFor(target!, crop).limit?.least).toBe(102_400);
+  expect(readTarget({ ...text, least: "" }).target).toEqual({
+    width: 300,
+    height: 100,
   });
 });
 

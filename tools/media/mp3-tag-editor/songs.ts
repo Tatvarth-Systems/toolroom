@@ -99,7 +99,7 @@ export const numberSongs = (songs: readonly Song[]): Song[] =>
 /** Takes out everything, also what the form doesn't show. */
 export const emptySong = (song: Song): Song => ({
   ...song,
-  tag: { ...song.tag, frames: [] },
+  tag: { ...song.tag, frames: [], end: song.tag.soundEnd },
   saved: emptied(song.saved),
   fields: emptied(song.fields),
   cover: undefined,

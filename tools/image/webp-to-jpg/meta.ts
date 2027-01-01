@@ -24,6 +24,6 @@ export const meta = defineTool({
   icon: ImageDown,
   related: ["webp-to-png", "image-to-webp", "avif-to-jpg", "image-converter"],
   addedAt: "2026-12-23",
-  updatedAt: "2026-12-23",
+  updatedAt: "2026-12-30",
   status: "stable",
 });

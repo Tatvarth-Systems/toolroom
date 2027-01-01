@@ -773,7 +773,7 @@ export const categories = [
         question:
           "Do the new files still contain the place where a photo was taken?",
         answer:
-          "No. The new files hold the picture without the hidden details of the old one, such as place, time and camera.",
+          "No. The new files hold the picture without the hidden details of the old one, such as place, time and camera. Only the Image DPI Changer leaves them in, as it copies the file and changes one number.",
       },
     ],
     groups: [
@@ -873,7 +873,7 @@ export const categories = [
           {
             question: "Can I edit many pictures at once?",
             answer:
-              "Watermarks, borders and removed backgrounds work on a whole batch, which you download as a ZIP. The other tools here take one picture at a time, since each one needs its own touch.",
+              "Watermarks, borders, turning and removed backgrounds work on a whole batch, which you download as a ZIP. The other tools here take one picture at a time, since each one needs its own touch.",
           },
           {
             question: "Can I go on editing a saved picture later?",
@@ -3489,7 +3489,7 @@ export const categories = [
           {
             question: "Is there a size limit?",
             answer:
-              "No fixed one. Files are read in pieces. Results above about 700 MB are written straight to your disk in Chrome and Edge on a computer; elsewhere the memory of the device sets the limit.",
+              "No fixed one. Files are read in pieces. A single result above about 700 MB is mostly written straight to your disk in Chrome and Edge on a computer; elsewhere the memory of the device sets the limit.",
           },
         ],
       },
@@ -3568,7 +3568,7 @@ export const categories = [
           "Record your screen, webcam or voice in the browser and save it as a video or audio file such as MP4 or MP3. No watermark, no app and no upload.",
         intro: [
           "For the lesson, the greeting and the idea that has to be kept at once. Press a button, allow the device and record. What you make is a file on your own computer or phone, not a link to a server.",
-          "Camera, microphone and screen start only when you press the button, and they are switched off when you finish or leave the page. For an important recording, run the Microphone Test among the device tests first.",
+          "Camera, microphone and screen start only when you press the button, and nothing is recorded before that. A camera preview stays on until you turn it off or leave the page. For an important recording, run the Microphone Test among the device tests first.",
         ],
         faq: [
           {

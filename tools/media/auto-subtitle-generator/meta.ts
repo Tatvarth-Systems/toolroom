@@ -30,6 +30,6 @@ export const meta = defineTool({
     "subtitle-converter",
   ],
   addedAt: "2026-12-26",
-  updatedAt: "2026-12-26",
+  updatedAt: "2026-12-30",
   status: "beta",
 });

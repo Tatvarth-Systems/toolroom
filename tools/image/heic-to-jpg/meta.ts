@@ -31,7 +31,7 @@ export const meta = defineTool({
     "photo-organizer",
   ],
   addedAt: "2026-12-23",
-  updatedAt: "2026-12-23",
+  updatedAt: "2026-12-30",
   status: "stable",
   featured: true,
 });

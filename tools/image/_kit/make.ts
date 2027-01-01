@@ -5,6 +5,7 @@ import {
   splitImage,
 } from "@/tools/security/_kit/image-parts";
 
+import { isSupported, writeDpi } from "../image-dpi-changer/logic";
 import { makeCanvas, shrinkInSteps } from "./canvas";
 import { dressPicture, type Dress } from "./dress";
 import { encodePicture } from "./encode";
@@ -43,6 +44,8 @@ export type Recipe = {
   format: FormatChoice;
   /** From 1 to 100. A PNG keeps every pixel at 100 and gets fewer colors below. */
   quality: number;
+  /** Lets a PNG get fewer colors also where nobody chose PNG, because the picture came in a format that becomes one. */
+  fewColors?: boolean;
   /** Bytes the file may have, and has to have. */
   limit?: { most: number; least?: number; keepPixels: boolean };
   /** What is done to the look of the turned and cropped picture before it is resized. */
@@ -73,14 +76,17 @@ const hasAlpha = ({ data }: ImageData): boolean => {
 };
 
 /** Copies a file without its hidden details. Gives undefined when it can't be read, or relies on a note that turns it. */
-const withoutDetails = async (file: Blob): Promise<Bytes | undefined> => {
+const withoutDetails = async (
+  file: Blob,
+  dpi?: number,
+): Promise<Bytes | undefined> => {
   try {
     const image = splitImage(new Uint8Array(await file.arrayBuffer()));
     const exif = image.parts.find(({ kind }) => kind === "exif");
     // Some programs ignore the note, so such a picture is always saved the right way up.
-    return exif && readOrientation(exif.body) !== 1
-      ? undefined
-      : cleanImage(image);
+    if (exif && readOrientation(exif.body) !== 1) return undefined;
+    const clean = cleanImage(image);
+    return dpi && isSupported(clean) ? writeDpi(clean, dpi) : clean;
   } catch {
     return undefined;
   }
@@ -91,12 +97,15 @@ export const makeFromBitmap = async ({
   bitmap,
   source,
   file,
+  isMoving,
   recipe,
 }: {
   bitmap: ImageBitmap;
   source: SourceFormat;
   /** The file it came from, unless it was put together here. */
   file?: Blob;
+  /** The file has several frames. It is never kept, since only the first frame is wanted. */
+  isMoving?: boolean;
   recipe: Recipe;
 }): Promise<Made> => {
   const pose = { turn: recipe.turn ?? UPRIGHT, tilt: recipe.tilt ?? 0 };
@@ -159,6 +168,7 @@ export const makeFromBitmap = async ({
 
     const isUntouched =
       file !== undefined &&
+      !isMoving &&
       !recipe.turn?.quarters &&
       !recipe.turn?.mirror &&
       !recipe.tilt &&
@@ -185,11 +195,14 @@ export const makeFromBitmap = async ({
     });
 
     if (recipe.keepSame && isUntouched) {
-      const original = await withoutDetails(file);
+      const original = await withoutDetails(file, recipe.dpi);
       if (original) return done(original, size, 100, { kept: true });
     }
     if (!recipe.limit) {
-      let quality = recipe.quality;
+      let quality =
+        format === "png" && recipe.format === "same" && !recipe.fewColors
+          ? 100
+          : recipe.quality;
       let data = await encodePicture(image, format, quality, recipe.dpi);
       if (format === "png" && quality < 100) {
         // Smooth pictures can pack better with all their colors than with a mix of a few.
@@ -201,7 +214,7 @@ export const makeFromBitmap = async ({
         isUntouched &&
         data.length >= file.size * 0.98
       ) {
-        const original = await withoutDetails(file);
+        const original = await withoutDetails(file, recipe.dpi);
         if (original) return done(original, size, 100, { kept: true });
       }
       return done(data, size, quality);
@@ -209,7 +222,7 @@ export const makeFromBitmap = async ({
 
     const { most, least = 0, keepPixels } = recipe.limit;
     if (isUntouched && file.size <= most) {
-      const original = await withoutDetails(file);
+      const original = await withoutDetails(file, recipe.dpi);
       if (original && original.length <= most && original.length >= least)
         return done(original, size, 100, { kept: true });
     }
@@ -262,9 +275,15 @@ export const makePicture = async ({
   page?: number;
   recipe: Recipe;
 }): Promise<Made> => {
-  const { bitmap, format } = await decodePicture(file, page);
+  const { bitmap, format, animated } = await decodePicture(file, page);
   if (!recipe.dress)
-    return makeFromBitmap({ bitmap, source: format, file, recipe });
+    return makeFromBitmap({
+      bitmap,
+      source: format,
+      file,
+      isMoving: animated,
+      recipe,
+    });
   const { turn, tilt, crop, dress, ...rest } = recipe;
   try {
     const canvas = await dressPicture(bitmap, { turn, tilt, crop, dress });

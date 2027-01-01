@@ -143,7 +143,7 @@ const RotateImage = () => {
           onClick={() => turn((now) => flip(now, "down"))}
         >
           <CaretsToAxisDashedHorizontal aria-hidden="true" />
-          Upside down
+          Flip top to bottom
         </Button>
         <Button variant="ghost" onClick={() => change(() => START)}>
           <Undo2 aria-hidden="true" />

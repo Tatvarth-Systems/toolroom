@@ -38,8 +38,8 @@ export const content = defineContent({
     {
       heading: "Making pictures larger",
       paragraphs: [
-        "Shrinking a picture is safe. Enlarging it adds pixels, but no detail that the camera didn't catch, so the result gets softer the further you go. Up to about one and a half times the old size usually looks fine. For that reason small pictures stay as they are unless you tick Enlarge small pictures.",
-        "Print sizes are the exception. There, the picture always reaches the length on paper that you typed. The dots per inch are written into JPG and PNG files, so a print dialog shows the right centimetres. WebP and AVIF files are saved without that note.",
+        "Shrinking a picture is safe. Enlarging it adds pixels, but no detail that the camera didn't catch, so the result gets softer the further you go. Up to about one and a half times the old size usually looks fine. For that reason small pictures stay as they are unless you tick Enlarge small pictures. Fill and Stretch always reach both numbers, so they enlarge where it is needed.",
+        "Print sizes work the same way. There, the picture always reaches the length on paper that you typed. The dots per inch are written into JPG and PNG files, so a print dialog shows the right centimetres. WebP and AVIF files are saved without that note.",
       ],
     },
     {

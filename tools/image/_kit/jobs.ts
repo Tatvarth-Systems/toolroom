@@ -1,5 +1,15 @@
 /** Work that runs in the image worker, by name; pages may import types from here but never the module itself. */
 export const jobs = {
+  /** Loads the usual code ahead of time. */
+  warmUp: async () => {
+    const [{ warmUpEncoders }] = await Promise.all([
+      import("./encode"),
+      import("./look"),
+      import("./open"),
+      import("./make"),
+    ]);
+    return warmUpEncoders;
+  },
   look: () => import("./look").then((m) => m.lookAt),
   open: () => import("./open").then((m) => m.openPicture),
   make: () => import("./make").then((m) => m.makePicture),

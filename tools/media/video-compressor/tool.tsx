@@ -39,6 +39,10 @@ const SIZES = [
 /** Limits are counted in millions, so that a file also fits where a megabyte is a little more. */
 const MB = 1_000_000;
 
+/** Writes a size the way limits are counted, rounded so that the number can be typed in as it stands. */
+const limitText = (bytes: number, round: "up" | "down"): string =>
+  `${(round === "up" ? Math.ceil : Math.floor)((bytes / MB) * 10) / 10} MB`;
+
 /** Video Compressor: makes videos smaller, by quality or to a size limit. */
 const VideoCompressor = () => {
   const [way, setWay] = useState<Way>("level");
@@ -61,13 +65,16 @@ const VideoCompressor = () => {
       return "Fits already and stays as it is";
     const plan = planFor(entry);
     if (!plan)
-      return `Too long for this size. At least ${formatBytes(leastBytes(entry.info))} is needed`;
+      return `Too long for this size. At least ${limitText(leastBytes(entry.info), "up")} is needed`;
     const { width, height } = plan.size;
     const isCalmed =
       (entry.info.video!.frameRate ?? 30) > plan.mostFrames * 1.05;
     const pace = isCalmed ? `, ${plan.mostFrames} frames a second` : "";
-    const size = formatBytes(plan.expected);
-    return `Will be ${way === "limit" ? "at most" : "about"} ${size}, ${width} × ${height}${pace}`;
+    const size =
+      way === "limit"
+        ? `at most ${limitText(plan.expected, "down")}`
+        : `about ${formatBytes(plan.expected)}`;
+    return `Will be ${size}, ${width} × ${height}${pace}`;
   };
 
   return (

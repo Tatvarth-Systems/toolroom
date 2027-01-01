@@ -12,7 +12,7 @@ export const content = defineContent({
     {
       heading: "When clips can be joined without loss",
       paragraphs: [
-        "Clips from the same camera with the same settings are usually built alike, down to the way their frames are packed. The page compares them. If they match, their pictures move into the new file one after another, exactly as they are. That takes seconds, even for long recordings.",
+        "Clips from the same camera with the same settings are usually built alike, down to the way their frames are packed. The page compares them. If they match and use H.264, the most common format, their pictures move into the new file one after another, exactly as they are. Clips that an iPhone records in its High Efficiency format are always written anew. That takes seconds, even for long recordings.",
         "As soon as one clip differs in size, format or camera, every frame is drawn anew into one common picture. A fade between the clips needs that too. It takes longer and costs a little sharpness, which is hard to see at High. The line above the button tells you which way it will be.",
       ],
     },
@@ -62,7 +62,7 @@ export const content = defineContent({
     {
       question: "Do I lose quality?",
       answer:
-        "Not if the clips are alike and you choose a straight cut without a new shape. Otherwise the picture is written once more, and at High the difference is small.",
+        "The picture doesn't, if the clips are alike, use H.264 and you choose a straight cut without a new shape. Otherwise it is written once more, and at High the difference is small. The sound is always written anew at 192 kbps, which is hard to hear.",
     },
     {
       question: "Can I mix MP4, MOV and WebM?",

@@ -60,15 +60,16 @@ export const FolderDrop = ({
   // A failure doesn't matter here: the real job loads the code again and says what is wrong.
   useEffect(() => {
     const control = new AbortController();
-    const timer = setTimeout(
-      () =>
-        void runJob(
-          "warmUp",
-          { archives, office, mail, details },
-          { signal: control.signal },
-        ).catch(() => undefined),
-      1500,
-    );
+    const timer = setTimeout(() => {
+      void runJob(
+        "warmUp",
+        { archives, office, mail, details },
+        { signal: control.signal },
+      ).catch(() => undefined);
+      // The page itself cleans the text of an email before it shows it.
+      if (mail && !import.meta.env.SSR)
+        void import("../_mail/clean-html").catch(() => undefined);
+    }, 1500);
     return () => {
       clearTimeout(timer);
       control.abort();

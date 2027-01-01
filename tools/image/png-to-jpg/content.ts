@@ -35,7 +35,7 @@ export const content = defineContent({
     {
       heading: "PNG files from phones and design programs",
       paragraphs: [
-        "Android and iPhone save screenshots as PNG. Design programs export PNG because nothing gets lost, which is right for passing work on but heavy for everyday use. Keep the PNG as your master copy and hand out the JPG. That way, a later change starts from the clean version and not from one that has been compressed before.",
+        "iPhones and many Android phones save screenshots as PNG. Design programs export PNG because nothing gets lost, which is right for passing work on but heavy for everyday use. Keep the PNG as your master copy and hand out the JPG. That way, a later change starts from the clean version and not from one that has been compressed before.",
         "If there is a strict limit, such as 100 KB, moving a slider by hand is tedious. [Compress Image to Size](/tools/compress-image-to-size) takes the limit and does the search for you, also from a PNG.",
       ],
     },

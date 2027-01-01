@@ -66,7 +66,7 @@ export const content = defineContent({
     {
       question: "Which format do I get?",
       answer:
-        "An MP4 with H.264, whatever you put in. Nearly every phone, computer and website plays it.",
+        "An MP4 with H.264. Only a video that already fits the size you typed stays as it is. Nearly every phone, computer and website plays it.",
     },
     {
       question: "Are my videos uploaded?",

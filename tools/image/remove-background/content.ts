@@ -77,7 +77,7 @@ export const content = defineContent({
     {
       question: "How do I get a white background?",
       answer:
-        "Choose One color under New background. White is already selected. A JPG is then the smallest file.",
+        "Choose One color under New background. White is already selected. A JPG is then much smaller than a PNG and opens everywhere.",
     },
     {
       question: "Part of the person is missing. What can I do?",

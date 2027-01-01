@@ -11,7 +11,7 @@ export const content = defineContent({
     {
       heading: "What DPI really changes",
       paragraphs: [
-        "DPI in a file is only a note. It tells programs how many of the pixels go onto one inch of paper. A picture of 1200 × 1800 pixels prints at 42 × 63 cm with 72 DPI and at about 10 × 15 cm with 300 DPI. It is the same picture both times, with the same details.",
+        "DPI in a file is only a note. It tells programs how many of the pixels go onto one inch of paper. A picture of 1200 × 1800 pixels prints at about 42 × 64 cm with 72 DPI and at about 10 × 15 cm with 300 DPI. It is the same picture both times, with the same details.",
         "So changing the number can't make a blurred photo sharp. What counts for a sharp print is whether there are enough pixels for the size you want. If a photo at 300 DPI comes out smaller than you need, it doesn't have enough of them.",
       ],
       table: {
@@ -30,7 +30,7 @@ export const content = defineContent({
       heading: "Why not simply save it again",
       paragraphs: [
         "Most editors and converters open the picture, compress it once more and write a new file. A JPG loses a little quality each time. Here only the few bytes that hold the DPI are replaced. The picture data is copied as it is, bit for bit, so the file looks the same and has almost the same size.",
-        "A JPG can hold this note in up to three places: in its header, in the camera details and in a block written by Photoshop. If they disagree, one program shows 300 and another 72. All that exist are updated together.",
+        "A JPG can hold this note in up to three places: in its header, in the camera details and in a block written by Photoshop. If they disagree, one program shows 300 and another 72. All three are updated together.",
       ],
     },
     {

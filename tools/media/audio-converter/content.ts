@@ -44,7 +44,7 @@ export const content = defineContent({
     {
       heading: "Title, artist and cover",
       paragraphs: [
-        "These details move into the new file, so your player still sorts the songs correctly. Untick the box if a recording shouldn't carry any. MP3 files are written by LAME, an encoder that has been refined for more than twenty years.",
+        "These details move into the new file, so your player still sorts the songs correctly. Untick the box if a recording shouldn't carry any. A WAV has room for the title, artist, album, track, genre, year and comment, but not for a cover. MP3 files are written by LAME, an encoder that has been refined for more than twenty years.",
       ],
     },
   ],

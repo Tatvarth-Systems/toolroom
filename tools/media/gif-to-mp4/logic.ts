@@ -3,7 +3,7 @@ import type { Size } from "@/tools/image/_kit/size-plan";
 import { evenSize } from "../_kit/sizes";
 
 /** Most times a GIF is played into one video. */
-export const MOST_TURNS = 100;
+export const MOST_TURNS = 600;
 
 /** Works out how often a GIF has to play until a video is long enough. */
 export const turnsFor = (seconds: number, least: number): number =>

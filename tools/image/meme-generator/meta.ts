@@ -30,7 +30,7 @@ export const meta = defineTool({
     "fit-image-without-cropping",
   ],
   addedAt: "2026-12-23",
-  updatedAt: "2026-12-23",
+  updatedAt: "2026-12-30",
   status: "stable",
   featured: true,
 });

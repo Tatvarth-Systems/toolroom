@@ -41,7 +41,7 @@ export const content = defineContent({
     {
       heading: "Length, size and safety",
       paragraphs: [
-        "There is no time limit. A full screen takes roughly 30 to 50 MB a minute, less when little moves. The recording is held by the browser until you download it, so keep this tab open. For an hour or more, record in several parts: if the browser or the computer stops, only the last part is lost.",
+        "There is no time limit. A Full HD screen takes roughly 30 to 50 MB a minute, less when little moves. Sharper screens need two to four times as much. The recording is held by the browser until you download it, so keep this tab open. For an hour or more, record in several parts: if the browser or the computer stops, only the last part is lost.",
         "Cut off the beginning and the end with the [Video Trimmer](/tools/video-trimmer), and make a large file fit for email with the [Video Compressor](/tools/video-compressor).",
       ],
     },
@@ -61,7 +61,7 @@ export const content = defineContent({
     {
       question: "Can I record my phone's screen here?",
       answer:
-        "No. Browsers on phones don't allow it. iPhones and most Android phones have a recorder in the Control Center or in the quick settings.",
+        "Not on Android, where browsers don't allow it. Safari allows it from iOS 27, but that is new and may not work in every case. The recorder built into the phone is the safer choice: look in the Control Center on an iPhone, or in the quick settings on most Android phones.",
     },
     {
       question: "Why is there no sound?",

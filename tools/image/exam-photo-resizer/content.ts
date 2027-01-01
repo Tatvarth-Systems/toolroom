@@ -36,7 +36,7 @@ export const content = defineContent({
       heading: "Live photos have changed the process",
       paragraphs: [
         "SSC no longer takes an uploaded photo. The form opens your camera, and a picture of an older print is rejected. UPSC, the NTA exams and the forms run by IBPS want an uploaded photo and also a live one. UPSC compares the two and stops the application if they don't match.",
-        "So use a recent photo in which you look the way you do today, with the same glasses, beard or hairstyle. Take the live one in good light in front of a plain wall.",
+        "So use a recent photo in which you look the way you do today, with the same beard or hairstyle. SSC wants its live photo without glasses and cap. Take the live one in good light in front of a plain wall.",
       ],
     },
     {

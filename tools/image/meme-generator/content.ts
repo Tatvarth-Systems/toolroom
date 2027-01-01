@@ -31,7 +31,7 @@ export const content = defineContent({
       paragraphs: [
         "Type as much as you want. Lines break between words, and the letters shrink until everything has room. Press Enter where you want a break of your own, because a pause at the right place is half of the joke.",
         "Short is still better. About ten words can be read while scrolling past. If your letters become small, the text is too long rather than the picture too small. Click a text to change its font, color, angle or size by hand, and use Duplicate for labels that should look alike.",
-        "The heavy font covers the letters of European languages. Hindi and other scripts are shown in a font of your device instead, and emoji in the style of your system.",
+        "The heavy font covers languages written in Latin letters. Greek, Russian, Hindi and other scripts are shown in a font of your device instead, and emoji in the style of your system.",
       ],
     },
     {
