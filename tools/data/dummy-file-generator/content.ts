@@ -24,9 +24,9 @@ export const content = defineContent({
         caption: "Kinds of files",
         head: ["Kind", "What is in it", "Up to"],
         rows: [
-          ["PDF", "One page with its size on it", "2 GB"],
-          ["JPG, PNG", "A small plain picture", "2 GB"],
-          ["ZIP", "One file of random bytes", "2 GB"],
+          ["PDF", "One page with its size on it", "Just under 2 GB"],
+          ["JPG, PNG", "A small plain picture", "Just under 2 GB"],
+          ["ZIP", "One file of random bytes", "Just under 2 GB"],
           ["TXT", "Lines of 64 characters", "10 GB"],
           ["BIN", "Random bytes or zeros", "10 GB"],
         ],

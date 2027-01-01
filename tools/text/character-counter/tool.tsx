@@ -73,6 +73,7 @@ const CharacterCounter = () => {
     { label: "Punctuation, symbols", value: formatNumber(stats.punctuation) },
     { label: "Emoji", value: formatNumber(stats.emoji) },
     { label: "Bytes (UTF-8)", value: formatNumber(stats.utf8Bytes) },
+    { label: "JavaScript length", value: formatNumber(stats.utf16Units) },
   ];
 
   return (

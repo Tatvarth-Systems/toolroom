@@ -1,4 +1,5 @@
 import { parseDateLoose, type DateOrder } from "../_table/dates";
+import { removeInvisible } from "../_table/invisible";
 import { parseLooseNumber, type Table } from "../_table/table";
 
 /** Clean-up steps that apply to every cell. */
@@ -46,13 +47,11 @@ export type CleanResult = {
   replaceError?: string;
 };
 
-const INVISIBLE =
-  /[\u200B-\u200D\u2060\uFEFF\u00AD\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g;
 const ODD_SPACES = /[\u00A0\u2000-\u200A\u202F\u205F\u3000]/g;
 
 /** Removes zero-width and control characters and turns non-breaking and other odd spaces into plain ones. */
 export const fixInvisible = (cell: string): string =>
-  cell.replace(INVISIBLE, "").replace(ODD_SPACES, " ");
+  removeInvisible(cell).replace(ODD_SPACES, " ");
 
 /** Turns curly quotes into straight ones and long dashes into hyphens. */
 export const straightenQuotes = (cell: string): string =>
@@ -85,10 +84,16 @@ export const sentenceCase = (cell: string): string =>
         before + letter.toLocaleUpperCase(),
     );
 
-/** Keeps only the digits of a phone number, plus a leading +; null when it contains letters. */
+/** Keeps only the digits of a phone number, plus a leading +; null when it contains letters or more than one number. */
 export const phoneDigits = (cell: string): string | null => {
   if (/\p{L}/u.test(cell)) return null;
-  const plus = cell.trim().startsWith("+");
+  const parts = cell.split(/[/;|,\n]/);
+  if (
+    parts.length > 1 &&
+    parts.filter((part) => part.replace(/\D/g, "").length >= 6).length > 1
+  )
+    return null;
+  const plus = /^[\s(]*\+/.test(cell);
   const digits = cell.replace(/\D/g, "");
   return digits ? `${plus ? "+" : ""}${digits}` : null;
 };
@@ -112,10 +117,19 @@ export const applyAction = (
       return sentenceCase(cell);
     case "number": {
       const value = parseLooseNumber(cell);
-      return value === null ? null : String(value);
+      if (value === null) return null;
+      // JavaScript keeps about 15 digits, so longer numbers only lose their commas and signs.
+      const digits = cell.replace(/[^\d.]/g, "");
+      return digits.replace(".", "").length > 15 && !/e/i.test(cell)
+        ? `${value < 0 ? "-" : ""}${digits}`
+        : String(value);
     }
-    case "date":
-      return parseDateLoose(cell, order);
+    case "date": {
+      const date = parseDateLoose(cell, order);
+      // Without its zone, 22:30Z would become another moment.
+      const zone = /\d[T ]\d{1,2}:.*?(Z|[+-]\d{2}:?\d{2})$/i.exec(cell)?.[1];
+      return date && `${date}${zone ?? ""}`;
+    }
     case "phone":
       return phoneDigits(cell);
   }

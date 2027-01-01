@@ -42,6 +42,12 @@ describe("readPhone", () => {
     ["'09820012345", "IN", "+919820012345"],
     ["9820012345.0", "IN", "+919820012345"],
     ["0049 30 901820", "DE", "+4930901820"],
+    ["030/901820", "DE", "+4930901820"],
+    ["+49 30/9018200", "DE", "+49309018200"],
+    ["0664/1234567", "AT", "+436641234567"],
+    ["01/5123456", "AT", "+4315123456"],
+    ["022/7654321", "CH", "+41227654321"],
+    ["03/234 56 78", "BE", "+3232345678"],
     ["0501234567", "AE", "+971501234567"],
     ["\u202a+61 412 345 678\u202c", "IN", "+61412345678"],
   ] as const)("reads %s from %s", (cell, country, number) =>
@@ -76,6 +82,12 @@ describe("readPhone", () => {
       status: "invalid",
       note: "United States: no numbers with 8 digits",
     }));
+
+  it("reads the exit code 011 whatever country is chosen", () =>
+    expect(read("011 44 20 7946 0018", "IN")).toEqual([
+      "repaired",
+      "+442079460018",
+    ]));
 
   it("uses the first of two numbers and says so", () => {
     const { note, phone } = readPhone("9820012345 / 9820054321", "IN");

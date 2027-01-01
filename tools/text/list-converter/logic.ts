@@ -122,10 +122,15 @@ export const quoteItem = (
   quote: Quote,
   bareNumbers: boolean,
 ): string => {
-  if (quote === "none" || (bareNumbers && PLAIN_NUMBER.test(item))) return item;
+  // JavaScript rounds numbers of more than 15 digits when it reads JSON, so long IDs keep their quotes.
+  const bare =
+    bareNumbers &&
+    PLAIN_NUMBER.test(item) &&
+    (quote !== "double" || item.replace(/\D/g, "").length <= 15);
+  if (quote === "none" || bare) return item;
   if (quote === "single") return `'${item.replaceAll("'", "''")}'`;
   if (quote === "double") return JSON.stringify(item);
-  return `\`${item}\``;
+  return `\`${item.replaceAll("`", "``")}\``;
 };
 
 /** Returns the preset whose format matches, if any. */

@@ -24,6 +24,6 @@ export const meta = defineTool({
   icon: PhoneCall,
   related: ["morse-code-translator", "text-to-speech", "case-converter"],
   addedAt: "2026-12-22",
-  updatedAt: "2026-12-22",
+  updatedAt: "2026-12-30",
   status: "stable",
 });

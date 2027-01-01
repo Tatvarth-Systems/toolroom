@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 
+import { parseExactJson } from "../_table/exact-json";
 import {
   canonical,
   changeReport,
@@ -25,12 +26,35 @@ describe("jsonEqual and canonical", () => {
     expect(jsonEqual({ a: undefined }, {})).toBe(false);
     expect(jsonEqual(1, "1")).toBe(false);
     expect(canonical({ b: 1, a: [true, null] })).toBe(
-      '{"a":[true,null],"b":1}',
+      '{"a":[true,null],"b":1e0}',
     );
   });
 });
 
 describe("diffJson", () => {
+  it("compares long numbers digit by digit and 1 with 1.0 as equal", () => {
+    const parse = (text: string) => {
+      const result = parseExactJson(text);
+      return result.ok && result.value;
+    };
+    const changes = diffJson(
+      parse('{"id":12345678901234567890,"n":1,"p":2450.00}'),
+      parse('{"id":12345678901234567891,"n":1.0,"p":2450}'),
+      byPosition,
+    );
+    expect(changes.map((change) => change.path)).toEqual([["id"]]);
+    expect(changeReport(changes)).toContain('"before": 12345678901234567890');
+  });
+
+  it("ignores the order of lists inside list items", () => {
+    expect(
+      diffJson([{ t: ["a", "b"] }], [{ t: ["b", "a"] }], {
+        arrays: "unordered",
+        key: "",
+      }),
+    ).toEqual([]);
+  });
+
   it("reports added, removed and changed keys, but not reordering", () => {
     const before = { name: "Asha", city: "Pune", tags: ["a"], meta: { v: 1 } };
     const after = { meta: { v: 2 }, tags: ["a"], name: "Asha", pin: "411001" };

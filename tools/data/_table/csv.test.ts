@@ -83,6 +83,11 @@ describe("detectDelimiter", () => {
     expect(detectDelimiter("a|b|c\n1|2|3")).toBe("|");
   });
 
+  it("isn't fooled by many decimal commas", () => {
+    const rows = Array.from({ length: 30 }, () => "1,5;2,5;3,5").join("\n");
+    expect(detectDelimiter(`a;b;c\n${rows}`)).toBe(";");
+  });
+
   it("ignores separators inside quotes", () => {
     expect(detectDelimiter('"a;b";"c;d"\n"1,2";"3,4"')).toBe(";");
   });
@@ -131,6 +136,8 @@ describe("writeCsv", () => {
 describe("looksLikeFormula", () => {
   it("spots formula starts", () => {
     expect(looksLikeFormula("=1+1")).toBe(true);
+    expect(looksLikeFormula("＝1+1")).toBe(true);
+    expect(looksLikeFormula("\n=1+1")).toBe(true);
     expect(looksLikeFormula("-10")).toBe(false);
     expect(looksLikeFormula("hello")).toBe(false);
   });

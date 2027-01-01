@@ -32,7 +32,7 @@ export const content = defineContent({
     {
       heading: "Options for XML → JSON",
       paragraphs: [
-        "With Numbers and true / false ticked, plain numbers such as `120` become JSON numbers and the words `true` and `false` become booleans. Values with leading zeros, such as `011234`, and very long digit strings stay as text so nothing is lost. Untick it to keep every value exactly as it appears in the XML.",
+        "With Numbers and true / false ticked, plain numbers such as `120` become JSON numbers and the words `true` and `false` become booleans. Values with leading zeros, such as `011234`, codes like `12E5` and very long digit strings stay as text so nothing is lost. Untick it to keep every value as text. Spaces and line breaks at the ends of a value are removed either way.",
         "Leave out attributes gives simpler JSON when attributes only carry metadata you don't need. Drop namespace prefixes turns `soap:Body` into `Body`, which makes SOAP responses and Office or RSS files much easier to work with. Comments, processing instructions and the `<?xml ?>` declaration are left out of the JSON.",
         "Because one element and two elements of the same name convert differently (a value versus an array), code that reads the JSON should be ready for both, or check the feed you are working with first.",
       ],
@@ -40,14 +40,14 @@ export const content = defineContent({
     {
       heading: "Building XML from JSON",
       paragraphs: [
-        "Going the other way, keys that start with the attribute prefix are written as attributes and `#text` is written as the element's text, so XML converted to JSON comes back in the same shape. An array is written as the same element repeated. XML needs a single root element, so if the JSON has more than one top-level key, or is an array, it is wrapped in the root element you name.",
+        "Going the other way, keys that start with the attribute prefix are written as attributes and `#text` is written as the element's text, so data converted from XML to JSON comes back in the same shape. Running text with tags inside it does not: JSON keeps the text and the tags, but not where each tag stood. An array is written as the same element repeated. XML needs a single root element, so if the JSON has more than one top-level key, or is an array, it is wrapped in the root element you name.",
         "Keys that aren't valid element names, such as `unit price` or `2fa`, are adjusted to `unit_price` and `_2fa`. The characters `&`, `<` and `>` in values are escaped so the XML stays valid.",
       ],
     },
     {
       heading: "Validation and privacy",
       paragraphs: [
-        "XML is checked before it is converted. A missing closing tag, a stray `&` or an unquoted attribute is reported with its line and column instead of producing half a result. Everything runs in your browser and the parser never fetches external files, so feeds, invoices and SOAP payloads stay on your device. For flat records, [JSON to CSV](/tools/json-to-csv) can take the result into a spreadsheet, and [YAML to JSON](/tools/yaml-to-json) handles config files.",
+        "XML is checked before it is converted. A missing closing tag, a second root element, a stray `&` or an unquoted attribute is reported with its line and column instead of producing half a result. Everything runs in your browser and the parser never fetches external files, so feeds, invoices and SOAP payloads stay on your device. For flat records, [JSON to CSV](/tools/json-to-csv) can take the result into a spreadsheet, and [YAML to JSON](/tools/yaml-to-json) handles config files.",
       ],
     },
   ],

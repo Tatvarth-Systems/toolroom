@@ -32,6 +32,17 @@ const SOURCE_HEADER = "Source file";
 export const headerKey = (header: string, loose: boolean): string =>
   loose ? header.toLocaleLowerCase().replace(/[\s_\-.]+/g, "") : header;
 
+/** Gives each header of one file its matching key; a second column with the same key gets its own, so no data is lost. */
+const keysOf = (headers: readonly string[], loose: boolean): string[] => {
+  const seen = new Map<string, number>();
+  return headers.map((header) => {
+    const key = headerKey(header, loose);
+    const count = (seen.get(key) ?? 0) + 1;
+    seen.set(key, count);
+    return count === 1 ? key : `${key}\u0000${count}`;
+  });
+};
+
 /** Combines several CSV files into one, lining columns up by name or by position. */
 export const mergeCsv = (
   sources: readonly MergeSource[],
@@ -82,8 +93,9 @@ export const mergeCsv = (
   const order: string[] = [];
   const labels = new Map<string, string>();
   for (const file of parsed) {
-    for (const header of file.table.headers) {
-      const key = headerKey(header, options.looseNames);
+    const keys = keysOf(file.table.headers, options.looseNames);
+    for (const [index, header] of file.table.headers.entries()) {
+      const key = keys[index];
       if (!labels.has(key)) {
         labels.set(key, header.trim() || header);
         order.push(key);
@@ -95,8 +107,8 @@ export const mergeCsv = (
   const files: MergedFile[] = [];
   for (const file of parsed) {
     const positions = new Map(
-      file.table.headers.map((header, index) => [
-        headerKey(header, options.looseNames),
+      keysOf(file.table.headers, options.looseNames).map((key, index) => [
+        key,
         index,
       ]),
     );

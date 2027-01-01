@@ -20,7 +20,7 @@ export const content = defineContent({
       heading: "Plain values or what Excel shows",
       paragraphs: [
         "A cell in Excel has a value and a display format. The amount `1234.5` might be shown as `1,234.50` or `₹1,234.50`, and the date stored as day number `46053` might be shown as `31/01/2026` or `31-Jan-26`. You choose which one goes into the file.",
-        "Plain values gives the clean underlying data: numbers without grouping or currency signs, and dates as ISO dates such as `2026-01-31`, which every database and programming language reads the same way. As shown in Excel keeps exactly the text you see in the sheet, which suits a file that people will read or that must match a printed report.",
+        "Plain values gives the clean underlying data: numbers without grouping or currency signs, dates as ISO dates such as `2026-01-31`, and hours worked as `27:30:00`, which every database and programming language reads the same way. As shown in Excel writes the text with its format, which suits a file that people will read or that must match a printed report. One format can differ: Excel writes its default short date in the order of your computer's region, and here it always comes out as month/day/year, such as `1/31/26`. Use Plain values if your sheet has such dates.",
       ],
       table: {
         caption: "The same cells exported in each mode",
@@ -70,7 +70,7 @@ export const content = defineContent({
     {
       question: "Why do my dates look different from Excel?",
       answer:
-        "With Plain values, dates are written as ISO dates such as 2026-01-31, which other software reads reliably. Choose As shown in Excel to keep the date format you see in the sheet.",
+        "With Plain values, dates are written as ISO dates such as 2026-01-31, which other software reads reliably. Choose As shown in Excel to keep a date format that was chosen in the sheet.",
     },
     {
       question: "What happens to formulas?",
@@ -80,7 +80,7 @@ export const content = defineContent({
     {
       question: "Can it open password-protected workbooks?",
       answer:
-        "No. Remove the password in Excel first: open the file, go to File, Info, Protect Workbook, clear the password and save it.",
+        "No. Remove the password in Excel first: open the file, go to File, Info, Protect Workbook, Encrypt with Password, clear the box and save it.",
     },
     {
       question: "Is my spreadsheet uploaded?",

@@ -7,12 +7,14 @@ import { Checkbox } from "@/components/ui/checkbox";
 import {
   DELIMITER_OPTIONS,
   InlineSelect,
+  Notes,
   OptionBar,
   StatusLine,
 } from "../_table/controls";
 import type { Delimiter } from "../_table/csv";
 import { DataGrid, gridSummary } from "../_table/data-grid";
 import { DataInput, useDataSource } from "../_table/data-input";
+import { repeatedNote } from "../_table/exact-json";
 import { renameExtension } from "../_table/format";
 import { OutputPanel } from "../_table/output-panel";
 import { ORDERS_JSON } from "../_table/samples";
@@ -134,6 +136,7 @@ const JsonToCsv = () => {
             : undefined
         }
       />
+      <Notes notes={repeatedNote(ok?.repeated ?? [])} />
       {ok && ok.table.rows.length > 0 && (
         <DataGrid
           headers={ok.table.headers}

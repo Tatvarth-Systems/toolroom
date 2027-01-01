@@ -12,7 +12,7 @@ export const content = defineContent({
       heading: "Text of an exact length for testing",
       paragraphs: [
         "The most practical use of repeated text is testing. Before a form, a database column or a layout goes live, you need to know what happens with text that is exactly at the limit, one character over it, and far beyond it. Choose To a length, enter 255, and you get exactly 255 characters to paste into a field with a 255-character limit; try 256 to see whether the field cuts the text, shows an error, or quietly accepts it and breaks something later.",
-        "Characters are counted the way people see them, so an emoji such as 👍🏽 or a Hindi letter with its vowel sign such as `ते` counts as one character, and a copy that doesn't fit whole is cut at a character boundary rather than in the middle of an emoji. Many systems count differently: a database may count bytes and JavaScript counts UTF-16 units, so the same emoji can be 1, 2 or 8 long depending on who is counting. Repeating an emoji or Hindi text to a length is a quick way to find a field that counts one way in the browser and another on the server. To see all of those counts for any text, use the [Character Counter](/tools/character-counter).",
+        "Characters are counted the way people see them, so an emoji such as 👍🏽 or a Hindi letter with its vowel sign such as `ते` counts as one character, and a copy that doesn't fit whole is cut at a character boundary rather than in the middle of an emoji. Many systems count differently: a database may count bytes and JavaScript counts UTF-16 units, so that same emoji can be 1, 4 or 8 long depending on who is counting. Repeating an emoji or Hindi text to a length is a quick way to find a field that counts one way in the browser and another on the server. To see all of those counts for any text, use the [Character Counter](/tools/character-counter).",
       ],
       table: {
         caption: "Common lengths worth testing",
@@ -61,7 +61,7 @@ export const content = defineContent({
     {
       question: "How many times can I repeat text?",
       answer:
-        "As many as you like up to a result of 2,000,000 characters, which keeps the page responsive. The summary says if the result was stopped at that limit.",
+        "Up to 1,000,000 times and a result of 2,000,000 characters, which keeps the page responsive. Emoji and Hindi letters with signs take the room of several characters, so they stop earlier. The summary says if the result was stopped at that limit.",
     },
     {
       question: "Does an emoji count as one character?",

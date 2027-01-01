@@ -41,7 +41,7 @@ const NUMBER_FORMATS: Record<
 
 /** A bullet or list number at the start of a line, after any indent. */
 const LIST_MARKER =
-  /^([ \t]*)(?:[-*+•·▪◦‣–—]|\(?\d{1,4}[.)]|\d{1,4}:|#\d{1,4}[.:)]?|\(?[a-z][.)]|[A-Z]\))[ \t]+/;
+  /^([ \t]*)(?:[-*+•·▪◦‣–—]|\(?\d{1,7}[.)]|\d{1,7}:|#\d{1,7}[.:)]?|\(?[a-z][.)]|[A-Z]\))[ \t]+/;
 
 /** Adds a prefix, suffix or number to every line, or takes them off, and counts the lines changed. */
 export const changeLines = (

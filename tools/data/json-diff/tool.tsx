@@ -12,11 +12,13 @@ import { cn } from "@/lib/utils";
 import {
   errorText,
   InlineSelect,
+  Notes,
   OptionBar,
   StatusLine,
 } from "../_table/controls";
 import { DataInput, useDataSource } from "../_table/data-input";
-import { formatCount, parseJson } from "../_table/format";
+import { parseExactJson, repeatedNote, writeExact } from "../_table/exact-json";
+import { formatCount } from "../_table/format";
 import { API_RESPONSE_JSON } from "../_table/samples";
 import {
   changeReport,
@@ -68,8 +70,8 @@ const CHANGED_SAMPLE = (() => {
 
 /** Shows a value compactly: short JSON on one line, longer JSON indented. */
 const ValueBlock = ({ value, tone }: { value: unknown; tone: string }) => {
-  const short = JSON.stringify(value);
-  const text = short.length > 80 ? JSON.stringify(value, null, 2) : short;
+  const short = writeExact(value);
+  const text = short.length > 80 ? writeExact(value, 2) : short;
   return (
     <pre
       className={cn(
@@ -94,11 +96,11 @@ const JsonDiff = () => {
   const leftText = useDeferredValue(left.text);
   const rightText = useDeferredValue(right.text);
   const parsedLeft = useMemo(
-    () => (leftText.trim() ? parseJson(leftText) : null),
+    () => (leftText.trim() ? parseExactJson(leftText) : null),
     [leftText],
   );
   const parsedRight = useMemo(
-    () => (rightText.trim() ? parseJson(rightText) : null),
+    () => (rightText.trim() ? parseExactJson(rightText) : null),
     [rightText],
   );
   const both = useMemo(
@@ -186,6 +188,12 @@ const JsonDiff = () => {
           {parsedRight && !parsedRight.ok && (
             <StatusLine error={`Changed: ${errorText(parsedRight.error)}`} />
           )}
+          <Notes
+            notes={repeatedNote([
+              ...(parsedLeft?.ok ? parsedLeft.repeated : []),
+              ...(parsedRight?.ok ? parsedRight.repeated : []),
+            ])}
+          />
         </div>
       </div>
 

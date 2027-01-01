@@ -25,6 +25,6 @@ export const meta = defineTool({
   icon: Radio,
   related: ["nato-phonetic-alphabet", "text-to-binary", "text-to-speech"],
   addedAt: "2026-12-22",
-  updatedAt: "2026-12-22",
+  updatedAt: "2026-12-30",
   status: "stable",
 });

@@ -19,6 +19,20 @@ const delhi = {
 };
 
 describe("mergeCsv", () => {
+  it("keeps two columns of one file whose names only differ in spaces", () => {
+    const { headers, rows } = mergeCsv(
+      [
+        {
+          name: "a.csv",
+          text: "Phone 1,Phone-1,Order ID,order_id\n11,22,33,44",
+        },
+      ],
+      { mode: "names", hasHeader: true, looseNames: true, sourceColumn: false },
+    );
+    expect(headers).toEqual(["Phone 1", "Phone-1", "Order ID", "order_id"]);
+    expect(rows).toEqual([["11", "22", "33", "44"]]);
+  });
+
   it("lines columns up by name, whatever their order, case or separator", () => {
     expect(mergeCsv([pune, delhi], options)).toEqual({
       headers: ["Name", "Email", "Phone", "city"],

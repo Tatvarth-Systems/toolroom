@@ -9,7 +9,7 @@ export type JoinOptions = {
   ignoreCase: boolean;
   /** Columns of the second file to add; null adds all but its key. */
   rightColumns: number[] | null;
-  /** "first" behaves like VLOOKUP; "all" repeats a row for every match, like SQL. */
+  /** "first" behaves like VLOOKUP; "all" repeats a row for every match, like SQL, and always applies to a full join. */
   matches: "first" | "all";
   /** Add a column saying whether each row found a match. */
   flag: boolean;
@@ -114,7 +114,9 @@ export const joinTables = (
       }
       continue;
     }
-    for (const position of options.matches === "first"
+    // A full join promises every row of both files, so it never stops at the first match.
+    for (const position of options.matches === "first" &&
+    options.kind !== "full"
       ? found.slice(0, 1)
       : found) {
       const rightRow = right.rows[position];

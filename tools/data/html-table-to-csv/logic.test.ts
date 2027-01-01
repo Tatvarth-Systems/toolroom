@@ -5,6 +5,7 @@ import {
   gridToJson,
   layoutTable,
   mergeHeaderRows,
+  spannedRows,
   tableLabel,
   toGridTable,
   type RawCell,
@@ -26,6 +27,12 @@ const th = (text: string, rowSpan = 1, colSpan = 1): RawCell => ({
 });
 
 describe("layoutTable", () => {
+  it("keeps a span inside its group of rows", () => {
+    expect(spannedRows(0, 3)).toBe(3);
+    expect(spannedRows(5, 2)).toBe(2);
+    expect(spannedRows(1, 4)).toBe(1);
+  });
+
   it("places cells around row and column spans", () => {
     const rows = [
       [td("A", 2), td("B", 1, 2)],

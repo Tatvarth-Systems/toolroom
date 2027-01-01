@@ -134,21 +134,45 @@ const utf8 = new TextDecoder("utf-8", { fatal: true });
 
 /** Returns how many continuation bytes a UTF-8 lead byte needs, or -1 if it can't start a character. */
 const sequenceLength = (byte: number): number => {
-  if (byte >= 0xc2 && byte <= 0xdf) return 1;
+  // 0xC6–0xCD and 0xD5, 0xD6 and 0xDC–0xDF lead to phonetic signs and scripts that files hardly hold,
+  // while É” or Ü“ at the end of a quoted word is common.
+  if (
+    (byte >= 0xc2 && byte <= 0xc5) ||
+    (byte >= 0xce && byte <= 0xd4) ||
+    (byte >= 0xd7 && byte <= 0xdb)
+  )
+    return 1;
   if (byte >= 0xe0 && byte <= 0xef) return 2;
   if (byte >= 0xf0 && byte <= 0xf4) return 3;
   return -1;
 };
 
+const PUNCTUATION = /^[‚„…‘’“”•–—™‹›«»]+$/;
+
+/** Tells whether a sequence could also be correct text: a word that ends in an accented letter, then a quote, dash, … or ™. */
+const isDoubtful = (chars: readonly string[], start: number, end: number) =>
+  PUNCTUATION.test(chars.slice(start + 1, end).join("")) &&
+  !/\p{L}/u.test(chars[end] ?? "") &&
+  (chars[start] === chars[start].toLowerCase() ||
+    /[\p{Lu}“„‘«]/u.test(chars[start - 1] ?? ""));
+
 /** Repairs one pass of mojibake: UTF-8 text that was read as Windows-1252, such as "Ã©" for "é" or "â‚¹" for "₹". */
-const repairOnce = (text: string): { text: string; fixed: number } => {
+const repairOnce = (
+  text: string,
+  doubtful: boolean,
+): { text: string; fixed: number } => {
   const chars = [...text];
   let out = "";
   let fixed = 0;
   for (let index = 0; index < chars.length; index += 1) {
     const lead = CP1252_BYTES.get(chars[index]);
     const extra = lead === undefined ? -1 : sequenceLength(lead);
-    if (lead !== undefined && extra > 0 && index + extra < chars.length) {
+    if (
+      lead !== undefined &&
+      extra > 0 &&
+      index + extra < chars.length &&
+      (doubtful || !isDoubtful(chars, index, index + extra + 1))
+    ) {
       const bytes = [lead];
       for (let offset = 1; offset <= extra; offset += 1) {
         const byte = CP1252_BYTES.get(chars[index + offset]);
@@ -178,8 +202,9 @@ export const repairMojibake = (
   let current = text;
   let total = 0;
   for (let pass = 0; pass < 3; pass += 1) {
-    const result = repairOnce(current);
-    if (!result.fixed) break;
+    // Sequences that could be correct text are only repaired when the rest shows that the text is garbled.
+    if (!repairOnce(current, false).fixed) break;
+    const result = repairOnce(current, true);
     current = result.text;
     total += result.fixed;
   }

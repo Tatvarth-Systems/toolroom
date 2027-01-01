@@ -38,15 +38,30 @@ export const isoToSerial = (
     Number(ss),
   );
   const check = new Date(ms);
-  if (check.getUTCMonth() !== Number(m) - 1 || check.getUTCDate() !== Number(d))
+  // Excel has no dates before 1900.
+  if (
+    Number(y) < 1900 ||
+    check.getUTCMonth() !== Number(m) - 1 ||
+    check.getUTCDate() !== Number(d) ||
+    Number(hh) > 23 ||
+    Number(mm) > 59 ||
+    Number(ss) > 59
+  )
     return null;
-  return { serial: (ms - EXCEL_EPOCH) / DAY, time: match[4] !== undefined };
+  const serial = (ms - EXCEL_EPOCH) / DAY;
+  // Excel counts a 29 February 1900 that never was, so the days before it are one lower.
+  return {
+    serial: serial < 61 ? serial - 1 : serial,
+    time: match[4] !== undefined,
+  };
 };
 
 /** Builds an Excel cell for one value of text. */
 export const toCell = (text: string, detectTypes: boolean): CellObject => {
   if (detectTypes) {
-    if (isStrictNumber(text)) return { t: "n", v: Number(text) };
+    // 1E10 and 12E3 are more often codes than numbers, so they stay text.
+    if (isStrictNumber(text) && !/e/i.test(text))
+      return { t: "n", v: Number(text) };
     if (/^(?:true|false)$/i.test(text))
       return { t: "b", v: text.toLowerCase() === "true" };
     const date = isoToSerial(text);
@@ -60,7 +75,16 @@ export const toCell = (text: string, detectTypes: boolean): CellObject => {
   return { t: "s", v: text };
 };
 
-/** Makes a valid, unique Excel sheet name: at most 31 characters and none of \ / ? * [ ] : */
+const MAX_ROWS = 1_048_576;
+const MAX_COLUMNS = 16_384;
+const MAX_CELL = 32_767;
+
+/** Thrown when data doesn't fit in an Excel sheet; its message is meant for people. */
+export class SheetLimitError extends Error {
+  name = "SheetLimitError";
+}
+
+/** Makes a valid, unique Excel sheet name: at most 31 characters, none of \ / ? * [ ] : and not "History", which Excel keeps for itself. */
 export const sheetName = (raw: string, taken: Set<string>): string => {
   const base =
     raw
@@ -68,7 +92,8 @@ export const sheetName = (raw: string, taken: Set<string>): string => {
       .replace(/[\\/?*[\]:]+/g, " ")
       .replace(/^'+|'+$/g, "")
       .trim() || "Sheet";
-  let name = base.slice(0, 31);
+  let name = base.slice(0, 31).replace(/'+$/, "");
+  if (/^history$/i.test(name)) name = `${name} 1`;
   for (let count = 2; taken.has(name.toLowerCase()); count += 1) {
     const suffix = ` (${count})`;
     name = `${base.slice(0, 31 - suffix.length)}${suffix}`;
@@ -84,9 +109,17 @@ export const buildSheet = (
 ): WorkSheet => {
   const sheet = utils.aoa_to_sheet([]);
   const width = rows.reduce((widest, row) => Math.max(widest, row.length), 0);
+  if (rows.length > MAX_ROWS || width > MAX_COLUMNS)
+    throw new SheetLimitError(
+      "An Excel sheet holds at most 1,048,576 rows and 16,384 columns. Split the data with the CSV Splitter first.",
+    );
   rows.forEach((row, r) => {
     row.forEach((text, c) => {
       if (text === "") return;
+      if (text.length > MAX_CELL)
+        throw new SheetLimitError(
+          `Cell ${utils.encode_cell({ r, c })} has ${text.length.toLocaleString("en-US")} characters. An Excel cell holds at most 32,767.`,
+        );
       sheet[utils.encode_cell({ r, c })] = toCell(
         text,
         options.detectTypes && !(options.hasHeader && r === 0),

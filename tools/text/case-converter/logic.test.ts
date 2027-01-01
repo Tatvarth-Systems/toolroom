@@ -6,6 +6,24 @@ const KEEP = { keepAcronyms: true };
 const PLAIN = { keepAcronyms: false };
 
 describe("writing cases", () => {
+  it("keeps names with a small first letter, and i.e.", () => {
+    const keep = { keepAcronyms: true };
+    expect(
+      convertCase("iPhone Is Great. iPad Too, i.e. Both", "sentence", keep),
+    ).toBe("iPhone is great. iPad too, i.e. both");
+    expect(convertCase("See e.g. This. and i", "sentence", keep)).toBe(
+      "See e.g. this. And I",
+    );
+  });
+
+  it("keeps vowel signs and separate accents with their letters", () => {
+    const keep = { keepAcronyms: true };
+    expect(convertCase("नमस्ते दुनिया", "snake", keep)).toBe("नमस्ते_दुनिया");
+    expect(
+      convertCase("cafe\u0301s re\u0301sume\u0301", "capitalized", keep),
+    ).toBe("Cafe\u0301s Re\u0301sume\u0301");
+  });
+
   it("puts text into sentence case, capitalising I and each sentence", () => {
     expect(
       convertCase(

@@ -28,7 +28,7 @@ export const content = defineContent({
     {
       heading: "Emoji and Indian scripts stay readable",
       paragraphs: [
-        "Many reverse-text tools reverse the raw code units of a text, which breaks anything made of more than one: a thumbs-up with a skin tone splits into a yellow thumb and a colour square, a flag turns into two letters, and in Hindi, Marathi or Tamil the vowel signs come loose from their letters and attach to the wrong ones. This tool reverses characters as you see them, so every emoji, flag and letter with its vowel sign moves as one piece.",
+        "Many reverse-text tools reverse the single codes a text is stored in, which breaks anything made of more than one: a thumbs-up with a skin tone splits into a yellow thumb and a colour square, a flag turns into two letters, and in Hindi, Marathi or Tamil the vowel signs come loose from their letters and attach to the wrong ones. This tool reverses characters as you see them, so every emoji, flag and letter with its vowel sign moves as one piece.",
         "Line endings are kept, and a text from Windows keeps its Windows line breaks, so you can reverse a file and save it without other changes. To put lines in alphabetical or numeric order instead of simply flipping them, use [Sort Lines](/tools/sort-lines), which also has a Reverse current order option alongside its sorts.",
       ],
     },

@@ -35,7 +35,7 @@ export const content = defineContent({
     {
       heading: "What is kept and what is dropped",
       paragraphs: [
-        "Only the visible text of each cell is kept. Line breaks and paragraphs inside a cell are kept as line breaks, images are replaced by their alt text, and scripts, styles and hidden icons are ignored. Link addresses aren't included, only the link text.",
+        "Only the visible text of each cell is kept. Line breaks and paragraphs inside a cell are kept as line breaks, images are replaced by their alt text, and scripts, styles, hidden icons and text hidden with `hidden` or `display:none` on the element itself are ignored. Link addresses aren't included, only the link text.",
         "JSON output uses the header row as keys and turns plain numbers and true or false into JSON values. Formatted figures such as `4,990` stay text so nothing is misread; the [CSV Viewer](/tools/csv-viewer) and spreadsheet apps can treat them as numbers later. To send the data to someone who uses Excel, [CSV to Excel](/tools/csv-to-excel) turns the CSV into a workbook.",
       ],
     },

@@ -25,6 +25,45 @@ const CSV =
   "id,customer,amount,paid,date,pin\n1,O'Brien,12.5,true,2026-01-31,011234\n2,,3,false,,560034";
 
 describe("csvToSql", () => {
+  it("reads true with a space, blank cells and codes with underscores", () => {
+    const result = csvToSql(
+      "id,paid,pin_code,account_no\n1, true,560001,11\n2,true ,560002,12\n3, ,560003,13",
+      { ...options, emptyAsNull: false },
+    );
+    expect(result?.columns.map((column) => column.type)).toEqual([
+      "INTEGER",
+      "BOOLEAN",
+      "TEXT",
+      "TEXT",
+    ]);
+    expect(result?.output).toContain("(1, TRUE, '560001', '11')");
+    expect(result?.output).toContain("(2, TRUE, '560002', '12')");
+    expect(result?.output).toContain("(3, NULL, '560003', '13')");
+  });
+
+  it("keeps time zones, or keeps the text", () => {
+    const csv = "at\n2026-01-31T10:15+0530\n2026-01-31 10:15:00Z";
+    const sql = csvToSql(csv, options);
+    expect(sql?.columns[0].type).toBe("TIMESTAMPTZ");
+    expect(sql?.output).toContain("'2026-01-31T10:15:00+05:30'");
+    expect(csvToSql(csv, { ...options, dialect: "mysql" })?.output).toContain(
+      "'2026-01-31 10:15:00Z'",
+    );
+  });
+
+  it("writes types that hold exponents and emoji, and names that differ", () => {
+    const emoji = "😀".repeat(40);
+    const sql = csvToSql(`Name,name,n\n${emoji},x,1e30`, {
+      ...options,
+      dialect: "sqlserver",
+    });
+    expect(sql?.columns).toEqual([
+      { name: "Name", type: "NVARCHAR(100)" },
+      { name: "name_2", type: "NVARCHAR(50)" },
+      { name: "n", type: "FLOAT" },
+    ]);
+  });
+
   it("writes CREATE TABLE and a batched INSERT for PostgreSQL", () => {
     expect(csvToSql(CSV, options)?.output).toBe(
       [

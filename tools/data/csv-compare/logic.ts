@@ -46,6 +46,39 @@ const records = (table: Table) =>
       ) as Record<string, string>,
   );
 
+/** Names the currency a cell is written in, so ₹500 and $500 don't count as equal. */
+const currencyOf = (text: string): string | undefined => {
+  const sign = /₹|\brs\b|\binr\b|€|\beur\b|£|\bgbp\b|\$|\busd\b|\baed\b/i
+    .exec(text)?.[0]
+    .toLowerCase();
+  const names: Record<string, string> = {
+    rs: "₹",
+    inr: "₹",
+    eur: "€",
+    gbp: "£",
+    usd: "$",
+  };
+  return sign && (names[sign] ?? sign);
+};
+
+/** Keeps a number's digits without grouping or zeros at the end of its fraction. */
+const digitsOf = (text: string): string =>
+  text
+    .replace(/[^\d.]/g, "")
+    .replace(/(\.\d*?)0+$/, "$1")
+    .replace(/\.$/, "");
+
+/** Returns whether two cells hold the same amount; numbers too long for a computer's arithmetic are compared digit by digit. */
+const sameAmount = (a: string, b: string): boolean => {
+  const x = parseLooseNumber(a);
+  const y = parseLooseNumber(b);
+  if (x === null || y === null || x !== y) return false;
+  const [one, two] = [currencyOf(a), currencyOf(b)];
+  if (one && two && one !== two) return false;
+  const [p, q] = [digitsOf(a), digitsOf(b)];
+  return Math.max(p.length, q.length) <= 15 || p === q || /e/i.test(a + b);
+};
+
 /** Returns a comparison function for cell values under the chosen options. */
 export const valueComparer = (
   options: Pick<CompareOptions, "ignoreCase" | "trimSpaces" | "numbersByValue">,
@@ -59,10 +92,27 @@ export const valueComparer = (
   return (a: string, b: string): boolean => {
     if (normal(a) === normal(b)) return true;
     if (!options.numbersByValue) return false;
-    const x = parseLooseNumber(a);
-    const y = parseLooseNumber(b);
-    return x !== null && y !== null && Math.abs(x - y) < 1e-9;
+    return sameAmount(a, b);
   };
+};
+
+/** Pairs the new file's columns with the old file's: the same name first, then the same name in other capitals. */
+const pairHeaders = (
+  before: readonly string[],
+  after: readonly string[],
+): Map<string, string> => {
+  const left = new Set(before.map((header) => header.trim()));
+  const pairs = new Map<string, string>();
+  const names = after.map((header) => header.trim());
+  for (const name of names) if (left.delete(name)) pairs.set(name, name);
+  for (const name of names) {
+    if (pairs.has(name)) continue;
+    const match = [...left].find((old) => headerKey(old) === headerKey(name));
+    if (match === undefined) continue;
+    left.delete(match);
+    pairs.set(name, match);
+  }
+  return pairs;
 };
 
 /** Compares two versions of a table and lists added, removed and changed rows. */
@@ -71,31 +121,37 @@ export const compareTables = (
   after: Table,
   options: CompareOptions,
 ): CompareResult => {
-  const beforeNames = new Map(
-    before.headers.map((header) => [headerKey(header), header.trim()]),
-  );
-  const afterNames = new Map(
-    after.headers.map((header) => [headerKey(header), header.trim()]),
-  );
+  const oldNames = pairHeaders(before.headers, after.headers);
   const ignored = new Set(options.ignore.map(headerKey));
   const columns = after.headers
     .map((header) => header.trim())
-    .filter((header) => beforeNames.has(headerKey(header)));
+    .filter((header) => oldNames.has(header));
   const addedColumns = after.headers
     .map((header) => header.trim())
-    .filter((header) => !beforeNames.has(headerKey(header)));
+    .filter((header) => !oldNames.has(header));
+  const paired = new Set(oldNames.values());
   const removedColumns = before.headers
     .map((header) => header.trim())
-    .filter((header) => !afterNames.has(headerKey(header)));
+    .filter((header) => !paired.has(header));
   const equal = valueComparer(options);
   const compared = columns.filter((column) => !ignored.has(headerKey(column)));
 
-  const oldRows = records(before);
+  // Old rows take the new file's column names, so both sides can be read the same way.
+  const newNames = new Map([...oldNames].map(([now, old]) => [old, now]));
+  const oldRows = records({
+    headers: before.headers.map(
+      (header) => newNames.get(header.trim()) ?? header,
+    ),
+    rows: before.rows,
+  });
   const newRows = records(after);
-  /** Reads a value from an old-file record by the new file's column name. */
-  const oldValue = (row: Record<string, string>, column: string) =>
-    row[beforeNames.get(headerKey(column)) ?? column] ?? "";
 
+  const wanted = options.key;
+  const keyColumn =
+    wanted === null
+      ? undefined
+      : (columns.find((column) => column === wanted.trim()) ??
+        columns.find((column) => headerKey(column) === headerKey(wanted)));
   let keyed: {
     old: Map<string, Record<string, string>>;
     new: Map<string, Record<string, string>>;
@@ -103,9 +159,7 @@ export const compareTables = (
   };
   const duplicates = { before: 0, after: 0 };
   if (options.key !== null) {
-    const oldKey = beforeNames.get(headerKey(options.key));
-    const newKey = afterNames.get(headerKey(options.key));
-    if (!oldKey || !newKey)
+    if (keyColumn === undefined)
       return {
         ok: false,
         error: `Both files need a “${options.key}” column to match rows by it.`,
@@ -126,8 +180,8 @@ export const compareTables = (
       }
       return map;
     };
-    const oldMap = index(oldRows, oldKey, "before");
-    const newMap = index(newRows, newKey, "after");
+    const oldMap = index(oldRows, keyColumn, "before");
+    const newMap = index(newRows, keyColumn, "after");
     keyed = {
       old: oldMap,
       new: newMap,
@@ -151,26 +205,18 @@ export const compareTables = (
     const oldRow = keyed.old.get(id);
     const newRow = keyed.new.get(id);
     const label =
-      options.key !== null
-        ? (
-            (newRow ?? oldRow)?.[
-              afterNames.get(headerKey(options.key)) ?? ""
-            ] ??
-            oldRow?.[beforeNames.get(headerKey(options.key)) ?? ""] ??
-            id
-          ).trim()
-        : id;
+      keyColumn === undefined
+        ? id
+        : ((newRow ?? oldRow)?.[keyColumn] ?? id).trim();
     if (!oldRow && newRow) result.added.push({ key: label, row: newRow });
     else if (oldRow && !newRow)
       result.removed.push({ key: label, row: oldRow });
     else if (oldRow && newRow) {
       const cells = compared
-        .filter(
-          (column) => !equal(oldValue(oldRow, column), newRow[column] ?? ""),
-        )
+        .filter((column) => !equal(oldRow[column] ?? "", newRow[column] ?? ""))
         .map((column) => ({
           column,
-          before: oldValue(oldRow, column),
+          before: oldRow[column] ?? "",
           after: newRow[column] ?? "",
         }));
       if (cells.length) result.changed.push({ key: label, row: newRow, cells });
@@ -195,6 +241,14 @@ export const changeRows = (
   if (layout === "long") {
     return [
       ["Change", "Row", "Column", "Before", "After"],
+      ...result.addedColumns.map((name) => ["column added", "", name, "", ""]),
+      ...result.removedColumns.map((name) => [
+        "column removed",
+        "",
+        name,
+        "",
+        "",
+      ]),
       ...result.changed.flatMap((change) =>
         change.cells.map((cell) => [
           "changed",
@@ -208,7 +262,11 @@ export const changeRows = (
       ...result.removed.map((entry) => ["removed", entry.key, "", "", ""]),
     ];
   }
-  const columns = [...result.columns, ...result.addedColumns];
+  const columns = [
+    ...result.columns,
+    ...result.addedColumns,
+    ...result.removedColumns,
+  ];
   return [
     ["Change", ...columns],
     ...result.changed.map((change) => {

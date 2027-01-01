@@ -18,7 +18,7 @@ export const content = defineContent({
     {
       heading: "Indian formats built in",
       paragraphs: [
-        "Most mock data tools only know American formats. Here Indian test data is a first-class choice: six-digit PIN codes that match their city, `+91` mobile numbers, company names ending in Pvt Ltd or LLP, PANs whose fourth letter marks a person or a company, GSTINs whose state code matches the address and whose last character is a correct check digit, and UPI IDs on a made-up `@testbank` handle. A ready-made GST invoices set fills in invoice numbers for the financial year, buyers, GSTINs, place of supply and GST rates.",
+        "Most mock data tools only know American formats. Here Indian test data is a first-class choice: six-digit PIN codes that match their city, `+91` mobile numbers, company names ending in Pvt Ltd or LLP, PANs whose fourth letter marks a person, a company or an LLP, GSTINs whose state code matches the address and whose last character is a correct check digit, and UPI IDs on a made-up `@testbank` handle. A ready-made GST invoices set fills in invoice numbers for the financial year, buyers, GSTINs, place of supply and GST rates.",
         "These values pass format checks, which is what form validation and import scripts need, but they are not registered anywhere. To check a single GSTIN by hand, use the [GSTIN Validator](/tools/gstin-validator).",
       ],
     },

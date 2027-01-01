@@ -26,6 +26,6 @@ export const meta = defineTool({
   icon: ScanSearch,
   related: ["csv-viewer", "csv-validator", "csv-pivot-table"],
   addedAt: "2026-12-22",
-  updatedAt: "2026-12-22",
+  updatedAt: "2026-12-30",
   status: "stable",
 });

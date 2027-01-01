@@ -20,13 +20,13 @@ export const content = defineContent({
       heading: "Key column or row position",
       paragraphs: [
         "A key gives the most useful result. A column is suggested only when it is filled and unique in both files. If no column is unique, choose Row position to compare row 1 with row 1, row 2 with row 2, and so on; that works when the files are the same list in the same order, but an inserted row will make everything after it look changed.",
-        "If a key appears twice in the same file, only the first row is compared, and a note says how many were skipped. Columns are matched by name, ignoring case, so a renamed or reordered column header doesn't break the comparison, and columns that only exist in one file are listed separately.",
+        "If a key appears twice in the same file, only the first row is compared, and a note says how many were skipped. Columns are matched by name, ignoring case, so columns in another order or with other capitals don't break the comparison. A column that was renamed can't be matched: it is listed as one removed and one new column.",
       ],
     },
     {
       heading: "Ignoring changes that don't matter",
       paragraphs: [
-        "Exports often differ in ways nobody cares about. Ignore extra spaces treats `Pune ` as `Pune`. Compare numbers by value treats `2,450`, `2450.00` and `₹2,450` as the same amount, which matters when one file came out of Excel and the other out of a database. Ignore upper and lower case handles `Gel pen pack` versus `Gel Pen Pack`. Columns to ignore leaves out fields such as a last-modified timestamp that always changes.",
+        "Exports often differ in ways nobody cares about. Ignore extra spaces treats `Pune ` as `Pune`. Compare numbers by value treats `2,450`, `2450.00` and `₹2,450` as the same amount, while `₹500` and `$500` stay different, which matters when one file came out of Excel and the other out of a database. Ignore upper and lower case handles `Gel pen pack` versus `Gel Pen Pack`. Columns to ignore leaves out fields such as a last-modified timestamp that always changes.",
         "The download lists every difference, even when the on-screen list is long. For combining two different files rather than comparing versions, use [CSV Join](/tools/csv-join); for JSON, use [JSON Diff](/tools/json-diff). Both files are compared in your browser and never uploaded.",
       ],
     },

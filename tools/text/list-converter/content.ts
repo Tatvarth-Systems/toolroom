@@ -29,7 +29,7 @@ export const content = defineContent({
     {
       heading: "Quotes done properly for SQL and JSON",
       paragraphs: [
-        "Wrapping values in quotes by hand goes wrong as soon as a value contains a quote itself. With single quotes, every `'` inside a value is doubled, as SQL requires, so `O'Brien` becomes `'O''Brien'` and your query still runs. With double quotes, each value is written exactly as JSON expects, escaping quotes, backslashes and control characters, so the result of the JSON array preset always parses.",
+        "Wrapping values in quotes by hand goes wrong as soon as a value contains a quote itself. With single quotes, every `'` inside a value is doubled, as SQL requires, so `O'Brien` becomes `'O''Brien'` and your query still runs. MySQL also gives a backslash a meaning by default, so there write `\\\\` for each `\\` in your values. With double quotes, each value is written exactly as JSON expects, escaping quotes, backslashes and control characters, so the result of the JSON array preset always parses.",
         "No quotes on numbers leaves plain numbers such as `42` or `3.5` unquoted, which is what you want for numeric ID columns in a `WHERE id IN (...)` clause and for numbers in JSON. Values with leading zeros, letters or dashes, such as `007`, `A12` or `98-765`, always keep their quotes, so the zeros are never lost. If a column of plain numbers is stored as text in your database, untick the option to quote every value.",
       ],
     },

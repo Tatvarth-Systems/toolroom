@@ -87,16 +87,30 @@ export const makeSlugs = (
   text: string,
   options: SlugOptions,
 ): { slugs: string[]; repeats: number } => {
-  const seen = new Map<string, number>();
+  const counts = new Map<string, number>();
+  const used = new Set<string>();
   let repeats = 0;
   const slugs = splitLines(text).map((line) => {
     const slug = slugify(line, options);
     if (!slug || !options.unique) return slug;
-    const count = (seen.get(slug) ?? 0) + 1;
-    seen.set(slug, count);
-    if (count === 1) return slug;
+    if (!used.has(slug)) {
+      used.add(slug);
+      return slug;
+    }
     repeats++;
-    return `${slug}${options.separator}${count}`;
+    let count = counts.get(slug) ?? 1;
+    let next: string;
+    do {
+      const ending = `${options.separator}${++count}`;
+      // The number has to fit in the limit too.
+      const base = options.maxLength
+        ? slug.slice(0, Math.max(1, options.maxLength - ending.length))
+        : slug;
+      next = `${base.endsWith(options.separator) ? base.slice(0, -1) : base}${ending}`;
+    } while (used.has(next));
+    counts.set(slug, count);
+    used.add(next);
+    return next;
   });
   return { slugs, repeats };
 };

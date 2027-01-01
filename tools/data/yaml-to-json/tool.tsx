@@ -10,6 +10,7 @@ import {
   errorText,
   INDENT_OPTIONS,
   InlineSelect,
+  Notes,
   OptionBar,
   StatusLine,
 } from "../_table/controls";
@@ -161,6 +162,7 @@ const YamlToJson = () => {
             : undefined
         }
       />
+      <Notes notes={result?.ok ? result.notes : []} />
     </div>
   );
 };

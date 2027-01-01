@@ -81,6 +81,9 @@ const SIGNS: Readonly<Record<string, string>> = {
   "ॅ": "e",
 };
 
+/** Consonants that end a word without an "a", even in a cluster. */
+const HARD = new Set([..."कखगघचछजटठडढतथदपफबभशषस"]);
+
 const VIRAMA = "\u094d";
 const NUKTA = "\u093c";
 /** Consonants before which ं sounds like m, as in मुंबई → mumbai. */
@@ -115,11 +118,11 @@ export const romanizeDevanagari = (text: string): string => {
     }
     if (char in CONSONANTS) {
       let letter = CONSONANTS[char];
+      const clustered = chars[i - 1] === VIRAMA;
       if (chars[i + 1] === NUKTA) {
         letter = WITH_NUKTA[char] ?? letter;
         i++;
       }
-      const clustered = chars[i - 1] === VIRAMA || chars[i - 2] === VIRAMA;
       const next = chars[i + 1];
       if (next === VIRAMA) {
         out += letter;
@@ -131,8 +134,9 @@ export const romanizeDevanagari = (text: string): string => {
       } else {
         out += `${letter}a`;
         syllables++;
-        // After a cluster such as ष्ट्र the final "a" is spoken: महाराष्ट्र is maharashtra.
-        droppable = clustered ? -1 : out.length - 1;
+        // After a cluster such as ष्ट्र or त्य the final "a" is written: maharashtra, satya.
+        // After one that ends in a hard sound it isn't: दोस्त is dost, शब्द is shabd.
+        droppable = clustered && !HARD.has(char) ? -1 : out.length - 1;
       }
       continue;
     }

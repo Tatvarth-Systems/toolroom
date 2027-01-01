@@ -6,22 +6,32 @@ export type ColumnType = "empty" | "number" | "boolean" | "date" | "text";
 /** A number written the way JSON and most code write it: no grouping, no leading zeros, no currency. */
 const STRICT_NUMBER = /^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/;
 const ISO_DATE =
-  /^\d{4}-\d{2}-\d{2}(?:[T ]\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:?\d{2})?)?$/;
+  /^(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{2}):(\d{2})(?::(\d{2})(?:\.\d+)?)?(?:Z|[+-]\d{2}:?\d{2})?)?$/;
 const BOOLEAN = /^(?:true|false)$/i;
-/** Western (1,234,567) or Indian (12,34,567) digit grouping. */
-const GROUPED = /^\d{1,3}(?:,\d{3})+$|^\d{1,2}(?:,\d{2})*,\d{3}$/;
+/** Western (1,234,567) or Indian (12,34,567 and 100,00,00,000) digit grouping. */
+const GROUPED =
+  /^\d{1,3}(?:,\d{3})+$|^\d{1,2}(?:,\d{2})*,\d{3}$|^\d{3},\d{2},\d{2},\d{3}$/;
+const CURRENCY = /^(?:₹|Rs\.?|INR|US\$|\$|USD|€|EUR|£|GBP|AED)(?![A-Za-z])\s*/i;
 
 /** Turns header cells into usable, unique column names: blanks become "Column 3", repeats get "_2". */
 export const uniqueHeaders = (
   cells: readonly string[],
   width: number,
 ): string[] => {
+  const names = Array.from(
+    { length: width },
+    (_, index) => cells[index]?.trim() || `Column ${index + 1}`,
+  );
+  const taken = new Set(names);
   const seen = new Map<string, number>();
-  return Array.from({ length: width }, (_, index) => {
-    const base = cells[index]?.trim() || `Column ${index + 1}`;
-    const count = (seen.get(base) ?? 0) + 1;
+  return names.map((base) => {
+    let count = (seen.get(base) ?? 0) + 1;
+    // A column that is really called "a_2" keeps its name, so the repeat of "a" becomes "a_3".
+    while (count > 1 && taken.has(`${base}_${count}`)) count += 1;
     seen.set(base, count);
-    return count === 1 ? base : `${base}_${count}`;
+    if (count === 1) return base;
+    taken.add(`${base}_${count}`);
+    return `${base}_${count}`;
   });
 };
 
@@ -42,11 +52,24 @@ export const toTable = (
   };
 };
 
+/** Returns the header row as it is in the file, as wide as the table, for writing it back unchanged. */
+export const originalHeader = (
+  rows: readonly (readonly string[])[],
+  width: number,
+): string[] =>
+  Array.from({ length: width }, (_, index) => rows[0]?.[index] ?? "");
+
 /** Returns whether a cell is a plain number that can be written as a JSON number without losing anything. */
 export const isStrictNumber = (cell: string): boolean => {
   if (!STRICT_NUMBER.test(cell)) return false;
-  const digits = cell.replace(/[-.]|e.*$/gi, "").length;
-  return digits <= 15;
+  const digits = cell.replace(/[-.]|e.*$/gi, "");
+  const value = Number(cell);
+  // 1e400 would turn into infinity and 1e-400 into zero.
+  return (
+    digits.length <= 15 &&
+    Number.isFinite(value) &&
+    (value !== 0 || !/[1-9]/.test(digits))
+  );
 };
 
 /**
@@ -55,20 +78,28 @@ export const isStrictNumber = (cell: string): boolean => {
  * leading zeros, such as PIN codes and phone numbers, are not numbers.
  */
 export const parseLooseNumber = (cell: string): number | null => {
-  const currency = /^(?:₹|Rs\.?|INR|\$|€|£)\s*/i;
-  let text = cell.trim();
+  // U+2212 is the true minus sign that some programs and web pages write.
+  let text = cell.trim().replace("\u2212", "-").replace(CURRENCY, "");
   let sign = 1;
   if (/^\(.*\)$/.test(text)) {
     sign = -1;
-    text = text.slice(1, -1).trim();
+    text = text.slice(1, -1).trim().replace(CURRENCY, "");
   }
-  text = text.replace(currency, "");
   if (/^[+-]/.test(text)) {
     if (text[0] === "-") sign = -sign;
-    text = text.slice(1).replace(currency, "");
+    text = text.slice(1).trim().replace(CURRENCY, "");
+  }
+  // Scientific notation needs its sign: 12E3 is more often a product code.
+  if (/^\d(?:\.\d+)?e[+-]\d{1,3}$/i.test(text)) {
+    const value = Number(text);
+    return Number.isFinite(value) ? sign * value : null;
   }
   const [whole = "", fraction, ...rest] = text.split(".");
-  if (rest.length > 0 || whole === "") return null;
+  if (rest.length > 0) return null;
+  if (whole === "")
+    return fraction !== undefined && /^\d+$/.test(fraction)
+      ? sign * Number(`0.${fraction}`)
+      : null;
   if (fraction !== undefined && !/^\d+$/.test(fraction)) return null;
   if (whole.includes(",") && !GROUPED.test(whole)) return null;
   const digits = whole.replaceAll(",", "");
@@ -80,9 +111,25 @@ export const parseLooseNumber = (cell: string): number | null => {
   return Number.isFinite(value) ? sign * value : null;
 };
 
-/** Returns whether a cell holds an ISO 8601 date or date-time. */
-export const isIsoDate = (cell: string): boolean =>
-  ISO_DATE.test(cell) && !Number.isNaN(Date.parse(cell.replace(" ", "T")));
+/** Tells whether a date is in the calendar, for any year. */
+export const isRealDate = (year: number, month: number, day: number): boolean =>
+  month >= 1 &&
+  month <= 12 &&
+  day >= 1 &&
+  // Leap years repeat every 400 years, and JavaScript reads years below 100 as 19xx.
+  day <= new Date(Date.UTC(2000 + (year % 400), month, 0)).getUTCDate();
+
+/** Returns whether a cell holds an ISO 8601 date or date-time that exists in the calendar. */
+export const isIsoDate = (cell: string): boolean => {
+  const match = ISO_DATE.exec(cell);
+  if (!match) return false;
+  const [year, month, day, hour, minute, second] = match
+    .slice(1, 7)
+    .map((part) => Number(part ?? 0));
+  return (
+    isRealDate(year, month, day) && hour <= 23 && minute <= 59 && second <= 59
+  );
+};
 
 /** Works out what kind of values a column holds, ignoring empty cells. */
 export const inferColumnType = (values: readonly string[]): ColumnType => {

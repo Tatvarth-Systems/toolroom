@@ -44,7 +44,7 @@ export const content = defineContent({
     {
       heading: "What gets repaired, and what can't be",
       paragraphs: [
-        "Spreadsheets like to drop the plus sign, so 971501234567 comes back as +971501234567 when it is a valid number in the Emirates. Numbers that start with 00 or with the US exit code 011 are understood too, and so is the British habit of writing +44 (0)20. The zero at the front of a national number goes away in the international form, as it should.",
+        "Spreadsheets like to drop the plus sign, so 971501234567 comes back as +971501234567 when it is a valid number in the Emirates. Numbers that start with 00 or with the US exit code 011 are understood too, and so is a slash after the area code, as in 0664/1234567, and the British habit of writing +44 (0)20. The zero at the front of a national number goes away in the international form, as it should.",
         "Some damage is final. If Excel shows 9.71501E+11 and you saved the file like that, the last digits are gone. Go back to the original, format the column as text and export it again. A cell that holds two numbers gives you the first one, with a note.",
         "The list keeps cells it can't read as they were, so nothing disappears unless you tick Leave out invalid numbers.",
       ],

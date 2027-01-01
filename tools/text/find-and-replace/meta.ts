@@ -31,6 +31,6 @@ export const meta = defineTool({
   icon: ReplaceAll,
   related: ["regex-tester", "text-cleaner", "remove-line-breaks"],
   addedAt: "2026-12-22",
-  updatedAt: "2026-12-22",
+  updatedAt: "2026-12-30",
   status: "stable",
 });

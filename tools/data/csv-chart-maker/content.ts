@@ -44,7 +44,7 @@ export const content = defineContent({
       heading: "Grouping, sorting and Other",
       paragraphs: [
         "Combine rows decides what each bar or point stands for. Sum adds up every row with the same label, Average gives the mean, Count rows counts them, and Each row as is plots the rows without grouping, which suits a line of daily values that are already totals. Cells that aren't numbers, such as `n/a`, are left out and counted in the status line. Amounts like `₹1,25,000` are read correctly.",
-        "Show keeps the biggest groups and adds the rest together as Other, so a chart of 60 products stays readable. A pie is limited to eight slices for the same reason; beyond that, a bar chart ranked largest first is easier to read. For more control over the numbers, summarise first with the [CSV Pivot Table](/tools/csv-pivot-table), or check the columns with the [CSV Profiler](/tools/csv-profiler).",
+        "Show limits how many groups are drawn, taken in the chosen order. With Largest first, the biggest stay and, for sums and counts, the rest are added together as Other, so a chart of 60 products stays readable. Averages can't be added up, so there the rest is left out. A pie is limited to eight slices for the same reason; beyond that, a bar chart ranked largest first is easier to read. For more control over the numbers, summarise first with the [CSV Pivot Table](/tools/csv-pivot-table), or check the columns with the [CSV Profiler](/tools/csv-profiler).",
       ],
     },
     {

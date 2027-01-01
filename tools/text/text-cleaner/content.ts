@@ -84,7 +84,7 @@ export const content = defineContent({
     {
       question: "Will it change my words or spelling?",
       answer:
-        "No. It only removes or replaces characters and formatting marks. The one exception is Remove accents, which turns accented letters into plain ones when you tick it.",
+        "No. The steps that are ticked at the start only remove or replace spaces, punctuation and formatting marks. Two others change words when you tick them: Remove accents turns accented letters into plain ones, and Keep only plain ASCII deletes every letter outside the English alphabet, so Hindi text disappears. Tidying also removes the spaces at the start of lines, so don't use it on code.",
     },
     {
       question: "Does it work with Hindi and other Indian languages?",

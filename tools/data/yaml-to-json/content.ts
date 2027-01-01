@@ -12,8 +12,8 @@ export const content = defineContent({
     {
       heading: "YAML and JSON describe the same data",
       paragraphs: [
-        "YAML and JSON can hold exactly the same things: objects (mappings), lists (sequences), text, numbers, true and false, and null. YAML is written for people, with indentation instead of brackets and room for comments, which is why Kubernetes, Docker Compose, GitHub Actions, OpenAPI and most CI systems use it for configuration. JSON is stricter and easier for programs to read, which is why APIs and many libraries want it.",
-        "Converting between them lets you validate a config with a JSON tool, feed YAML into code that only reads JSON, or turn a JSON response into a readable YAML file you can annotate. Every conversion here runs on your device with a full YAML 1.2 parser.",
+        "YAML and JSON hold the same kinds of things: objects (mappings), lists (sequences), text, numbers, true and false, and null. YAML is written for people, with indentation instead of brackets and room for comments, which is why Kubernetes, Docker Compose, GitHub Actions, OpenAPI and most CI systems use it for configuration. JSON is stricter and easier for programs to read, which is why APIs and many libraries want it.",
+        "Converting between them lets you validate a config with a JSON tool, feed YAML into code that only reads JSON, or turn a JSON response into a readable YAML file you can annotate. Every conversion here runs on your device with a full YAML 1.2 parser. The few things only YAML has, such as `.inf` and tags like `!Ref`, are named in a note when they are lost.",
       ],
     },
     {
@@ -27,7 +27,7 @@ export const content = defineContent({
       heading: "Values that change type",
       paragraphs: [
         "In YAML, unquoted values are interpreted: `true` is a boolean, `8080` is a number and `null` or `~` is null. The parser follows YAML 1.2, where `yes`, `no`, `on` and `off` are plain text rather than booleans, which avoids the well-known problem of the country code `NO` turning into `false`. Dates such as `2026-01-01` are kept as text in the JSON.",
-        'Going from JSON to YAML, strings that YAML would otherwise read differently are quoted automatically. The string `"123"` is written as `"123"` so it stays a string, and text containing `: ` or a leading `#` is quoted so it doesn\'t break the file.',
+        'Going from JSON to YAML, strings that YAML would otherwise read differently are quoted automatically, including words such as `NO` and `12:30` that only programs with the older YAML 1.1 misread. The string `"123"` is written as `"123"` so it stays a string, and text containing `: ` or a leading `#` is quoted so it doesn\'t break the file.',
       ],
       table: {
         caption: "How some YAML values come out in JSON",

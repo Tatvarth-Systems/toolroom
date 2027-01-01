@@ -28,6 +28,36 @@ export const serialToIso = (serial: number, date1904 = false): string => {
   return Number.isInteger(serial) ? date : `${date}T${time}`;
 };
 
+/** Writes a duration in days as hours that may pass 24, e.g. 27:30:00. */
+const elapsed = (days: number): string => {
+  const seconds = Math.round(Math.abs(days) * 86_400);
+  return `${days < 0 ? "-" : ""}${pad(Math.floor(seconds / 3600))}:${pad(Math.floor(seconds / 60) % 60)}:${pad(seconds % 60)}`;
+};
+
+/** Writes the day number of a date cell as ISO text, going by its format: a duration, a time of day or a date. */
+const dateText = (serial: number, format: string, date1904: boolean) => {
+  if (/\[[hms]+\]/i.test(format)) return elapsed(serial);
+  const codes = format.replace(/"[^"]*"|\[[^\]]*\]|\\./g, "");
+  return serial >= 0 && serial < 1 && !/[yd]/i.test(codes)
+    ? elapsed(serial)
+    : serialToIso(serial, date1904);
+};
+
+const LAKH =
+  /^(?:\[\$([^\]-]*)[^\]]*\]|"([^"]*)"|([₹$€£]))?(\s*)#,##,##0(?:\.(0+))?$/;
+
+/** Writes a number in Excel's lakh format (#,##,##0), which the spreadsheet library doesn't know; null for other formats. */
+const lakhText = (value: number, format: string): string | null => {
+  const match = LAKH.exec(format.split(";")[0]);
+  if (!match) return null;
+  const places = match[5]?.length ?? 0;
+  const amount = Math.abs(value).toLocaleString("en-IN", {
+    minimumFractionDigits: places,
+    maximumFractionDigits: places,
+  });
+  return `${value < 0 ? "-" : ""}${match[1] ?? match[2] ?? match[3] ?? ""}${match[4]}${amount}`;
+};
+
 /** Reads one cell as text in the chosen mode. */
 export const cellText = (
   cell: CellObject | undefined,
@@ -37,13 +67,20 @@ export const cellText = (
   if (!cell || cell.t === "z" || cell.v === undefined || cell.v === null)
     return cell?.w ?? "";
   if (cell.t === "e") return cell.w ?? "#ERROR";
-  if (mode === "shown" && cell.w !== undefined) return cell.w;
+  if (mode === "shown" && cell.w !== undefined)
+    return (
+      (cell.t === "n" &&
+        typeof cell.v === "number" &&
+        cell.z !== undefined &&
+        lakhText(cell.v, String(cell.z))) ||
+      cell.w
+    );
   if (cell.t === "b") return cell.v ? "TRUE" : "FALSE";
   if (cell.t === "d")
     return cell.v instanceof Date ? cell.v.toISOString() : String(cell.v);
   if (cell.t === "n" && typeof cell.v === "number") {
     return cell.z !== undefined && SSF.is_date(cell.z)
-      ? serialToIso(cell.v, date1904)
+      ? dateText(cell.v, String(cell.z), date1904)
       : String(cell.v);
   }
   return String(cell.v);

@@ -4,7 +4,9 @@ import {
   axisLabels,
   buildChartData,
   chartRows,
+  formatLabel,
   formatTick,
+  formatValue,
   niceTicks,
   rangeTicks,
   suggestChart,
@@ -102,7 +104,18 @@ describe("buildChartData", () => {
         },
       ],
       skipped: 2,
+      cut: 0,
     });
+  });
+
+  it("counts every raw row that isn't shown", () => {
+    const rows = Array.from({ length: 1500 }, (_, index) => [`r${index}`, "1"]);
+    expect(
+      buildChartData(
+        { headers: ["a", "b"], rows },
+        { ...base, aggregate: "none" },
+      ),
+    ).toMatchObject({ folded: 1300 });
   });
 });
 
@@ -133,7 +146,11 @@ describe("axis helpers", () => {
   it("formats ticks in full or compact", () => {
     expect(formatTick(2500, false)).toBe("2,500");
     expect(formatTick(25000, true)).toBe("25K");
-    expect(formatTick(1250000, true)).toBe("1.3M");
+    expect(formatTick(1250000, true)).toBe("1.25M");
+    expect(formatTick(0.0025, false)).toBe("0.0025");
+    expect(formatLabel(1_234_567)).toBe("1.23M");
+    expect(formatLabel(999_999)).toBe("1M");
+    expect(formatValue(0.004)).toBe("0.004");
     expect(formatTick(0.5, true)).toBe("0.5");
   });
 });

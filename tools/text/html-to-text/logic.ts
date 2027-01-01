@@ -108,6 +108,26 @@ const createWriter = () => {
   };
 };
 
+const CELL_BLOCKS = /<\/?(?:p|div|br|section|address)\b[^>]*>/gi;
+
+/** Puts the paragraphs inside each cell of a table on one line, as Word and Google Docs write a <p> in every cell. */
+const flattenCells = (html: string): string =>
+  html.replace(
+    /<tr\b[^>]*>(?:(?!<\/?(?:tr|table)\b)[\s\S])*<\/tr\s*>/gi,
+    (row) =>
+      // A single cell is usually page layout, whose line breaks matter.
+      (row.match(/<t[dh]\b/gi)?.length ?? 0) > 1
+        ? row.replace(
+            /(<t[dh]\b[^>]*>)([\s\S]*?)(?=<\/?t[dhr]\b)/gi,
+            (_, open: string, inner: string) =>
+              open +
+              (/<(?:h[1-6]|ul|ol|pre|blockquote)\b/i.test(inner)
+                ? inner
+                : inner.replace(CELL_BLOCKS, " ").trim()),
+          )
+        : row,
+  );
+
 /** Turns HTML into readable plain text: paragraphs, line breaks, lists, tables and links are kept in plain form. */
 export const htmlToText = (html: string, options: HtmlTextOptions): string => {
   const writer = createWriter();
@@ -118,7 +138,7 @@ export const htmlToText = (html: string, options: HtmlTextOptions): string => {
   let pre = 0;
   let cellsInRow = 0;
 
-  const source = html.replace(COMMENT, "").replace(HIDDEN, "");
+  const source = flattenCells(html.replace(COMMENT, "").replace(HIDDEN, ""));
   for (const match of source.matchAll(TOKEN)) {
     const [, closing, rawName, attributes = "", textRun] = match;
     if (textRun !== undefined || !rawName) {
@@ -155,7 +175,10 @@ export const htmlToText = (html: string, options: HtmlTextOptions): string => {
     switch (name) {
       case "ul":
       case "ol":
-        lists.push({ ordered: name === "ol", count: 0 });
+        lists.push({
+          ordered: name === "ol",
+          count: (Number(attribute(attributes, "start") ?? 1) || 0) - 1,
+        });
         break;
       case "li": {
         const list = lists.at(-1);

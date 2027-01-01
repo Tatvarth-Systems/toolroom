@@ -13,13 +13,13 @@ export const content = defineContent({
       heading: "From records to rows",
       paragraphs: [
         "JSON stores data as records that can hold other records, while a CSV file is a flat grid. This converter writes one row per record and one column per field. Columns appear in the order they are first seen, and a record that lacks a field simply gets an empty cell, so records with different shapes still line up.",
-        'Most API responses don\'t start with the list you want. They wrap it, as in `{"status": "ok", "data": {"orders": [...]}}`. The converter looks a few levels into the document, lists every array it finds, and picks the longest list of objects for you. If it guesses wrong, choose another one from Rows from. A single object becomes a single row, and a list of plain values becomes one column named `value`.',
+        'Most API responses don\'t start with the list you want. They wrap it, as in `{"status": "ok", "data": {"orders": [...]}}`. The converter looks a few levels into the document, lists every array it finds, and picks the longest list of objects for you. If it guesses wrong, choose another one, or the whole document as one row, from Rows from. A single object without such a list becomes a single row, and a list of plain values becomes one column named `value`.',
       ],
     },
     {
       heading: "How nested objects and lists are flattened",
       paragraphs: [
-        'A nested object becomes several columns named with dots. `{"customer": {"name": "Asha", "city": "Pune"}}` turns into the columns `customer.name` and `customer.city`, however deep the nesting goes. The [CSV to JSON](/tools/csv-to-json) converter can turn those dotted headers back into nested objects, so the round trip is lossless.',
+        'A nested object becomes several columns named with dots. `{"customer": {"name": "Asha", "city": "Pune"}}` turns into the columns `customer.name` and `customer.city`, however deep the nesting goes. The [CSV to JSON](/tools/csv-to-json) converter can turn those dotted headers back into nested objects. Lists, null and empty objects don\'t come back as they were, because a CSV cell only holds text.',
         "Lists need a decision, because a cell can only hold one value. Choose the option that suits where the file is going next.",
       ],
       table: {
@@ -37,7 +37,7 @@ export const content = defineContent({
       paragraphs: [
         "Excel guesses a CSV file's text encoding, and on Windows it often guesses wrong. The rupee sign, accented names and Hindi or Tamil text then come out as strings like `â‚¹`. Ticking UTF-8 marker for Excel adds an invisible byte order mark to the start of the file, which tells Excel to read it as UTF-8. Google Sheets and Numbers don't need it but aren't troubled by it either.",
         "In parts of Europe and in some regional settings, Excel expects semicolons rather than commas between cells. If everything lands in column A, choose Semicolon as the separator. To change the separator of a CSV you already have, use the [CSV Delimiter Converter](/tools/csv-delimiter-converter).",
-        "Protect against formulas puts an apostrophe in front of text that begins with `=`, `+`, `-` or `@`, so a spreadsheet shows it rather than running it as a formula. Turn it on when the JSON holds text typed by other people, such as form entries or comments. Negative numbers are left alone.",
+        "Protect against formulas puts an apostrophe in front of text that begins with `=`, `+`, `-` or `@`, so a spreadsheet shows it rather than running it as a formula. Excel can drop that apostrophe when the file is saved there and opened again. Turn it on when the JSON holds text typed by other people, such as form entries or comments. Negative numbers are left alone.",
       ],
     },
     {

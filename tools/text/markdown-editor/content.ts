@@ -13,7 +13,7 @@ export const content = defineContent({
       heading: "A Markdown editor that stays out of the way",
       paragraphs: [
         "Markdown is plain text with a few marks for formatting: `#` for headings, `**` for bold, `-` for lists and `[text](link)` for links. It's how README files, GitHub issues, documentation sites, Notion, Obsidian, Reddit and many CMSs expect text to be written. This editor shows the formatted result next to what you type, so you can check a README or a set of notes before you publish them.",
-        "The toolbar adds headings, bold, italic, strikethrough, links, code, quotes, bulleted, numbered and task lists, tables and horizontal lines. Each button works on the selected text and removes the formatting if it's already there. Press Enter at the end of a list item and the next bullet, number or checkbox is added for you; press Enter on an empty item to end the list. Every change, including Clear, can be undone with Ctrl+Z or ⌘Z.",
+        "The toolbar adds headings, bold, italic, strikethrough, links, code, quotes, bulleted, numbered and task lists, tables and horizontal lines. Each button works on the selected text, and the ones for bold, italic, strikethrough, headings, quotes and lists also remove what they added. Press Enter at the end of a list item and the next bullet, number or checkbox is added for you; press Enter on an empty item to end the list. Every change, including Clear, can be undone with Ctrl+Z or ⌘Z.",
       ],
       table: {
         caption: "Markdown at a glance",

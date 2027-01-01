@@ -9,6 +9,7 @@ import {
 
 import {
   axisLabels,
+  formatLabel,
   formatTick,
   formatValue,
   niceTicks,
@@ -518,7 +519,7 @@ const CategoryChart = ({
           data.series[0].values.map((value, index) => {
             if (value === null) return null;
             const at = scale(value);
-            const label = formatTick(value, Math.abs(value) >= 100_000);
+            const label = formatLabel(value);
             if (!horizontal && textWidth(label) > band - 2) return null;
             return (
               <text
@@ -689,10 +690,7 @@ const PieChart = ({
           fill={theme.ink}
           textAnchor="middle"
         >
-          {formatTick(
-            current ? current.value : total,
-            (current ? current.value : total) >= 100_000,
-          )}
+          {formatLabel(current ? current.value : total)}
         </text>
         <text
           x={cx}

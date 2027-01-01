@@ -27,6 +27,6 @@ export const meta = defineTool({
   icon: CaseUpper,
   related: ["title-case-converter", "text-cleaner", "remove-extra-spaces"],
   addedAt: "2026-12-22",
-  updatedAt: "2026-12-22",
+  updatedAt: "2026-12-30",
   status: "stable",
 });

@@ -5,6 +5,21 @@ import { htmlToText, type HtmlTextOptions } from "./logic";
 const TEXT: HtmlTextOptions = { links: "text", imageText: true };
 
 describe("htmlToText", () => {
+  it("keeps cells with paragraphs in their columns, and where a list starts", () => {
+    expect(
+      htmlToText(
+        "<table><tr><td><p>A</p></td><td><p>B</p><p>b</p></td></tr><tr><td><p>C</p></td><td>D<br>d</td></tr></table>",
+        TEXT,
+      ),
+    ).toBe("A\tB b\nC\tD d");
+    expect(
+      htmlToText("<table><tr><td><p>A</p><p>B</p></td></tr></table>", TEXT),
+    ).toBe("A\n\nB");
+    expect(htmlToText("<ol start=5><li>a</li><li>b</li></ol>", TEXT)).toBe(
+      "5. a\n6. b",
+    );
+  });
+
   it("returns nothing for empty input", () => {
     expect(htmlToText("", TEXT)).toBe("");
   });

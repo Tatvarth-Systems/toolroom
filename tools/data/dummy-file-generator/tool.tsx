@@ -71,7 +71,7 @@ const DummyFileGenerator = () => {
       : Math.min(...sizes) < SMALLEST[kind]
         ? `A working file of this kind has at least ${formatCount(SMALLEST[kind])} bytes.`
         : Math.max(...sizes) > largest(kind)
-          ? `The most for this kind is ${formatBytes(largest(kind))}.`
+          ? `The most for this kind is ${kind === "bin" || kind === "txt" ? formatBytes(largest(kind)) : "just under 2 GB"}.`
           : undefined;
   const input = useMemo(
     () => (error ? null : { kind, files, zeros: zeros && kind === "bin" }),

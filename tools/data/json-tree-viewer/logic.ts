@@ -1,3 +1,4 @@
+import { writeExact } from "../_table/exact-json";
 import {
   isJsonObject,
   jsonKind,
@@ -159,9 +160,9 @@ export const asTable = (
   }
   const rows = value.map((item) =>
     headers.map((key) => {
-      const cell = item[key];
+      const cell = Object.hasOwn(item, key) ? item[key] : undefined;
       if (cell === undefined || cell === null) return "";
-      return typeof cell === "object" ? JSON.stringify(cell) : String(cell);
+      return typeof cell === "object" ? writeExact(cell) : String(cell);
     }),
   );
   return { headers, rows };
@@ -178,6 +179,6 @@ export const summarize = (value: unknown, maxLength = 80): string => {
     const count = Object.keys(value as object).length;
     return `{${count} ${count === 1 ? "key" : "keys"}}`;
   }
-  const text = JSON.stringify(value);
+  const text = writeExact(value);
   return text.length > maxLength ? `${text.slice(0, maxLength - 2)}…"` : text;
 };

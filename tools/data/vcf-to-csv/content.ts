@@ -44,8 +44,8 @@ export const content = defineContent({
     {
       heading: "Your contacts stay on your device",
       paragraphs: [
-        "A contacts file holds other people's phone numbers and addresses, so it should never be uploaded to an unknown website. This converter reads the file in your browser and nothing is sent anywhere. The UTF-8 marker option is on by default so Excel shows ₹, accents and Indian-language names correctly, and leading zeros in numbers like `022` are kept because the CSV is plain text.",
-        "To go the other way, from a spreadsheet to a file your phone can import, use [CSV to VCF](/tools/csv-to-vcf). To send the list to an Excel user as a proper workbook, use [CSV to Excel](/tools/csv-to-excel).",
+        "A contacts file holds other people's phone numbers and addresses, so it should never be uploaded to an unknown website. This converter reads the file in your browser and nothing is sent anywhere. The UTF-8 marker option is on by default so Excel shows ₹, accents and Indian-language names correctly, and the file keeps leading zeros in numbers like `022`. Excel drops them when it opens a CSV, so convert the file with [CSV to Excel](/tools/csv-to-excel) if they matter.",
+        "To go the other way, from a spreadsheet to a file your phone can import, use [CSV to VCF](/tools/csv-to-vcf).",
       ],
     },
   ],

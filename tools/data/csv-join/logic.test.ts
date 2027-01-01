@@ -33,6 +33,36 @@ const base: JoinOptions = {
 };
 
 describe("joinTables", () => {
+  it("keeps every row of B in a full join, even with First match", () => {
+    const result = joinTables(
+      { headers: ["id"], rows: [["1"], ["2"]] },
+      {
+        headers: ["id", "v"],
+        rows: [
+          ["2", "x"],
+          ["2", "y"],
+          ["3", "z"],
+        ],
+      },
+      {
+        leftKey: 0,
+        rightKey: 0,
+        kind: "full",
+        ignoreCase: true,
+        rightColumns: null,
+        matches: "first",
+        flag: false,
+        rightName: "B",
+      },
+    );
+    expect(result.rows).toEqual([
+      ["1", ""],
+      ["2", "x"],
+      ["2", "y"],
+      ["3", "z"],
+    ]);
+  });
+
   it("looks values up like VLOOKUP, renaming clashing columns", () => {
     expect(joinTables(orders, customers, base)).toEqual({
       headers: ["order", "customer_id", "amount", "name", "amount (B)"],
@@ -87,11 +117,12 @@ describe("joinTables", () => {
     expect(full.rows.map((row) => row[4])).toEqual([
       "yes",
       "yes",
+      "yes",
       "no",
       "no",
       "only here",
     ]);
-    expect(full.rows[4]).toEqual(["", "C3", "", "Neha", "only here"]);
+    expect(full.rows[5]).toEqual(["", "C3", "", "Neha", "only here"]);
   });
 
   it("lists rows without a match on either side", () => {

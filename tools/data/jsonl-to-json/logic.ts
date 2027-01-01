@@ -1,10 +1,11 @@
-import type { CsvIssue } from "../_table/csv";
 import {
-  parseJson,
-  stringifyJson,
-  type JsonError,
-  type JsonIndent,
-} from "../_table/format";
+  readJsonText,
+  writeJsonText,
+  type JsonNode,
+} from "@/tools/developer/_kit/json-text";
+
+import type { CsvIssue } from "../_table/csv";
+import { parseJson, type JsonError, type JsonIndent } from "../_table/format";
 
 export type Direction = "jsonl-to-json" | "json-to-jsonl";
 
@@ -24,13 +25,13 @@ export const jsonlToJson = (
   indent: JsonIndent,
 ): JsonlToJsonResult | null => {
   if (!text.trim()) return null;
-  const records: unknown[] = [];
+  const records: JsonNode[] = [];
   const issues: CsvIssue[] = [];
   text.split(/\r?\n/).forEach((line, index) => {
     const trimmed = line.trim();
     if (!trimmed) return;
     const parsed = parseJson(trimmed);
-    if (parsed.ok) records.push(parsed.value);
+    if (parsed.ok) records.push(readJsonText(trimmed));
     else
       issues.push({
         line: index + 1,
@@ -38,7 +39,10 @@ export const jsonlToJson = (
       });
   });
   return {
-    output: stringifyJson(records, indent),
+    output: writeJsonText(
+      { type: "array", items: records },
+      indent === "none" ? "" : indent === "tab" ? "\t" : " ".repeat(+indent),
+    ),
     records: records.length,
     issues,
   };
@@ -48,11 +52,12 @@ export const jsonlToJson = (
 export const jsonToJsonl = (text: string): JsonToJsonlResult => {
   const parsed = parseJson(text);
   if (!parsed.ok) return parsed;
-  const items = Array.isArray(parsed.value) ? parsed.value : [parsed.value];
+  const node = readJsonText(text.replace(/^\uFEFF/, ""));
+  const items = node.type === "array" ? node.items : [node];
   return {
     ok: true,
     output:
-      items.map((item) => JSON.stringify(item)).join("\n") +
+      items.map((item) => writeJsonText(item, "")).join("\n") +
       (items.length ? "\n" : ""),
     records: items.length,
   };

@@ -10,15 +10,35 @@ export const headingSlug = (
     .toLowerCase()
     .replace(/[^\p{L}\p{M}\p{N}\s_-]/gu, "")
     .replace(/\s/g, "-");
-  const count = seen.get(base) ?? 0;
-  seen.set(base, count + 1);
-  return count ? `${base}-${count}` : base;
+  let slug = base;
+  let count = seen.get(base) ?? 0;
+  // A heading may already be called "setup-1", so count on until the anchor is free.
+  while (seen.has(slug)) slug = `${base}-${++count}`;
+  seen.set(base, count);
+  seen.set(slug, seen.get(slug) ?? 0);
+  return slug;
 };
 
-/** Finds the text of the first top-level heading, for a page title or a file name. */
+/** Finds the text of the first top-level heading, or else the first heading, for a page title or a file name. */
 export const firstHeading = (markdown: string): string | undefined => {
-  const match = /^#\s+(.+?)\s*#*\s*$/m.exec(markdown);
-  return match?.[1].replace(/[*_`~[\]]/g, "").trim() || undefined;
+  let fence = "";
+  let found: string | undefined;
+  const lines = markdown.split(/\r?\n/);
+  for (const [index, line] of lines.entries()) {
+    // A # in a code block is a comment, not a heading.
+    const mark = /^ {0,3}(`{3,}|~{3,})/.exec(line)?.[1];
+    if (mark && (!fence || mark.startsWith(fence))) fence = fence ? "" : mark;
+    if (fence || mark) continue;
+    const match = /^ {0,3}(#{1,6})\s+(.+?)\s*#*\s*$/.exec(line);
+    const under = /^ {0,3}(=+|-+)\s*$/.exec(lines[index + 1] ?? "");
+    const isText = /^ {0,3}[^\s#>|*+-]/.test(line);
+    const raw = match?.[2] ?? (under && isText ? line : undefined);
+    const text = raw?.replace(/[*_`~[\]]/g, "").trim();
+    if (!text) continue;
+    if (match ? match[1] === "#" : under?.[1].startsWith("=")) return text;
+    found ??= text;
+  }
+  return found;
 };
 
 /** Escapes text for use inside HTML. */

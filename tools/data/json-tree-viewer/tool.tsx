@@ -19,12 +19,14 @@ import { cn } from "@/lib/utils";
 import {
   errorText,
   InlineSelect,
+  Notes,
   OptionBar,
   StatusLine,
 } from "../_table/controls";
 import { DataGrid, gridSummary } from "../_table/data-grid";
 import { DataInput, useDataSource } from "../_table/data-input";
-import { formatBytes, formatCount, parseJson } from "../_table/format";
+import { parseExactJson, repeatedNote, writeExact } from "../_table/exact-json";
+import { formatBytes, formatCount } from "../_table/format";
 import {
   jsonKind,
   pathKey,
@@ -237,7 +239,10 @@ const Panel = ({
 const JsonTreeViewer = () => {
   const source = useDataSource();
   const text = useDeferredValue(source.text);
-  const parsed = useMemo(() => (text.trim() ? parseJson(text) : null), [text]);
+  const parsed = useMemo(
+    () => (text.trim() ? parseExactJson(text) : null),
+    [text],
+  );
   const root = parsed?.ok ? parsed.value : undefined;
   const stats = useMemo(
     () => (parsed?.ok ? jsonStats(parsed.value) : null),
@@ -285,10 +290,7 @@ const JsonTreeViewer = () => {
     () => (parsed?.ok ? (asTable(selected) ?? asTable(root)) : null),
     [parsed, selected, root],
   );
-  const fullDetail = useMemo(
-    () => JSON.stringify(selected, null, 2) ?? "",
-    [selected],
-  );
+  const fullDetail = useMemo(() => writeExact(selected, 2) ?? "", [selected]);
   const detail =
     fullDetail.length > DETAIL_LIMIT
       ? `${fullDetail.slice(0, DETAIL_LIMIT)}\n…`
@@ -311,8 +313,12 @@ const JsonTreeViewer = () => {
     const current = search.matches.findIndex(
       (match) => pathKey(match) === selectedKey,
     );
+    // With nothing selected, Previous starts from the end.
     const next =
-      (current + direction + search.matches.length) % search.matches.length;
+      ((current < 0 && direction < 0 ? 0 : current) +
+        direction +
+        search.matches.length) %
+      search.matches.length;
     select(search.matches[next], new Set([...view.open, ...search.open]));
   };
 
@@ -357,6 +363,7 @@ const JsonTreeViewer = () => {
       />
 
       {parsed && !parsed.ok && <StatusLine error={errorText(parsed.error)} />}
+      {parsed?.ok && <Notes notes={repeatedNote(parsed.repeated)} />}
 
       {stats && (
         <>

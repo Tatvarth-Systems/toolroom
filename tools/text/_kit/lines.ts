@@ -5,7 +5,7 @@ export const LINE_BREAK = /\r\n|\r|\n/;
 
 /**
  * Splits text into lines. A line break at the very end only closes the last line,
- * so "a\nb\n" is two lines, as in a text editor's status bar and `wc -l`.
+ * so "a\nb\n" is two lines, as `wc -l` counts.
  */
 export const splitLines = (text: string): string[] => {
   if (!text) return [];

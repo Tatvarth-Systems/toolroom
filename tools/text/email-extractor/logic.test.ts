@@ -14,6 +14,21 @@ const addresses = (text: string, change: Partial<EmailOptions> = {}) =>
   );
 
 describe("extractEmails", () => {
+  it("keeps the signs that are part of an address", () => {
+    expect(
+      addresses(
+        "o'brien@example.com, 'asha@example.com', a&b@example.com, _jo@example.com, _ravi@example.com_, x@example.xn--p1ai",
+      ),
+    ).toEqual([
+      "o'brien@example.com",
+      "asha@example.com",
+      "a&b@example.com",
+      "_jo@example.com",
+      "ravi@example.com",
+      "x@example.xn--p1ai",
+    ]);
+  });
+
   it("finds addresses in running text and drops trailing punctuation", () => {
     expect(
       addresses(

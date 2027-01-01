@@ -43,7 +43,7 @@ export const content = defineContent({
     {
       heading: "Compatible and private",
       paragraphs: [
-        "vCard 3.0 is the default because every phone and address book reads it, including older Android phones and Outlook. vCard 4.0 is available for newer systems that ask for it. Names in Hindi, Tamil and any other language are written in UTF-8, commas and semicolons in values are escaped, and long lines are folded the way the standard requires, so nothing gets cut or merged on import.",
+        "vCard 3.0 is the default because phones and address books read it, including older Android phones. Outlook for Windows takes only the first contact of a file with many, so import the file into Google Contacts, or give Outlook the CSV. vCard 4.0 is available for newer systems that ask for it. Names in Hindi, Tamil and any other language are written in UTF-8, commas and semicolons in values are escaped, and long lines are folded the way the standard requires, so nothing gets cut or merged on import.",
         "The list is converted in your browser and never uploaded, which matters because it holds other people's personal details. To go the other way, use [VCF to CSV](/tools/vcf-to-csv). If your list is an Excel workbook with several sheets, [Excel to CSV](/tools/excel-to-csv) gets the right sheet out first.",
       ],
     },
@@ -80,7 +80,7 @@ export const content = defineContent({
     {
       question: "Is there a limit on how many contacts I can convert?",
       answer:
-        "No fixed limit. Thousands of rows convert in moments, because the work happens on your device and nothing is uploaded.",
+        "Not here: thousands of rows convert in moments on your device. Google Contacts can refuse an import of more than 3,000 contacts at a time and holds 25,000 in all, so split a longer list first.",
     },
   ],
 });

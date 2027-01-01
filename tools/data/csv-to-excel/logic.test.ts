@@ -18,6 +18,11 @@ const options: BuildOptions = {
 };
 
 describe("toCell", () => {
+  it("keeps codes that look like exponents as text", () => {
+    for (const text of ["1E10", "12E3", "1e999"])
+      expect(toCell(text, true)).toEqual({ t: "s", v: text });
+  });
+
   it("types numbers, booleans and dates but keeps codes as text", () => {
     expect(toCell("42.5", true)).toEqual({ t: "n", v: 42.5 });
     expect(toCell("TRUE", true)).toEqual({ t: "b", v: true });
@@ -33,6 +38,14 @@ describe("toCell", () => {
 });
 
 describe("isoToSerial", () => {
+  it("counts like Excel around 1900 and refuses what Excel can't show", () => {
+    expect(isoToSerial("1900-01-01")?.serial).toBe(1);
+    expect(isoToSerial("1900-02-28")?.serial).toBe(59);
+    expect(isoToSerial("1900-03-01")?.serial).toBe(61);
+    for (const text of ["0001-01-01", "1850-06-15", "2026-01-31 10:75"])
+      expect(isoToSerial(text)).toBeNull();
+  });
+
   it("converts dates and local date-times, rejecting impossible dates", () => {
     expect(isoToSerial("2026-02-01T18:00")).toEqual({
       serial: 46054.75,
@@ -44,6 +57,11 @@ describe("isoToSerial", () => {
 });
 
 describe("sheetName", () => {
+  it("avoids names Excel refuses", () => {
+    expect(sheetName("History.csv", new Set())).toBe("History 1");
+    expect(sheetName(`${"a".repeat(30)}'s`, new Set())).toBe("a".repeat(30));
+  });
+
   it("removes forbidden characters, shortens and de-duplicates", () => {
     const taken = new Set<string>();
     expect(sheetName("sales/2026:Q1.csv", taken)).toBe("sales 2026 Q1");
@@ -65,6 +83,12 @@ describe("rowsFromText", () => {
 });
 
 describe("buildWorkbook", () => {
+  it("says which cell is too long for Excel", () => {
+    expect(() =>
+      buildWorkbook([{ name: "a", text: `x\n${"y".repeat(32_768)}` }], options),
+    ).toThrow("Cell A2 has 32,768 characters");
+  });
+
   it("makes one typed sheet per source that reads back the same", () => {
     const bytes = buildWorkbook(
       [

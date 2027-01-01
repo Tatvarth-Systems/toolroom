@@ -25,6 +25,6 @@ export const meta = defineTool({
   icon: FileJson,
   related: ["json-to-csv", "csv-viewer", "jsonl-to-json", "json-formatter"],
   addedAt: "2026-12-22",
-  updatedAt: "2026-12-22",
+  updatedAt: "2026-12-30",
   status: "stable",
 });

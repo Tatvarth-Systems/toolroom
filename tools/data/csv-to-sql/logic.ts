@@ -25,8 +25,16 @@ export type SqlOptions = {
 export type SqlKind =
   | { kind: "integer"; big: boolean }
   | { kind: "decimal"; precision: number; scale: number }
+  | { kind: "float" }
   | { kind: "boolean" }
-  | { kind: "date"; time: boolean }
+  | {
+      kind: "date";
+      time: boolean;
+      /** Every value names its time zone. */
+      zone?: boolean;
+      /** Some value has fractions of a second. */
+      fraction?: boolean;
+    }
   | { kind: "text"; length: number };
 
 export type SqlResult = {
@@ -34,6 +42,10 @@ export type SqlResult = {
   rows: number;
   columns: { name: string; type: string }[];
 };
+
+const ZONE = /(?:Z|[+-]\d{2}:?\d{2})$/;
+/** Tells whether an ISO date-time ends in a time zone. */
+const hasZone = (value: string) => value.length > 10 && ZONE.test(value);
 
 /** SQL Server accepts at most 1,000 rows in one VALUES list. */
 const SQLSERVER_MAX_ROWS = 1000;
@@ -61,12 +73,11 @@ export const sqlString = (value: string, dialect: Dialect): string => {
 export const inferSqlKind = (
   values: readonly string[],
   detectTypes: boolean,
+  dialect: Dialect = "postgresql",
 ): SqlKind => {
-  const filled = values.filter((value) => value !== "");
-  const longest = filled.reduce(
-    (max, value) => Math.max(max, [...value].length),
-    0,
-  );
+  const filled = values.map((value) => value.trim()).filter(Boolean);
+  // SQL Server counts an emoji as two characters, as JavaScript does.
+  const longest = values.reduce((max, value) => Math.max(max, value.length), 0);
   if (!detectTypes) return { kind: "text", length: longest };
   const type = inferColumnType(filled);
   if (type === "number" && filled.every(isStrictNumber)) {
@@ -79,8 +90,7 @@ export const inferSqlKind = (
     let whole = 1;
     let scale = 0;
     for (const value of filled) {
-      if (/e/i.test(value))
-        return { kind: "decimal", precision: 38, scale: 10 };
+      if (/e/i.test(value)) return { kind: "float" };
       const [int, fraction = ""] = value.replace("-", "").split(".");
       whole = Math.max(whole, int.length);
       scale = Math.max(scale, fraction.length);
@@ -89,7 +99,17 @@ export const inferSqlKind = (
   }
   if (type === "boolean") return { kind: "boolean" };
   if (type === "date" && filled.every(isIsoDate)) {
-    return { kind: "date", time: filled.some((value) => value.length > 10) };
+    const zoned = filled.filter(hasZone).length;
+    const zones = dialect === "postgresql" || dialect === "sqlserver";
+    // A time zone may not get lost: where no column type keeps it, the values stay text.
+    if (zoned && !(zones && zoned === filled.length))
+      return { kind: "text", length: longest };
+    return {
+      kind: "date",
+      time: filled.some((value) => value.length > 10),
+      ...(zoned && { zone: true }),
+      ...(filled.some((value) => value.includes(".")) && { fraction: true }),
+    };
   }
   return { kind: "text", length: longest };
 };
@@ -103,14 +123,21 @@ export const sqlTypeName = (kind: SqlKind, dialect: Dialect): string => {
     case "decimal":
       if (dialect === "sqlite") return "REAL";
       return `${dialect === "postgresql" ? "NUMERIC" : "DECIMAL"}(${kind.precision}, ${kind.scale})`;
+    case "float":
+      if (dialect === "sqlite") return "REAL";
+      if (dialect === "sqlserver") return "FLOAT";
+      return dialect === "mysql" ? "DOUBLE" : "DOUBLE PRECISION";
     case "boolean":
       if (dialect === "sqlite") return "INTEGER";
       return dialect === "sqlserver" ? "BIT" : "BOOLEAN";
     case "date":
       if (!kind.time) return dialect === "sqlite" ? "TEXT" : "DATE";
-      if (dialect === "mysql") return "DATETIME";
-      if (dialect === "sqlserver") return "DATETIME2";
-      return dialect === "sqlite" ? "TEXT" : "TIMESTAMP";
+      if (dialect === "mysql")
+        return kind.fraction ? "DATETIME(6)" : "DATETIME";
+      if (dialect === "sqlserver")
+        return kind.zone ? "DATETIMEOFFSET" : "DATETIME2";
+      if (dialect === "sqlite") return "TEXT";
+      return kind.zone ? "TIMESTAMPTZ" : "TIMESTAMP";
     case "text": {
       if (dialect === "postgresql" || dialect === "sqlite") return "TEXT";
       const length = Math.max(1, kind.length);
@@ -125,21 +152,41 @@ export const sqlTypeName = (kind: SqlKind, dialect: Dialect): string => {
 
 /** Writes one value as a SQL literal that suits its column. */
 const literal = (value: string, kind: SqlKind, options: SqlOptions): string => {
-  if (value === "" && options.emptyAsNull) return "NULL";
-  if (value !== "" && (kind.kind === "integer" || kind.kind === "decimal"))
-    return value;
-  if (value !== "" && kind.kind === "boolean") {
-    const truth = value.toLowerCase() === "true";
-    if (options.dialect === "sqlite" || options.dialect === "sqlserver")
+  const { dialect } = options;
+  if (kind.kind === "text")
+    return value === "" && options.emptyAsNull
+      ? "NULL"
+      : sqlString(value, dialect);
+  // Only a text column can hold an empty string, so a blank cell of any other type is always NULL.
+  const text = value.trim();
+  if (text === "") return "NULL";
+  if (kind.kind === "boolean") {
+    const truth = text.toLowerCase() === "true";
+    if (dialect === "sqlite" || dialect === "sqlserver")
       return truth ? "1" : "0";
     return truth ? "TRUE" : "FALSE";
   }
-  if (value !== "" && kind.kind === "date")
-    return sqlString(
-      value.replace("T", " ").replace(/Z$/, ""),
-      options.dialect,
-    );
-  return sqlString(value, options.dialect);
+  if (kind.kind !== "date") return text;
+  if (!kind.zone) return sqlString(text.replace("T", " "), dialect);
+  // SQL Server wants the seconds, a T and a colon in the offset.
+  const [, date, time, seconds = ":00", zone] =
+    /^(.{10})[T ](\d{2}:\d{2})(:[\d.]+)?(.*)$/.exec(text) ?? [];
+  return sqlString(
+    `${date}T${time}${seconds}${zone.replace(/^([+-]\d{2})(\d{2})$/, "$1:$2")}`,
+    dialect,
+  );
+};
+
+/** Numbers column names that differ only in capitals, which MySQL, SQLite and SQL Server take for the same. */
+const distinctNames = (names: readonly string[]): string[] => {
+  const taken = new Set<string>();
+  return names.map((name) => {
+    let unique = name;
+    for (let count = 2; taken.has(unique.toLowerCase()); count += 1)
+      unique = `${name}_${count}`;
+    taken.add(unique.toLowerCase());
+    return unique;
+  });
 };
 
 /** Makes a usable table name from a file name, e.g. "Orders Nov 2026.csv" → "orders_nov_2026". */
@@ -158,12 +205,13 @@ export const csvToSql = (
   if (!text.trim()) return null;
   const table = toTable(parseCsv(text).rows, options.hasHeader);
   const names = options.hasHeader
-    ? table.headers
+    ? distinctNames(table.headers)
     : table.headers.map((_, index) => `column_${index + 1}`);
   const kinds = names.map((name, column) =>
     inferSqlKind(
       table.rows.map((row) => row[column]),
-      options.detectTypes && !CODE_COLUMN.test(name),
+      options.detectTypes && !CODE_COLUMN.test(name.replace(/[_-]+/g, " ")),
+      options.dialect,
     ),
   );
   const tableName = quoteIdent(

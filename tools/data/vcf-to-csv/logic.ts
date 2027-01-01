@@ -47,15 +47,15 @@ export const unfold = (text: string): string[] => {
   const out: string[] = [];
   for (const line of lines) {
     const last = out.length - 1;
-    if ((line.startsWith(" ") || line.startsWith("\t")) && last >= 0) {
-      out[last] += line.slice(1);
-    } else if (
+    if (
       last >= 0 &&
-      /ENCODING=QUOTED-PRINTABLE/i.test(out[last].split(":")[0]) &&
+      /QUOTED-PRINTABLE/i.test(out[last].split(":")[0]) &&
       out[last].endsWith("=")
     ) {
-      // A quoted-printable soft line break.
+      // A quoted-printable soft line break; a space that follows it belongs to the text.
       out[last] = out[last].slice(0, -1) + line;
+    } else if ((line.startsWith(" ") || line.startsWith("\t")) && last >= 0) {
+      out[last] += line.slice(1);
     } else {
       out.push(line);
     }
@@ -158,19 +158,19 @@ export const parseLine = (line: string): Property | null => {
   };
 };
 
-/** Decodes a property's value according to its ENCODING and CHARSET parameters. */
-const decodedValue = (property: Property): string => {
+/** Decodes a property's value, or one part of it, according to its ENCODING and CHARSET parameters. */
+const decodedValue = (property: Property, value = property.value): string => {
   const encoding = property.params.get("ENCODING")?.[0]?.toUpperCase();
   const bare = property.params
     .get("TYPE")
     ?.some((type) => type.toUpperCase() === "QUOTED-PRINTABLE");
   if (encoding === "QUOTED-PRINTABLE" || bare) {
     return decodeQuotedPrintable(
-      property.value,
+      value,
       property.params.get("CHARSET")?.[0] ?? "utf-8",
     );
   }
-  return property.value;
+  return value;
 };
 
 /** Reads a property's type labels in lower case, dropping ones that add nothing such as "pref". */
@@ -226,7 +226,10 @@ const buildContact = (properties: readonly Property[]): Contact => {
     const raw = decodedValue(property);
     const text = unescapeText(raw).trim();
     const parts = () =>
-      splitUnescaped(raw, ";").map((part) => unescapeText(part).trim());
+      // Split first: an encoded =3B is a semicolon in the text, not a separator.
+      splitUnescaped(property.value, ";").map((part) =>
+        unescapeText(decodedValue(property, part)).trim(),
+      );
     switch (property.name) {
       case "FN":
         contact.fullName = text;
@@ -300,6 +303,12 @@ const buildContact = (properties: readonly Property[]): Contact => {
       }
       case "BDAY":
         contact.birthday = normaliseDate(text);
+        // Apple writes a made-up year when a birthday has none, and names it in a parameter.
+        if (
+          contact.birthday.slice(0, 4) ===
+          property.params.get("X-APPLE-OMIT-YEAR")?.[0]
+        )
+          contact.birthday = `--${contact.birthday.slice(5)}`;
         break;
       case "NOTE":
         contact.note = text;
@@ -391,11 +400,15 @@ const withTypes = (entry: Typed): string =>
     : entry.value;
 
 /**
- * Stops a spreadsheet from running text that starts with = or @ as a formula. A leading + is
- * left alone because international phone numbers start with it.
+ * Stops a spreadsheet from running text as a formula. A leading + or - is left alone in front of
+ * a number, because international phone numbers start with one.
  */
 export const guardCell = (text: string): string =>
-  /^[=@]/.test(text) ? `'${text}` : text;
+  /^[=@\t\r＝＋－＠]/.test(text) ||
+  /^[+-]\s*[^\s\d(.]/.test(text) ||
+  /^[+-].*[|!*^=]/.test(text)
+    ? `'${text}`
+    : text;
 
 /** Turns contacts into a table: one row each, with multiple numbers joined or in numbered columns. */
 export const contactsToRows = (

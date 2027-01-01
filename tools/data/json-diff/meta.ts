@@ -25,6 +25,6 @@ export const meta = defineTool({
   icon: GitCompareArrows,
   related: ["json-tree-viewer", "json-formatter", "diff-checker"],
   addedAt: "2026-12-22",
-  updatedAt: "2026-12-22",
+  updatedAt: "2026-12-30",
   status: "stable",
 });

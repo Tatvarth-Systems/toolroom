@@ -48,13 +48,13 @@ export const content = defineContent({
       heading: "Unflattening and clashes",
       paragraphs: [
         "Unflatten reads keys in either style, so `items.0.name` and `items[0].name` both rebuild a list. Missing positions are filled with `null` so the list stays in order. If two keys contradict each other, such as `price` set to a number and `price.amount` set as well, the tool names the key that clashes instead of guessing.",
-        "A key that already contains the separator, such as `\"a.b\"` in the original JSON, can't be told apart from a nested path after flattening. You'll see a warning when that happens; choosing a different separator usually solves it.",
+        'A key that already contains the separator, such as `"a.b"` in the original JSON, can\'t be told apart from a nested path after flattening. You\'ll see a warning when that happens; choosing a different separator usually solves it. Keys that are numbers, such as the years in `{"2024": 1}`, get a warning too, because unflattening reads them as list positions unless you untick Numbers make lists.',
       ],
     },
     {
       heading: "From flat JSON to a spreadsheet",
       paragraphs: [
-        "A list of flattened records is one step from a table: each flat key becomes a column. To get a CSV or Excel-ready file directly, use [JSON to CSV](/tools/json-to-csv), which flattens records the same way. Everything here runs in your browser and nothing is uploaded, so internal configs and customer records stay on your device.",
+        "A list of flattened records is one step from a table: each flat key becomes a column. To get a CSV or Excel-ready file directly, use [JSON to CSV](/tools/json-to-csv), which names nested fields the same way and can put each list item in its own column. Everything here runs in your browser and nothing is uploaded, so internal configs and customer records stay on your device.",
       ],
     },
   ],

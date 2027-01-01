@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
 
+import { parseExactJson } from "../_table/exact-json";
+import { toJsonPath } from "../_table/json-path";
+import { diffPath } from "../json-diff/logic";
 import { checkBalanced, normalizeFilters, runQuery } from "./logic";
 
 const json = {
@@ -17,6 +20,35 @@ const paths = (expression: string) => {
 };
 
 describe("runQuery", () => {
+  it("follows copied paths with unusual keys", () => {
+    const odd = {
+      "@id": 1,
+      "~": 2,
+      $ref: 3,
+      "a]b": 4,
+      "it's": [{ "it's": "x\ny" }, { "it's": 1 }, { "it's": "1" }],
+    };
+    for (const key of ["@id", "~", "$ref", "a]b"])
+      expect(runQuery(odd, toJsonPath([key]))).toMatchObject({
+        ok: true,
+        matches: [{ value: odd[key as "~"] }],
+      });
+    for (const [index, value] of ["x\ny", 1, "1"].entries())
+      expect(
+        runQuery(odd, diffPath(["it's", { field: "it's", value }])),
+      ).toMatchObject({ total: 1, matches: [{ pointer: `/it's/${index}` }] });
+  });
+
+  it("counts from the end, keeps digits and explains missing functions", () => {
+    expect(paths("$.data[-1].id")).toEqual(["$.data[1].id"]);
+    expect(paths("$.data[?length(@.tags) > 0]")).toContain("length()");
+    const exact = parseExactJson('{"a":[{"id":12345678901234567890}]}');
+    const result = exact.ok && runQuery(exact.value, "$..id");
+    expect(result && result.ok && String(result.matches[0].value)).toBe(
+      "12345678901234567890",
+    );
+  });
+
   it("returns values with readable paths and pointers", () => {
     const result = runQuery(json, "$.data[*].id");
     expect(result).toEqual({

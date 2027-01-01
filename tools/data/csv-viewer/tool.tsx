@@ -27,7 +27,12 @@ import { DataGrid, gridSummary, type GridSort } from "../_table/data-grid";
 import { DataInput, useDataSource } from "../_table/data-input";
 import { formatCount, renameExtension } from "../_table/format";
 import { ORDERS_CSV } from "../_table/samples";
-import { columnValues, sortRowIndexes, toTable } from "../_table/table";
+import {
+  columnValues,
+  originalHeader,
+  sortRowIndexes,
+  toTable,
+} from "../_table/table";
 import { columnStats, filterRows } from "./logic";
 
 const TYPE_LABELS = {
@@ -87,9 +92,15 @@ const CsvViewer = () => {
   /** Builds delimited text from the rows currently shown, in their shown order. */
   const visibleText = (separator: string) =>
     table
-      ? writeCsv([table.headers, ...order.map((index) => table.rows[index])], {
-          delimiter: separator,
-        })
+      ? writeCsv(
+          [
+            ...(hasHeader && parsed
+              ? [originalHeader(parsed.rows, table.headers.length)]
+              : []),
+            ...order.map((index) => table.rows[index]),
+          ],
+          { delimiter: separator },
+        )
       : "";
 
   return (

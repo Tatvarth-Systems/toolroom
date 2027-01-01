@@ -1,6 +1,12 @@
+/** A negative number, which a spreadsheet reads as a number and not as a formula. */
+const NEGATIVE = /^-(?:\d[\d,]*(?:\.\d+)?|\.\d+)$/;
+
 /** Quotes a CSV cell, and disarms text that a spreadsheet would run as a formula. */
 const csvCell = (text: string): string => {
-  const safe = /^[=+\-@]/.test(text) ? `'${text}` : text;
+  const safe =
+    /^[=+\-@\t\r\n＝＋－＠]/.test(text) && !NEGATIVE.test(text)
+      ? `'${text}`
+      : text;
   return `"${safe.replaceAll('"', '""')}"`;
 };
 

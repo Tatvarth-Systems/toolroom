@@ -88,6 +88,16 @@ const flattenOne = (
           `Some keys already contain “${options.separator}”, so unflattening won't give back the same structure.`,
         );
       }
+      if (
+        typeof step === "string" &&
+        (step === "" || /^(?:0|[1-9]\d{0,5})$|\[\d+\]$/.test(step))
+      ) {
+        warnings.add(
+          step === ""
+            ? "An object has an empty key, which unflattening can't give back."
+            : `Some keys look like list positions, such as “${step}”. Untick Numbers make lists when you unflatten, or they come back as a list.`,
+        );
+      }
       walk(child, join(prefix, step));
     }
   };

@@ -104,6 +104,23 @@ describe("validateCsv", () => {
     });
   });
 
+  it("finds garbled Hindi, capitals and emoji, in the header row too", () => {
+    for (const text of ["à¤¨à¤¾à¤®", "JOSÃ‰", "ðŸ˜€", "JosÃ©"])
+      expect(rules(`a,b\n${text},1`)).toContain("Garbled characters");
+    expect(rules("na\uFFFDme,JosÃ©,=X\n1,2,3")).toEqual(
+      expect.arrayContaining([
+        "Unreadable characters",
+        "Garbled characters",
+        "Formula-like value",
+      ]),
+    );
+    expect(rules("a,b\n“CAFÉ”,„MENÜ“")).toEqual([]);
+  });
+
+  it("reports a quote inside an unquoted value", () => {
+    expect(rules('id,item\n1,5" pipe')).toEqual(["Quote in an unquoted value"]);
+  });
+
   it("returns null for empty input", () => {
     expect(validateCsv("  ", options)).toBeNull();
   });

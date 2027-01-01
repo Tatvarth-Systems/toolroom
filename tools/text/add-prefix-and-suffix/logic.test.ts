@@ -7,6 +7,15 @@ const run = (text: string, change: Partial<AffixOptions>) =>
   changeLines(text, { ...DEFAULT_AFFIX_OPTIONS, ...change });
 
 describe("changeLines", () => {
+  it("takes off every number it can add", () => {
+    expect(
+      changeLines("9999. a\n10000. b\n1000000) c", {
+        ...DEFAULT_AFFIX_OPTIONS,
+        mode: "remove",
+      }).text,
+    ).toBe("a\nb\nc");
+  });
+
   it("adds a prefix and suffix to every line, skipping blank ones", () => {
     expect(run("a\n\nb", { prefix: "'", suffix: "'," })).toEqual({
       text: "'a',\n\n'b',",

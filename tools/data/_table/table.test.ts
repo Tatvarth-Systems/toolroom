@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import {
   coerceCell,
   inferColumnType,
+  isIsoDate,
   isStrictNumber,
   parseLooseNumber,
   sortRowIndexes,
@@ -18,6 +19,15 @@ describe("uniqueHeaders", () => {
       "id_2",
       "name",
       "Column 5",
+    ]);
+  });
+
+  it("never makes a name that is already there", () => {
+    expect(uniqueHeaders(["a", "a", "a_2", "a"], 4)).toEqual([
+      "a",
+      "a_3",
+      "a_2",
+      "a_4",
     ]);
   });
 });
@@ -58,6 +68,8 @@ describe("isStrictNumber", () => {
       "1.",
       "1234567890123456",
       "+5",
+      "1e400",
+      "1e-400",
     ])
       expect(isStrictNumber(bad)).toBe(false);
   });
@@ -71,6 +83,23 @@ describe("parseLooseNumber", () => {
     expect(parseLooseNumber("Rs. 99.9")).toBe(99.9);
     expect(parseLooseNumber("(500)")).toBe(-500);
     expect(parseLooseNumber("-$3")).toBe(-3);
+  });
+
+  it.each([
+    [".5", 0.5],
+    ["-.75", -0.75],
+    ["1.5E+3", 1500],
+    ["$(300.00)", -300],
+    ["(₹300)", -300],
+    ["\u2212500", -500],
+    ["US$ 500", 500],
+    ["AED 50", 50],
+    ["100,00,00,000", 1_000_000_000],
+  ])("reads %s", (cell, value) => expect(parseLooseNumber(cell)).toBe(value));
+
+  it("leaves codes and words alone", () => {
+    for (const cell of ["12E3", "-", ".", "()", "Rs", "1e+999"])
+      expect(parseLooseNumber(cell)).toBeNull();
   });
 
   it("rejects codes with leading zeros and badly grouped digits", () => {
@@ -91,6 +120,20 @@ describe("inferColumnType", () => {
     );
     expect(inferColumnType(["1", "x"])).toBe("text");
     expect(inferColumnType(["", " "])).toBe("empty");
+  });
+});
+
+describe("isIsoDate", () => {
+  it("refuses dates and times that don't exist", () => {
+    for (const ok of ["2024-02-29", "2026-01-31 23:59", "0001-01-01"])
+      expect(isIsoDate(ok)).toBe(true);
+    for (const bad of [
+      "2026-02-30",
+      "2026-02-29",
+      "2026-13-01",
+      "2026-01-01 10:75",
+    ])
+      expect(isIsoDate(bad)).toBe(false);
   });
 });
 

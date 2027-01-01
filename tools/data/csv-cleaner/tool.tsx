@@ -18,6 +18,7 @@ import {
 import { DataInput, useDataSource } from "../_table/data-input";
 import type { DateOrder } from "../_table/dates";
 import { formatCount } from "../_table/format";
+import { originalHeader } from "../_table/table";
 import { cleanTable, type CellStep, type ColumnAction } from "./logic";
 
 const ACTIONS: { value: ColumnAction; label: string }[] = [
@@ -78,24 +79,34 @@ const CsvCleaner = () => {
   const result = useMemo(
     () =>
       table &&
-      cleanTable(table, {
-        cellSteps,
-        removeEmptyRows,
-        removeEmptyColumns,
-        columnActions: actions,
-        dateOrder,
-        replace: deferredFind
+      cleanTable(
+        hasHeader && parsed
           ? {
-              find: deferredFind,
-              replace: replaceWith,
-              regex,
-              matchCase,
-              column: Number(replaceColumn),
+              ...table,
+              headers: originalHeader(parsed.rows, table.headers.length),
             }
-          : null,
-      }),
+          : table,
+        {
+          cellSteps,
+          removeEmptyRows,
+          removeEmptyColumns,
+          columnActions: actions,
+          dateOrder,
+          replace: deferredFind
+            ? {
+                find: deferredFind,
+                replace: replaceWith,
+                regex,
+                matchCase,
+                column: Number(replaceColumn),
+              }
+            : null,
+        },
+      ),
     [
       table,
+      parsed,
+      hasHeader,
       cellSteps,
       removeEmptyRows,
       removeEmptyColumns,

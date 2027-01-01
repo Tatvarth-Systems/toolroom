@@ -39,7 +39,7 @@ export type EmailResult = {
 /** Letters, vowel signs and digits in any script. */
 const WORD = "\\p{L}\\p{M}\\p{N}";
 const EMAIL = new RegExp(
-  `[${WORD}._%+-]+@(?:[${WORD}](?:[${WORD}-]*[${WORD}])?\\.)+[\\p{L}\\p{M}]{2,}`,
+  `[${WORD}._%+'&-]+@(?:[${WORD}](?:[${WORD}-]*[${WORD}])?\\.)+(?:xn--[a-z\\d-]*[a-z\\d]|[\\p{L}\\p{M}]{2,})`,
   "gu",
 );
 
@@ -60,9 +60,11 @@ export const extractEmails = (
 ): EmailResult => {
   const source = options.writtenOut ? readWrittenOut(text) : text;
   const found: Found[] = [];
-  for (const [match] of source.matchAll(EMAIL)) {
-    // Dots and dashes can't start an address; they come from the text around it.
-    const address = match.replace(/^[.\-_]+/, "");
+  for (const { 0: match, index } of source.matchAll(EMAIL)) {
+    // Dots, dashes and quote marks before an address come from the text around it,
+    // and so does an underscore when another one closes it, as in Markdown.
+    const italic = source[index + match.length] === "_";
+    const address = match.replace(italic ? /^[.\-'&_]+/ : /^[.\-'&]+/, "");
     if (
       FILE_ENDING.test(address) ||
       !address.includes("@") ||

@@ -26,7 +26,9 @@ export type CharacterStats = {
 const LETTER = /^\p{L}/u;
 const DIGIT = /^\p{N}/u;
 const SPACE = /^\s/u;
-const EMOJI = /\p{Extended_Pictographic}|\p{Regional_Indicator}/u;
+/** A character drawn as an emoji; © and ™ are plain signs unless a selector asks for the emoji. */
+const EMOJI =
+  /\p{Emoji_Presentation}|\p{Regional_Indicator}|\p{Extended_Pictographic}(?:\uFE0F|\p{Emoji_Modifier})|[0-9#*]\uFE0F?\u20E3/u;
 const PUNCTUATION = /^[\p{P}\p{S}]/u;
 
 /** Counts characters by kind, plus words, lines and stored size. */

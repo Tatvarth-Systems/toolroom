@@ -3,6 +3,19 @@ import { describe, expect, it } from "vitest";
 import { isMinorWord, lowercasedWords, toTitleCase } from "./logic";
 
 describe("toTitleCase", () => {
+  it("follows Chicago's 18th edition and APA's own list", () => {
+    expect(toTitleCase("learning through play with friends", "chicago")).toBe(
+      "Learning Through Play with Friends",
+    );
+    expect(toTitleCase("learning through play", "mla")).toBe(
+      "Learning through Play",
+    );
+    expect(toTitleCase("ask if it works: a life to live for", "apa")).toBe(
+      "Ask if It Works: A Life to Live for",
+    );
+    expect(toTitleCase("a life to live for", "ap")).toBe("A Life to Live For");
+  });
+
   it("lowercases short words in the middle and capitalises the first and last", () => {
     expect(toTitleCase("the lord of the rings", "chicago")).toBe(
       "The Lord of the Rings",
@@ -15,7 +28,7 @@ describe("toTitleCase", () => {
   it("follows each style's rule for long prepositions", () => {
     const title = "a walk through the forest without a map";
     expect(toTitleCase(title, "chicago")).toBe(
-      "A Walk through the Forest without a Map",
+      "A Walk Through the Forest Without a Map",
     );
     expect(toTitleCase(title, "mla")).toBe(
       "A Walk through the Forest without a Map",

@@ -24,6 +24,6 @@ export const meta = defineTool({
   icon: Code,
   related: ["csv-to-markdown-table", "html-table-to-csv", "csv-viewer"],
   addedAt: "2026-12-22",
-  updatedAt: "2026-12-22",
+  updatedAt: "2026-12-30",
   status: "stable",
 });

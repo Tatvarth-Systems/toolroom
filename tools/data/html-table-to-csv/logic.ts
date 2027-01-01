@@ -144,6 +144,18 @@ const SKIP = new Set([
   "BUTTON",
 ]);
 
+/** Tells whether an element is hidden by its own attributes; styles from a style sheet aren't known here. */
+const isHidden = (element: Element): boolean =>
+  element.hasAttribute("hidden") ||
+  element.getAttribute("aria-hidden") === "true" ||
+  /(?:^|;)\s*(?:display\s*:\s*none|visibility\s*:\s*hidden)/i.test(
+    element.getAttribute("style") ?? "",
+  );
+
+/** Returns how many rows a cell covers: 0 means to the end of its row group, which a span never leaves. */
+export const spannedRows = (rowSpan: number, rowsLeft: number): number =>
+  rowSpan === 0 ? rowsLeft : Math.min(rowSpan, rowsLeft);
+
 /** Reads the visible text of an element: <br> and block elements become line breaks, runs of spaces collapse. */
 export const cellText = (element: Element): string => {
   const parts: string[] = [];
@@ -155,11 +167,7 @@ export const cellText = (element: Element): string => {
     }
     if (node.nodeType !== 1) return;
     const tag = (node as Element).tagName.toUpperCase();
-    if (
-      SKIP.has(tag) ||
-      (node as Element).getAttribute("aria-hidden") === "true"
-    )
-      return;
+    if (SKIP.has(tag) || isHidden(node as Element)) return;
     if (tag === "BR") {
       parts.push("\n");
       return;
@@ -172,6 +180,8 @@ export const cellText = (element: Element): string => {
     if (block) parts.push("\n");
     node.childNodes.forEach(walk);
     if (block) parts.push("\n");
+    // Cells of a table inside the cell.
+    if (tag === "TD" || tag === "TH") parts.push(" ");
   };
   element.childNodes.forEach(walk);
   return parts
@@ -190,7 +200,11 @@ export const readHtmlTables = (html: string): RawTable[] => {
     rows: [...table.rows].map((row) =>
       [...row.cells].map((cell) => ({
         text: cellText(cell),
-        rowSpan: cell.rowSpan,
+        rowSpan: spannedRows(
+          cell.rowSpan,
+          ((row.parentElement as HTMLTableSectionElement).rows?.length ?? 1) -
+            row.sectionRowIndex,
+        ),
         colSpan: cell.colSpan,
         header: cell.tagName === "TH",
       })),

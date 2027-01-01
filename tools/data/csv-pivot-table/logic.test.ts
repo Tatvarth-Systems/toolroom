@@ -28,6 +28,15 @@ const base: PivotOptions = {
 };
 
 describe("pivotTable", () => {
+  it("counts a skipped cell once, however many values read it", () => {
+    const measures = (["sum", "average", "min", "max"] as const).map(
+      (aggregate) => ({ column: 2, aggregate }),
+    );
+    expect(pivotTable(table, { ...base, measures })).toMatchObject({
+      skipped: 1,
+    });
+  });
+
   it("sums by group, with a blank group, a total row and skipped text", () => {
     expect(pivotTable(table, base)).toEqual({
       ok: true,

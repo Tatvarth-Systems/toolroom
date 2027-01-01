@@ -25,6 +25,6 @@ export const meta = defineTool({
   icon: FileCode,
   related: ["json-formatter", "xml-to-json", "csv-to-json"],
   addedAt: "2026-12-22",
-  updatedAt: "2026-12-22",
+  updatedAt: "2026-12-30",
   status: "stable",
 });

@@ -151,6 +151,8 @@ export const pivotTable = (
       cellOf(totalsByColumn, columnKey),
       cellOf(totalsByColumn, "\u0001total"),
     ];
+    // Sum, average and the like may read the same cell: it still counts as one skipped cell.
+    const unread = new Set<number | null>();
     measures.forEach((measure, index) => {
       const value =
         measure.column === null ? "row" : (row[measure.column] ?? "").trim();
@@ -164,7 +166,7 @@ export const pivotTable = (
         measure.aggregate !== "distinct" &&
         number === null
       ) {
-        skipped += 1;
+        unread.add(measure.column);
         return;
       }
       for (const target of targets) {
@@ -179,6 +181,7 @@ export const pivotTable = (
         }
       }
     });
+    skipped += unread.size;
   }
 
   const columnKeys = column === null ? [""] : columnValues;

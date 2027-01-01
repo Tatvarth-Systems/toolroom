@@ -71,6 +71,28 @@ describe("decodeAs", () => {
 });
 
 describe("repairMojibake", () => {
+  it("leaves quoted words in capitals alone", () => {
+    for (const text of [
+      "“CAFÉ”",
+      "„MENÜ“",
+      "‘JOSÉ’",
+      "CAFÉ…",
+      "PROTÉGÉ™",
+      "“PERÚ”",
+      "“MAMÃ”",
+      "“café”…",
+      "VOILÀ – “Ä”",
+    ])
+      expect(repairMojibake(text)).toEqual({ text, fixed: 0 });
+  });
+
+  it("repairs capitals and single words", () => {
+    expect(repairMojibake("Ã–sterreich").text).toBe("Österreich");
+    expect(repairMojibake("JOSÃ‰").text).toBe("JOSÉ");
+    expect(repairMojibake("à¤¨à¤¾à¤®").text).toBe("नाम");
+    expect(repairMojibake("Itâ€™s").text).toBe("It’s");
+  });
+
   it("restores UTF-8 text that was read as Windows-1252", () => {
     const garbled = decodeAs(
       encode("Café ₹500 – “Asha’s” नमस्ते 👍"),

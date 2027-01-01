@@ -56,6 +56,15 @@ describe("renderMarkdown", () => {
 });
 
 describe("sanitizeHtml", () => {
+  it("keeps the IDs of headings called Links or Title", () => {
+    const html = '<h2 id="links">Links</h2>\n<h2 id="title">Title</h2>';
+    expect(sanitizeWithReport(html)).toEqual({ html, removed: [] });
+    expect(sanitizeHtml('<h2 id="a" onclick="x()">A</h2>')).toBe(
+      '<h2 id="a">A</h2>',
+    );
+    expect(sanitizeHtml('<img id="cookie">')).toBe("<img>");
+  });
+
   it("removes scripts, handlers, javascript: links, frames and style blocks", () => {
     const html = sanitizeHtml(
       '<p onclick="x()">Hi<script>alert(1)</script></p><img src="x" onerror="alert(1)"><a href="javascript:alert(1)">a</a><iframe src="https://example.com"></iframe><style>body{display:none}</style>',

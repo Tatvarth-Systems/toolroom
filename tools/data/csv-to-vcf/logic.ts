@@ -1,4 +1,5 @@
 import { parseCsv } from "../_table/csv";
+import { parseDateLoose } from "../_table/dates";
 import { toTable, type Table } from "../_table/table";
 
 /** What a spreadsheet column holds, for building a contact. */
@@ -78,8 +79,8 @@ const GUESSES: [RegExp, ContactField][] = [
     "workPhone",
   ],
   [/\b(?:phone|telephone|tel|ph ?no|contact ?(?:no|number))\b/, "phone"],
-  [/(?:work|office|business).*e-?mail/, "workEmail"],
-  [/e-?mail/, "email"],
+  [/(?:work|office|business).*e[ -]?mail/, "workEmail"],
+  [/e[ -]?mail/, "email"],
   [
     /^(?:company|organi[sz]ation|org|business|firm|employer|company ?name)$/,
     "organization",
@@ -192,23 +193,15 @@ export const splitPhones = (cell: string): string[] => {
 const splitEmails = (cell: string): string[] =>
   cell.split(/[\s;,]+/).filter((part) => part.includes("@"));
 
-/** Reads a birthday in ISO, day-first or month-first form; returns YYYY-MM-DD or "". */
+/** Reads a birthday written in any common way; returns YYYY-MM-DD or "". */
 export const parseBirthday = (text: string, order: "dmy" | "mdy"): string => {
-  const value = text.trim();
-  const iso = /^(\d{4})-(\d{1,2})-(\d{1,2})/.exec(value);
-  const local = /^(\d{1,2})[/.-](\d{1,2})[/.-](\d{4})$/.exec(value);
-  let parts: [number, number, number] | null = null;
-  if (iso) parts = [Number(iso[1]), Number(iso[2]), Number(iso[3])];
-  else if (local) {
-    const [a, b] = [Number(local[1]), Number(local[2])];
-    const [day, month] = order === "dmy" ? [a, b] : [b, a];
-    parts = [Number(local[3]), month, day];
-  }
-  if (!parts) return "";
-  const [year, month, day] = parts;
-  const date = new Date(Date.UTC(year, month - 1, day));
-  if (date.getUTCMonth() !== month - 1 || date.getUTCDate() !== day) return "";
-  return `${year}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+  const date = parseDateLoose(text, order)?.slice(0, 10);
+  if (!date) return "";
+  // Nobody is born in the future, so a year written as 47 is 1947 and not 2047.
+  const year = Number(date.slice(0, 4));
+  return year > new Date().getFullYear() && !text.includes(String(year))
+    ? `${year - 100}${date.slice(4)}`
+    : date;
 };
 
 /** Escapes text for a vCard value: backslash, comma, semicolon and line breaks. */

@@ -26,6 +26,6 @@ export const meta = defineTool({
   icon: Sparkles,
   related: ["remove-duplicate-rows", "csv-validator", "csv-column-splitter"],
   addedAt: "2026-12-22",
-  updatedAt: "2026-12-22",
+  updatedAt: "2026-12-30",
   status: "stable",
 });

@@ -20,6 +20,24 @@ const NONE: CleanerOptions = {
 };
 
 describe("cleanUpText", () => {
+  it("removes whole emoji and accents typed as marks", () => {
+    const options = {
+      ...DEFAULT_CLEANER_OPTIONS,
+      emoji: true,
+      accents: true,
+    };
+    expect(
+      cleanUpText(
+        "a🏴\u{E0067}\u{E0062}\u{E0073}\u{E0063}\u{E0074}\u{E007F}b☝🏽c⛹🏽‍♀️d👨‍👩‍👧e",
+        options,
+      ).text,
+    ).toBe("abcde");
+    expect(removeAccents("Cafe\u0301 नी")).toEqual({
+      text: "Cafe नी",
+      count: 1,
+    });
+  });
+
   it("removes invisible characters, fixes spaces and straightens quotes by default", () => {
     const { text, changes } = cleanUpText(
       "It\u200bs \u201cdone\u201d\u00a0\u2014 really\u2026",

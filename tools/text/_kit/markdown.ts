@@ -48,6 +48,14 @@ export const renderMarkdown = (
   return marked.parse(markdown, { async: false });
 };
 
+// DOMPurify drops an ID that is also a name in the page's own code, such as "links" or "title".
+// On a heading it can do no harm there, and links to the heading need it.
+if (typeof window !== "undefined")
+  DOMPurify.addHook("uponSanitizeAttribute", (node, data) => {
+    if (data.attrName === "id" && /^H[1-6]$/.test(node.nodeName))
+      data.forceKeepAttr = true;
+  });
+
 /** Removes scripts, event handlers, javascript: links, frames and style blocks, keeping ordinary HTML. */
 export const sanitizeHtml = (html: string): string =>
   DOMPurify.sanitize(html, {

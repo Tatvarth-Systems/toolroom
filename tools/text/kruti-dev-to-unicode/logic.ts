@@ -41,8 +41,13 @@ const KRUTI_LONGEST = Math.max(
 /** Converts text typed in the Kruti Dev 010 font to Unicode Hindi. */
 export const krutiToUnicode = (kruti: string): string =>
   translate(kruti, FROM_KRUTI, KRUTI_LONGEST)
+    // Typists often add a stroke that the font hides: Dk is क, =kk is त्रा and aa is ं.
+    .replace(/\u094d(?=[\u093e\u094b\u094c])\u093e?/g, "")
+    .replace(/\u093e(?=[\u093e\u094b\u094c])/g, "")
+    .replace(/\u0902{2,}/g, "\u0902")
     // ि is typed before the letters it follows.
     .replace(new RegExp(`\\u093f(${CLUSTER})`, "g"), "$1\u093f")
+    .replace(/\u093f\u093e/g, "\u093f")
     // The reph is typed after its syllable but comes first in Unicode: र्
     .replace(
       new RegExp(`(${CLUSTER})(${SIGNS})${REPH}([\\u0901\\u0902]?)`, "g"),
@@ -95,6 +100,15 @@ export const unicodeToKruti = (text: string): string => {
 export const hasDevanagari = (text: string): boolean =>
   /[\u0900-\u097f]/.test(text);
 
-/** Counts English letters, which Kruti Dev can't show: in that font they turn into Hindi. */
-export const countLatinLetters = (text: string): number =>
-  text.match(/[A-Za-z]/g)?.length ?? 0;
+/** Characters that draw a Hindi sign in the Kruti Dev font. */
+const KRUTI_CHARACTERS = new Set(
+  [...FROM_KRUTI.keys()].flatMap((code) => [...code]),
+);
+
+/** Counts letters and signs such as A, % or [ that Kruti Dev can't show: in that font they turn into Hindi. */
+export const countUnshown = (text: string): number =>
+  [...text].filter(
+    (char) =>
+      /[A-Za-z]/.test(char) ||
+      (KRUTI_CHARACTERS.has(char) && !TO_KRUTI.has(char)),
+  ).length;

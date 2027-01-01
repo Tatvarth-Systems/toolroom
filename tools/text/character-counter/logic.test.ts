@@ -9,6 +9,13 @@ import {
 } from "./logic";
 
 describe("characterStats", () => {
+  it("counts © and ™ as signs and ❤️ as an emoji", () => {
+    expect(characterStats("©™❤️☝🏽1️⃣")).toMatchObject({
+      emoji: 3,
+      punctuation: 2,
+    });
+  });
+
   it("returns zeros for empty text", () => {
     expect(characterStats("")).toEqual({
       characters: 0,

@@ -3,11 +3,13 @@ export type Locale = "in" | "us" | "uk";
 /** Splits a comma-separated list, which keeps long word lists compact in the source. */
 const list = (text: string): readonly string[] => text.split(", ");
 
-/** A city with the region, postcode prefix and (for India) GST state code that belong to it. */
+/** A city with the region, postcode prefix, codes in use after that prefix and (for India) GST state code that belong to it. */
 export type Place = {
   city: string;
   region: string;
   postcode: string;
+  /** Last three digits of its PIN codes, or numbers of its postcode districts; empty when any will do. */
+  codes: readonly number[];
   gst?: string;
 };
 
@@ -35,23 +37,34 @@ export const LAST_NAMES: Record<Locale, readonly string[]> = {
   ),
 };
 
-/** Reads "city|region|postcode|gst" records separated by semicolons. */
+/** Writes out a list of numbers and ranges, such as "1-3,7". */
+const ranges = (text: string): readonly number[] =>
+  text
+    .split(",")
+    .filter(Boolean)
+    .flatMap((part) => {
+      const [from, to = from] = part.split("-").map(Number);
+      return Array.from({ length: to - from + 1 }, (_, index) => from + index);
+    });
+
+/** Reads "city|region|postcode|codes|gst" records separated by semicolons. */
 const places = (text: string): readonly Place[] =>
   text.split("; ").map((entry) => {
-    const [city, region, postcode, gst] = entry.split("|");
-    return gst ? { city, region, postcode, gst } : { city, region, postcode };
+    const [city, region, postcode, codes = "", gst] = entry.split("|");
+    const place = { city, region, postcode, codes: ranges(codes) };
+    return gst ? { ...place, gst } : place;
   });
 
-/** Cities with matching regions and postcode prefixes; Indian ones carry their GST state code. */
+/** Cities with matching regions and postcodes (looked up at api.postalpincode.in and api.postcodes.io on 2027-01-01); Indian ones carry their GST state code. */
 export const PLACES: Record<Locale, readonly Place[]> = {
   in: places(
-    "Pune|Maharashtra|411|27; Mumbai|Maharashtra|400|27; Nagpur|Maharashtra|440|27; Bengaluru|Karnataka|560|29; Mysuru|Karnataka|570|29; Chennai|Tamil Nadu|600|33; Coimbatore|Tamil Nadu|641|33; Hyderabad|Telangana|500|36; New Delhi|Delhi|110|07; Kolkata|West Bengal|700|19; Ahmedabad|Gujarat|380|24; Surat|Gujarat|395|24; Jaipur|Rajasthan|302|08; Lucknow|Uttar Pradesh|226|09; Kochi|Kerala|682|32; Thiruvananthapuram|Kerala|695|32; Bhopal|Madhya Pradesh|462|23; Indore|Madhya Pradesh|452|23; Chandigarh|Chandigarh|160|04; Panaji|Goa|403|30; Bhubaneswar|Odisha|751|21; Patna|Bihar|800|10; Guwahati|Assam|781|18; Visakhapatnam|Andhra Pradesh|530|37",
+    "Pune|Maharashtra|411|1-9,11-20|27; Mumbai|Maharashtra|400|1-20|27; Nagpur|Maharashtra|440|1-3,5-8,10,12-20|27; Bengaluru|Karnataka|560|1-20|29; Mysuru|Karnataka|570|1-12,14-20|29; Chennai|Tamil Nadu|600|1-20|33; Coimbatore|Tamil Nadu|641|1-20|33; Hyderabad|Telangana|500|1-20|36; New Delhi|Delhi|110|1-20|07; Kolkata|West Bengal|700|1-20|19; Ahmedabad|Gujarat|380|1-2,4-9,13-16,18-19|24; Surat|Gujarat|395|1-13,17|24; Jaipur|Rajasthan|302|1-6,12-13,15-20|08; Lucknow|Uttar Pradesh|226|1-20|09; Kochi|Kerala|682|1-13,15-20|32; Thiruvananthapuram|Kerala|695|1-20|32; Bhopal|Madhya Pradesh|462|1-4,7-8,10-11,13,16,20|23; Indore|Madhya Pradesh|452|1-3,5-7,9-16,18,20|23; Chandigarh|Chandigarh|160|1-2,4,9,11-12,15,17-20|04; Panaji|Goa|403|1-2,4-6|30; Bhubaneswar|Odisha|751|1-20|21; Patna|Bihar|800|1-20|10; Guwahati|Assam|781|1,3-20|18; Visakhapatnam|Andhra Pradesh|530|1-5,7-9,11-18,20|37",
   ),
   us: places(
     "New York|NY|100; Los Angeles|CA|900; San Diego|CA|921; Chicago|IL|606; Houston|TX|770; Austin|TX|787; Dallas|TX|752; Phoenix|AZ|850; Philadelphia|PA|191; Seattle|WA|981; Denver|CO|802; Boston|MA|021; Atlanta|GA|303; Miami|FL|331; Portland|OR|972; Minneapolis|MN|554",
   ),
   uk: places(
-    "London|England|SW; London|England|E; Manchester|England|M; Birmingham|England|B; Leeds|England|LS; Bristol|England|BS; Liverpool|England|L; Sheffield|England|S; Nottingham|England|NG; Oxford|England|OX; Cambridge|England|CB; Glasgow|Scotland|G; Edinburgh|Scotland|EH; Cardiff|Wales|CF; Belfast|Northern Ireland|BT",
+    "London|England|SW|2-20; London|England|E|1-18,20; Manchester|England|M|1-9,11-20; Birmingham|England|B|1-21; Leeds|England|LS|1-19; Bristol|England|BS|1-11,13-16; Liverpool|England|L|1-20; Sheffield|England|S|1-14; Nottingham|England|NG|1-11; Oxford|England|OX|1-4; Cambridge|England|CB|1-5; Glasgow|Scotland|G|1-5,11-15; Edinburgh|Scotland|EH|1-17; Cardiff|Wales|CF|5,10-11,14-15,23-24; Belfast|Northern Ireland|BT|1-17",
   ),
 };
 

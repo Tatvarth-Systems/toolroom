@@ -59,6 +59,34 @@ describe("slugify", () => {
 });
 
 describe("makeSlugs", () => {
+  it("never repeats a slug and keeps numbers inside the limit", () => {
+    expect(
+      makeSlugs("foo\nfoo\nfoo 2\nfoo-2", DEFAULT_SLUG_OPTIONS).slugs,
+    ).toEqual(["foo", "foo-2", "foo-2-2", "foo-2-3"]);
+    expect(
+      makeSlugs("aaaa bbbb\naaaa bbbb", {
+        ...DEFAULT_SLUG_OPTIONS,
+        maxLength: 9,
+      }).slugs,
+    ).toEqual(["aaaa-bbbb", "aaaa-bb-2"]);
+  });
+
+  it.each([
+    ["स्वर", "svar"],
+    ["नम्बर", "nambar"],
+    ["सितम्बर", "sitambar"],
+    ["क्रम", "kram"],
+    ["पत्थर", "patthar"],
+    ["दोस्त", "dost"],
+    ["अगस्त", "agast"],
+    ["शब्द", "shabd"],
+    ["महाराष्ट्र", "maharashtra"],
+    ["सत्य", "satya"],
+    ["बुद्ध", "buddha"],
+  ])("writes %s as %s", (hindi, english) =>
+    expect(makeSlugs(hindi, DEFAULT_SLUG_OPTIONS).slugs).toEqual([english]),
+  );
+
   it("makes one slug per line, keeping blank lines and numbering repeats", () => {
     expect(
       makeSlugs(

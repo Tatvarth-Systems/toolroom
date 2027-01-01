@@ -19,7 +19,7 @@ export const content = defineContent({
       heading: "Keeping paragraphs and lists intact",
       paragraphs: [
         "With Keep paragraphs, an empty line marks the end of a paragraph. Several empty lines in a row become one, and everything between them is joined. Lines that start with a bullet such as `•` or `-`, or a number such as `1.` or `2)`, stay on their own line, so lists survive. Untick Keep list items to join them too.",
-        "Some PDFs don't leave an empty line between paragraphs. Tick New line after each sentence end and the tool starts a new line whenever a line ends with a full stop, question mark or colon and the next one starts with a capital or a number. That guess is right for most documents but can also split a paragraph where a line happened to end with a sentence, so check the result. Join into one line ignores all of this and gives one continuous line, which suits spreadsheet cells, form fields and search boxes.",
+        "Some PDFs don't leave an empty line between paragraphs. Tick New line after each sentence end and the tool starts a new line whenever a line ends with a full stop, question mark, exclamation mark, colon, semicolon or closing bracket or quote and the next one starts with a capital or a number. That guess is right for most documents but can also split a paragraph where a line happened to end with a sentence, so check the result. Join into one line ignores all of this and gives one continuous line, which suits spreadsheet cells, form fields and search boxes.",
       ],
     },
     {

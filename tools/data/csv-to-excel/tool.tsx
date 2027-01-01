@@ -72,9 +72,11 @@ const CsvToExcel = () => {
         }),
         outputName,
       );
-    } catch {
+    } catch (problem) {
       setError(
-        "The workbook couldn't be created. Check that the input is valid CSV or JSON.",
+        problem instanceof Error && problem.name === "SheetLimitError"
+          ? problem.message
+          : "The workbook couldn't be created. Check that the input is valid CSV or JSON.",
       );
     } finally {
       setBusy(false);

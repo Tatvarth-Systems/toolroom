@@ -79,6 +79,16 @@ describe("splitPhones", () => {
 });
 
 describe("parseBirthday", () => {
+  it("reads E-mail headers and the dates Excel writes", () => {
+    expect(guessMapping(["E-Mail", "Work E-mail"])).toEqual([
+      "email",
+      "workEmail",
+    ]);
+    expect(parseBirthday("21/05/90", "dmy")).toBe("1990-05-21");
+    expect(parseBirthday("21-May-1990", "dmy")).toBe("1990-05-21");
+    expect(parseBirthday("15/08/47", "dmy")).toBe("1947-08-15");
+  });
+
   it("reads ISO, day-first and month-first dates and rejects impossible ones", () => {
     expect(parseBirthday("1990-5-21", "dmy")).toBe("1990-05-21");
     expect(parseBirthday("05/04/1990", "dmy")).toBe("1990-04-05");

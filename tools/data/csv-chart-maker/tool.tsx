@@ -32,6 +32,7 @@ import { Chart, THEMES, type ChartTheme } from "./chart";
 import {
   buildChartData,
   chartRows,
+  MAX_POINTS,
   MAX_SCATTER_SERIES,
   MAX_SERIES,
   suggestChart,
@@ -245,9 +246,22 @@ const CsvChartMaker = () => {
   if (data?.kind === "category" && data.folded) {
     notes.push(
       aggregate === "sum" || aggregate === "count" || !chosen?.ys.length
-        ? `${formatCount(data.folded + 1)} smaller groups are combined as Other`
-        : `${formatCount(data.folded)} more groups aren't shown`,
+        ? `${formatCount(data.folded)} groups are combined as Other`
+        : `${formatCount(data.folded)} more ${aggregate === "none" ? "rows" : "groups"} aren't shown`,
     );
+  }
+  if (data?.kind === "scatter" && data.cut)
+    notes.push(
+      `Only the first ${formatCount(MAX_POINTS)} points of each series are drawn`,
+    );
+  if (kind === "pie" && data?.kind === "category") {
+    const empty = (data.series[0]?.values ?? []).filter(
+      (value) => value !== null && value <= 0,
+    ).length;
+    if (empty)
+      notes.push(
+        `${formatCount(empty)} ${empty === 1 ? "group with zero or less has" : "groups with zero or less have"} no slice`,
+      );
   }
   if (
     chosen &&

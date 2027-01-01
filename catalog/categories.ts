@@ -62,7 +62,7 @@ export const categories = [
       {
         question: "Can I open a file instead of pasting?",
         answer:
-          "Yes. Most text tools have an Open file button and accept a file dropped on the text box. The file is read on your device, and text saved in older Windows encodings is detected and shown correctly.",
+          "Yes. Most text tools have an Open file button and accept a file dropped on the text box. The file is read on your device, and text in UTF-8, UTF-16 or the older Western Windows encoding is detected and shown correctly.",
       },
       {
         question: "Can you build a text-processing tool for my team?",
@@ -140,7 +140,7 @@ export const categories = [
           "Sort lines, remove duplicate lines, compare two lists and find and replace text. Fast, free text utilities that run in your browser, with nothing uploaded.",
         intro: [
           "Put lists in order, remove repeated lines, see which entries two lists share and replace words across a whole document. To see what changed between two drafts, use the Diff Checker in the developer tools; it works for ordinary text too.",
-          "The list tools read one item per line and agree on what counts as the same item: spaces at the ends are ignored, capitals only if you say so. Sorting is natural, so item 2 comes before item 10, and Hindi and other scripts sort in their own alphabetical order.",
+          "The list tools read one item per line and agree on what counts as the same item: spaces at the ends are ignored, and an option decides whether capitals count. Sorting is natural, so item 2 comes before item 10, and Hindi and other scripts sort in their own alphabetical order.",
         ],
         faq: [
           {
@@ -170,7 +170,7 @@ export const categories = [
           "Turn a column into a comma-separated list, add text to every line, split long text into parts and wrap or reverse lines. Free, in your browser.",
         intro: [
           "Reshape text one line at a time: join a column of values with commas or quotes for SQL and spreadsheets, add a prefix or suffix to every line, split a long text into chunks that fit a limit, and wrap lines to a fixed width.",
-          "Each tool keeps the line endings of your original text and passes its result straight back in with Use as input, so you can chain steps: remove bullets from a pasted list, then turn it into an SQL IN list.",
+          "Most of these tools keep the line endings of your original text, and all pass their result straight back in with Use as input, so you can chain steps: remove bullets from a pasted list, then turn it into an SQL IN list.",
         ],
         faq: [
           {
@@ -182,7 +182,7 @@ export const categories = [
           {
             question: "How do I split a long post into a thread?",
             answer:
-              "Use the Text Splitter with Characters and your platform's limit. Every part fits, numbering such as (1/4) included, and each has its own Copy button.",
+              "Use the Text Splitter with Characters and choose the platform. Every part fits as that platform counts, numbering such as (1/4) included, and each has its own Copy button.",
           },
           {
             question:
@@ -211,7 +211,7 @@ export const categories = [
           {
             question: "Can I download the results as a spreadsheet?",
             answer:
-              "Yes. Every extractor has a CSV download that lists each item with extra detail, such as its domain or the line it was on, and how many times it appeared.",
+              "Yes. Every extractor has a CSV download that lists each item with extra detail, such as its domain or the line it was on, and how many times it appeared when repeats are removed.",
           },
           {
             question: "Is it legal to email addresses I extract?",
@@ -577,7 +577,7 @@ export const categories = [
           {
             question: "Will converting change my data?",
             answer:
-              "Only the way it is written. Values stay as they are unless you turn on an option that changes them, such as turning number-like text into JSON numbers. Codes with leading zeros, like PIN codes and phone numbers, are always kept as text.",
+              "Only the way it is written. Values stay as they are unless you turn on an option that changes them, such as turning number-like text into JSON numbers. Codes with leading zeros, such as `007` or a phone number like 0120 456 7890, are always kept as text.",
           },
           {
             question:

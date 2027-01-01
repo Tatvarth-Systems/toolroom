@@ -3,7 +3,6 @@
 import { useDeferredValue, useMemo, useState } from "react";
 
 import { Checkbox } from "@/components/ui/checkbox";
-import { formatNumber } from "@/lib/money";
 import { InlineSelect } from "@/tools/data/_table/controls";
 import { useDataSource } from "@/tools/data/_table/data-input";
 
@@ -17,6 +16,7 @@ import {
   extractNumbers,
   numbersCsv,
   writeNumber,
+  writeStat,
   type NumberOptions,
   type NumberSort,
 } from "./logic";
@@ -110,10 +110,10 @@ const NumberExtractor = () => {
         <StatGrid
           className="sm:grid-cols-4"
           tiles={[
-            { label: "Sum", value: formatNumber(stats.sum) },
-            { label: "Average", value: formatNumber(stats.average) },
-            { label: "Smallest", value: formatNumber(stats.min) },
-            { label: "Largest", value: formatNumber(stats.max) },
+            { label: "Sum", value: writeStat(stats.sum) },
+            { label: "Average", value: writeStat(stats.average, true) },
+            { label: "Smallest", value: writeStat(stats.min) },
+            { label: "Largest", value: writeStat(stats.max) },
           ]}
         />
       )}
