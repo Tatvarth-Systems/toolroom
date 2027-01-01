@@ -35,6 +35,11 @@ export const renderMarkdown = (
   const marked = new Marked(
     { gfm: true, breaks: options.breaks, async: false },
     {
+      tokenizer: {
+        // A footnote looks like the address of a link, and its text would vanish. Undefined leaves it as text.
+        def: (source: string) =>
+          /^ {0,3}\[\^/.test(source) ? undefined : false,
+      },
       renderer: {
         heading: ({ tokens, depth }: Tokens.Heading) => {
           if (!options.headingIds) return false;

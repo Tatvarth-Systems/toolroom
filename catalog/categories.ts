@@ -1221,7 +1221,7 @@ export const categories = [
       {
         question: "Is there a limit on size?",
         answer:
-          "The tools set none. Your device does: a computer handles archives of several gigabytes, while phones close tabs that use too much memory.",
+          "Hardly any: a single email can have up to 500 MB, and the details of photos and documents are read up to the same size. Otherwise your device sets it: a computer handles archives of several gigabytes, while phones close tabs that use too much memory.",
       },
       {
         question: "I don't know what a file is. Where do I start?",
@@ -1243,7 +1243,7 @@ export const categories = [
           "Open ZIP, RAR and 7z files, pack folders, convert or repair archives, add or remove a password, or split a ZIP for email. Free, no upload.",
         intro: [
           "An archive puts many files into one, usually smaller, and keeps their folders. That is handy for sending, but it raises questions: what is in it, can I get at one file, who can open it, and will it fit into an email?",
-          "Each tool here answers one of them. Some open what your computer can't, such as RAR, 7z and TAR.GZ files. New archives are standard ZIP files that Windows, macOS, Android and iPhone open without extra software, unless you choose another kind. The exception is a strong password, which needs a program such as 7-Zip on Windows.",
+          "Each tool here answers one of them. Some open what your device may not, such as RAR, 7z and TAR.GZ files. New archives are standard ZIP files that Windows, macOS, Android and iPhone open without extra software, unless you choose another kind. The exception is a strong password, which needs a program such as 7-Zip on Windows.",
         ],
         faq: [
           {
@@ -1366,7 +1366,7 @@ export const categories = [
           {
             question: "Can these tools open password-protected emails?",
             answer:
-              "Encrypted emails need the key of the recipient, which only their mail program has. Signed emails open normally.",
+              "Encrypted emails need the key of the recipient, which only their mail program has. Most signed emails open normally.",
           },
           {
             question:

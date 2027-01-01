@@ -60,7 +60,7 @@ export const content = defineContent({
     {
       question: "It says that the ZIP is fine, but my program refuses it. Why?",
       answer:
-        "It may be locked with a kind of password that your program doesn't know, or be larger than an old program can handle. Try the [ZIP Extractor](/tools/zip-extractor).",
+        "It may be larger than an old program can handle, or hold names that your system refuses. Files locked with a password can't be checked here and are listed as such. Try the [ZIP Extractor](/tools/zip-extractor).",
     },
     {
       question: "Can it repair a Word or Excel file?",

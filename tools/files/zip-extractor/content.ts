@@ -20,7 +20,7 @@ export const content = defineContent({
       heading: "Where the files go",
       paragraphs: [
         "In Chrome and Edge on a computer you can choose a folder. The files are written straight into a new folder there, with all subfolders, and nothing that exists is overwritten. This also suits archives of several gigabytes, because they don't have to fit in memory.",
-        "Safari, Firefox and phones don't let websites write into folders. There, the chosen files are saved as separate downloads. If there are many, choose them and save them as a new, smaller ZIP, which your phone or Mac then opens itself.",
+        "Safari and Firefox don't let websites write into folders, and on phones few browsers do. Where the button is missing, the chosen files are saved as separate downloads. If there are many, choose them and save them as a new, smaller ZIP, which your phone or Mac then opens itself.",
       ],
     },
     {

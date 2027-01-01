@@ -100,7 +100,11 @@ export const resizePages = async (
     const change = pages[index];
     if (!change) return;
     const { page, annotations } = node;
-    const { scale, view } = change;
+    const { view } = change;
+    // Large drawings can have units of more than a point, which the wanted size already counts.
+    const unit = page.node.lookup(name("UserUnit"));
+    const scale =
+      change.scale * (unit instanceof PDFNumber ? unit.asNumber() : 1);
     const crop = page.getCropBox();
     // Showing the page as a form keeps gradients and patterns in place, which a plain change of scale would shift.
     // It also hides what lies beyond the old edges, such as marks for the printer.

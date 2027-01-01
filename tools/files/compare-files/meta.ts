@@ -26,6 +26,6 @@ export const meta = defineTool({
   icon: FileDiff,
   related: ["compare-folders", "diff-checker", "file-checksum", "compare-pdf"],
   addedAt: "2026-12-24",
-  updatedAt: "2026-12-24",
+  updatedAt: "2026-12-30",
   status: "stable",
 });

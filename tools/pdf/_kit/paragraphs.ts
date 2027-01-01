@@ -249,7 +249,8 @@ export const checkText = (pages: readonly NumberedPage[]): TextCheck => {
     empty: pages
       .filter(({ text }) => !text.layers.length)
       .map(({ page }) => page),
-    garbled: letters > 0 && strange / letters > 0.05,
+    // In Hindi, every lost letter spoils a word, even in a file that is mostly English.
+    garbled: strange > (/[\u0900-\u0d7f]/.test(sample) ? 0 : letters * 0.05),
     legacyHindi:
       (hindi?.length ?? 0) > Math.max(5, sample.split(/\s+/).length * 0.04),
   };

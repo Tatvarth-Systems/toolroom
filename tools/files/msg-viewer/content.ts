@@ -37,7 +37,7 @@ export const content = defineContent({
           ["Task", "Also the day when it is due"],
           [
             "Signed email",
-            "Text and attachments, without a check of the signature",
+            "Text and attachments, without a check of the signature. A note if the text is packed inside the signature",
           ],
         ],
       },

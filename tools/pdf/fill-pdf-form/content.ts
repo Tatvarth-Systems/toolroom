@@ -27,7 +27,7 @@ export const content = defineContent({
       heading: "Forms that can't be filled here",
       paragraphs: [
         "Many forms are only drawings of a form: a scan, or a page made for printing. They have no fields, and the tool tells you so. Put text and ticks on them with the [PDF Editor](/tools/pdf-editor) instead.",
-        "A few forms, mostly from authorities, use a format called XFA, which only Adobe's own programs can show. Others hold small programs that add up numbers or check a date. Those don't run here, so work out totals yourself and compare them before you send the form. For the signature at the end, use [Sign PDF](/tools/sign-pdf).",
+        "A few forms, mostly from authorities, use a format called XFA, which few programs besides Adobe's own and Firefox can show. Others hold small programs that add up numbers or check a date. Those don't run here, so work out totals yourself and compare them before you send the form. For the signature at the end, use [Sign PDF](/tools/sign-pdf).",
       ],
     },
   ],

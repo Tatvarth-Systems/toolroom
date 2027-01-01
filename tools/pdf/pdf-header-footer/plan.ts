@@ -91,8 +91,8 @@ export const planHeaders = (
             .replaceAll("{page}", String(start + page - first))
             .replaceAll("{pages}", String(start + last - first))
             .replaceAll("{date}", date)
-            .replaceAll("{file}", file),
-          mirrored && (page - first) % 2 ? mirrorSpot(spot) : spot,
+            .replaceAll("{file}", () => file),
+          mirrored && page % 2 ? mirrorSpot(spot) : spot,
           size,
           look,
           margin,

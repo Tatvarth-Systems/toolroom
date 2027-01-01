@@ -23,6 +23,6 @@ export const meta = defineTool({
   icon: ImageDown,
   related: ["pdf-to-images", "images-to-pdf", "pdf-size-analyzer"],
   addedAt: "2026-12-23",
-  updatedAt: "2026-12-23",
+  updatedAt: "2026-12-30",
   status: "stable",
 });

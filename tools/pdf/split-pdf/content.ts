@@ -20,7 +20,7 @@ export const content = defineContent({
           [
             "Every few pages",
             "Scans where each document has the same length",
-            "40 two-page forms in one scan become 20 files with `2`",
+            "40 two-page forms in one scan become 40 files with `2`",
           ],
           [
             "Page ranges",

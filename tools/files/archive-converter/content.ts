@@ -11,14 +11,14 @@ export const content = defineContent({
     {
       heading: "Which format to choose",
       paragraphs: [
-        "Choose ZIP if you don't know who will open the file. Every common computer and phone can. Choose 7z if size matters most and the other person has 7-Zip or a similar program. Choose TAR.GZ for Linux servers and developer tools that ask for it.",
+        "Choose ZIP if you don't know who will open the file. Every common computer and phone can. Choose 7z if size matters most and the other person has 7-Zip, a current Mac or Windows 11, which opens 7z files without a password since version 24H2. Choose TAR.GZ for Linux servers and developer tools that ask for it.",
         "The gain depends on what is inside. Text, logs, databases and program code shrink a lot in a 7z, sometimes to half of the ZIP. Photos, music and videos hardly change in any format, because they were compressed when they were made.",
       ],
     },
     {
       heading: "What happens during a conversion",
       paragraphs: [
-        "Each archive is unpacked in your browser and packed again. Every file is checked against its stored checksum on the way. A file that is damaged isn't put into the new archive quietly: it is listed by name, and the others are converted.",
+        "Each archive is unpacked in your browser and packed again. Where the format stores checksums, as ZIP, 7z and RAR do, every file is checked against its own on the way. A file that is damaged isn't put into the new archive quietly: it is listed by name, and the others are converted.",
         "Names, folders and dates are kept. Linux archives can also store who owns a file and whether it may run as a program. Those details, and links between files, are not carried over, so don't use this for system backups.",
       ],
     },

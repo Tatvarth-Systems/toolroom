@@ -2,6 +2,7 @@
 
 import { useCallback, useMemo, useState } from "react";
 
+import { gatherFiles } from "./gather";
 import { isSystemFile } from "./safe-path";
 import type { PlacedFile } from "./types";
 
@@ -19,14 +20,10 @@ export const useFiles = () => {
     [all],
   );
 
-  /** Adds files; one that was added before at the same place is replaced. */
+  /** Adds files; one that was added before is replaced. */
   const add = useCallback(
     (added: readonly PlacedFile[]) =>
-      setAll((current) => {
-        const byPath = new Map(current.map((entry) => [entry.path, entry]));
-        for (const entry of added) byPath.set(entry.path, entry);
-        return [...byPath.values()];
-      }),
+      setAll((current) => gatherFiles(current, added)),
     [],
   );
 

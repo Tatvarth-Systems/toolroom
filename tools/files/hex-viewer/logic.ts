@@ -4,7 +4,12 @@ export const PART = 64 * 1024;
 export const MOST_HITS = 10_000;
 
 /** Bytes to look for. Letters may come in several encodings, so there can be more than one. */
-export type Needle = { bytes: number[]; ignoreCase: boolean };
+export type Needle = {
+  bytes: number[];
+  ignoreCase: boolean;
+  /** Text with two bytes for each letter, where only some bytes are English letters. */
+  wide?: boolean;
+};
 
 export type SearchKind = "text" | "hex";
 
@@ -51,7 +56,9 @@ export const toNeedles = (
     return bytes ? [{ bytes, ignoreCase: false }] : [];
   }
   if (!query) return [];
-  const wide = Array.from(query, (_, index) => query.charCodeAt(index));
+  const wide = Array.from({ length: query.length }, (_, index) =>
+    query.charCodeAt(index),
+  );
   return [
     {
       bytes: [...new TextEncoder().encode(query)],
@@ -60,6 +67,7 @@ export const toNeedles = (
     {
       bytes: wide.flatMap((unit) => [unit & 255, unit >> 8]),
       ignoreCase: !matchCase,
+      wide: true,
     },
   ];
 };

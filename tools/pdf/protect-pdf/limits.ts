@@ -40,7 +40,10 @@ export const checkPassword = (
   password: string,
 ): { error?: string; note?: string } => {
   if (new TextEncoder().encode(password.normalize("NFKC")).length > LONGEST)
-    return { error: "That is too long. A PDF uses at most 127 characters." };
+    return {
+      error:
+        "That is too long. A PDF uses at most 127 letters of plain English, or about 40 in scripts such as Hindi.",
+    };
   return /[^ -~]/.test(password)
     ? {
         note: "Letters outside plain English are hard to type on some devices, and a few programs don't accept them.",

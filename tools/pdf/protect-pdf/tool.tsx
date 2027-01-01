@@ -77,6 +77,12 @@ const LimitFields = ({
         />
       ))}
     </div>
+    {limits.commenting && !limits.filling && (
+      <p className="text-sm text-muted">
+        In PDF, the right to add comments includes filling in fields. Untick it
+        too, or this limit has no effect.
+      </p>
+    )}
   </fieldset>
 );
 
@@ -228,7 +234,7 @@ const ProtectPdf = () => {
         hint={missing || "Uses AES with 256 bits."}
         summary={() =>
           asks
-            ? "Tested: it opens with your password and not without it."
+            ? "Tested: it opens with your password."
             : "It opens without a password, with the limits you chose."
         }
       />

@@ -57,7 +57,7 @@ export const content = defineContent({
     {
       question: "Are my photos uploaded?",
       answer:
-        "No. The PDF is put together in your browser, and the pictures never leave your device. You can switch off your connection after the page has loaded and it still works.",
+        "No. The PDF is put together in your browser, and the pictures never leave your device. Once you have made a first PDF, you can even switch off your connection and make more.",
     },
     {
       question: "How many pictures can I add?",

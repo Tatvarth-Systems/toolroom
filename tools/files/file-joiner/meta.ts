@@ -26,6 +26,6 @@ export const meta = defineTool({
   icon: Combine,
   related: ["file-splitter", "archive-extractor", "merge-pdf", "csv-merger"],
   addedAt: "2026-12-24",
-  updatedAt: "2026-12-24",
+  updatedAt: "2026-12-30",
   status: "stable",
 });

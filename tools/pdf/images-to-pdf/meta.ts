@@ -7,7 +7,7 @@ export const meta = defineTool({
   name: "Images to PDF",
   seoTitle: "Images to PDF: JPG, PNG and Photos into One PDF",
   description:
-    "Put JPG, PNG, WebP and other pictures into one PDF. Choose order, paper, margins and 1 to 4 per page. Photos keep their quality and stay on your device.",
+    "Put JPG, PNG, WebP and other pictures into one PDF. Choose order, paper, margins and 1, 2 or 4 per page. Photos keep their quality and stay on your device.",
   tagline: "Turn photos and screenshots into one tidy PDF.",
   category: "pdf",
   group: "convert",
@@ -30,6 +30,6 @@ export const meta = defineTool({
     "combine-images",
   ],
   addedAt: "2026-12-23",
-  updatedAt: "2026-12-23",
+  updatedAt: "2026-12-30",
   status: "stable",
 });

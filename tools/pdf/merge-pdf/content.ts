@@ -32,7 +32,10 @@ export const content = defineContent({
         caption: "What happens to the parts of your files",
         head: ["Part", "In the merged file"],
         rows: [
-          ["Links inside a file", "Kept, and lead to the right page"],
+          [
+            "Links inside a file",
+            "Kept if the page they lead to is in the same row",
+          ],
           ["Bookmarks", "Kept, under a bookmark for each file if you want"],
           [
             "Filled form fields",

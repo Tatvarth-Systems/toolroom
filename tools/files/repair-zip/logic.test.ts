@@ -172,6 +172,6 @@ describe("repairZip", () => {
       new Uint8Array(await locked.data.arrayBuffer()),
     );
     expect(result.made).toBeUndefined();
-    expect(result.lost[0].reason).toMatch(/password/);
+    expect(result.unchecked[0].reason).toMatch(/password/);
   });
 });

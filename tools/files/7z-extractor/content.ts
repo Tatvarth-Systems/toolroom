@@ -11,7 +11,7 @@ export const content = defineContent({
     {
       heading: "The real 7-Zip, in a browser tab",
       paragraphs: [
-        "7z is the format of 7-Zip, a free program for Windows. People choose it because it often makes files smaller than ZIP does. The price is that the other person needs a program that knows it. If that person is you, and the device is a Mac, a phone, a Chromebook or a work computer with a strict IT department, this page is the short way.",
+        "7z is the format of 7-Zip, a free program for Windows. People choose it because it often makes files smaller than ZIP does. The price is that not every device knows it. Windows 11 opens plain 7z files since version 24H2, and so do current Macs, but not ones with a password. On Windows 10, a phone, a Chromebook or an older Mac, or if the file is locked, this page is the short way.",
         "It uses the original 7-Zip code, translated so that a browser can run it. So it isn't a remake that opens some files and gives up on others.",
       ],
     },

@@ -18,7 +18,7 @@ export const content = defineContent({
     {
       heading: "Why 18 MB when the limit is 25?",
       paragraphs: [
-        "Gmail lets you attach up to 25 MB, and many other services allow 20 to 25 MB. But email was made for text. Attachments are rewritten as letters on their way, which makes them about a third larger, and some mail servers count that size. An attachment of 18 MB becomes about 24 MB, so it stays below 25 either way.",
+        "Gmail lets you attach up to 25 MB, and many other services allow 20 to 25 MB. But email was made for text. Attachments are rewritten as letters on their way, which makes them about a third larger, and some mail servers count that size. An attachment of 18 MB becomes about 24.6 MB, so it stays below 25 either way.",
         "Company mailboxes often allow less. If a message comes back, choose 10 MB or type your own limit.",
       ],
       table: {

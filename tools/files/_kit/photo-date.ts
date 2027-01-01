@@ -103,8 +103,27 @@ const readVideoDate = async (file: File): Promise<number | undefined> => {
 const NAME_DATE =
   /(?<!\d)((?:19[89]|20\d)\d)([-_.]?)(0[1-9]|1[0-2])\2(0[1-9]|[12]\d|3[01])(?:(?:[ _T-]| at )([01]\d|2[0-3])[-_.:]?([0-5]\d)[-_.:]?([0-5]\d)\d{0,3})?(?!\d)/;
 
+/** A name with a clock of twelve hours, such as Screenshot 2026-11-02 at 8.15.00 PM. */
+const TWELVE_HOURS =
+  /(?<!\d)((?:19[89]|20\d)\d)-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01]) at (1[0-2]|0?[1-9])[.:-]([0-5]\d)[.:-]([0-5]\d)[ \u202f]?([AP])M/i;
+
 /** Reads the date that phones and messengers write into file names. */
 export const dateFromName = (name: string): number | undefined => {
+  const twelve = TWELVE_HOURS.exec(name);
+  if (twelve) {
+    const [year, month, day, hour, minute, second] = twelve
+      .slice(1, 7)
+      .map(Number);
+    const isLate = twelve[7].toUpperCase() === "P";
+    return new Date(
+      year,
+      month - 1,
+      day,
+      (hour % 12) + (isLate ? 12 : 0),
+      minute,
+      second,
+    ).getTime();
+  }
   const parts = NAME_DATE.exec(name);
   if (!parts) return undefined;
   const [, year, , month, day, hour = 0, minute = 0, second = 0] = parts;

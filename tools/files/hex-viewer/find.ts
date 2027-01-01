@@ -17,17 +17,24 @@ const search = (
   needle: Needle,
   report: (at: number) => boolean,
 ): void => {
-  const wanted = needle.ignoreCase ? needle.bytes.map(lower) : needle.bytes;
+  /** Whether capitals don't matter for a byte: never for half of a letter that isn't English. */
+  const folds = needle.bytes.map(
+    (_, index) =>
+      needle.ignoreCase &&
+      (!needle.wide || (index % 2 === 0 && needle.bytes[index + 1] === 0)),
+  );
+  const wanted = needle.bytes.map((byte, index) =>
+    folds[index] ? lower(byte) : byte,
+  );
   const [first] = wanted;
   const last = bytes.length - wanted.length;
   const capital = first >= 97 && first <= 122 ? first - 32 : first;
-  const twoCases = needle.ignoreCase && capital !== first;
+  const twoCases = folds[0] && capital !== first;
   /** Checks whether the needle is at a place. */
   const fits = (at: number) => {
     for (let index = 1; index < wanted.length; index += 1) {
       const byte = bytes[at + index];
-      if ((needle.ignoreCase ? lower(byte) : byte) !== wanted[index])
-        return false;
+      if ((folds[index] ? lower(byte) : byte) !== wanted[index]) return false;
     }
     return true;
   };

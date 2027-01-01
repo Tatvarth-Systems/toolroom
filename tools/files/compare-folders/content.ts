@@ -14,7 +14,7 @@ export const content = defineContent({
       paragraphs: [
         "A copy that stopped halfway looks like a finished one. The folder is there, it opens, and the gap shows up months later, when the original is gone. Comparing the number of files helps little, since one missing and one extra file cancel each other out. This page goes through both folders file by file and names each one that the second folder lacks.",
         "The two folders may have different names, such as Photos and Photos backup. Everything inside is compared by its place.",
-        "If a file was only moved or got a new name, that is recognised by its content. It doesn't count as missing, so a tidied copy is no reason to worry.",
+        "If every byte is compared, a file that was only moved or got a new name is recognised by its content. It doesn't count as missing, so a tidied copy is no reason to worry. The quick way goes by name and size, so it finds moved files but not renamed ones.",
       ],
     },
     {

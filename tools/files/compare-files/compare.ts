@@ -30,17 +30,17 @@ export const hiddenReasons = (a: string, b: string): string[] | undefined => {
     ["spaces at the end of lines", (text) => text.replace(/[ \t]+$/gm, "")],
     ["empty lines at the end", (text) => text.replace(/\n+$/, "")],
   ];
-  const reasons: string[] = [];
-  let [left, right] = [a, b];
-  for (const [reason, clean] of steps) {
-    const [nextLeft, nextRight] = [clean(left), clean(right)];
-    // Only a step that treats both texts differently explains a part of the difference.
-    if (left !== right && (nextLeft === left) !== (nextRight === right))
-      reasons.push(reason);
-    else if (left !== right && nextLeft === nextRight) reasons.push(reason);
-    [left, right] = [nextLeft, nextRight];
-  }
-  return left === right && reasons.length ? reasons : undefined;
+  /** Applies all steps but one. */
+  const cleanWithout = (text: string, left?: string) =>
+    steps.reduce(
+      (now, [reason, clean]) => (reason === left ? now : clean(now)),
+      text,
+    );
+  if (a === b || cleanWithout(a) !== cleanWithout(b)) return undefined;
+  // Something is a reason if the texts still differ when only it is left alone.
+  return steps
+    .map(([reason]) => reason)
+    .filter((reason) => cleanWithout(a, reason) !== cleanWithout(b, reason));
 };
 
 /** Compares two files byte by byte. */

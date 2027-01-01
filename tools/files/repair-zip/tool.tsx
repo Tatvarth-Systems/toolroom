@@ -19,13 +19,20 @@ import { useJob } from "../_kit/use-job";
 import type { RepairResult } from "./logic";
 
 /** Says in one sentence how the rescue went. */
-const summarize = ({ good, partial, lost, healthy }: RepairResult): string => {
+const summarize = ({
+  good,
+  partial,
+  lost,
+  unchecked,
+  healthy,
+}: RepairResult): string => {
   if (healthy)
     return `Nothing is wrong with this ZIP. ${good.length === 1 ? "The file in it is" : `All ${good.length} files in it are`} complete.`;
   const parts = [
     `${pluralize(good.length, "file")} complete`,
     partial.length > 0 && `${partial.length} incomplete`,
     lost.length > 0 && `${lost.length} lost`,
+    unchecked.length > 0 && `${unchecked.length} that can't be checked`,
   ].filter(Boolean);
   return `${parts.join(", ")}.`;
 };
@@ -46,6 +53,12 @@ const Outcome = ({ result }: { result: RepairResult }) => (
       <div className="space-y-2">
         <h3 className="text-sm font-medium">Lost</h3>
         <Failures items={result.lost} />
+      </div>
+    )}
+    {result.unchecked.length > 0 && (
+      <div className="space-y-2">
+        <h3 className="text-sm font-medium">Not checked</h3>
+        <Failures items={result.unchecked} />
       </div>
     )}
     {result.made && !result.healthy && (

@@ -72,7 +72,7 @@ export const content = defineContent({
     {
       question: "Can I open a PST file from Outlook?",
       answer:
-        "No, that is a different format. Thunderbird or Outlook can convert or export it.",
+        "No, that is a different format. Outlook itself can open it and export what is in it.",
     },
     {
       question: "Apple Mail gave me a folder and not a file. What now?",

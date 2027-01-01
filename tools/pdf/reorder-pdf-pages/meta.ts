@@ -25,6 +25,6 @@ export const meta = defineTool({
   icon: GalleryHorizontalEnd,
   related: ["merge-pdf", "rotate-pdf", "delete-pdf-pages"],
   addedAt: "2026-12-23",
-  updatedAt: "2026-12-23",
+  updatedAt: "2026-12-30",
   status: "stable",
 });

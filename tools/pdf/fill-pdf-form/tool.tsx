@@ -39,9 +39,9 @@ const NoFields = ({ isXfa }: { isXfa: boolean }) => (
   >
     {isXfa ? (
       <p>
-        This form is made in a format (XFA) that only Adobe Acrobat and Adobe
-        Reader can show. Browsers can&apos;t open its fields. Ask the sender for
-        a plain PDF, or fill it in with Adobe Reader on a computer.
+        This form is made in a format (XFA) that can&apos;t be filled in here.
+        Use Adobe Reader or Firefox on a computer, or ask the sender for a plain
+        PDF.
       </p>
     ) : (
       <p>

@@ -45,7 +45,7 @@ export const content = defineContent({
     {
       heading: "Encrypted and signed emails",
       paragraphs: [
-        "A signed email opens normally, and the signature is listed as a small file named `smime.p7s`. This page doesn't check whether a signature is valid. An encrypted email needs the key of the person it was sent to, so only their mail program can open it. To follow the route of a message, copy the technical lines into the [Email Header Analyzer](/tools/email-header-analyzer).",
+        "Most signed emails open normally, with the signature listed as a small file named `smime.p7s`. A few mail programs pack the whole text inside the signature (`smime.p7m`); the page tells you when that is so, and a mail program can open it. This page doesn't check whether a signature is valid. An encrypted email needs the key of the person it was sent to, so only their mail program can open it. To follow the route of a message, copy the technical lines into the [Email Header Analyzer](/tools/email-header-analyzer).",
       ],
     },
   ],

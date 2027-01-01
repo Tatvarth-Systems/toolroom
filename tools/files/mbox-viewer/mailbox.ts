@@ -11,6 +11,10 @@ import { readMail } from "../_mail/read-mail";
 import type { Mail } from "../_mail/types";
 import { isSeparator, type MboxRow } from "./logic";
 
+/** The rest of a header line of a file shown in the text, with a name that isn't that of a picture. */
+const INLINE_FILE =
+  /^isposition: inline;(?:[^\r\n]|\r?\n[ \t])*filename\*?\d*\*?=(?![^\r\n;]*\.(?:png|jpe?g|gif|webp|bmp|svg)\b)/i;
+
 /** Bytes that are searched at once. */
 const WINDOW = 8_000_000;
 /** Bytes read beyond a window, so that a line at its end can be judged. */
@@ -121,6 +125,10 @@ export const openMbox = async (
       ...placesOf(text, "isposition: attachment", until).map(
         (at) => [at, "file"] as const,
       ),
+      // Files that are shown in the text count too, unless they are pictures.
+      ...placesOf(text, "isposition: inline", until)
+        .filter((at) => INLINE_FILE.test(text.slice(at, at + 600)))
+        .map((at) => [at, "file"] as const),
       ...placesOf(text, ">From ", until)
         .filter((at) => /(^|\n)>*$/.test(text.slice(Math.max(0, at - 20), at)))
         .map((at) => [at, "quoted"] as const),

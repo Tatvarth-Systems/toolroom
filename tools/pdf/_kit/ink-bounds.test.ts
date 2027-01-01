@@ -21,6 +21,13 @@ it("finds the printed area and passes over single specks", () => {
   ]);
 });
 
+it("counts a line that is one dot thick, but not dust", () => {
+  const page = drawBoxes([20, 40, 60, 80], [5, 30, 95, 31], [97, 100, 98, 101]);
+  expect(inkBounds(page, [WHOLE])).toEqual([
+    { left: 0.05, top: 0.15, right: 0.95, bottom: 0.4 },
+  ]);
+});
+
 it("looks at each part by itself", () => {
   const page = drawBoxes([20, 40, 60, 80]);
   const [top, bottom] = inkBounds(page, [

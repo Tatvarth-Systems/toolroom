@@ -24,6 +24,6 @@ export const meta = defineTool({
   icon: FileDiff,
   related: ["diff-checker", "pdf-inspector", "pdf-to-text"],
   addedAt: "2026-12-23",
-  updatedAt: "2026-12-23",
+  updatedAt: "2026-12-30",
   status: "stable",
 });

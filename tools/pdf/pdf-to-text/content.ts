@@ -83,7 +83,7 @@ export const content = defineContent({
     {
       question: "Why do I get strange symbols instead of letters?",
       answer:
-        "Some programs save a font without the list that says which shape is which letter. The page looks right, but copied text is nonsense in every program. The tool warns you when it finds many such letters.",
+        "Some programs save a font without the list that says which shape is which letter. The page looks right, but copied text is nonsense in most programs. Hindi in PDFs made by Chrome is a special case: a few programs can read its joined letters, but this tool loses some of them. It warns you when it finds such letters, and [OCR PDF](/tools/ocr-pdf) can read the page instead.",
     },
     {
       question: "Are the headings in the Markdown always right?",

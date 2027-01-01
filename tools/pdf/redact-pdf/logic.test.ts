@@ -1,8 +1,11 @@
+import { PDFRawStream } from "@cantoo/pdf-lib";
 import { describe, expect, it } from "vitest";
 
 import { openDocument } from "../_kit/document";
-import { makeFile, pageTexts, textIn } from "../_kit/fixtures";
+import { makeFile, makePdf, pageTexts, textIn } from "../_kit/fixtures";
 import { encodeGrayJpeg } from "../_kit/jpeg";
+import { readStream } from "../_kit/stream-data";
+import { name } from "../_kit/structure";
 import { redactPdf, type RedactInput } from "./logic";
 
 const jpeg = encodeGrayJpeg(new Uint8Array(64).fill(200), 8, 8, 0.8);
@@ -29,6 +32,50 @@ const redact = async (settings: Partial<RedactInput> = {}) => {
 };
 
 describe("redactPdf", () => {
+  it("leaves nothing of a marked page in a list that all pages share", async () => {
+    const source = await makePdf({ pages: 2 });
+    const { context } = source;
+    const secret = context.register(
+      context.stream("BT (SECRET FORM TEXT) Tj ET", {
+        Type: "XObject",
+        Subtype: "Form",
+        BBox: [0, 0, 9, 9],
+      }),
+    );
+    const open = context.register(
+      context.stream("BT (OPEN FORM TEXT) Tj ET", {
+        Type: "XObject",
+        Subtype: "Form",
+        BBox: [0, 0, 9, 9],
+      }),
+    );
+    const shared = context.register(
+      context.obj({ XObject: { Secret: secret, Open: open } }),
+    );
+    source.getPages().forEach(({ node }, index) => {
+      node.set(name("Resources"), shared);
+      node.set(
+        name("Contents"),
+        context.register(context.stream(index ? "/Open Do" : "/Secret Do")),
+      );
+    });
+    const { document, text } = await redact({
+      source: { file: new Blob([await source.save()]) },
+      pages: [{ page: 0, jpeg, width: 200, height: 300 }],
+      covered: [],
+    });
+    const streams = document.context
+      .enumerateIndirectObjects()
+      .flatMap(([, object]) =>
+        object instanceof PDFRawStream
+          ? [new TextDecoder().decode(readStream(object).bytes)]
+          : [],
+      )
+      .join("\n");
+    expect(text + streams).toContain("OPEN FORM TEXT");
+    expect(text + streams).not.toContain("SECRET FORM TEXT");
+  });
+
   it("leaves nothing of a marked page but its picture", async () => {
     const { document, text, hidden } = await redact();
     expect(await pageTexts(document)).toEqual(["Page 1", "", "Page 3"]);

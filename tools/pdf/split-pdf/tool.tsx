@@ -91,8 +91,9 @@ const Splitter = ({ pdf }: { pdf: OpenPdf }) => {
       };
     }
     const megabytes = readPositive(size);
+    // A thousand thousands, the stricter way to count, so a part passes either way.
     return megabytes
-      ? { parts: [], limit: Math.floor(megabytes * 1024 * 1024) }
+      ? { parts: [], limit: Math.floor(megabytes * 1_000_000) }
       : { parts: [], problem: "Type a size in MB, such as 5 or 0.5." };
   }, [mode, length, ranges, size, bookmarks, count, pdf.name]);
 

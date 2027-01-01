@@ -8,6 +8,9 @@ export const CONTRAST = 40;
 /** Dots that a row or column needs, so that single specks of dust don't count. */
 const ENOUGH = 2;
 
+/** Dots in a row that make a line. Such a line counts even when it is only one dot thick. */
+const LINE = 8;
+
 /** Gives the brightness of every dot. */
 export const readShades = ({ data, width, height }: Drawn): Uint8Array =>
   Uint8Array.from(
@@ -42,12 +45,34 @@ export const inkBounds = (
     );
     const rows = new Uint32Array(height);
     const columns = new Uint32Array(width);
-    for (let y = y0; y < y1; y += 1)
-      for (let x = x0; x < x1; x += 1)
-        if (Math.abs(shades[y * width + x] - paper) > CONTRAST) {
+    /** Whether a dot stands out from the paper. */
+    const isInk = (x: number, y: number) =>
+      Math.abs(shades[y * width + x] - paper) > CONTRAST;
+    for (let y = y0; y < y1; y += 1) {
+      let run = 0;
+      for (let x = x0; x <= x1; x += 1) {
+        if (x < x1 && isInk(x, y)) {
           rows[y] += 1;
           columns[x] += 1;
+          run += 1;
+          continue;
         }
+        if (run >= LINE)
+          for (let at = x - run; at < x; at += 1) columns[at] += 1;
+        run = 0;
+      }
+    }
+    for (let x = x0; x < x1; x += 1) {
+      let run = 0;
+      for (let y = y0; y <= y1; y += 1) {
+        if (y < y1 && isInk(x, y)) {
+          run += 1;
+          continue;
+        }
+        if (run >= LINE) for (let at = y - run; at < y; at += 1) rows[at] += 1;
+        run = 0;
+      }
+    }
     /** Finds the first and last line with enough dots. */
     const ends = (counts: Uint32Array) => [
       counts.findIndex((count) => count >= ENOUGH),

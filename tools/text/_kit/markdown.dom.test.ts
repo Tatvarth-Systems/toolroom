@@ -14,6 +14,18 @@ const OPTIONS: MarkdownOptions = { breaks: false, headingIds: true };
 const render = (markdown: string, change: Partial<MarkdownOptions> = {}) =>
   renderMarkdown(markdown, { ...OPTIONS, ...change });
 
+describe("footnotes", () => {
+  it("stay as they are typed, and links with addresses below still work", () => {
+    const html = renderMarkdown(
+      "B[^1] and [a]\n\n[^1]: note\n\n[a]: https://example.com",
+      { breaks: false, headingIds: false },
+    );
+    expect(html).toContain("B[^1]");
+    expect(html).toContain("[^1]: note");
+    expect(html).toContain('<a href="https://example.com">a</a>');
+  });
+});
+
 describe("renderMarkdown", () => {
   it("renders GitHub flavoured Markdown", () => {
     const html = render(

@@ -23,6 +23,6 @@ export const meta = defineTool({
   icon: Layers2,
   related: ["remove-blank-pages", "ocr-pdf", "merge-pdf", "reorder-pdf-pages"],
   addedAt: "2026-12-23",
-  updatedAt: "2026-12-23",
+  updatedAt: "2026-12-30",
   status: "stable",
 });

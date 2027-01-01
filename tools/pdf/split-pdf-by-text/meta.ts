@@ -30,6 +30,6 @@ export const meta = defineTool({
   icon: FileUser,
   related: ["split-pdf", "ocr-pdf", "extract-pdf-pages", "protect-pdf"],
   addedAt: "2026-12-23",
-  updatedAt: "2026-12-23",
+  updatedAt: "2026-12-30",
   status: "stable",
 });

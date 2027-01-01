@@ -23,6 +23,6 @@ export const meta = defineTool({
   icon: FileDown,
   related: ["markdown-editor", "word-to-pdf", "pdf-to-text", "merge-pdf"],
   addedAt: "2026-12-23",
-  updatedAt: "2026-12-23",
+  updatedAt: "2026-12-30",
   status: "stable",
 });

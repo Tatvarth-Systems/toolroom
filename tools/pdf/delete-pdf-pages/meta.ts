@@ -23,6 +23,6 @@ export const meta = defineTool({
   icon: FileX,
   related: ["extract-pdf-pages", "reorder-pdf-pages", "split-pdf"],
   addedAt: "2026-12-23",
-  updatedAt: "2026-12-23",
+  updatedAt: "2026-12-30",
   status: "stable",
 });

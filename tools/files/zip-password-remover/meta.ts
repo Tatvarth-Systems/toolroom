@@ -25,6 +25,6 @@ export const meta = defineTool({
   icon: LockOpen,
   related: ["zip-extractor", "password-protect-zip", "unlock-pdf"],
   addedAt: "2026-12-24",
-  updatedAt: "2026-12-24",
+  updatedAt: "2026-12-30",
   status: "stable",
 });

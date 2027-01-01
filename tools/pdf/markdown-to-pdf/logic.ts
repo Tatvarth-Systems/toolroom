@@ -16,7 +16,7 @@ const BREAK = '<div class="page-break"></div>';
 
 /** Ways to ask for a new page that Markdown editors use, alone on a line. */
 const BREAK_LINE =
-  /^ {0,3}(?:<!--\s*page-?break\s*-->|\\(?:pagebreak|newpage)|<div\s+style\s*=\s*"(?:page-)?break-(?:after|before):\s*(?:always|page);?"\s*>\s*<\/div>)\s*$/i;
+  /^ {0,3}(?:<!--\s*page-?break\s*-->|\\(?:pagebreak|newpage)|<div\s+style\s*=\s*"(?:\s*(?:page-)?break-(?:after|before):\s*(?:always|page)\s*;?)+\s*"\s*>\s*<\/div>)\s*$/i;
 
 /** Takes notes for site generators off the top, and reads the title from them. */
 export const splitFrontMatter = (

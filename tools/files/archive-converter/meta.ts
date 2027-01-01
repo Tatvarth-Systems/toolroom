@@ -27,6 +27,6 @@ export const meta = defineTool({
   icon: ArrowRightLeft,
   related: ["archive-extractor", "rar-to-zip", "zip-creator", "7z-extractor"],
   addedAt: "2026-12-24",
-  updatedAt: "2026-12-24",
+  updatedAt: "2026-12-30",
   status: "stable",
 });

@@ -249,7 +249,7 @@ const Splitter = ({
             <p className="text-sm text-muted">
               {way === "starts"
                 ? "Pages without the text go with the page before them."
-                : `Nothing was found on ${missing.length === 1 ? "page" : "pages"} ${writeRanges(missing)}. ${missing.length === 1 ? "It goes" : "They go"} with the page before.`}
+                : `Nothing was found on ${missing.length === 1 ? "page" : "pages"} ${writeRanges(missing)}. ${missing.length === 1 ? "It goes" : "They go"} with the page before${missing.includes(0) ? ", or into a file of its own at the start" : ""}.`}
             </p>
           )}
           <ol

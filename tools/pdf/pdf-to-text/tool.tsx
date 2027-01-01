@@ -132,7 +132,7 @@ const Result = ({
       {garbled && (
         <Note>
           This file doesn&apos;t say which letters some of its shapes stand for,
-          so parts of the text are unreadable. Copying from any PDF program
+          so parts of the text are unreadable. Copying from most PDF programs
           gives the same result.
         </Note>
       )}

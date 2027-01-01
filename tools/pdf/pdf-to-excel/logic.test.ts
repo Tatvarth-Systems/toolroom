@@ -19,6 +19,20 @@ const OPTIONS = { decimal: ".", order: "dmy" } as const;
 const valueOf = (text: string, decimal: "." | "," = ".") =>
   readNumber(text, decimal)?.value;
 
+describe("currencies", () => {
+  it("are read in front of an amount and behind it", () => {
+    expect(readNumber("1.234,56 €", ",")).toEqual({
+      value: 1234.56,
+      format: '#,##0.00 "€"',
+    });
+    expect(valueOf("1,200.50 INR")).toBe(1200.5);
+    expect(valueOf("AED 1,200.00")).toBe(1200);
+    expect(valueOf("CHF 1'200.50")).toBe(1200.5);
+    expect(readNumber("¥1,234", ".")?.format).toBe('"¥"#,##0');
+    expect(valueOf("5 USA")).toBeUndefined();
+  });
+});
+
 describe("readNumber", () => {
   it("reads Western and Indian digit groups", () => {
     expect(valueOf("108,218.09")).toBe(108218.09);

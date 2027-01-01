@@ -92,7 +92,7 @@ export const planNumbers = (
       const text = template
         .replaceAll("{n}", writeNumber(start + page - first, style))
         .replaceAll("{total}", total);
-      const own = mirrored && (page - first) % 2 ? mirrorSpot(spot) : spot;
+      const own = mirrored && page % 2 ? mirrorSpot(spot) : spot;
       return [page, [placeInSpot(text, own, sizes[page], look, margin)]];
     }),
   );

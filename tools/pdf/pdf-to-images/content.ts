@@ -35,14 +35,14 @@ export const content = defineContent({
     {
       heading: "Pictures that print at the right size",
       paragraphs: [
-        "The dpi you choose is also written into JPG and PNG files. Word, layout programs and printers read it, so a page saved at 300 dpi comes out at its original size instead of filling a poster. WebP has no place for this note.",
+        "The dpi you choose is also written into JPG and PNG files. Word, layout programs and printers read it, so a page saved at 300 dpi comes out at its original size instead of filling a poster. WebP files are saved without this note.",
         "Text on the pages is drawn from its outlines at the size you pick. That is why a small page saved at 300 dpi is sharp, while a scan inside the PDF can't become sharper than the scanner made it.",
       ],
     },
     {
       heading: "One long picture",
       paragraphs: [
-        "Some apps show pictures but no PDF, and swiping through eight separate images is tiresome. Joining the pages gives a single tall picture to scroll through. JPG can be up to 65,535 pixels high and WebP up to 16,383, so for a long document choose 100 or 150 dpi. If you only want the photos that are inside a PDF, use [Extract Images from PDF](/tools/extract-images-from-pdf), which gives you the originals.",
+        "Some apps show pictures but no PDF, and swiping through eight separate images is tiresome. Joining the pages gives a single tall picture to scroll through. JPG can be up to 65,500 pixels high and WebP up to 16,383, so for a long document choose 100 or 150 dpi. If you only want the photos that are inside a PDF, use [Extract Images from PDF](/tools/extract-images-from-pdf), which gives you the originals.",
       ],
     },
   ],

@@ -25,6 +25,6 @@ export const meta = defineTool({
   icon: FileKey2,
   related: ["protect-pdf", "merge-pdf", "pdf-to-excel", "pdf-inspector"],
   addedAt: "2026-12-23",
-  updatedAt: "2026-12-23",
+  updatedAt: "2026-12-30",
   status: "stable",
 });

@@ -80,7 +80,8 @@ const readLock = (dict: PDFDict | undefined): Lock | undefined => {
   const version = readNumber(dict, "V", 0);
   const filter = readDict(readDict(dict, "CF"), "StdCF");
   const method = filter ? readName(filter, "CFM") : undefined;
-  const bits = readNumber(dict, "Length", 40);
+  // Files of version 4 may leave the length out; it is always 128 there.
+  const bits = version === 4 ? 128 : readNumber(dict, "Length", 40);
   const rights = readNumber(dict, "P", -1);
   const isFine = readNumber(dict, "R", 2) >= 3;
   /** Reads one permission. */
@@ -97,7 +98,8 @@ const readLock = (dict: PDFDict | undefined): Lock | undefined => {
     copying: has(5),
     changing: has(4),
     commenting: has(6),
-    filling: isFine ? has(9) : has(6),
+    // The right to comment includes filling in fields (ISO 32000-1, table 22).
+    filling: has(6) || (isFine && has(9)),
     assembling: isFine ? has(11) : has(4),
   };
 };

@@ -23,9 +23,9 @@ export const content = defineContent({
       ],
     },
     {
-      heading: "On a Mac, phone or Chromebook",
+      heading: "On a Mac or phone",
       paragraphs: [
-        "Most of these devices open ZIP files on their own but have nothing for RAR. This page fills the gap without an app. On a phone, save the files you need one by one, or as a ZIP that the phone's own file app opens.",
+        "Most of these devices open ZIP files on their own but have nothing for RAR, while Chromebooks open both. This page fills the gap without an app. On a phone, save the files you need one by one, or as a ZIP that the phone's own file app opens.",
         "Recent versions of Windows 11 can open plain RAR files in File Explorer. Microsoft says that this doesn't include locked archives, so for those you still need a program or this page.",
       ],
     },

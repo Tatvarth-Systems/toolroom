@@ -19,7 +19,7 @@ export const content = defineContent({
     {
       heading: "What is understood",
       paragraphs: [
-        "Everything that GitHub's everyday Markdown has: headings, lists, tables, task lists, quotes, code blocks and struck out text. Notes at the top of a file between two --- lines, as used by Jekyll, Hugo and Obsidian, are left out; a title in them becomes the file name. Long code lines wrap instead of running off the paper, and a table that needs a second page repeats its heading row.",
+        "What everyday Markdown on GitHub has: headings, lists, tables, task lists, quotes, code blocks and struck out text. Footnotes, alert boxes such as [!NOTE] and codes such as :smile: are printed as they are typed. Notes at the top of a file between two --- lines, as used by Jekyll, Hugo and Obsidian, are left out; a title in them becomes the file name. Long code lines wrap instead of running off the paper, and a table that needs a second page repeats its heading row.",
       ],
       table: {
         caption: "Ways to start a new page, each on a line of its own",
@@ -28,7 +28,7 @@ export const content = defineContent({
           ["<!-- pagebreak -->", "Many Markdown editors"],
           ["\\newpage or \\pagebreak", "Pandoc and LaTeX"],
           [
-            '<div style="page-break-after: always"></div>',
+            '<div style="page-break-after: always; break-after: page;"></div>',
             "Typora and VS Code add-ons",
           ],
         ],

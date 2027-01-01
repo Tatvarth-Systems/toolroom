@@ -106,7 +106,7 @@ export const nameProblems = (
   if (onedrive && /^\s/.test(name)) add("edges", "Starts with a space");
   if (/\s$/.test(name)) add("edges", "Ends with a space");
   if (windows && /\.$/.test(name)) add("edges", "Ends with a dot");
-  if (windows && name.length > LONGEST_NAME)
+  if ((windows || onedrive) && name.length > LONGEST_NAME)
     add("long-name", `${name.length} characters, ${LONGEST_NAME} are allowed`);
   if (name.search(INVISIBLE) >= 0)
     add("warning", "Has characters that can't be seen");
