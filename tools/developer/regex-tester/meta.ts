@@ -27,6 +27,6 @@ export const meta = defineTool({
   icon: Regex,
   related: ["string-escaper", "diff-checker", "unicode-inspector"],
   addedAt: "2026-12-22",
-  updatedAt: "2026-12-22",
+  updatedAt: "2026-12-30",
   status: "stable",
 });

@@ -46,6 +46,7 @@ describe("checkHash", () => {
     "hello",
     "5f4dcc3b5aa765d61d8327deb882cf99",
     "$2b$10$tooshort",
+    "$2x$10$MBCzKhG1KhezLh.0LRa0Kuw12nLJtpHy6DIaU.JAnqJUDYspHC.Ou",
     "$2b$31$MBCzKhG1KhezLh.0LRa0Kuw12nLJtpHy6DIaU.JAnqJUDYspHC.Ou",
     "$argon2id$v=19$m=99999999,t=3,p=1$FBMjI4RJBhIykCgol1KEJA$2ky5GAdhT1kH4kIgPN",
     "$scrypt$ln=40,r=8,p=1$c2FsdHNhbHQ$aGFzaGhhc2g",

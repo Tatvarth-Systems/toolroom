@@ -1,3 +1,5 @@
+import { readJsonText, sortJsonText, writeJsonText } from "../_kit/json-text";
+
 export type Indent = "2" | "4" | "tab";
 
 export type JsonError = {
@@ -260,6 +262,25 @@ export const parseJson = (
   }
 };
 
+/** Writes checked JSON again from its text, so that long numbers aren't rounded and repeated keys stay. */
+const rewrite = (
+  text: string,
+  value: unknown,
+  indent: string | number,
+  sortKeys: boolean,
+): string => {
+  try {
+    const node = readJsonText(text);
+    return writeJsonText(
+      sortKeys ? sortJsonText(node) : node,
+      typeof indent === "number" ? " ".repeat(indent) : indent,
+    );
+  } catch {
+    // Absurdly deep nesting can overflow the stack here.
+    return JSON.stringify(value, null, indent);
+  }
+};
+
 /** Pretty-prints JSON with the chosen indentation, optionally sorting keys. */
 export const formatJson = (
   text: string,
@@ -271,7 +292,7 @@ export const formatJson = (
   return {
     ok: true,
     value,
-    output: JSON.stringify(value, null, indentValue(options.indent)),
+    output: rewrite(text, value, indentValue(options.indent), options.sortKeys),
   };
 };
 
@@ -283,7 +304,11 @@ export const minifyJson = (
   const parsed = parseJson(text);
   if (!parsed.ok) return parsed;
   const value = options.sortKeys ? sortKeysDeep(parsed.value) : parsed.value;
-  return { ok: true, value, output: JSON.stringify(value) };
+  return {
+    ok: true,
+    value,
+    output: rewrite(text, value, "", options.sortKeys),
+  };
 };
 
 /** Returns the UTF-8 size of a string in bytes. */

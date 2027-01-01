@@ -27,6 +27,6 @@ export const meta = defineTool({
   icon: Binary,
   related: ["url-encoder", "text-to-binary", "jwt-decoder"],
   addedAt: "2026-12-22",
-  updatedAt: "2026-12-22",
+  updatedAt: "2026-12-30",
   status: "stable",
 });

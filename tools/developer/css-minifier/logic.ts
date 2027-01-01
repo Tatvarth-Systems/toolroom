@@ -14,6 +14,8 @@ type Protected = {
   shifts: { at: number; original: number }[];
 };
 
+/** Stands where a comment was the only thing between two words. */
+const JOINT = "\u0003";
 const TOKEN = /\u0001[a-z](\d+)\u0002/g;
 /** A licence comment at the start of a statement. */
 const LEADING_COMMENT = /^\s*(\u0001c\d+\u0002)/;
@@ -42,12 +44,12 @@ const protect = (css: string, keepLicences: boolean): CodeResult<Protected> => {
       if (end < 0) return failureAt(css, i, "This comment is never closed");
       if (keepLicences && css[i + 2] === "!") swap("c", end + 2);
       else {
-        // `1px/**/2px` is two values, so a space has to take the comment's place.
+        // `1px/**/2px` is two values, so something has to take the comment's place.
         if (
           WORD_END.test(text.slice(-1)) &&
           WORD_START.test(css[end + 2] ?? "")
         )
-          text += " ";
+          text += JOINT;
         i = end + 2;
         shifts.push({ at: text.length, original: i });
       }
@@ -175,17 +177,26 @@ const parse = (css: string, source: Protected): CodeResult<Item[]> => {
 /** Collapses spacing and removes it after ( and before ) and around commas. */
 const tighten = (text: string): string =>
   text
-    .replace(/\s+/g, " ")
+    .replace(/[\s\u0003]+/g, " ")
     .replace(/ ?, ?/g, ",")
     .replace(/\( /g, "(")
     .replace(/ \)/g, ")")
     .trim();
 
 /** Shortens the start of a rule: a selector, or an at-rule such as @media. */
-const minifyPrelude = (prelude: string): string =>
-  prelude.startsWith("@")
-    ? tighten(prelude).replace(/\(([\w-]+) ?: ?/g, "($1:")
-    : tighten(prelude).replace(/ ?([>~+]) ?/g, "$1");
+const minifyPrelude = (prelude: string): string => {
+  if (!prelude.startsWith("@"))
+    return (
+      // `.a/**/.b` is one element, so a space there would change what is selected.
+      tighten(
+        prelude.replace(/\u0003(?=[.#\\])/g, "").replaceAll(JOINT, "/**/"),
+      ).replace(/ ?([>~+]) ?/g, "$1")
+    );
+  // In brackets that hold a selector, `a :hover` and `a:hover` differ.
+  return /^@scope|selector\(/i.test(prelude)
+    ? tighten(prelude)
+    : tighten(prelude).replace(/\(([\w-]+) ?: ?/g, "($1:");
+};
 
 /** Shortens one declaration without changing what it means. */
 const minifyStatement = (statement: string): string => {
@@ -196,7 +207,7 @@ const minifyStatement = (statement: string): string => {
   const value = statement.slice(colon + 1);
   if (name.startsWith("--"))
     // Scripts can read custom properties as text, so only the spacing is touched.
-    return `${name}:${value.replace(/\s+/g, " ").trim() || " "}`;
+    return `${name}:${value.replace(/[\s\u0003]+/g, " ").trim() || " "}`;
   const short = tighten(value)
     .replace(/ ?! ?/g, "!")
     .replace(/ ?\/ ?/g, "/")

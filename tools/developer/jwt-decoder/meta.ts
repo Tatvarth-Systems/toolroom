@@ -26,7 +26,7 @@ export const meta = defineTool({
   icon: KeyRound,
   related: ["jwt-generator", "base64-encoder", "json-formatter"],
   addedAt: "2026-12-22",
-  updatedAt: "2026-12-22",
+  updatedAt: "2026-12-30",
   status: "stable",
   featured: true,
 });

@@ -7,7 +7,7 @@ export const meta = defineTool({
   name: "Caesar Cipher",
   seoTitle: "Caesar Cipher Decoder and Encoder, ROT13, Vigenère",
   description:
-    "Encode and decode Caesar, ROT13, Vigenère and Atbash ciphers. Tries all 25 shifts at once and puts the readable one first. Free, in your browser.",
+    "Encode and decode Caesar, ROT13, Vigenère and Atbash ciphers. Tries all 25 shifts at once and puts the most likely one first. Free, in your browser.",
   tagline: "Make and solve classic ciphers, even without knowing the key.",
   category: "security",
   group: "encryption",
@@ -31,6 +31,6 @@ export const meta = defineTool({
     "hash-identifier",
   ],
   addedAt: "2026-12-23",
-  updatedAt: "2026-12-23",
+  updatedAt: "2026-12-30",
   status: "stable",
 });

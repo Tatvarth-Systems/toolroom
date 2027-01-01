@@ -25,6 +25,6 @@ export const meta = defineTool({
   icon: Container,
   related: ["env-file-compare", "secret-redactor", "yaml-to-json"],
   addedAt: "2026-12-22",
-  updatedAt: "2026-12-22",
+  updatedAt: "2026-12-30",
   status: "stable",
 });

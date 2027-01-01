@@ -31,24 +31,33 @@ export const PRESETS: readonly {
 /** Screen widths for the table, from a small phone to a large monitor. */
 export const SAMPLE_SCREENS = [320, 375, 768, 1024, 1280, 1440, 1920];
 
-/** Browsers zoom in up to 500%. */
+/** Chrome, Edge and Firefox zoom in up to 500%. */
 const MAX_ZOOM = 5;
+/** Safari on a Mac stops at 300%. */
+export const SAFARI_ZOOM = 3;
 
 /** Returns how many times larger text can get by zooming in on a screen of a given width. */
-export const zoomGain = (fluid: Fluid, screen: number): number => {
+export const zoomGain = (
+  fluid: Fluid,
+  screen: number,
+  limit = MAX_ZOOM,
+): number => {
   const normal = sizeAt(fluid, screen);
   let best = 1;
   // Zooming makes the page behave like a narrower screen, so fluid text shrinks while it is enlarged.
-  for (let zoom = 1; zoom <= MAX_ZOOM; zoom += 0.25)
+  for (let zoom = 1; zoom <= limit; zoom += 0.25)
     best = Math.max(best, (zoom * sizeAt(fluid, screen / zoom)) / normal);
   return best;
 };
 
 /** Finds the screen width where zooming helps least, and how much it still helps there. */
-export const worstZoom = (fluid: Fluid): { screen: number; gain: number } => {
+export const worstZoom = (
+  fluid: Fluid,
+  limit = MAX_ZOOM,
+): { screen: number; gain: number } => {
   let worst = { screen: 320, gain: Infinity };
   for (let screen = 320; screen <= 3840; screen += 20) {
-    const gain = zoomGain(fluid, screen);
+    const gain = zoomGain(fluid, screen, limit);
     if (gain < worst.gain - 1e-9) worst = { screen, gain };
   }
   return worst;

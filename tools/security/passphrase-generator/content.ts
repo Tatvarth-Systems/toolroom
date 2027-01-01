@@ -12,7 +12,7 @@ export const content = defineContent({
       heading: "Why random words work",
       paragraphs: [
         "A passphrase is strong because of how the words were chosen, not because of how strange it looks. Here each word is drawn from a list of 7,772, so every word multiplies the number of possible phrases by 7,772. Six words give more combinations than an attacker can work through, even one who has the same list and knows your settings.",
-        "You get this strength in a form that people can remember and type. Something like `gravel-untie-pond-sixfold-email-crisp` is quicker to enter on a phone than twelve mixed symbols, and it survives being read aloud.",
+        "You get this strength in a form that people can remember and type. Something like `gravel-untie-pond-sixfold-email-crispy` is quicker to enter on a phone than twelve mixed symbols, and it survives being read aloud.",
       ],
     },
     {

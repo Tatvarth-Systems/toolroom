@@ -43,7 +43,7 @@ export const content = defineContent({
       heading: "Adding, changing and removing users",
       paragraphs: [
         "The file has one line per user: the name, a colon and the hash. To remove somebody, delete the line. To add people or set a new password, paste your current file under Add to a file I already have. Lines of other users and comments stay as they are.",
-        "On the server, the command `htpasswd -B /etc/apache2/.htpasswd asha` does the same for one user. It comes with the package `apache2-utils` on Debian and Ubuntu.",
+        "On the server, the command `htpasswd -B -C 10 /etc/apache2/.htpasswd asha` does the same for one user. Without `-C 10`, it works with a cost of 5, which is 32 times quicker to attack. It comes with the package `apache2-utils` on Debian and Ubuntu.",
       ],
     },
   ],
@@ -67,7 +67,7 @@ export const content = defineContent({
     {
       question: "Why do I get a 500 error or an endless login prompt?",
       answer:
-        "A 500 error usually means that the path to the file is wrong or the server can't read it. A prompt that keeps coming back means that the password doesn't match, or the server doesn't know the format. The error log tells you which.",
+        "A 500 error usually means that the server can't read the file. If the path is wrong, Apache answers with 500 and nginx with 403. A prompt that keeps coming back means that the password doesn't match, or the server doesn't know the format. The error log tells you which.",
     },
     {
       question: "Does the file have to be called .htpasswd?",

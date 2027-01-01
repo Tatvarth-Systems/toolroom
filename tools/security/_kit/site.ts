@@ -84,7 +84,7 @@ const BRANDS: readonly Brand[] = [
   {
     name: "HDFC",
     words: ["hdfc", "hdfcbank"],
-    own: /^hdfc(?:|bank|life|ergo|sec|fund)\.com$/,
+    own: /^hdfc(?:|bank|life|ergo|sec|fund)\.com$|^hdfcbank\.net$/,
   },
   {
     name: "ICICI",
@@ -135,7 +135,7 @@ const BRANDS: readonly Brand[] = [
   {
     name: "Amazon",
     words: ["amazon"],
-    own: /^(?:amazon\.(?:com|in|ae|ca|cn|de|eg|es|fr|it|nl|pl|sa|se|sg|com\.(?:au|be|br|mx|tr)|co\.(?:jp|uk|za))|amazon(?:aws|pay|games|music)\.(?:com|in)|media-amazon\.com|ssl-images-amazon\.com)$/,
+    own: /^(?:amazon\.(?:com|in|ae|ca|cn|de|eg|es|fr|ie|it|jobs|nl|pl|sa|se|sg|com\.(?:au|be|br|mx|tr)|co\.(?:jp|uk|za))|amazon(?:aws|pay|games|music)\.(?:com|in)|media-amazon\.com|ssl-images-amazon\.com)$|(?:^|\.)amazon$/,
   },
   {
     name: "Flipkart",
@@ -153,7 +153,7 @@ const BRANDS: readonly Brand[] = [
   {
     name: "Google",
     words: ["google", "gmail"],
-    own: /^(?:google\.(?:com|[a-z]{2}|co\.[a-z]{2}|com\.[a-z]{2})|google(?:apis|usercontent|mail|blog|tagmanager|video)\.com|gmail\.com|withgoogle\.com)$/,
+    own: /^(?:google\.(?:com|org|dev|[a-z]{2}|co\.[a-z]{2}|com\.[a-z]{2})|google(?:apis|usercontent|mail|blog|tagmanager|video)\.com|gmail\.com|withgoogle\.com)$|(?:^|\.)google$/,
   },
   { name: "Facebook", words: ["facebook"], own: /^facebook(?:|mail)\.com$/ },
   { name: "Instagram", words: ["instagram"], own: /^(?:cdn)?instagram\.com$/ },
@@ -161,7 +161,7 @@ const BRANDS: readonly Brand[] = [
   {
     name: "Microsoft",
     words: ["microsoft", "outlook", "office365"],
-    own: /^(?:microsoft(?:|online|365)\.com|office(?:|365)\.com|outlook\.com)$/,
+    own: /^(?:microsoft(?:|online|365)\.com|office(?:|365)\.com|outlook\.com|live\.com)$|(?:^|\.)microsoft$/,
   },
   { name: "Apple", words: ["apple", "icloud"], own: /^(?:apple|icloud)\.com$/ },
   { name: "Netflix", words: ["netflix"], own: /^netflix\.com$/ },

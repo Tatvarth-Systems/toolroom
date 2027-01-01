@@ -57,6 +57,13 @@ it("describes claims without tripping on built-in names", () => {
   ]);
 });
 
+it("keeps every digit of long numbers", () => {
+  const text = '{"id":12345678901234567890}';
+  expect(describeClaims(JSON.parse(text), text)[0].value).toBe(
+    "12345678901234567890",
+  );
+});
+
 it("warns about unsigned tokens, missing expiry and wrong time units", () => {
   expect(findWarnings({ alg: "HS256" }, { exp: 1_800_000_000 })).toEqual([]);
   expect(findWarnings({ alg: "None" }, {})).toHaveLength(2);

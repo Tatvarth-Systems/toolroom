@@ -348,7 +348,7 @@ export const categories = [
         name: "Formatters and validators",
         title: "Code formatters and validators",
         description:
-          "Format, validate and minify JSON, XML, SQL, HTML and CSS. Free tools that run locally, so your code never leaves your browser.",
+          "Format JSON, XML, SQL, HTML and CSS, find errors and minify code. Free tools that run locally, so your code never leaves your browser.",
         intro: [
           "Beautify unreadable payloads, validate syntax with errors pinned to the line, and minify code for production. Paste in API responses and config files without sending them to a server.",
           "To turn TOML, YAML or XML into JSON, use the format converters in the data tools.",
@@ -380,7 +380,7 @@ export const categories = [
           "Encode and decode Base64, URLs, HTML entities and JWTs. Free developer encoders that run in your browser, so tokens and secrets stay private.",
         intro: [
           "Convert text and files to Base64, encode values for URLs and HTML, inspect and sign JSON Web Tokens, and escape strings for JSON, SQL, Bash and more. Tokens and keys you paste are handled on your device and never transmitted.",
-          "Each tool works in both directions, so there is no separate page to find for decoding, and each one handles Unicode properly: ₹, Hindi and emoji come back exactly as they went in.",
+          "Most tools work in both directions, so there is no separate page to find for decoding. JWTs have two, one to read and one to sign. All of them handle Unicode properly: ₹, Hindi and emoji come back exactly as they went in.",
         ],
         faq: [
           {
@@ -2310,7 +2310,7 @@ export const categories = [
       "Free security tools to make strong passwords and passphrases, encrypt files, clean photos and check suspicious links. Nothing you enter is sent.",
     intro: [
       "Make a strong password, a passphrase you can remember or a PIN nobody guesses. Check how long a password would last, and find the ones you have used twice. Lock messages and files before you send them, take the location out of your photos, and look into a link, email or file that seems wrong.",
-      "Secrets shouldn't travel to a website to be made or checked. Here your own browser does the work with its built-in cryptography, and nothing is transmitted, logged or stored. Most tools keep working when you go offline.",
+      "Secrets shouldn't travel to a website to be made or checked. Here your own browser does the work, and nothing is transmitted, logged or stored. Most tools keep working when you go offline.",
     ],
     icon: ShieldCheck,
     tone: "violet",
@@ -2323,7 +2323,7 @@ export const categories = [
       {
         question: "How are passwords and hashes generated?",
         answer:
-          "With the cryptography built into your browser, the Web Crypto API, which provides secure randomness and standard hash functions. Everything happens on your device.",
+          "Passwords come from the secure random numbers of your browser's Web Crypto API. Hashes are worked out by an open-source library that is part of the page. Everything happens on your device.",
       },
       {
         question: "What is the difference between hashing and encryption?",

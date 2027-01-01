@@ -60,6 +60,9 @@ describe("hex", () => {
   it("reads common notations", () => {
     for (const input of ["48 69", "0x48,0x69", "\\x48\\x69", "48:69", "4869"])
       expect(text(fromHex(input))).toBe("Hi");
+    expect(fromHex("0x9 0xA")).toMatchObject({
+      value: new Uint8Array([9, 10]),
+    });
     expect(toHex(utf8Encode("₹"), " ")).toBe("e2 82 b9");
   });
 

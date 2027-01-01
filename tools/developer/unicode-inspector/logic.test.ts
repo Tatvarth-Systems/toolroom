@@ -34,6 +34,14 @@ describe("inspectText", () => {
     expect(find("plain text\twith\r\nlines ₹ é नमस्ते")).toEqual([]);
   });
 
+  it("finds blank and formatting characters that are easy to miss", () => {
+    expect(find("a\u2800b\ufff9c\u206ad")).toEqual([
+      "U+2800 1 space",
+      "U+FFF9 1 invisible",
+      "U+206A 1 invisible",
+    ]);
+  });
+
   it("leaves joiners and selectors where they belong", () => {
     expect(find("👨‍👩‍👧 ❤️ 👩🏽‍💻 क्‍ष می‌خواهم 🏴󠁧󠁢󠁳󠁣󠁴󠁿")).toEqual([]);
     expect(find("a\u200db")).toEqual(["U+200D 1 invisible"]);

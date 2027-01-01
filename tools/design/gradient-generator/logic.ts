@@ -1,5 +1,4 @@
 import {
-  fromOklch,
   oklabToRgb,
   parseColor,
   round,
@@ -86,13 +85,15 @@ export const mixColors = (
   const to = y.c ? y.h : x.h;
   // The shorter way around the color wheel, as CSS does by default.
   const turn = ((to - from + 540) % 360) - 180;
-  return toHex(
-    fromOklch({
-      l: between(x.l, y.l),
-      c: between(x.c, y.c),
-      h: from + turn * share,
-    }),
-  );
+  const chroma = between(x.c, y.c);
+  const hue = ((from + turn * share) * Math.PI) / 180;
+  // Browsers cut off what a screen can't show channel by channel, so the file does the same.
+  const [r, g, blue] = oklabToRgb([
+    between(x.l, y.l),
+    chroma * Math.cos(hue),
+    chroma * Math.sin(hue),
+  ]);
+  return toHex({ r, g, b: blue, alpha: 1 });
 };
 
 const PIECES = 24;

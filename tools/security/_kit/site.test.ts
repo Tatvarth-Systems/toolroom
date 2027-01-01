@@ -51,6 +51,11 @@ describe("findImpostor", () => {
     "pineapple.example",
     "wikipedia.org",
     "irctc.co.in",
+    "outlook.live.com",
+    "outlook.cloud.microsoft",
+    "www.amazon.ie",
+    "ai.google.dev",
+    "www.hdfcbank.net",
   ])("leaves %s alone", (host) => {
     expect(impostor(host)).toBeUndefined();
   });

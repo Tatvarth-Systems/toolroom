@@ -308,7 +308,10 @@ export const identify = (input: string): Identified => {
   // Drops the user name of htpasswd and shadow lines, and the file name of checksum lines.
   const text = input
     .trim()
-    .replace(/^[\w.@-]+:(?=[${*])/, "")
+    .replace(
+      /^(?![a-f\d]{32}|(?:md5|sha\d+):)[\w.@-]+:(?=[${*]|(?:[a-f\d]{32}|[a-f\d]{40}|[a-f\d]{56}|[a-f\d]{64}|[a-f\d]{96}|[a-f\d]{128})$)/i,
+      "",
+    )
     .replace(/^(\$[^:\s]+):.*$/, "$1")
     .replace(/^([a-f\d]{32,128})\s+\*?\S.*$/i, "$1");
   const lookAlike = readLookAlike(text);

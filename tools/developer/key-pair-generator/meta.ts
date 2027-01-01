@@ -25,6 +25,6 @@ export const meta = defineTool({
   icon: KeySquare,
   related: ["jwt-generator", "random-string-generator", "certificate-decoder"],
   addedAt: "2026-12-22",
-  updatedAt: "2026-12-22",
+  updatedAt: "2026-12-30",
   status: "stable",
 });

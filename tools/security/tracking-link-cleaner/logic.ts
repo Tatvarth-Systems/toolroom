@@ -37,7 +37,7 @@ const SITES: readonly SiteRule[] = [
   {
     host: /(?:^|\.)flipkart\.com$/,
     params:
-      /^(?:lid|srno|otracker\d*|ssid|qH|ppt|ppn|iid|fm|_refId|_appId|cmpid|affExtParam\d)$/,
+      /^(?:lid|srno|otracker\d*|ssid|qH|ppt|ppn|iid|fm|_refId|_appId|cmpid)$/,
   },
   { host: /(?:^|\.)(?:youtube\.com|youtu\.be)$/, params: /^(?:feature|pp)$/ },
   { host: /(?:^|\.)(?:twitter|x)\.com$/, params: /^(?:s|t|cxt|ref_\w+)$/ },
@@ -64,8 +64,7 @@ const SITES: readonly SiteRule[] = [
   },
   {
     host: /(?:^|\.)aliexpress\.[a-z.]{2,6}$/,
-    params:
-      /^(?:scm|pvid|algo_\w+|aff_\w+|sk|gps-id|pdp_\w+|curPageLogUid|utparam)$/,
+    params: /^(?:scm|pvid|algo_\w+|gps-id|pdp_\w+|curPageLogUid|utparam)$/,
   },
   {
     host: /(?:^|\.)ebay\.[a-z.]{2,6}$/,
@@ -80,6 +79,10 @@ const AFFILIATE: readonly { host: RegExp; params: RegExp }[] = [
     params: /^(?:tag|linkCode|linkId|ascsubtag|creative|creativeASIN|camp)$/,
   },
   { host: /(?:^|\.)flipkart\.com$/, params: /^(?:affid|affExtParam\d)$/ },
+  {
+    host: /(?:^|\.)aliexpress\.[a-z.]{2,6}$/,
+    params: /^(?:aff_\w+|sk)$/,
+  },
   {
     host: /(?:^|\.)ebay\.[a-z.]{2,6}$/,
     params: /^(?:mkcid|mkrid|siteid|campid|customid|toolid|mkevt)$/,

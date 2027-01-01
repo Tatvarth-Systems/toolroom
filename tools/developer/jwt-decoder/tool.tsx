@@ -15,7 +15,6 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { CopyButton } from "@/components/ui/copy-button";
 import { StatusLine } from "@/tools/data/_table/controls";
 import { DataInput, useDataSource } from "@/tools/data/_table/data-input";
-import { stringifyJson } from "@/tools/data/_table/format";
 
 import { fromBase64 } from "../_kit/bytes";
 import {
@@ -34,8 +33,7 @@ import { describeClaims, findWarnings, tokenStatus } from "./logic";
 const SAMPLE_SECRET = "toolroom-sample-secret-for-testing-only";
 
 /** Shows one decoded part of the token as formatted JSON. */
-const JsonPart = ({ title, value }: { title: string; value: unknown }) => {
-  const text = stringifyJson(value, "2");
+const JsonPart = ({ title, text }: { title: string; text: string }) => {
   return (
     <section className="min-w-0 rounded-lg border border-border">
       <div className="flex items-center justify-between border-b border-border bg-surface-muted px-3 py-1.5">
@@ -80,7 +78,7 @@ const Claims = ({ token }: { token: DecodedJwt }) => (
         </tr>
       </thead>
       <tbody>
-        {describeClaims(token.payload).map((claim) => {
+        {describeClaims(token.payload, token.texts.payload).map((claim) => {
           const date = claim.time !== undefined && new Date(claim.time * 1000);
           return (
             <tr key={claim.name} className="border-t border-border align-top">
@@ -250,8 +248,8 @@ const JwtDecoder = () => {
             </ul>
           )}
           <div className="grid gap-4 lg:grid-cols-2">
-            <JsonPart title="Header" value={token.header} />
-            <JsonPart title="Payload" value={token.payload} />
+            <JsonPart title="Header" text={token.texts.header} />
+            <JsonPart title="Payload" text={token.texts.payload} />
           </div>
           <Claims token={token} />
           <SignatureCheck

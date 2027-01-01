@@ -64,6 +64,8 @@ export const nextRuns = (
   const seen = new Set<number>();
   const wallNow = afterMs + zoneOffset(afterMs, zone) * 60_000;
   const today = Math.floor(wallNow / DAY) * DAY;
+  /** Standard cron lets such jobs follow the clock when it changes, and runs others once. */
+  const follows = cron.hour.star || cron.minute.star;
 
   for (let offset = 0; offset < MAX_DAYS && runs.length < count; offset++) {
     const midnight = today + offset * DAY;
@@ -88,11 +90,11 @@ export const nextRuns = (
           );
           if (!time) continue;
           const skipped = time.note === "skipped";
-          // Jobs that run every hour simply have no run in a missing hour.
-          if (skipped && cron.hour.star) continue;
+          // Jobs with a star in the hour or minute simply have no run in a missing hour.
+          if (skipped && follows) continue;
           const moments = [time.ms];
           // They do run again in a repeated hour.
-          if (time.note === "twice" && cron.hour.star)
+          if (time.note === "twice" && follows)
             moments.push(time.ms + Math.abs(change) * 60_000);
           for (const ms of moments)
             if (ms > afterMs && !seen.has(ms)) {

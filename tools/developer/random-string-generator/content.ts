@@ -13,7 +13,7 @@ export const content = defineContent({
       heading: "How long should it be?",
       paragraphs: [
         "Strength is measured in bits: each extra bit doubles the number of guesses an attacker needs. It depends on two things, the length and how many different characters are allowed. Below the result you see the number of bits for your settings and what that is good for.",
-        "As a rule, use at least 128 bits for API keys, session tokens and signing secrets. A six-digit code has only about 19 bits, which is why login codes also need to expire quickly and allow few attempts.",
+        "As a rule, use at least 128 bits for API keys, session tokens and signing secrets. A six-digit code has just under 20 bits, which is why login codes also need to expire quickly and allow few attempts.",
       ],
       table: {
         caption: "Strength of common choices",

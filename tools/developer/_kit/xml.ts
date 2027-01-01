@@ -22,9 +22,22 @@ export type XmlNode = XmlElement | XmlLeaf;
 /** Deeper documents than this would overflow the stack when they are written out. */
 const MAX_DEPTH = 1000;
 const NAME = /[\p{L}_:][\p{L}\p{M}\p{N}_:.·-]*/uy;
-const SPACE = /\s*/y;
+const SPACE = /[ \t\r\n]*/y;
+/** Characters that XML never allows, not even as a number. */
+const FORBIDDEN = /[\u0000-\u0008\u000b\u000c\u000e-\u001f\ufffe\uffff]/;
 const REFERENCE = /&(?:#\d+|#x[\da-f]+|[\p{L}_:][\p{L}\p{N}_:.-]*);/iuy;
 const BUILT_IN = new Set(["&lt;", "&gt;", "&amp;", "&quot;", "&apos;"]);
+
+/** Tells whether a reference such as &#8377; stands for a character that XML allows. */
+const isAllowed = (reference: string): boolean => {
+  const [, hex, digits] = /^&#(x?)([\da-f]+);$/i.exec(reference)!;
+  const code = parseInt(digits, hex ? 16 : 10);
+  return (
+    code <= 0x10ffff &&
+    !(code >= 0xd800 && code <= 0xdfff) &&
+    !FORBIDDEN.test(String.fromCodePoint(code))
+  );
+};
 
 /** Returns the end of a DOCTYPE, whose square brackets may hold declarations of their own, or -1. */
 const doctypeEnd = (text: string, start: number): number => {
@@ -74,6 +87,11 @@ export const parseXml = (text: string): CodeResult<XmlNode[]> => {
       const reference = match(REFERENCE, at);
       if (!reference)
         return fail('A plain "&" must be written as &amp; in XML', at);
+      if (reference[1] === "#" && !isAllowed(reference))
+        return fail(
+          `${reference} stands for a character XML doesn't allow`,
+          at,
+        );
       if (reference[1] !== "#" && !BUILT_IN.has(reference) && !hasDoctype)
         return fail(
           reference === "&nbsp;"
@@ -84,18 +102,28 @@ export const parseXml = (text: string): CodeResult<XmlNode[]> => {
     }
   };
 
+  const forbidden = text.search(FORBIDDEN);
+  if (forbidden >= 0)
+    return fail(
+      `XML doesn't allow the invisible character U+${text.charCodeAt(forbidden).toString(16).toUpperCase().padStart(4, "0")}`,
+      forbidden,
+    );
+
   while (i < text.length) {
     if (text[i] !== "<") {
       const next = text.indexOf("<", i);
       const end = next < 0 ? text.length : next;
       const raw = text.slice(i, end);
-      if (!open.length && raw.trim())
+      if (!open.length && /[^ \t\r\n]/.test(raw))
         return fail(
           hasRoot
             ? "There is text after the end of the root element"
             : "XML must start with a tag",
-          i + raw.search(/\S/),
+          i + raw.search(/[^ \t\r\n]/),
         );
+      const marks = raw.indexOf("]]>");
+      if (marks >= 0)
+        return fail('"]]>" must be written as ]]&gt; in text', i + marks);
       const bad = badReference(i, end);
       if (bad) return bad;
       if (open.length) add({ type: "text", raw });
@@ -124,11 +152,18 @@ export const parseXml = (text: string): CodeResult<XmlNode[]> => {
         return fail(
           "The <?xml …?> line must be the very first thing in the file",
         );
+      if (!match(NAME, i + 2))
+        return fail("An instruction needs a name directly after <?");
+      if (/^<\?xml\s*\?>/.test(text.slice(i, end + 2)))
+        return fail(
+          'The <?xml …?> line needs a version, such as version="1.0"',
+        );
       add({ type: "instruction", raw: text.slice(i, end + 2) });
       i = end + 2;
     } else if (/^<!doctype/i.test(text.slice(i, i + 9))) {
       const end = doctypeEnd(text, i + 9);
       if (end < 0) return fail("This DOCTYPE is never closed with >");
+      if (hasDoctype) return fail("XML can have only one DOCTYPE");
       if (hasRoot || open.length)
         return fail("The DOCTYPE must come before the root element");
       hasDoctype = true;

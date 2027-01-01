@@ -103,6 +103,12 @@ describe("parseSubnet", () => {
     expect(describeKind(subnet("0.0.0.0/0"))).toMatch(/several/);
     expect(describeKind(subnet("2606:4700::1111"))).toBe("Public internet");
     expect(describeKind(subnet("fd00::/8"))).toMatch(/Private/);
+    expect(describeKind(subnet("192.0.0.8"))).toMatch(/protocols/);
+    expect(describeKind(subnet("64:ff9b::808:808"))).toMatch(/NAT64/);
+    expect(describeKind(subnet("2002:c000:204::/48"))).toMatch(/6to4/);
+    expect(describeKind(subnet("2001:4860:4860::8888"))).toBe(
+      "Public internet",
+    );
   });
 });
 

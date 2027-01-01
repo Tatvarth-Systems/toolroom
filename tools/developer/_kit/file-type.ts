@@ -94,8 +94,12 @@ const matches = (bytes: Uint8Array, hex: string, offset: number): boolean => {
 
 /** Recognises a common file type from its first bytes, or returns undefined. */
 export const detectFileType = (bytes: Uint8Array): FileType | undefined => {
-  const found = SIGNATURES.find(({ hex, offset = 0 }) =>
-    matches(bytes, hex, offset),
+  const found = SIGNATURES.find(
+    ({ hex, offset = 0, extension }) =>
+      matches(bytes, hex, offset) &&
+      // Ordinary text can start with BM or ID3 too, but what follows them is fixed.
+      !(extension === "bmp" && bytes.subarray(6, 10).some(Boolean)) &&
+      !(extension === "mp3" && bytes[3] > 9),
   );
   return (
     found && {

@@ -44,6 +44,10 @@ describe("modes", () => {
     expect(read("u+rwX,go=", 0o644)).toBe("600");
     expect(read("g+s", 0o755)).toBe("2755");
     expect(read("u=rw+x", 0)).toBe("700");
+    expect(read("chmod -x file", 0o755)).toBe("644");
+    expect(read("chmod -R -w dir", 0o755)).toBe("555");
+    expect(readMode("a+X", 0o644, false)).toEqual({ ok: true, value: 0o644 });
+    expect(readMode("a+X", 0o644, true)).toEqual({ ok: true, value: 0o755 });
   });
 
   it("explains what it can't read", () => {

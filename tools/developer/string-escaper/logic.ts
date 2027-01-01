@@ -11,6 +11,9 @@ export type EscapeFormat =
   | "powershell"
   | "csv";
 
+/** PowerShell ends a text in single quotes at any of these: straight and curly ones. */
+const POWERSHELL_QUOTES = "'\u2018\u2019\u201a\u201b";
+
 /** Characters each language writes as a backslash and a letter. */
 const JSON_LETTERS: Record<string, string> = {
   "\b": "b",
@@ -67,8 +70,12 @@ export const escapeString = (
     case "python":
       return wrap(backslashEscape(text, '"', SCRIPT_LETTERS, true), '"');
     case "sql":
-    case "powershell":
       return wrap(text.replaceAll("'", "''"), "'");
+    case "powershell":
+      return wrap(
+        text.replace(new RegExp(`[${POWERSHELL_QUOTES}]`, "g"), "$&$&"),
+        "'",
+      );
     case "mysql":
       return wrap(
         text.replace(
@@ -121,6 +128,12 @@ const readBackslashes = (
     const short =
       (format === "javascript" || format === "python") &&
       /^x([0-9a-fA-F]{2})/.exec(rest);
+    const octal = format === "python" && /^[0-7]{1,3}/.exec(rest)?.[0];
+    if (octal) {
+      output += String.fromCharCode(Number.parseInt(octal, 8));
+      i += octal.length;
+      continue;
+    }
     const found = code || long || short;
     if (found) {
       const point = Number.parseInt(found[1], 16);
@@ -147,7 +160,12 @@ const readBackslashes = (
     else if (next === "a" && format === "python") output += "\x07";
     else if (next === "Z" && format === "mysql") output += "\x1a";
     else if (next === "\n" && format !== "mysql") continue;
-    else output += format === "python" ? `\\${next}` : next;
+    // Outside of LIKE, MySQL keeps the backslash of \% and \_ too.
+    else
+      output +=
+        format === "python" || (format === "mysql" && "%_".includes(next))
+          ? `\\${next}`
+          : next;
   }
   return success(output);
 };
@@ -188,25 +206,34 @@ export const unescapeString = (
   format: EscapeFormat,
 ): Result<string> => {
   const trimmed = text.trim();
+  // Spaces around quotes don't belong to the text, but those of a text without quotes do.
+  const body = /^(["'`])[\s\S]*\1$/.test(trimmed) ? trimmed : text;
   switch (format) {
     case "json":
-      return readBackslashes(stripQuotes(trimmed, '"'), format);
+      return readBackslashes(stripQuotes(body, '"'), format);
     case "javascript":
-      return readBackslashes(stripQuotes(trimmed, "\"'`"), format);
+      return readBackslashes(stripQuotes(body, "\"'`"), format);
     case "python":
-      return readBackslashes(stripQuotes(trimmed, "\"'"), format);
-    case "mysql": {
-      const body = stripQuotes(trimmed, "\"'");
-      return readBackslashes(body.replaceAll("''", "'"), format);
-    }
+      return readBackslashes(stripQuotes(body, "\"'"), format);
+    case "mysql":
+      return readBackslashes(
+        stripQuotes(body, "\"'").replaceAll("''", "'"),
+        format,
+      );
     case "sql":
+      return success(stripQuotes(body, "'").replaceAll("''", "'"));
     case "powershell":
-      return success(stripQuotes(trimmed, "'").replaceAll("''", "'"));
+      return success(
+        stripQuotes(body, "'").replace(
+          new RegExp(`([${POWERSHELL_QUOTES}])[${POWERSHELL_QUOTES}]`, "g"),
+          "$1",
+        ),
+      );
     case "regex":
       return success(text.replace(/\\([^A-Za-z0-9\s])/g, "$1"));
     case "bash":
       return readBash(trimmed);
     case "csv":
-      return success(stripQuotes(trimmed, '"').replaceAll('""', '"'));
+      return success(stripQuotes(body, '"').replaceAll('""', '"'));
   }
 };

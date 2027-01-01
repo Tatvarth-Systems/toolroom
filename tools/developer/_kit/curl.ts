@@ -65,13 +65,13 @@ const SHORT: Record<string, string> = {
 
 /** Options that take a value but change nothing about the request itself. */
 const IGNORED_WITH_VALUE = new Set(
-  "output write-out dump-header speed-time speed-limit retry retry-delay retry-max-time stderr trace trace-ascii limit-rate keepalive-time max-filesize output-dir create-file-mode connect-timeout parallel-max expect100-timeout happy-eyeballs-timeout-ms".split(
+  "output write-out dump-header speed-time speed-limit retry retry-delay retry-max-time stderr trace trace-ascii limit-rate keepalive-time max-filesize output-dir create-file-mode connect-timeout parallel-max parallel-max-host rate libcurl trace-config keepalive-cnt ip-tos vlan-priority tftp-blksize egd-file random-file ssl-sessions expect100-timeout happy-eyeballs-timeout-ms".split(
     " ",
   ),
 );
 /** Options with a value that do change the request but can't be carried over. */
 const UNSUPPORTED_WITH_VALUE = new Set(
-  "cookie-jar cert cert-type key key-type pass cacert capath pinnedpubkey ciphers tls13-ciphers tls-max curves config proxy-user proxy-header proxy-cacert proxy-cert proxy-key preproxy noproxy socks4 socks4a socks5 socks5-hostname resolve connect-to interface local-port unix-socket abstract-unix-socket dns-servers doh-url continue-at time-cond quote ftp-port telnet-option aws-sigv4 max-redirs netrc-file etag-save etag-compare service-name variable url-query request-target proto proto-redir proto-default post301 engine crlfile hsts alt-svc".split(
+  "cookie-jar cert cert-type key key-type pass cacert capath pinnedpubkey ciphers tls13-ciphers tls-max curves config proxy-user proxy-header proxy-cacert proxy-cert proxy-key preproxy noproxy socks4 socks4a socks5 socks5-hostname resolve connect-to interface local-port unix-socket abstract-unix-socket dns-servers doh-url continue-at time-cond quote ftp-port telnet-option aws-sigv4 max-redirs netrc-file etag-save etag-compare service-name variable url-query request-target proto proto-redir proto-default engine crlfile hsts alt-svc delegation dns-interface dns-ipv4-addr dns-ipv6-addr ech ftp-account ftp-alternative-to-user ftp-method ftp-ssl-ccc-mode haproxy-clientip hostpubmd5 hostpubsha256 httpsig-algo httpsig-headers httpsig-key httpsig-keyid ipfs-gateway knownhosts krb krb4 login-options mail-auth mail-from mail-rcpt proxy-capath proxy-cert-type proxy-ciphers proxy-crlfile proxy-key-type proxy-pass proxy-pinnedpubkey proxy-service-name proxy-tls13-ciphers proxy-tlsauthtype proxy-tlspassword proxy-tlsuser proxy1.0 pubkey sasl-authzid sigalgs socks5-gssapi-service tlsauthtype tlspassword tlsuser upload-flags".split(
     " ",
   ),
 );
@@ -148,6 +148,13 @@ export const parseCurl = (input: string): Result<ParsedCurl> => {
       headers.push([name, value]);
   };
   const defaults: [string, string][] = [];
+  /** Remembers a header set by an option of its own; the last one counts, as in curl. */
+  const setDefault = (name: string, value: string) => {
+    const before = defaults.find(([key]) => key === name);
+    if (before) before[1] = value;
+    else defaults.push([name, value]);
+  };
+  const cookies: string[] = [];
 
   /** Applies one option; returns whether it used the value it was offered. */
   const apply = (name: string, value: string | undefined): boolean => {
@@ -208,20 +215,22 @@ export const parseCurl = (input: string): Result<ParsedCurl> => {
         return true;
       }
       case "oauth2-bearer":
-        defaults.push(["Authorization", `Bearer ${text}`]);
+        setDefault("Authorization", `Bearer ${text}`);
         return true;
       case "cookie":
-        if (text.includes("=")) defaults.push(["Cookie", text]);
-        else notes.push(`Cookies in the file ${text} aren't included.`);
+        if (text.includes("=")) {
+          cookies.push(text);
+          setDefault("Cookie", cookies.join("; "));
+        } else notes.push(`Cookies in the file ${text} aren't included.`);
         return true;
       case "user-agent":
-        defaults.push(["User-Agent", text]);
+        setDefault("User-Agent", text);
         return true;
       case "referer":
-        defaults.push(["Referer", text.replace(/;auto$/, "")]);
+        setDefault("Referer", text.replace(/;auto$/, ""));
         return true;
       case "range":
-        defaults.push(["Range", `bytes=${text}`]);
+        setDefault("Range", `bytes=${text}`);
         return true;
       case "max-time":
         request.timeout = Number(text) || undefined;

@@ -45,6 +45,15 @@ describe("convertCss", () => {
     expect(convert("/* never closed 16px")).toBe("/* never closed 16px");
   });
 
+  it("doesn't touch Sass comments and escaped class names", () => {
+    expect(convert("// keep 24px\na { top: 24px } // 8px")).toBe(
+      "// keep 24px\na { top: 1.5rem } // 8px",
+    );
+    expect(convert(String.raw`.w-\[16px\]{width:16px}.a\:16px{top:.5px}`)).toBe(
+      String.raw`.w-\[16px\]{width:1rem}.a\:16px{top:.5px}`,
+    );
+  });
+
   it("treats media queries separately", () => {
     const css = "@media (min-width: 768px) { a { width: 20px } }";
     expect(convert(css, { root: 10 })).toBe(

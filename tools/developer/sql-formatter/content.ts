@@ -42,7 +42,7 @@ export const content = defineContent({
     {
       heading: "Minifying a query",
       paragraphs: [
-        "Minify removes comments and line breaks so a query fits into a config value, a URL or one line of a log. It follows the quoting rules of the dialect, so spaces inside text are safe. Optimizer hints such as `/*+ INDEX(t) */` are kept, because the database reads them, and so are `GO` lines in SQL Server scripts.",
+        "Minify removes comments and line breaks so a query fits into a config value, a URL or one line of a log. It follows the quoting rules of the dialect, so spaces inside text are safe. Optimizer hints such as `/*+ INDEX(t) */` are kept, because the database reads them. Oracle's `--+` hints are written in this form too, as they need a line of their own. `GO` lines in SQL Server scripts stay as well.",
         "It won't make a query run faster, as the database ignores spacing anyway. To place a query inside a string in your code, use the [String Escaper](/tools/string-escaper) afterwards.",
       ],
     },

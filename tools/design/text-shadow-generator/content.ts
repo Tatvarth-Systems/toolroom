@@ -29,7 +29,7 @@ export const content = defineContent({
       heading: "Text on top of photos",
       paragraphs: [
         "The most useful text shadow is one nobody notices. White text on a photo gets lost over a bright cloud. A soft dark shadow, with no offset, about 10 pixels of blur and 50% opacity, keeps the edges of the letters visible.",
-        "Don't rely on it alone, though. Shadows don't count when contrast is measured by the usual rules, so the text color itself should stand out from the picture. Test the pair with the [Contrast Checker](/tools/contrast-checker), or darken the photo a little.",
+        "Don't rely on it alone, though. The usual rules count a solid outline around the letters, but not a soft shadow, so the text color itself should stand out from the picture. Test the pair with the [Contrast Checker](/tools/contrast-checker), or darken the photo a little.",
       ],
     },
     {

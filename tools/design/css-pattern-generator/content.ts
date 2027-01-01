@@ -48,7 +48,7 @@ export const content = defineContent({
     {
       heading: "Using the files elsewhere",
       paragraphs: [
-        "The SVG tile is one repeat of the pattern without a background color. In Figma you can use it as a tiled image fill, in Illustrator you can drag it into the swatches. The PNG is a finished area in the size you choose, ready for slides or a print shop.",
+        "The SVG tile is one repeat of the pattern without a background color. In Illustrator you can drag it into the swatches. Figma opens it as a drawing you can edit. The PNG is a finished area in the size you choose, ready for slides, a print shop or an image fill in Figma.",
         "Patterns also combine well with a soft [gradient](/tools/gradient-generator) underneath. If you would rather have something irregular, try the [Noise Texture Generator](/tools/noise-texture-generator).",
       ],
     },

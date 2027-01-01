@@ -1,3 +1,4 @@
+import { readJsonText, writeJsonText } from "../_kit/json-text";
 import type { JsonObject } from "../_kit/jwt";
 
 export type TokenStatus = {
@@ -98,14 +99,21 @@ export const tokenStatus = (payload: JsonObject, now: number): TokenStatus => {
   };
 };
 
-/** Lists a token's claims with their meaning. */
-export const describeClaims = (payload: JsonObject): ClaimRow[] =>
-  Object.entries(payload).map(([name, value]) => ({
+/** Lists a token's claims with their meaning; values come from the text, which keeps every digit of long numbers. */
+export const describeClaims = (
+  payload: JsonObject,
+  text = JSON.stringify(payload),
+): ClaimRow[] => {
+  const node = readJsonText(text);
+  const written = new Map(node.type === "object" ? node.entries : []);
+  return Object.entries(payload).map(([name, value]) => ({
     name,
-    value: typeof value === "string" ? value : JSON.stringify(value),
+    value:
+      typeof value === "string" ? value : writeJsonText(written.get(name)!, ""),
     meaning: Object.hasOwn(CLAIMS, name) ? CLAIMS[name] : "",
     time: TIME_CLAIMS.has(name) ? readTime(value) : undefined,
   }));
+};
 
 /** Finds things about a token that commonly cause bugs or security holes. */
 export const findWarnings = (

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 
-import { nameFromFile, readFont, type FontInfo } from "./logic";
+import { isCollection, nameFromFile, readFont, type FontInfo } from "./logic";
 
 export type OpenedFont = {
   /** Name the browser knows the font by on this page. */
@@ -32,6 +32,7 @@ export const useFonts = () => {
         const id = `opened-font-${count.current}`;
         try {
           const bytes = await file.arrayBuffer();
+          if (isCollection(bytes)) return file.name;
           const info = await readFont(bytes);
           // The range lets variable fonts follow font-weight; fonts with one weight ignore it.
           const face = new FontFace(id, bytes, { weight: "1 1000" });

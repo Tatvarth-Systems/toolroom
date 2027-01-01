@@ -4,9 +4,9 @@ import { readPayload, secretWarning, withLifetime } from "./logic";
 
 describe("readPayload", () => {
   it("accepts objects only", () => {
-    expect(readPayload('{"sub":"42"}')).toEqual({
+    expect(readPayload('{ "sub": 12345678901234567890 }')).toEqual({
       ok: true,
-      value: { sub: "42" },
+      value: '{"sub":12345678901234567890}',
     });
     expect(readPayload("[1]").ok).toBe(false);
     expect(readPayload("null").ok).toBe(false);
@@ -17,13 +17,13 @@ describe("readPayload", () => {
 });
 
 it("sets issue and expiry times, also for expired tokens", () => {
-  expect(withLifetime({ sub: "1", exp: 5 }, 1000, 900)).toEqual({
+  expect(JSON.parse(withLifetime('{"sub":"1","exp":5}', 1000, 900))).toEqual({
     sub: "1",
     iat: 1000,
     exp: 1900,
   });
-  const expired = withLifetime({}, 10_000, -3600);
-  expect(expired).toEqual({ iat: 2800, exp: 6400 });
+  const expired = withLifetime("{}", 10_000, -3600);
+  expect(JSON.parse(expired)).toEqual({ iat: 2800, exp: 6400 });
 });
 
 it("warns about short secrets", () => {

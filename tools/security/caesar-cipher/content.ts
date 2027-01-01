@@ -28,7 +28,7 @@ export const content = defineContent({
     {
       heading: "How to tell which cipher you have",
       paragraphs: [
-        "Start with Caesar and Decode. There are only 25 possible shifts, and the page tries them all and puts the one that looks most like English first. If nothing in the list can be read, try Atbash. If that fails too, it may be Vigenère, especially if the puzzle mentions a word that could be a key.",
+        "Start with Caesar and Decode. There are only 25 possible shifts, and the page tries them all and puts the one that looks most like English first. With only a word or two, the right one may stand further down. If nothing in the list can be read, try Atbash. If that fails too, it may be Vigenère, especially if the puzzle mentions a word that could be a key.",
         "Look at the characters as well. Dots and dashes are [Morse code](/tools/morse-code-translator). A mix of capitals, small letters and digits, perhaps ending in `=`, is Base64, which you can read with the [Base64 decoder](/tools/base64-encoder).",
       ],
     },
@@ -57,7 +57,7 @@ export const content = defineContent({
     {
       question: "How do I decode a Caesar cipher without the shift?",
       answer:
-        "Choose Caesar and Decode, then paste the text. All 25 shifts are shown at once with the most English-looking on top. For other languages, read down the list until one makes sense.",
+        "Choose Caesar and Decode, then paste the text. All 25 shifts are shown at once with the most English-looking on top. For very short texts and other languages, read down the list until one makes sense.",
     },
     {
       question: "Why does ROT13 have no decode option?",

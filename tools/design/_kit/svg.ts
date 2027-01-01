@@ -39,7 +39,7 @@ const read = (attributes: string, name: string): string | undefined => {
 };
 
 /** Reads a length in pixels. Percentages and font-based units have no fixed size. */
-const readLength = (text = ""): number | undefined => {
+export const readLength = (text = ""): number | undefined => {
   const match = /^\s*\+?(\d*\.?\d+(?:e[+-]?\d+)?)([a-z]*)\s*$/i.exec(text);
   const unit = match && UNITS[match[2].toLowerCase()];
   const value = match && unit ? Number(match[1]) * unit : 0;

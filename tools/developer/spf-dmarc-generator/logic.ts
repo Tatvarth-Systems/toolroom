@@ -12,7 +12,6 @@ export const SENDERS = [
   { name: "Amazon SES", include: "amazonses.com" },
   { name: "Mailchimp", include: "servers.mcsv.net" },
   { name: "Zendesk", include: "mail.zendesk.com" },
-  { name: "Shopify", include: "shops.shopify.com" },
   { name: "Salesforce", include: "_spf.salesforce.com" },
 ] as const;
 
@@ -483,7 +482,7 @@ export const checkDmarc = (record: string, domain = ""): Check[] => {
   add(
     policy === undefined,
     "missing",
-    "p is missing. Receivers then act as if it said none.",
+    "p is missing. Receivers then act as if it said none, or skip the record altogether if there is no rua address either.",
   );
   add(
     policy === "none",
@@ -499,7 +498,9 @@ export const checkDmarc = (record: string, domain = ""): Check[] => {
   add(
     valueOf("t")?.toLowerCase() === "y",
     "advice",
-    "t=y says you are testing, so receivers are asked not to apply the policy.",
+    policy === "reject"
+      ? "t=y says you are testing. Receivers are asked to go one step down, so mail that fails goes to spam instead of being refused."
+      : "t=y says you are testing, so receivers are asked not to apply the policy.",
   );
   const reports = valueOf("rua");
   add(

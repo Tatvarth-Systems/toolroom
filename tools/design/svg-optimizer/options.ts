@@ -32,6 +32,7 @@ export const inspectSvg = (svg: string) => {
       count(code, /<script[\s>]/gi) +
       count(code, /\son[a-z]+\s*=\s*["']/gi) +
       count(code, /href\s*=\s*["']\s*javascript:/gi),
+    symbols: count(code, /<symbol[\s>]/gi),
     texts: count(code, /<text[\s>]/gi),
     links: count(
       code,

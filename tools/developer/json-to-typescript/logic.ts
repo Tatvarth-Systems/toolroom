@@ -246,7 +246,7 @@ const goStruct = ({ name, fields }: NamedType): string => {
       // A struct tag can't hold these characters, so such a key needs custom code.
       tag: /["`\\,]/.test(field.key)
         ? `\`json:"-"\` // The key ${JSON.stringify(field.key)} can't be written as a tag.`
-        : `\`json:"${field.key}${field.optional ? ",omitempty" : ""}"\``,
+        : `\`json:"${field.key}${field.optional ? ",omitempty" : field.key === "-" ? "," : ""}"\``,
     };
   });
   const nameWidth = Math.max(...rows.map((row) => row.own.length));

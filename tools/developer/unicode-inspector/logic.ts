@@ -77,8 +77,13 @@ const NAMED: Record<number, [FindingKind, string, string, string]> = {
   0x2067: ["direction", "Right-to-left isolate", "RLI", ""],
   0x2068: ["direction", "First strong isolate", "FSI", ""],
   0x2069: ["direction", "End of isolate", "PDI", ""],
+  0x2065: ["invisible", "Unassigned invisible character", "INV", ""],
+  0x2800: ["space", "Blank Braille pattern", "BRB", " "],
   0x3164: ["invisible", "Hangul filler", "HF", ""],
   0xfeff: ["invisible", "Byte order mark", "BOM", ""],
+  0xfff9: ["invisible", "Ruby text mark", "RUBY", ""],
+  0xfffa: ["invisible", "Ruby text mark", "RUBY", ""],
+  0xfffb: ["invisible", "Ruby text mark", "RUBY", ""],
   0xffa0: ["invisible", "Hangul filler", "HF", ""],
   0xa0: ["space", "No-break space", "NBSP", " "],
   0x1680: ["space", "Ogham space", "SP", " "],
@@ -160,6 +165,17 @@ const classify = (
       name: "Typographic space",
       label: "SP",
       plain: " ",
+    };
+  // Old formatting codes, and marks that only structure sheet music.
+  if (
+    (code >= 0x206a && code <= 0x206f) ||
+    (code >= 0x1d173 && code <= 0x1d17a)
+  )
+    return {
+      kind: "invisible",
+      name: "Invisible formatting code",
+      label: "FMT",
+      plain: "",
     };
   if (code < 0x20 || (code >= 0x7f && code < 0xa0))
     return "\t\n\r".includes(char)

@@ -1,3 +1,5 @@
+import { readLength } from "@/tools/design/_kit/svg";
+
 import type { CodeResult } from "../_kit/code-result";
 import {
   parseXml,
@@ -25,7 +27,7 @@ const LINE_LENGTH = 80;
 /** Leftovers from drawing programs that browsers ignore. */
 const DROPPED_ELEMENTS = new Set(["metadata", "script"]);
 const DROPPED_ATTRIBUTES = new Set(["version", "baseProfile", "xml:space"]);
-const COLOR_NAMES = new Set(["fill", "stroke", "stop-color", "color"]);
+const COLOR_NAMES = new Set(["fill", "stroke", "color"]);
 const NOT_A_COLOR =
   /^(?:none|transparent|currentcolor|inherit|initial|unset|context-(?:fill|stroke)|url\(.*|var\(.*)$/i;
 const ENTITIES: Record<string, string> = {
@@ -36,6 +38,18 @@ const ENTITIES: Record<string, string> = {
   apos: "'",
 };
 
+/** Attributes without a dash that React writes in its own way. */
+const REACT_NAMES: Record<string, string> = {
+  class: "className",
+  tabindex: "tabIndex",
+  crossorigin: "crossOrigin",
+  fetchpriority: "fetchPriority",
+  referrerpolicy: "referrerPolicy",
+  hreflang: "hrefLang",
+};
+/** Elements in which a space between two parts can be seen. */
+const TEXT_ELEMENTS = /^(?:text|tspan|textPath)$/;
+
 /** Turns `stroke-width` or `xml:lang` into `strokeWidth` or `xmlLang`. */
 const camelCase = (name: string): string =>
   name.replace(/[-:]+(.)/g, (_, letter: string) => letter.toUpperCase());
@@ -43,10 +57,7 @@ const camelCase = (name: string): string =>
 /** Returns the React name of an attribute; aria-* and data-* keep their dashes. */
 const attributeName = (name: string): string => {
   if (/^(?:aria|data)-/.test(name)) return name;
-  if (name === "class") return "className";
-  if (name === "tabindex") return "tabIndex";
-  if (name === "crossorigin") return "crossOrigin";
-  return camelCase(name);
+  return REACT_NAMES[name] ?? camelCase(name);
 };
 
 /** Splits a style attribute into properties, ignoring semicolons in brackets and quotes. */
@@ -96,6 +107,7 @@ export const svgToJsx = (
   let removedCode = false;
   let removedImportant = false;
   let hasStyles = false;
+  let keptSize = false;
 
   /** Replaces references such as &amp; and &#8377; with their characters. */
   const decode = (text: string): string =>
@@ -120,7 +132,8 @@ export const svgToJsx = (
     const value = decode(raw);
     if (
       /^on/i.test(name) ||
-      (/href$/.test(name) && /^\s*javascript:/i.test(value))
+      // Browsers ignore line breaks and tabs inside an address.
+      /^javascript:/i.test(value.replace(/[\u0000-\u0020]/g, ""))
     ) {
       removedCode = true;
       return [];
@@ -150,7 +163,11 @@ export const svgToJsx = (
     const hasHref = element.attributes.some(({ name }) => name === "href");
     return element.attributes
       .filter(({ name }) => !(hasHref && name === "xlink:href"))
-      .flatMap(convert);
+      .flatMap((attribute) =>
+        attribute.name === "xml:space" && TEXT_ELEMENTS.test(element.name)
+          ? [{ name: "xmlSpace", text: attribute.value }]
+          : convert(attribute),
+      );
   };
 
   /** Prints an attribute, in curly brackets when quotes can't hold its value. */
@@ -210,12 +227,22 @@ export const svgToJsx = (
     const hasText = children.some(
       (child) => child.type !== "element" && leafText(child).trim(),
     );
-    if (inline || hasText)
+    const spaced =
+      TEXT_ELEMENTS.test(name) &&
+      children.some(
+        (child, index) =>
+          child.type !== "element" && index > 0 && index < children.length - 1,
+      );
+    if (inline || hasText || spaced)
       return `${close(">")}${children
         .map((child) =>
           child.type === "element"
             ? print(child, depth, true)
-            : printText(leafText(child)),
+            : printText(
+                hasText
+                  ? leafText(child)
+                  : leafText(child).replace(/\s+/g, " "),
+              ),
         )
         .join("")}</${name}>`;
     const elements = children.filter(
@@ -229,17 +256,24 @@ export const svgToJsx = (
   let attributes = convertAll(root);
   /** Reads a size in pixels from the root element. */
   const size = (name: string) =>
-    /^\s*([\d.]+)(?:px)?\s*$/.exec(
-      attributes.find((item) => item.name === name)?.text ?? "",
-    )?.[1];
+    readLength(attributes.find((item) => item.name === name)?.text);
   if (options.removeSize) {
     const [width, height] = [size("width"), size("height")];
     // Without a viewBox the drawing couldn't scale once its size is gone.
-    if (width && height && !attributes.some(({ name }) => name === "viewBox"))
-      attributes.push({ name: "viewBox", text: `0 0 ${width} ${height}` });
-    attributes = attributes.filter(
-      ({ name }) => name !== "width" && name !== "height",
-    );
+    const hasBox = attributes.some(({ name }) => name === "viewBox");
+    if (width && height && !hasBox)
+      attributes.push({
+        name: "viewBox",
+        text: `0 0 ${Number(width.toFixed(3))} ${Number(height.toFixed(3))}`,
+      });
+    if (hasBox || (width && height))
+      attributes = attributes.filter(
+        ({ name }) => name !== "width" && name !== "height",
+      );
+    else
+      keptSize = attributes.some(
+        ({ name }) => name === "width" || name === "height",
+      );
   }
   if (options.currentColor && !attributes.some(({ name }) => name === "fill"))
     // Shapes without a fill are black by default, and inherit this instead.
@@ -276,6 +310,11 @@ export const svgToJsx = (
           : []),
         ...(options.currentColor && hasStyles
           ? ["Colours inside <style> were not changed."]
+          : []),
+        ...(keptSize
+          ? [
+              "The size was kept. This SVG has no viewBox and no size in fixed units to make one from.",
+            ]
           : []),
         ...(ids.size
           ? [

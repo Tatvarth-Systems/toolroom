@@ -81,7 +81,10 @@ const VIEWED =
 
 /** Endings with a content that can be recognised, so that a file without it is damaged or not what it claims to be. */
 const RECOGNISED =
-  /^(?:pdf|docx|xlsx|pptx|doc|xls|ppt|jpe?g|png|gif|webp|avif|heic|bmp|zip|rar|7z|gz|exe|msi|apk|jar|epub|odt|ods|odp|woff2?|wasm)$/;
+  /^(?:pdf|docx|xlsx|pptx|doc|xls|ppt|jpe?g|png|gif|webp|avif|heic|bmp|zip|rar|7z|gz|exe|msi|apk|jar|epub|odt|ods|odp|woff2?|wasm|mp4|m4[av]|wav|avi|mkv|webm|ogg|tiff?|rtf)$/;
+
+/** Endings of sound and video that may start in many ways, but never with readable text. */
+const NEVER_TEXT = /^(?:mp3|mov)$/;
 
 /** Characters that turn the direction of writing, used to make "gpj.exe" look like "exe.jpg". */
 const TURNING = /[\u061c\u200e\u200f\u202a-\u202e\u2066-\u2069]/u;
@@ -185,8 +188,25 @@ const nameZip = (names: readonly string[], head: string): Kind => {
   return { type: "ZIP archive", endings: ["zip"] };
 };
 
+/** Reads the list of parts in an older Office file, which stands anywhere in it. */
+const readParts = async (
+  file: FileSource,
+  bytes: Uint8Array,
+): Promise<string> => {
+  if (bytes.length < 512 || bytes[0] !== 0xd0 || bytes[1] !== 0xcf) return "";
+  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  const start = (view.getUint32(48, true) + 1) * 2 ** view.getUint16(30, true);
+  return start < file.size
+    ? latin(await file.read(start, Math.min(file.size, start + 4096)))
+    : "";
+};
+
 /** Recognises the content from its first bytes. ZIP files need a second look. */
-const recognise = (bytes: Uint8Array, disc: Uint8Array): Kind | undefined => {
+const recognise = (
+  bytes: Uint8Array,
+  disc: Uint8Array,
+  parts: string,
+): Kind | undefined => {
   const head = latin(bytes);
   /** Returns whether the file has a text at a place. */
   const at = (text: string, place = 0) => head.startsWith(text, place);
@@ -222,10 +242,27 @@ const recognise = (bytes: Uint8Array, disc: Uint8Array): Kind | undefined => {
       endings: ["sh", "py", "pl", "rb", "command", "bash", "zsh", "js", "run"],
       runs: "macOS and Linux",
     };
-  if (at("\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1"))
-    return head.includes("W\0o\0r\0d\0D\0o\0c\0") ||
-      head.includes("W\0o\0r\0k\0b\0o\0o\0k\0") ||
-      head.includes("P\0o\0w\0e\0r\0P\0o\0i\0n\0t\0")
+  if (at("\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1")) {
+    /** Tells whether the file has a part of this name, which is stored with two bytes per letter. */
+    const has = (name: string) => (head + parts).includes([...name].join("\0"));
+    if (has("EncryptedPackage"))
+      return {
+        type: "Office document locked with a password",
+        endings: [
+          "docx",
+          "xlsx",
+          "pptx",
+          "docm",
+          "xlsm",
+          "pptm",
+          "xlsb",
+          "dotx",
+          "xltx",
+          "potx",
+          "ppsx",
+        ],
+      };
+    return has("WordDoc") || has("Workbook") || has("PowerPoint")
       ? {
           type: "Older Office document",
           endings: ["doc", "xls", "ppt", "dot", "xlt", "pps"],
@@ -244,6 +281,7 @@ const recognise = (bytes: Uint8Array, disc: Uint8Array): Kind | undefined => {
             "db",
           ],
         };
+  }
   if (at("Rar!\x1a\x07")) return { type: "RAR archive", endings: ["rar"] };
   if (at("7z\xbc\xaf\x27\x1c"))
     return { type: "7-Zip archive", endings: ["7z"] };
@@ -330,7 +368,7 @@ export const inspectFile = async (file: FileSource): Promise<FileReport> => {
   const bytes = await file.read(0, Math.min(file.size, 65_536));
   const disc =
     file.size > 32_774 ? await file.read(32_769, 32_774) : new Uint8Array();
-  let kind = recognise(bytes, disc);
+  let kind = recognise(bytes, disc, await readParts(file, bytes));
   let inside: string[] = [];
   const findings: Finding[] = [];
   const zip = kind?.endings[0] === "zip" ? await listZip(file) : undefined;
@@ -393,8 +431,8 @@ export const inspectFile = async (file: FileSource): Promise<FileReport> => {
     });
   else if (
     file.size &&
-    RECOGNISED.test(ending) &&
-    (!kind || !kind.endings.length)
+    !kind?.endings.length &&
+    (RECOGNISED.test(ending) || (kind && NEVER_TEXT.test(ending)))
   )
     findings.push({
       level: "caution",

@@ -66,6 +66,13 @@ describe("identify", () => {
     expect(result.notHash).toContain(message);
   });
 
+  it.each([
+    ["admin:5f4dcc3b5aa765d61d8327deb882cf99", "MD5"],
+    ["asha@shop.example:5baa61e4c9b93f3f0682250b6cf8331b7ee68fd8", "SHA-1"],
+  ])("leaves out the user name in %s", (text, name) => {
+    expect(identify(text).candidates[0].name).toBe(name);
+  });
+
   it("stays quick on long junk", () => {
     const started = performance.now();
     identify("a".repeat(200_000));

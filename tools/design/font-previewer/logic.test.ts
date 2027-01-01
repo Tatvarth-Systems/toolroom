@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import {
   familyList,
   fontFace,
+  isCollection,
   missingIn,
   nameFromFile,
   readFont,
@@ -104,6 +105,14 @@ describe("readFont", () => {
       expect(
         (await readFont(new Uint8Array(letters(text)).buffer))?.family ?? "",
       ).toBe("");
+  });
+});
+
+describe("isCollection", () => {
+  it("recognises files with several fonts", () => {
+    expect(isCollection(new Uint8Array(letters("ttcf....")).buffer)).toBe(true);
+    expect(isCollection(new Uint8Array(letters("OTTO")).buffer)).toBe(false);
+    expect(isCollection(new ArrayBuffer(0))).toBe(false);
   });
 });
 

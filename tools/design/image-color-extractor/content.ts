@@ -19,7 +19,7 @@ export const content = defineContent({
       heading: "How the main colors are found",
       paragraphs: [
         "Counting pixels alone gives poor palettes. In a holiday photo you would get six shades of sky and miss the red umbrella. This tool gives extra weight to colors that differ from the ones already found, so small accents have a chance too. Differences are measured in OKLab, a color space that follows human vision.",
-        "Every color in the list exists in your picture. Many tools show the average of a group instead, which often looks muddy. The result is also the same every time you open the same file.",
+        "Every color in the list comes from a narrow range of nearly equal pixels, so it matches your picture to within a step you can hardly see. Many tools show the average of a whole group instead, which often looks muddy. The result is also the same every time you open the same file.",
       ],
       table: {
         caption: "How many colors to ask for",

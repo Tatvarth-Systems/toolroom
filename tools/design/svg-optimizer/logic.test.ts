@@ -36,6 +36,29 @@ describe("optimizeSvg", () => {
     expect(other).toContain("\n  <");
   });
 
+  it("keeps the icons of a sprite, which are never visible in the file itself", () => {
+    const sprite = `<svg xmlns="http://www.w3.org/2000/svg" style="display:none"><defs><symbol id="home" viewBox="0 0 24 24"><path d="M1 1h4v4z"/></symbol></defs></svg>`;
+    expect(optimizeSvg(sprite, DEFAULTS).value).toContain('<symbol id="home"');
+  });
+
+  it("keeps hidden and empty parts together with their IDs", () => {
+    const { value = "" } = optimizeSvg(
+      `<svg viewBox="0 0 24 24"><g id="slot"/><path id="tip" style="display:none" d="M1 1h4v4z"/><path d="M1 1h4v4z"/></svg>`,
+      { ...DEFAULTS, keepIds: true },
+    );
+    expect(value).toContain('id="slot"');
+    expect(value).toContain('id="tip"');
+  });
+
+  it("drops a size in millimeters without cropping the drawing", () => {
+    const { value = "" } = optimizeSvg(
+      `<svg width="25.4mm" height="25.4mm"><path d="M1 1h4v4z"/></svg>`,
+      { ...DEFAULTS, dropSize: true },
+    );
+    expect(value).toContain('viewBox="0 0 96 96"');
+    expect(value).not.toMatch(/ width=|mm/);
+  });
+
   it("says where a mistake is", () => {
     expect(optimizeSvg("<svg>\n<g></svg>", DEFAULTS).error).toMatch(
       /^Line 2, column \d+: Unexpected close tag\.$/,
@@ -51,6 +74,7 @@ describe("inspectSvg", () => {
       elements: 6,
       pictures: 0,
       scripts: 3,
+      symbols: 0,
       texts: 0,
       links: 0,
     });
@@ -58,7 +82,14 @@ describe("inspectSvg", () => {
       inspectSvg(
         '<svg xmlns="http://www.w3.org/2000/svg"><!-- <script> --><image href="https://a.example/b.png"/><image href="data:x"/><text fill="url(#a)">A</text></svg>',
       ),
-    ).toEqual({ elements: 4, pictures: 2, scripts: 0, texts: 1, links: 1 });
+    ).toEqual({
+      elements: 4,
+      pictures: 2,
+      scripts: 0,
+      symbols: 0,
+      texts: 1,
+      links: 1,
+    });
   });
 });
 

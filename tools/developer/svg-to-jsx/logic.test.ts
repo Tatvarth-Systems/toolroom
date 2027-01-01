@@ -101,6 +101,27 @@ export default Icon;
     expect(html).toContain('data-a-b="say &quot;hi&quot; \\n"');
   });
 
+  it("keeps a second gradient colour, spaces between words and sizes it can't replace", () => {
+    const options = { output: "jsx", currentColor: true } as const;
+    expect(
+      convert('<svg><stop stop-color="#f00"/></svg>', options).code,
+    ).toContain('stopColor="#f00"');
+    const { html } = render(
+      '<svg viewBox="0 0 9 9"><text><tspan>a</tspan> <tspan>b</tspan></text></svg>',
+    );
+    expect(html).toContain("</tspan> <tspan>");
+    const kept = convert('<svg width="50%" height="50%"><path/></svg>', {
+      output: "jsx",
+      removeSize: true,
+    });
+    expect(kept.code).toContain('width="50%"');
+    expect(kept.notes.join()).toContain("The size was kept");
+    expect(
+      convert('<svg><a href="java&#10;script:x()"><path/></a></svg>', options)
+        .code,
+    ).not.toContain("script");
+  });
+
   it("removes scripts, handlers and data from drawing programs, and says so", () => {
     const { code, notes } = convert(
       '<svg xmlns:inkscape="u" inkscape:version="1" onload="x()"><script>y()</script><metadata>m</metadata><inkscape:grid/><a href="javascript:z()"><path style="fill:red !important" id="p"/></a></svg>',

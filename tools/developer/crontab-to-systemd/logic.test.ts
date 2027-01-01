@@ -78,6 +78,8 @@ describe("toCalendar", () => {
       "*-*-13 00:00:00",
       "Fri *-*-* 00:00:00",
     ]);
+    expect(toCalendar(cron("0 0 1-31 * 1"))).toEqual(["*-*-* 00:00:00"]);
+    expect(toCalendar(cron("0 0 1 * 0-6"))).toEqual(["*-*-* 00:00:00"]);
   });
 
   it("runs at the same times as cron", () => {

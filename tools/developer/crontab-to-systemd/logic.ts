@@ -67,14 +67,18 @@ const writePart = ({ values, all }: CronField, max: number): string => {
 export const toCalendar = (cron: Cron, zone = ""): string[] => {
   const time = `${writePart(cron.hour, 23)}:${writePart(cron.minute, 59)}:00${zone && ` ${zone}`}`;
   const month = writePart(cron.month, 12);
-  const day = writePart(cron.day, 31);
+  // Without a star, one matching day field is enough, so a full one beside it means every day.
+  const daily =
+    !cron.day.star && !cron.weekday.star && (cron.day.all || cron.weekday.all);
+  const day = daily ? "*" : writePart(cron.day, 31);
   // The week starts on Monday here, so that Monday to Friday and Saturday to Sunday stay together.
   const week = cron.weekday.values
     .map((value) => value || 7)
     .sort((a, b) => a - b);
-  const weekday = cron.weekday.all
-    ? ""
-    : `${writeRanges(week, (value) => DAYS[value % 7])} `;
+  const weekday =
+    daily || cron.weekday.all
+      ? ""
+      : `${writeRanges(week, (value) => DAYS[value % 7])} `;
   // Cron runs when either day field matches, but systemd wants both. Two lines give the same result.
   return weekday && day !== "*" && !cron.day.star && !cron.weekday.star
     ? [`*-${month}-${day} ${time}`, `${weekday}*-${month}-* ${time}`]

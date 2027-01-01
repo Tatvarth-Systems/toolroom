@@ -26,8 +26,9 @@ export const content = defineContent({
         rows: [
           ["`Windows NT 10.0`", "Windows 10 or Windows 11"],
           ["`Mac OS X 10_15_7`", "Any newer version of macOS, or an iPad"],
+          ["`iPhone OS 18_…` with `Version/26` or higher", "iOS 26 or newer"],
           ["`Android 10; K`", "Any Android version and any phone, in Chrome"],
-          ["`Chrome/143.0.0.0`", "Version 143; the zeros are always there"],
+          ["`Chrome/160.0.0.0`", "Version 160; the zeros are always there"],
         ],
       },
     },

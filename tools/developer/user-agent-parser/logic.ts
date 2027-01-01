@@ -103,7 +103,7 @@ const BROWSERS: [RegExp, string][] = [
   [/\bFirefox\/([\d.]+)/, "Firefox"],
   [/; wv\).*\bChrome\/([\d.]+)/, "Android app (WebView)"],
   [/\bChromium\/([\d.]+)/, "Chromium"],
-  [/\bChrome\/([\d.]+)/, "Chrome"],
+  [/\b(?:Headless)?Chrome\/([\d.]+)/, "Chrome"],
   [/\bAndroid\b.*\bVersion\/([\d.]+)/, "Android Browser"],
   [/\bVersion\/([\d.]+).*\bSafari\//, "Safari"],
   [/\bMSIE ([\d.]+)|\bTrident\/.*\brv:([\d.]+)/, "Internet Explorer"],
@@ -152,7 +152,7 @@ const readSystem = (text: string): Agent["system"] => {
 
 /** Finds the engine that draws the page. */
 const readEngine = (text: string): Agent["engine"] => {
-  const chrome = /\bChrom(?:e|ium)\/([\d.]+)/.exec(text);
+  const chrome = /\b(?:Headless)?Chrom(?:e|ium)\/([\d.]+)/.exec(text);
   if (chrome && !/\bEdge\//.test(text))
     return { name: "Blink", version: chrome[1] };
   const webkit = /\bAppleWebKit\/([\d.]+)/.exec(text);
@@ -208,11 +208,18 @@ const findNotes = (text: string, agent: Omit<Agent, "notes">): string[] => {
     notes.push(
       "Browsers send macOS 10.15.7 on every newer version of macOS too. Safari on an iPad also sends this text by default.",
     );
+  if (
+    /\b(?:iPhone|iPad|iPod)\b/.test(text) &&
+    Number(/\bVersion\/(\d+)/.exec(text)?.[1]) >= 26
+  )
+    notes.push(
+      "Since version 26, Safari sends the last iOS version before iOS 26. The device really runs iOS 26 or newer.",
+    );
   if (/Android 10; K\)/.test(text))
     notes.push(
       "Chrome sends Android 10 and the model K for every Android device, so the real version and model aren't known.",
     );
-  if (/\bChrome\/\d+\.0\.0\.0\b/.test(text))
+  if (/\b(?:Headless)?Chrome\/\d+\.0\.0\.0\b/.test(text))
     notes.push(
       "Only the first number of the version is real. The rest is always 0.",
     );
@@ -224,7 +231,7 @@ export const parseAgent = (text: string): Agent => {
   const found = BOTS.find(([pattern]) => pattern.test(text));
   const bot = found
     ? { name: found[1], kind: found[2] }
-    : /bot\b|crawl|spider|slurp|monitoring/i.test(text)
+    : /(?<!\bcu)bot\b|crawl|spider|slurp|monitoring/i.test(text)
       ? {
           name:
             /[\w.-]*(?:bot|crawler|spider)[\w.-]*/i.exec(text)?.[0] ??

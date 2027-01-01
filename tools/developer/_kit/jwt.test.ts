@@ -68,6 +68,18 @@ describe("decodeJwt", () => {
   });
 
   it("explains encrypted, cut and garbled tokens", () => {
+    const token = "eyJhbGciOiJub25lIn0.eyJzdWIiOjEyMzQ1Njc4OTAxMjM0NTY3ODkwfQ.";
+    for (const text of [
+      `"Bearer ${token}"`,
+      `'Authorization: Bearer ${token}'`,
+      `"Authorization": "Bearer ${token}",`,
+      `Bearer "${token}"`,
+    ]) {
+      const decoded = decodeJwt(text);
+      expect(decoded.ok && decoded.value.texts.payload).toContain(
+        "12345678901234567890",
+      );
+    }
     expect(decodeJwt("a.b.c.d.e")).toMatchObject({ ok: false });
     expect(decodeJwt("abc")).toMatchObject({
       error: expect.stringContaining("three parts"),

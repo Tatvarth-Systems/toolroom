@@ -38,12 +38,21 @@ export const readPolicy = (text: string): Policy => {
 export const writePolicy = (policy: Policy): string =>
   policy.map(({ name, sources }) => [name, ...sources].join(" ")).join("; ");
 
-/** Returns the sources that apply to a directive, following default-src when it isn't there. */
+/** Directives that look at others before default-src. */
+const BEFORE_DEFAULT: Record<string, readonly string[]> = {
+  "frame-src": ["child-src"],
+  "worker-src": ["child-src", "script-src"],
+};
+
+/** Returns the sources that apply to a directive, following the ones browsers use when it isn't there. */
 const effective = (policy: Policy, name: string): string[] | undefined =>
-  policy.find((item) => item.name === name)?.sources ??
-  (FALLBACK.has(name)
-    ? policy.find((item) => item.name === "default-src")?.sources
-    : undefined);
+  [
+    name,
+    ...(BEFORE_DEFAULT[name] ?? []),
+    ...(FALLBACK.has(name) ? ["default-src"] : []),
+  ]
+    .map((wanted) => policy.find((item) => item.name === wanted)?.sources)
+    .find((sources) => sources !== undefined);
 
 /** Changes the sources of a directive, adding it in its usual place when it is new. */
 export const setSources = (
@@ -64,7 +73,7 @@ export const setSources = (
     : policy.toSpliced(at, 0, { name, sources });
 };
 
-/** Adds what a service needs. A new directive starts with the sources of default-src, which it replaces. */
+/** Adds what a service needs. A new directive starts with the sources of the one it replaces, usually default-src. */
 export const addService = (policy: Policy, service: Service): Policy =>
   Object.entries(service.sources).reduce((current, [name, sources]) => {
     // More exact directives win over script-src and style-src.

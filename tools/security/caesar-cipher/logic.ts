@@ -53,15 +53,29 @@ const LETTER_SCORES = ENGLISH.map((share) => Math.log(share / 100));
 const lettersOf = (text: string): number[] =>
   Array.from(cleanKey(text), (letter) => letter.charCodeAt(0) - A);
 
-/** Rates how much a text looks like English: usual letters, and common words on top. */
+/** Letter pairs that are common inside English words. */
+const PAIRS = new Set(
+  "th he in er an re nd on en at ou ed ha to or it is hi es ng st nt ti ar se te al le ve me de ri ro ic ne ea ra ce li ch ll ma om el la co us ur ta as do wo lo go sh po ee oo ss ho wh wi wa be no un il et ac".split(
+    " ",
+  ),
+);
+
+/** Counts the common letter pairs in a word. */
+const pairsIn = (word: string): number =>
+  Array.from(word).filter((_, index) => PAIRS.has(word.slice(index, index + 2)))
+    .length;
+
+/** Rates how much a text looks like English: usual letters and letter pairs, and common words on top. */
 const likeEnglish = (text: string): number => {
   const letters = lettersOf(text);
   if (!letters.length) return 0;
   const usual = letters.reduce((sum, letter) => sum + LETTER_SCORES[letter], 0);
-  const common = (text.toLowerCase().match(/[a-z']+/g) ?? [])
+  const words = text.toLowerCase().match(/[a-z']+/g) ?? [];
+  const pairs = words.reduce((sum, word) => sum + pairsIn(word), 0);
+  const common = words
     .filter((word) => STOP_WORDS.has(word))
     .reduce((sum, word) => sum + word.length, 0);
-  return (usual + 4 * common) / letters.length;
+  return (usual + 1.5 * pairs + 4 * common) / letters.length;
 };
 
 export type Attempt = { shift: number; text: string };

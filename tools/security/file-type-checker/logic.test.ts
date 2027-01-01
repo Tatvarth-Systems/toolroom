@@ -41,6 +41,33 @@ describe("inspectFile", () => {
     expect(report.findings).toEqual([]);
   });
 
+  it("recognises an Office file with a password", async () => {
+    const locked = new Uint8Array(4096);
+    locked.set([0xd0, 0xcf, 0x11, 0xe0, 0xa1, 0xb1, 0x1a, 0xe1]);
+    locked[30] = 9;
+    locked[48] = 3;
+    locked.set(
+      Array.from([..."EncryptedPackage"].join("\0"), (c) => c.charCodeAt(0)),
+      2048,
+    );
+    const report = await inspect("statement.xlsx", locked);
+    expect(report.type).toBe("Office document locked with a password");
+    expect(report.findings).toEqual([]);
+  });
+
+  it.each([
+    ["clip.mp4", "\x01\x02\0\x03"],
+    ["song.mp3", 'CreateObject("WScript.Shell")'],
+    ["scan.tiff", "hello"],
+  ])("warns about %s without the right content", async (name, content) => {
+    const { findings } = await inspect(name, content);
+    expect(findings.map(({ level }) => level)).toEqual(["caution"]);
+  });
+
+  it("stays calm about sound files with an unknown start", async () => {
+    expect((await inspect("song.mp3", "\0\0\x01\x02")).findings).toEqual([]);
+  });
+
   it.each([
     [
       "Letter.docx",

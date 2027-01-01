@@ -39,6 +39,40 @@ export const encodeUrl = (
   return strict ? encodeReserved(encoded) : encoded;
 };
 
+/** Decodes the characters in a run of percent codes and passes the codes that belong to none to `keep`. */
+const decodeRun = (codes: string, keep: (bad: string) => void): string => {
+  let output = "";
+  let bad = "";
+  /** Reports the bad codes collected so far. */
+  const flush = () => {
+    if (bad) keep(bad);
+    bad = "";
+  };
+  for (let at = 0; at < codes.length;) {
+    let found = "";
+    let size = 3;
+    // One character takes one to four codes.
+    for (; size <= 12 && at + size <= codes.length; size += 3)
+      try {
+        found = decodeURIComponent(codes.slice(at, at + size));
+        break;
+      } catch {
+        // A longer piece may be a whole character.
+      }
+    if (found) {
+      flush();
+      output += found;
+      at += size;
+    } else {
+      bad += codes.slice(at, at + 3);
+      output += codes.slice(at, at + 3);
+      at += 3;
+    }
+  }
+  flush();
+  return output;
+};
+
 /** Decodes percent codes, leaving any that are malformed in place and listing them. */
 export const decodeUrl = (text: string, plusAsSpace: boolean): DecodeResult => {
   const broken: string[] = [];
@@ -49,7 +83,8 @@ export const decodeUrl = (text: string, plusAsSpace: boolean): DecodeResult => {
       try {
         return decodeURIComponent(codes);
       } catch {
-        broken.push(codes === "%" ? source.slice(offset, offset + 3) : codes);
+        if (codes !== "%") return decodeRun(codes, (bad) => broken.push(bad));
+        broken.push(source.slice(offset, offset + 3));
         return codes;
       }
     },

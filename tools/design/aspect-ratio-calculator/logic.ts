@@ -17,7 +17,12 @@ export const NAMED: readonly (Size & { name: string; use: string })[] = [
   { name: "1.85:1", width: 1.85, height: 1, use: "Cinema" },
   { name: "2:1", width: 2, height: 1, use: "Wide banners" },
   { name: "21:9", width: 64, height: 27, use: "Ultrawide monitors" },
-  { name: "2.39:1", width: 2.39, height: 1, use: "Widescreen cinema" },
+  {
+    name: "2.39:1",
+    width: 2.39,
+    height: 1,
+    use: "Widescreen cinema, 3440 × 1440 monitors",
+  },
 ];
 
 /** Returns the largest number that divides both. */

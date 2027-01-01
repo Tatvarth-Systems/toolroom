@@ -55,6 +55,13 @@ describe("decodeUrl", () => {
     });
   });
 
+  it("decodes the good codes next to a broken one", () => {
+    expect(decodeUrl("caf%C3%A9%20%FF%FE%E2%82%B9%C3", false)).toMatchObject({
+      output: "café %FF%FE₹%C3",
+      broken: ["%FF%FE", "%C3"],
+    });
+  });
+
   it("still decodes a good code right after a stray percent sign", () => {
     expect(decodeUrl("%%41", false).output).toBe("%A");
   });

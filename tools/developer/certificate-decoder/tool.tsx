@@ -77,7 +77,7 @@ const CertificateCard = ({ item, now }: { item: Certificate; now: number }) => {
       ? "Signing request (CSR)"
       : isSelfIssued(item)
         ? item.isAuthority
-          ? "Root certificate"
+          ? "Root or self-signed certificate"
           : "Self-signed certificate"
         : item.isAuthority
           ? "Intermediate certificate"
@@ -97,7 +97,7 @@ const CertificateCard = ({ item, now }: { item: Certificate; now: number }) => {
       {item.weakKey && (
         <Judgement
           level="bad"
-          text="The key is shorter than 2,048 bits, so browsers refuse it."
+          text="The key is shorter than 2,048 bits, so Apple devices refuse it, and public authorities no longer sign such keys."
         />
       )}
       {/^(?:MD5|SHA-1)/.test(item.signature) && !isSelfIssued(item) && (

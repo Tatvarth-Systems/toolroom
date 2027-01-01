@@ -105,6 +105,10 @@ type Row struct {
 `);
   });
 
+  it("writes a Go tag for the key -", () => {
+    expect(generate({ "-": 1 }, "go")).toContain('json:"-,"');
+  });
+
   it("handles lists, plain values and empty data at the top", () => {
     expect(generate([{ a: 1 }], "type")).toBe(
       "export type Order = OrderItem[];\n\nexport type OrderItem = {\n  a: number;\n};\n",

@@ -32,6 +32,7 @@ describe("tryAllShifts", () => {
   it.each([
     "Meet me at the bridge at nine",
     "ATTACK AT DAWN",
+    "HELLO WORLD",
     "the key is under the mat",
     PASSAGE,
   ])("puts the right answer first for %s", (text) => {

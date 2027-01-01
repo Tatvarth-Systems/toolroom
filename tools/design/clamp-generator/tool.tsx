@@ -20,6 +20,7 @@ import { Slider } from "../_kit/slider";
 import {
   PRESETS,
   PROPERTIES,
+  SAFARI_ZOOM,
   SAMPLE_SCREENS,
   worstZoom,
   type Property,
@@ -129,6 +130,7 @@ const ClampGenerator = () => {
       ? { minSize, maxSize, minScreen, maxScreen }
       : undefined;
   const zoom = fluid && isText ? worstZoom(fluid) : undefined;
+  const inSafari = zoom && worstZoom(fluid!, SAFARI_ZOOM);
   const place = follows === "vw" ? "screen" : "container";
   const now = fluid ? round(sizeAt(fluid, screen), 1) : 0;
 
@@ -231,8 +233,10 @@ const ClampGenerator = () => {
             >
               <span className="font-medium">Zoom check: </span>
               {zoom.gain >= 2
-                ? "visitors can enlarge this text to at least 200% by zooming in, as accessibility rules ask."
-                : `on a ${place} ${zoom.screen}px wide, zooming in enlarges this text to ${Math.round(zoom.gain * 100)}% at most. Accessibility rules ask for 200%. Bring the two sizes closer together: up to 2.5 times is always safe.`}
+                ? inSafari && inSafari.gain < 2
+                  ? `visitors can enlarge this text to at least 200% in Chrome, Edge and Firefox, as accessibility rules ask. Safari on a Mac zooms in less far and reaches ${Math.round(inSafari.gain * 100)}% on a ${place} ${inSafari.screen}px wide.`
+                  : "visitors can enlarge this text to at least 200% by zooming in, as accessibility rules ask."
+                : `on a ${place} ${zoom.screen}px wide, zooming in enlarges this text to ${Math.round(zoom.gain * 100)}% at most. Accessibility rules ask for 200%. Bring the two sizes closer together: up to 2.5 times is enough in most browsers.`}
             </p>
           )}
           <div className="overflow-x-auto rounded-lg border border-border">

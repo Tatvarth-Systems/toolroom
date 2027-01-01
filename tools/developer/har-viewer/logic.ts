@@ -128,7 +128,8 @@ const readEntry = (raw: RawEntry, index: number, first: number): Entry => {
     /^[a-z][\w+.-]*:\/\/([^/?]*)(.*)$/i.exec(address) ?? [];
   const mime = (response.content?.mimeType ?? "").split(";")[0].toLowerCase();
   const headers = listOf(response.headers);
-  const cached = raw.response?._transferSize === 0;
+  // A blocked request has no size either, but wasn't answered at all.
+  const cached = raw.response?._transferSize === 0 && Boolean(response.status);
   const body = known(response.bodySize);
   return {
     index,
@@ -143,7 +144,9 @@ const readEntry = (raw: RawEntry, index: number, first: number): Entry => {
       (known(response.status) ? undefined : "There was no answer"),
     kind: readKind(raw._resourceType, mime),
     mime,
-    size: cached ? 0 : known(response._transferSize) || body,
+    size: cached
+      ? 0
+      : known(response._transferSize) || (response.status ? body : undefined),
     start: Math.max(0, Date.parse(raw.startedDateTime ?? "") - first) || 0,
     time: known(raw.time) ?? 0,
     timings: TIMINGS.flatMap(([key, label]) => {
@@ -262,6 +265,7 @@ export const toRequest = (entry: Entry): HttpRequest => {
 
 export type CleanOptions = { bodies: boolean };
 export const REMOVED = "[removed]";
+const LOGIN = /(\b[a-z][a-z\d+.-]{0,20}:\/\/)[^\s/?#@"'<>]{1,200}@/gi;
 
 /** Removes the values of private parameters from an address or a form body. */
 const cleanQuery = (text: string, onFound: () => void): string =>
@@ -300,7 +304,12 @@ export const cleanHar = (
     const known = maskSecrets(text, () => {
       count();
       return REMOVED;
-    });
+    })
+      // A login can also stand inside an address: https://name:password@site
+      .replace(LOGIN, (_, start: string) => {
+        count();
+        return `${start}${REMOVED}@`;
+      });
     if (/^\s*[[{]/.test(known)) return cleanJson(known, count);
     return known.includes("=") ? cleanQuery(known, count) : known;
   };
