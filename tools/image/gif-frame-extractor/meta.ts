@@ -25,6 +25,6 @@ export const meta = defineTool({
   icon: Film,
   related: ["gif-maker", "image-converter", "combine-images", "image-splitter"],
   addedAt: "2026-12-23",
-  updatedAt: "2026-12-23",
+  updatedAt: "2026-12-30",
   status: "stable",
 });

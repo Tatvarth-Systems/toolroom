@@ -84,6 +84,22 @@ describe("unescapeString", () => {
     });
   });
 
+  it("follows the finer rules of each language", () => {
+    expect(escapeString("it’s 'x'", "powershell", true)).toBe("'it’’s ''x'''");
+    expect(unescapeString("'it’’s'", "powershell")).toMatchObject({
+      value: "it’s",
+    });
+    expect(unescapeString("\\101\\0", "python")).toMatchObject({
+      value: "A\0",
+    });
+    expect(unescapeString("'5\\% \\_a'", "mysql")).toMatchObject({
+      value: "5\\% \\_a",
+    });
+    expect(unescapeString("  a\\tb ", "json")).toMatchObject({
+      value: "  a\tb ",
+    });
+  });
+
   it("explains input that can't be read", () => {
     expect(unescapeString("\\q", "json")).toMatchObject({
       error: expect.stringContaining("\\q isn't allowed in JSON"),

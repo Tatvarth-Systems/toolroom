@@ -80,7 +80,7 @@ export const content = defineContent({
     {
       question: "Why should I avoid names like AUX or CON?",
       answer:
-        "Windows has reserved them for devices since the days of DOS. Even `aux.txt` is refused, whatever the ending is.",
+        "Windows has reserved them for devices since the days of DOS. Many programs and older Windows versions refuse even `aux.txt`, whatever the ending is, and Microsoft still advises against such names.",
     },
   ],
 });

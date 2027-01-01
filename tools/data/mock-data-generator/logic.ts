@@ -141,6 +141,10 @@ const ALNUM = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
 /** Lower-cases a name and keeps only letters, for emails and UPI handles. */
 const handle = (text: string) => text.toLowerCase().replace(/[^a-z]/g, "");
 
+/** The fourth letter of a PAN: C for a company, F for an LLP, P for the owner of a sole proprietorship. */
+const holderOf = (company: string) =>
+  / LLP$/.test(company) ? "F" : / (?:Ltd|Inc)$/.test(company) ? "C" : "P";
+
 /** Reads an ISO date as a day count, falling back when it's invalid. */
 const dayNumber = (iso: string | undefined, fallback: string) => {
   const time = Date.parse(`${iso || fallback}T00:00:00Z`);
@@ -180,6 +184,7 @@ export const generateRows = (
     let person: { first: string; last: string } | undefined;
     let place: Place | undefined;
     let pan: string | undefined;
+    let firm: string | undefined;
     /** The row's person, made on first use. */
     const who = () =>
       (person ??= {
@@ -188,9 +193,12 @@ export const generateRows = (
       });
     /** The row's place, made on first use. */
     const where = () => (place ??= pick(PLACES[locale]));
-    /** The row's PAN: three letters, P for a person or C for a company, the initial, four digits and a letter. */
-    const panOf = (kind: "P" | "C") =>
-      (pan ??= `${chars(LETTERS, 3)}${kind}${who().last[0].toUpperCase()}${String(between(1, 9999)).padStart(4, "0")}${chars(LETTERS, 1)}`);
+    /** The row's company, made on first use. */
+    const company = () =>
+      (firm ??= `${who().last} ${pick(COMPANY_SUFFIX[locale])}`);
+    /** The row's PAN: three letters, the kind of holder, the initial, four digits and a letter. */
+    const panOf = () =>
+      (pan ??= `${chars(LETTERS, 3)}${hasCompany ? holderOf(company()) : "P"}${who().last[0].toUpperCase()}${String(between(1, 9999)).padStart(4, "0")}${chars(LETTERS, 1)}`);
     const hasCompany = fields.some(
       (field) => field.type === "company" || field.type === "gstin",
     );
@@ -223,15 +231,16 @@ export const generateRows = (
           case "region":
             return where().region;
           case "postcode": {
-            const { postcode } = where();
-            if (locale === "in") return `${postcode}${digits(3)}`;
+            const { postcode, codes } = where();
+            if (locale === "in")
+              return `${postcode}${String(pick(codes)).padStart(3, "0")}`;
             if (locale === "us") return `${postcode}${digits(2)}`;
-            return `${postcode}${between(1, 20)} ${between(1, 9)}${chars("ABDEFGHJLNPQRSTUWXYZ", 2)}`;
+            return `${postcode}${pick(codes)} ${between(1, 9)}${chars("ABDEFGHJLNPQRSTUWXYZ", 2)}`;
           }
           case "country":
             return COUNTRY[locale];
           case "company":
-            return `${who().last} ${pick(COMPANY_SUFFIX[locale])}`;
+            return company();
           case "job":
             return pick(JOBS);
           case "integer":
@@ -295,11 +304,11 @@ export const generateRows = (
           case "url":
             return `https://${pick(EMAIL_DOMAINS)}/${pick(LOREM)}/${between(1, 9999)}`;
           case "pan":
-            return panOf(hasCompany ? "C" : "P");
+            return panOf();
           case "gstin": {
             const state =
               locale === "in" ? (where().gst ?? "27") : pick(PLACES.in).gst!;
-            const first14 = `${state}${panOf("C")}${between(1, 9)}Z`;
+            const first14 = `${state}${panOf()}${between(1, 9)}Z`;
             return `${first14}${gstinCheckDigit(first14)}`;
           }
           case "upi":
@@ -468,7 +477,7 @@ export const presetFields = (
           max: 500_000,
           decimals: 2,
         },
-        { name: "gst_rate", type: "pick", blank: 0, values: "5, 12, 18, 28" },
+        { name: "gst_rate", type: "pick", blank: 0, values: "5, 18, 40" },
         { name: "hsn_code", type: "pattern", blank: 0, text: "####" },
       ];
   }

@@ -63,6 +63,21 @@ describe("buttonCss", () => {
     }
   });
 
+  it("never lowers the contrast of a gradient under the pointer", () => {
+    const style: ButtonStyle = {
+      ...STYLE,
+      fill: "gradient",
+      color: "#7c3aed",
+      second: "#d80c3e",
+    };
+    const [color, second] = ruleOf(buttonCss(style), ".button:hover").match(
+      /#\w{6}/g,
+    )!;
+    expect(buttonContrast({ ...style, color, second })).toBeGreaterThan(
+      buttonContrast(style),
+    );
+  });
+
   it("pushes the button exactly onto its hard shadow", () => {
     const css = buttonCss({ ...STYLE, shadow: "hard", border: 3 });
     expect(ruleOf(css, ".button")).toContain("5px 5px 0 #1c1917");
@@ -79,10 +94,23 @@ describe("buttonCss", () => {
 describe("button checks", () => {
   it("measures height and contrast", () => {
     expect(buttonHeight(STYLE)).toBe(44);
+    expect(buttonHeight({ ...STYLE, fill: "outline" })).toBe(46);
     expect(buttonContrast(STYLE)).toBeCloseTo(5.47, 2);
     expect(
       buttonContrast({ ...STYLE, fill: "gradient", second: "#ffffff" }),
     ).toBe(1);
+  });
+
+  it("measures a gradient along its whole length", () => {
+    expect(
+      buttonContrast({
+        ...STYLE,
+        fill: "gradient",
+        color: "#07a050",
+        second: "#fe01ec",
+        text: "#000000",
+      }),
+    ).toBeCloseTo(3.64, 1);
   });
 
   it("finds a ring that is visible on white", () => {

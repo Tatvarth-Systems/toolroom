@@ -18,7 +18,7 @@ export const content = defineContent({
     {
       heading: "Factors by product",
       paragraphs: [
-        "PPAC gives the kilolitres in a tonne. The barrels and densities below follow from them, with 158.987 litres to the barrel. One row in PPAC's own table doesn't add up: for furnace oil it prints 6.74 barrels beside 1.0424 KL, which would be 6.56. This page uses the kilolitres.",
+        "PPAC gives the kilolitres in a tonne. The barrels and densities below follow from them, with 158.987 litres to the barrel. Two rows in PPAC's own table don't add up: for furnace oil it prints 6.74 barrels beside 1.0424 KL, which would be 6.56, and for crude oil 7.33 beside 1.170 KL, which would be 7.36. This page uses the kilolitres.",
       ],
       table: {
         caption: "One tonne of each product",

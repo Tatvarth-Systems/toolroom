@@ -72,7 +72,7 @@ export const content = defineContent({
     {
       question: "Can I use it on my phone?",
       answer:
-        "The Gmail app only takes plain text as its own mobile signature. On an iPhone, open an email with your signature, copy it and paste it into the signature settings of Mail.",
+        "In the Gmail app, leave the mobile signature off: it then uses the one you set up on the computer. A mobile signature of its own is plain text. On an iPhone, open an email with your signature, copy it and paste it into the signature settings of Mail.",
     },
     {
       question: "Is it really free?",

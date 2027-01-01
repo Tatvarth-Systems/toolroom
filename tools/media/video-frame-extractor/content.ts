@@ -65,7 +65,7 @@ export const content = defineContent({
     {
       question: "Can I get every single frame?",
       answer:
-        "Up to 500 pictures at a time. Type a short pause, such as 0.04 seconds for 25 pictures a second, and mark a part of up to 20 seconds.",
+        "Of a video with up to 25 frames a second, yes. Type a pause of 0.04 seconds and mark a part of up to 20 seconds, as 500 pictures can be saved at a time. Videos with more frames, such as 30 or 60 a second, lose some of them, since 0.04 is the shortest pause.",
     },
     {
       question: "Why is my picture blurred?",

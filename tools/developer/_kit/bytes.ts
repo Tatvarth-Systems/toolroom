@@ -80,7 +80,11 @@ export const toHex = (bytes: Uint8Array, separator = ""): string =>
 
 /** Reads hex, allowing spaces, commas, colons, dashes, 0x and \x prefixes. */
 export const fromHex = (text: string): Result<Bytes> => {
-  const digits = text.replace(/0x|\\x/gi, "").replace(/[\s,:;-]+/g, "");
+  const digits = text
+    // A single digit with its own prefix is a whole byte: 0x9 is 09.
+    .replace(/(?:0x|\\x)([\da-f])(?![\da-fx])/gi, "0$1")
+    .replace(/0x|\\x/gi, "")
+    .replace(/[\s,:;-]+/g, "");
   const bad = /[^0-9a-f]/iu.exec(digits);
   if (bad) return failure(`"${bad[0]}" isn't a hex digit (0–9 and a–f).`);
   if (digits.length % 2)

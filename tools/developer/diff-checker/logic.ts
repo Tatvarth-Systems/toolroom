@@ -156,6 +156,11 @@ export const compareTexts = (
     notes.push(
       `The ${windows[0] ? "original" : "changed"} text has Windows line endings (CRLF) and the other doesn't.`,
     );
+  else if (
+    left !== right &&
+    left.replace(/\r\n?/g, "\n") === right.replace(/\r\n?/g, "\n")
+  )
+    notes.push("Some lines end differently: with CRLF, LF or CR.");
   if (left && right && /[\r\n]$/.test(left) !== /[\r\n]$/.test(right))
     notes.push(
       `Only the ${/[\r\n]$/.test(left) ? "original" : "changed"} text ends with a line break.`,

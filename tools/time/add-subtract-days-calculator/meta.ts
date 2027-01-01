@@ -29,6 +29,6 @@ export const meta = defineTool({
     "week-number-calculator",
   ],
   addedAt: "2026-12-22",
-  updatedAt: "2026-12-22",
+  updatedAt: "2026-12-30",
   status: "stable",
 });

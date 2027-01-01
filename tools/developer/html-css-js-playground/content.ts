@@ -18,7 +18,7 @@ export const content = defineContent({
     {
       heading: "Why JavaScript waits for Run",
       paragraphs: [
-        "HTML and CSS can't do harm while they are half written, so they update by themselves. A script can: a loop without its end condition would hang the page while you are still typing it. That is why a changed script starts only when you ask.",
+        "HTML and CSS can't do harm while they are half written, so they update by themselves. A script can: a loop without its end condition would hang the page while you are still typing it. That is why changes in the JavaScript box wait for Run. A script tag or an event handler that you write in the HTML box starts by itself, so keep scripts out of there.",
         "If a script does get stuck, the whole tab may stop responding. Close it and open the page again.",
       ],
     },

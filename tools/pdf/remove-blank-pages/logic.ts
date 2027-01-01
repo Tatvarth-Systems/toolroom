@@ -52,7 +52,7 @@ export const inkShare = ({
 /** How much ink a page may have and still count as blank. */
 export const LEVELS = [
   { value: "exact", label: "Only empty pages", most: 0 },
-  { value: "specks", label: "Ignore specks", most: 0.0004 },
+  { value: "specks", label: "Ignore specks", most: 0.00005 },
   { value: "number", label: "Ignore a page number too", most: 0.003 },
 ] as const;
 

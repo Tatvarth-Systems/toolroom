@@ -13,7 +13,7 @@ export const content = defineContent({
       heading: "What you can add",
       paragraphs: [
         "Click with the Text tool and start typing. You choose between three fonts, any size and any color, and a handle at the side of a longer text sets where its lines break. Tick and Cross are ready-made marks for boxes on printed forms. Draw follows your mouse, pen or finger, and boxes, ovals, lines and arrows point at what matters.",
-        "The highlighter snaps to the words you drag over, and the text below stays readable, as with a real marker. Pictures come from a file or from the clipboard: copy a logo or a screenshot, then paste it onto the page.",
+        "The highlighter snaps to the line you drag over, and the text below stays readable, as with a real marker. Pictures come from a file or from the clipboard: copy a logo or a screenshot, then paste it onto the page.",
         "Text you add is real text. It can be searched, selected and copied in the saved file.",
       ],
     },

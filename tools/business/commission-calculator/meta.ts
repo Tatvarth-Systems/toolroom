@@ -25,6 +25,6 @@ export const meta = defineTool({
   icon: HandCoins,
   related: ["tds-calculator", "salary-slip-generator", "margin-calculator"],
   addedAt: "2026-12-17",
-  updatedAt: "2026-12-17",
+  updatedAt: "2026-12-30",
   status: "stable",
 });

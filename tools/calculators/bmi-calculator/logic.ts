@@ -3,8 +3,9 @@ import { roundTo } from "@/lib/money";
 type Band = { name: string; from: number };
 type Scale = { value: string; label: string; bands: readonly Band[] };
 
-// South Asian cut-offs follow the 2009 Indian consensus (overweight from 23, obesity from 25); the
-// international ones are the WHO's. Checked 22 December 2026.
+// South Asian cut-offs follow the 2009 Indian consensus (overweight from 23, obesity from 25); 18.5 and
+// the international ones are the WHO's. The consensus itself starts the healthy range at 18.0. Misra et
+// al. 2025 (PMID 39814628) propose stage 1 obesity from 23. Checked 30 December 2026.
 export const SCALES = [
   {
     value: "asian",

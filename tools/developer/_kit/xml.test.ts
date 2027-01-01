@@ -40,6 +40,12 @@ describe("parseXml", () => {
     expect(problem("hello")).toContain("must start with a tag");
     expect(problem("<a/>x")).toContain("after the end");
     expect(problem("<!-- only -->")).toContain("no element");
+    expect(problem("<a>\u0001</a>")).toContain("U+0001");
+    expect(problem("<a>&#0;</a>")).toContain("doesn't allow");
+    expect(problem("<a>]]></a>")).toContain("]]&gt;");
+    expect(problem("<?xml?><a/>")).toContain("needs a version");
+    expect(problem("<? x?><a/>")).toContain("needs a name");
+    expect(problem("<!DOCTYPE a><!DOCTYPE a><a/>")).toContain("only one");
     expect(problem("<a".repeat(3))).toContain("inside the <a> tag");
   });
 

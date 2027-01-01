@@ -53,6 +53,15 @@ export const readBytes = (text: string, format: ByteFormat): Result<Bytes> => {
     .match(base === 2 ? /[^01]/u : base === 8 ? /[^0-7]/u : /[^0-9]/u);
   if (bad)
     return failure(`"${bad[0]}" isn't allowed here. Use the digits ${digits}.`);
+  // Groups of seven are fine when all are, but one short group among bytes has lost a digit.
+  const short =
+    base === 2 &&
+    groups.some(({ length }) => length >= 8) &&
+    groups.find(({ length }) => length < 8);
+  if (short)
+    return failure(
+      `"${short}" has ${short.length} digits and the others have 8. A digit may be missing.`,
+    );
   const parts: string[] = [];
   for (const group of groups) {
     if (width && group.length > width) {

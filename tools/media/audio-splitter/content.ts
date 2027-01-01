@@ -44,7 +44,7 @@ export const content = defineContent({
     {
       heading: "Names and numbers",
       paragraphs: [
-        "Parts are called recording-01, recording-02 and so on, with as many zeros as needed, so every player sorts them correctly. Each one also carries its track number. Artist, album and cover of the original are copied into all parts. To give the tracks real titles, open them together in the [MP3 Tag Editor](/tools/mp3-tag-editor).",
+        "Parts are called recording-01, recording-02 and so on, with as many zeros as needed, so every player sorts them correctly. Each one also carries its track number. Artist, album and cover of the original are copied into all parts, though a WAV can't hold a cover. To give the tracks real titles, open them together in the [MP3 Tag Editor](/tools/mp3-tag-editor).",
       ],
     },
     {

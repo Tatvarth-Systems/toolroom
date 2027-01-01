@@ -59,6 +59,35 @@ describe("scaling", () => {
   });
 });
 
+describe("amounts in two parts", () => {
+  it.each([
+    ["1-1/2 cups sugar", 2, "3 cups sugar"],
+    ["1-½ cups sugar", 2, "3 cups sugar"],
+    ["1 cup + 2 tbsp flour", 2, "2 1/4 cups flour"],
+    ["1 cup plus 2 tablespoons flour", 2, "2 1/4 cups flour"],
+    ["1 lb 2 oz beef", 2, "2 lb 4 oz beef"],
+    ["1 lb 2 oz beef", 0.5, "9 oz beef"],
+    ["500g/1lb 2oz flour", 2, "1 kg / 2 lb 4 oz flour"],
+    ["1 stick + 1 tbsp butter", 2, "2 sticks + 2 tbsp butter"],
+    ["1/2-3/4 cup milk", 2, "1 cup to 1 1/2 cups milk"],
+    ["2 x 400g tins tomatoes", 2, "4 x 400g tins tomatoes"],
+    ["1/4 tsp salt", 0.5, "1/8 tsp salt"],
+    ["1/8 tsp salt", 0.25, "a pinch of salt"],
+  ])("scales %s by %d", (text, factor, wanted) =>
+    expect(line(text, factor)).toBe(wanted),
+  );
+  it.each(["350 F oven", "180C oven", "9x13 inch pan", "9-inch round tin"])(
+    "leaves %s alone",
+    (text) => expect(scaleLine(text, 2)).toEqual({ text, changed: false }),
+  );
+  it("keeps foods it can't weigh as volumes", () => {
+    expect(findIngredient("cooked rice")).toBeUndefined();
+    expect(findIngredient("cooked brown rice")).toBeUndefined();
+    expect(findIngredient("coconut sugar")).toBeUndefined();
+    expect(findIngredient("uncooked rice")?.id).toBe("rice");
+  });
+});
+
 describe("changing units", () => {
   it("weighs dry goods and measures liquids", () => {
     expect(line("2 cups all-purpose flour", 1, "metric")).toBe(

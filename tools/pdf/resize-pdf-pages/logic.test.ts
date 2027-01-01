@@ -98,6 +98,28 @@ describe("resizePages", () => {
     expect(boxes).toContainEqual([20, 20, 100, 100]);
   });
 
+  it("reaches the wanted size on pages with larger units", async () => {
+    const source = await makePdf({ pages: 1 });
+    source.getPage(0).node.set(name("UserUnit"), source.context.obj(2));
+    const change = changePaper(
+      { width: 400, height: 600 },
+      {
+        paper: { width: 400, height: 600 },
+        matchPage: true,
+        fit: "whole",
+        margin: 0,
+      },
+    );
+    const [{ data }] = await resizePages({
+      source: { file: new Blob([await source.save()]) },
+      pages: [change],
+      name: "out.pdf",
+    });
+    const made = await openDocument({ file: new Blob([data]) });
+    expect(made.getPage(0).getSize()).toEqual({ width: 400, height: 600 });
+    expect(made.getPage(0).node.has(name("UserUnit"))).toBe(false);
+  });
+
   it("moves link targets with the content", async () => {
     const document = await makePdf({ pages: 2 });
     const { context } = document;

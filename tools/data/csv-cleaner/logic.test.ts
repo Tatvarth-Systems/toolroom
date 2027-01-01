@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import {
+  applyAction,
   buildPattern,
   cleanTable,
   fixInvisible,
@@ -158,6 +159,32 @@ describe("cleanTable", () => {
 });
 
 describe("helpers", () => {
+  it("keeps long numbers, time zones and joined letters", () => {
+    expect(applyAction("₹1,23,45,678.50", "number", "dmy")).toBe("12345678.5");
+    expect(applyAction("12345678901234567890", "number", "dmy")).toBe(
+      "12345678901234567890",
+    );
+    expect(applyAction("2026-01-31T22:30:00Z", "date", "dmy")).toBe(
+      "2026-01-31 22:30:00Z",
+    );
+    expect(applyAction("2026-01-31", "date", "dmy")).toBe("2026-01-31");
+    for (const text of [
+      "र्\u200Dय",
+      "क्\u200Cष",
+      "می\u200Cروم",
+      "👨\u200D👩\u200D👧",
+      "❤️\u200D🔥",
+    ])
+      expect(fixInvisible(text)).toBe(text);
+    expect(fixInvisible("Delhi\u200D\u200C")).toBe("Delhi");
+  });
+
+  it("doesn't join two phone numbers", () => {
+    expect(phoneDigits("98450 12345 / 91234 56789")).toBeNull();
+    expect(phoneDigits("(+91) 98450 12345")).toBe("+919845012345");
+    expect(phoneDigits("0664/1234567")).toBe("06641234567");
+  });
+
   it("changes case", () => {
     expect(titleCase("MARY-JANE o'neil (DELHI)")).toBe(
       "Mary-Jane O'neil (Delhi)",

@@ -21,6 +21,8 @@ export type CsvParseResult = {
   /** 1-based line on which each row starts, for pointing at problems. */
   lines: number[];
   issues: CsvIssue[];
+  /** Lines with a quote in the middle of a cell that isn't quoted, such as 5" pipe. */
+  bareQuotes: number[];
 };
 
 export type CsvWriteOptions = {
@@ -54,9 +56,11 @@ const parseWith = (
   const rows: string[][] = [];
   const lines: number[] = [];
   const issues: CsvIssue[] = [];
+  const bareQuotes: number[] = [];
   let row: string[] = [];
   let field = "";
   let quoted = false;
+  let wasQuoted = false;
   let fieldStarted = false;
   let line = 1;
   let rowLine = 1;
@@ -73,6 +77,7 @@ const parseWith = (
     row = [];
     field = "";
     fieldStarted = false;
+    wasQuoted = false;
   };
 
   while (i < text.length && rows.length < maxRows) {
@@ -115,6 +120,7 @@ const parseWith = (
     }
     if (char === '"' && field === "") {
       quoted = true;
+      wasQuoted = true;
       fieldStarted = true;
       i += 1;
       continue;
@@ -122,6 +128,7 @@ const parseWith = (
     if (char === delimiter) {
       row.push(field);
       field = "";
+      wasQuoted = false;
       fieldStarted = true;
       i += 1;
       continue;
@@ -133,6 +140,8 @@ const parseWith = (
       rowLine = line;
       continue;
     }
+    if (char === '"' && !wasQuoted && bareQuotes.at(-1) !== line)
+      bareQuotes.push(line);
     field += char;
     fieldStarted = true;
     i += 1;
@@ -147,7 +156,7 @@ const parseWith = (
   }
   if (rows.length < maxRows && (field !== "" || row.length > 0 || fieldStarted))
     endRow();
-  return { rows, lines, issues };
+  return { rows, lines, issues, bareQuotes };
 };
 
 /** Guesses the separator by finding the one that splits the first rows into the same, largest number of cells. */
@@ -165,7 +174,9 @@ export const detectDelimiter = (text: string): Delimiter => {
     const widest = Math.max(0, ...counts);
     if (widest < 2) continue;
     const consistent = counts.filter((count) => count === widest).length;
-    const score = widest * (consistent / counts.length);
+    // A separator that is missing from the header row is more likely part of the values, such as a decimal comma.
+    const score =
+      widest * (consistent / counts.length) * (counts[0] === widest ? 1 : 0.25);
     if (score > best.score) best = { delimiter, score };
   }
   return best.delimiter;
@@ -189,7 +200,7 @@ export const parseCsv = (
 
 /** Returns whether a cell would be read as a formula by Excel, Sheets or LibreOffice. */
 export const looksLikeFormula = (cell: string): boolean =>
-  /^[=+\-@\t\r]/.test(cell) && !NUMBER_LIKE.test(cell);
+  /^[=+\-@\t\r\n＝＋－＠]/.test(cell) && !NUMBER_LIKE.test(cell);
 
 /** Writes one cell, quoting and guarding it as asked. */
 const writeCell = (

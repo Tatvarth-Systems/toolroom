@@ -3,6 +3,7 @@ import {
   PDFDict,
   PDFHexString,
   PDFRawStream,
+  PDFStream,
   PDFString,
   type PDFContext,
   type PDFObject,
@@ -17,6 +18,7 @@ import {
 } from "../_kit/document";
 import { registerJpeg, type PicturePage } from "../_kit/picture-pages";
 import { name, readStructure } from "../_kit/structure";
+import { dropPinnedFiles } from "../_kit/trim-resources";
 import { plain } from "./find";
 
 export type RedactInput = {
@@ -45,7 +47,7 @@ const readHiddenTexts = (context: PDFContext): string[] => {
 };
 
 /** Notes of programs that can hold an older state of a page. */
-const NOTES = ["Metadata", "PieceInfo", "Thumb"];
+const NOTES = ["Metadata", "PieceInfo", "Thumb", "AF"];
 
 /** Builds a new file in which some pages are pictures. Nothing of the old pages comes along, and nothing that describes the file. */
 export const redactPdf = async ({
@@ -65,11 +67,11 @@ export const redactPdf = async ({
         ? { blank: true, width: picture.width, height: picture.height }
         : { source: 0, page };
     }),
-    { withoutBookmarks: !keepBookmarks },
+    { withoutBookmarks: !keepBookmarks, strict: true },
   );
   const { context } = document;
   document.getPages().forEach(({ node }, index) => {
-    for (const key of NOTES) node.delete(name(key));
+    dropPinnedFiles(context, node);
     const picture = pictures.get(index);
     if (!picture) return;
     const { jpeg, width, height } = picture;
@@ -84,6 +86,12 @@ export const redactPdf = async ({
       ),
     );
   });
+  // Pictures and forms on the other pages can carry notes too.
+  for (const [, object] of context.enumerateIndirectObjects()) {
+    const dict = object instanceof PDFStream ? object.dict : object;
+    if (dict instanceof PDFDict)
+      for (const key of NOTES) dict.delete(name(key));
+  }
   delete context.trailerInfo.Info;
   const file = { name: fileName, data: await saveDocument(document) };
   // Saving throws away what nothing uses, so what is left now is in the file.

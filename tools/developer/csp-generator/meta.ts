@@ -27,6 +27,6 @@ export const meta = defineTool({
   icon: ShieldCheck,
   related: ["html-css-js-playground", "hash-generator", "http-status-codes"],
   addedAt: "2026-12-22",
-  updatedAt: "2026-12-22",
+  updatedAt: "2026-12-30",
   status: "stable",
 });

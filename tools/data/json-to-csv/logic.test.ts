@@ -23,6 +23,21 @@ const convert = (value: unknown, overrides: Partial<JsonToCsvOptions> = {}) => {
 };
 
 describe("jsonToCsv", () => {
+  it("keeps every digit, and the other fields of an object with a list", () => {
+    /** Converts JSON text with the default options. */
+    const text = (json: string) => {
+      const result = jsonToCsv(json, options);
+      return result.ok ? result.output : result.error.message;
+    };
+    expect(text('[{"id":12345678901234567890,"p":2450.00,"l":[1.0]}]')).toBe(
+      "id,p,l\r\n12345678901234567890,2450.00,1.0",
+    );
+    expect(text('{"id":1,"name":"x","tags":["a","b"]}')).toBe(
+      "id,name,tags\r\n1,x,a; b",
+    );
+    expect(text('{"my.data":[{"a":1},{"a":2}]}')).toBe("a\r\n1\r\n2");
+  });
+
   it("writes one row per object with columns in first-seen order", () => {
     expect(
       convert([
@@ -81,10 +96,11 @@ describe("findRowSources and pickRowSource", () => {
       items: [{ id: 1 }, { id: 2 }],
     });
     expect(sources).toEqual([
-      { path: "tags", count: 3, objects: false },
-      { path: "items", count: 2, objects: true },
+      { path: "", keys: [], count: 1, objects: true },
+      { path: "tags", keys: ["tags"], count: 3, objects: false },
+      { path: "items", keys: ["items"], count: 2, objects: true },
     ]);
-    expect(pickRowSource(sources)).toBe("items");
+    expect(pickRowSource(sources)?.path).toBe("items");
   });
 });
 

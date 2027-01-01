@@ -11,15 +11,15 @@ export const content = defineContent({
     {
       heading: "Why not just open the CSV in Excel?",
       paragraphs: [
-        "Double-clicking a CSV file lets Excel guess what each value is, and its guesses change your data. PIN codes and phone numbers lose their leading zeros, so `011234` becomes `11234`. Long numbers such as card, account or GSTIN-like IDs turn into `1.23E+15` and lose their last digits. Text that looks like a date, such as a product code `3-4`, becomes a date. On some computers Excel also reads the file with the wrong encoding or the wrong separator, so ₹ turns into odd symbols or every row lands in one column.",
+        "Double-clicking a CSV file lets Excel guess what each value is, and its guesses change your data. PIN codes and phone numbers lose their leading zeros, so `011234` becomes `11234`. Long numbers such as card and account numbers turn into `1.23E+15` and lose their last digits. Text that looks like a date, such as a product code `3-4`, becomes a date. On some computers Excel also reads the file with the wrong encoding or the wrong separator, so ₹ turns into odd symbols or every row lands in one column.",
         "Converting to `.xlsx` first avoids all of that, because each cell is stored with a definite type before Excel ever sees it. You also get a single file that opens the same way for everyone you send it to, on Windows, Mac, Google Sheets, LibreOffice and Numbers.",
       ],
     },
     {
       heading: "How values are stored",
       paragraphs: [
-        "With Store numbers, dates and true / false as values ticked, a cell becomes a real Excel number only when it is a plain number: no leading zeros, no grouping commas and no more than 15 digits, which is all Excel can hold exactly. ISO dates such as `2026-01-31` become real dates you can sort and filter, and `true` and `false` become Excel's TRUE and FALSE. Everything else is stored as text, exactly as written. Untick the option to store every cell as text.",
-        "Text that starts with `=`, such as `=SUM(A1:A9)`, is stored as text and never as a formula, so a CSV that came from a web form can't run anything when the workbook is opened.",
+        "With Store numbers, dates and true / false as values ticked, a cell becomes a real Excel number only when it is a plain number: no leading zeros, no grouping commas, no exponent (`12E3` is usually a code) and no more than 15 digits, which is all Excel can hold exactly. ISO dates such as `2026-01-31` become real dates you can sort and filter (Excel has none before 1900, so older ones stay text), and `true` and `false` become Excel's TRUE and FALSE. Everything else is stored as text, exactly as written. Untick the option to store every cell as text.",
+        "Text that starts with `=`, such as `=SUM(A1:A9)`, is stored as text and never as a formula, so a CSV that came from a web form can't run anything when the workbook is opened. A sheet holds at most 1,048,576 rows and 16,384 columns, and a cell 32,767 characters; the page tells you when your data is larger.",
       ],
       table: {
         caption: "How cells are stored with type detection on",

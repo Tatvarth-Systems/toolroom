@@ -4,7 +4,7 @@ export const content = defineContent({
   howTo: [
     "Drop the PDF that is too large onto the box.",
     "Type the limit you were given, or press one of the common ones, such as 200 KB.",
-    "Press Make it fit. The tool tries several settings and keeps the best one that fits.",
+    "Press Make it fit. The tool tries several settings and keeps a good one that fits.",
     "Compare the pages with your original, above all signatures and small print.",
     "If the limit is still out of reach, allow pages as pictures and try once more.",
     "Press Download PDF and upload the file where it is needed.",
@@ -14,7 +14,7 @@ export const content = defineContent({
       heading: "For forms that say “maximum 200 KB”",
       paragraphs: [
         "Exam boards, job portals, visa forms and banks set limits that have little to do with how scanners and phones work. One photographed certificate can be 4 MB while the form takes 200 KB. Usual compressors offer low, medium and high, so you try, look at the size and try again.",
-        "Here you give the number and the tool does the trying. It has some twenty combinations of sharpness and picture quality to choose from, closes in on the best one that stays below your limit, and measures the finished file before it says that it fits.",
+        "Here you give the number and the tool does the trying. It has some twenty combinations of sharpness and picture quality to choose from, closes in on the best one that stays below your limit (in files with many pictures it judges by a part of them), and measures the finished file before it says that it fits.",
       ],
     },
     {

@@ -6,6 +6,7 @@ import {
   numbersCsv,
   numberStats,
   writeNumber,
+  writeStat,
   type NumberOptions,
 } from "./logic";
 
@@ -19,6 +20,17 @@ Rice 5kg ₹450
 Delivery -₹50 off`;
 
 describe("extractNumbers", () => {
+  it("totals small and very many numbers", () => {
+    expect(numberStats([0.001, 0.002])?.sum).toBe(0.003);
+    expect(numberStats([1e-7, 2e-7])?.sum).toBe(3e-7);
+    expect(writeStat(0.003)).toBe("0.003");
+    expect(writeStat(10 / 3, true)).toBe("3.3333");
+    expect(numberStats(Array<number>(300_000).fill(1))).toMatchObject({
+      sum: 300_000,
+      max: 1,
+    });
+  });
+
   it("finds numbers with their lines, written forms and values", () => {
     const { numbers } = extract(BILL);
     expect(numbers.map((n) => [n.value, n.text, n.line])).toEqual([

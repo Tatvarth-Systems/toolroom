@@ -49,7 +49,7 @@ export const content = defineContent({
     {
       heading: "Fence posts, footings and steps",
       paragraphs: [
-        "For a fence, choose Post hole. A hole 10 inches wide and 30 inches deep around a 4×4 post, which measures 3.5 inches, takes 1.15 cubic feet. That is four bags of 50 lb, or two of 80 lb. A long footing is a slab too: enter its length, its width and its depth as the thickness.",
+        "For a fence, choose Post hole. A hole 10 inches wide and 30 inches deep around a 4×4 post, which measures 3.5 inches, takes 1.15 cubic feet. With 10% extra, that is four bags of 50 lb, or three of 80 lb. A long footing is a slab too: enter its length, its width and its depth as the thickness.",
         "Steps are counted as solid concrete. Builders often fill the middle with rubble or compacted stone, which can save a good part of it. How thick a slab must be, how deep a footing goes and whether it needs steel depends on the load, the soil and the frost where you live. Check the local building rules before you dig.",
       ],
     },

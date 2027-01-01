@@ -76,7 +76,7 @@ export const content = defineContent({
     {
       question: "Is it safe for ID photos and documents?",
       answer:
-        "The picture stays on your device, because your browser does the work. You can disconnect from the internet once the page has loaded and it still works.",
+        "The picture stays on your device, because your browser does the work. You can disconnect from the internet once the page has loaded and it still works. Only HEIC photos need a reader that is loaded with the first one.",
     },
   ],
 });

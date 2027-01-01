@@ -26,6 +26,6 @@ export const meta = defineTool({
   icon: SplitSquareHorizontal,
   related: ["file-joiner", "zip-splitter", "split-pdf", "csv-splitter"],
   addedAt: "2026-12-24",
-  updatedAt: "2026-12-24",
+  updatedAt: "2026-12-30",
   status: "stable",
 });

@@ -51,6 +51,37 @@ describe("findings", () => {
     expect(worst(report.findings)).toBeUndefined();
   });
 
+  it("doesn't believe results that a sender wrote further down", () => {
+    const forged =
+      "mx.a.example; spf=pass; dkim=pass; dmarc=pass header.from=pay.example";
+    const real =
+      "mx.a.example; spf=fail; dkim=none; dmarc=fail header.from=pay.example";
+    for (const more of [
+      `Authentication-Results: ${forged}\n`,
+      `X-Mailer: a\nAuthentication-Results: ${forged}\n`,
+    ]) {
+      const report = readEmail(
+        `Authentication-Results: ${real}\n${more}From: a@pay.example`,
+      )!;
+      expect(report.checks.map(({ result }) => result)).toEqual([
+        "fail",
+        "none",
+        "fail",
+      ]);
+    }
+  });
+
+  it("joins the lines of a server that writes one per check", () => {
+    const report = readEmail(
+      "Authentication-Results: mx.a.example; dmarc=pass header.from=pay.example\nAuthentication-Results: mx.a.example; dkim=pass header.d=pay.example\nFrom: a@pay.example",
+    )!;
+    expect(report.checks.map(({ result }) => result)).toEqual([
+      "missing",
+      "pass",
+      "pass",
+    ]);
+  });
+
   it("reads Outlook results, which don't name the server", () => {
     const { checks } = mail(
       "a@shop.example",

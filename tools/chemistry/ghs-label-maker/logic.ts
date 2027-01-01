@@ -65,15 +65,14 @@ export const signalOf = (hazards: readonly Hazard[]): SignalWord | undefined =>
     ? "Danger"
     : hazards.find(({ signal }) => signal)?.signal;
 
-/** Acute toxicity that is harmful, not fatal or toxic. */
+/** Acute toxicity that is harmful, not fatal or toxic; the only case in which the skull replaces the mark in the US. */
 const HARMFUL = /^H3[013]2$/;
 const SKIN_OR_EYE = /^H3(15|19|20)$/;
 
 /**
- * Picks the red diamonds, each once. The exclamation mark gives way as the UN and US rules say
- * (29 CFR 1910.1200, C.2.1): to the skull for acute toxicity, to corrosion for skin and eye
- * irritation, and to the health hazard sign for skin allergy and irritation if that sign is there
- * because of allergy by breathing.
+ * Picks the red diamonds, each once. The exclamation mark gives way as the UN (1.4.10.5.3.1) and the EU
+ * (CLP, article 26) say: to the skull always, to corrosion for skin and eye irritation, and to the health
+ * hazard sign for skin allergy and irritation if that sign is there because of allergy by breathing.
  */
 export const pictogramsOf = (hazards: readonly Hazard[]): SymbolNumber[] => {
   const all = new Set(hazards.flatMap(({ pictograms }) => pictograms));
@@ -81,11 +80,26 @@ export const pictogramsOf = (hazards: readonly Hazard[]): SymbolNumber[] => {
   /** Tells whether a hazard still needs its exclamation mark. */
   const needsMark = ({ code, pictograms }: Hazard) =>
     pictograms.includes(7) &&
-    !(HARMFUL.test(code) && all.has(6)) &&
+    !all.has(6) &&
     !(SKIN_OR_EYE.test(code) && (all.has(5) || allergy)) &&
     !(code === "H317" && allergy);
   if (!hazards.some(needsMark)) all.delete(7);
   return [...all].sort((one, other) => one - other);
+};
+
+/**
+ * Tells whether a US label needs the exclamation mark beside the skull. There the skull only replaces it for
+ * acute toxicity (29 CFR 1910.1200, C.2.1), so an irritant keeps both.
+ */
+export const needsMarkInUs = (hazards: readonly Hazard[]): boolean => {
+  const rest = hazards.filter(({ code }) => !HARMFUL.test(code));
+  const isSkull = rest.some(({ pictograms }) => pictograms.includes(6));
+  return (
+    isSkull &&
+    pictogramsOf(
+      rest.filter(({ pictograms }) => !pictograms.includes(6)),
+    ).includes(7)
+  );
 };
 
 /** Statements to offer first, the most urgent ones ahead. */
@@ -129,7 +143,7 @@ export const suggestAdvice = (hazards: readonly Hazard[]): string[] => {
 export const labelText = (text: string): string =>
   text
     .replace(/\s*\[[^\]]*\]/g, "")
-    .replace(/\/\.\.\./g, "")
+    .replace(/\/\.\.\.(?!\s*(?:°F|lbs))/g, "")
     .replace(/\s+/g, " ")
     .trim()
     .replace(/([^.])$/, "$1.");
@@ -274,12 +288,15 @@ const layOut = (
   return { svg: parts.join(""), isRoomy: y <= height - pad + 0.01 };
 };
 
-/** Side that the EU aims for: a fifteenth of the label for each diamond, up to a practical size. */
+/** Side that the EU aims for, in whole mm: a fifteenth of the label for each diamond, up to a practical size. */
 export const usualSide = ({
   width,
   height,
 }: Pick<LabelStock, "width" | "height">): number =>
-  Math.min(46, Math.max(LEAST_SIDE, Math.sqrt((width * height) / 15)));
+  Math.min(
+    46,
+    Math.max(LEAST_SIDE, Math.round(Math.sqrt((width * height) / 15))),
+  );
 
 /** Draws a label, with letters and signs as large as the space allows. */
 export const drawLabel = (

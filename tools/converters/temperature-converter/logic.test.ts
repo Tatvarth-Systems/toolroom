@@ -79,3 +79,8 @@ describe("temperature rules", () => {
     expect(measure?.value).toBeCloseTo(-40, 9);
   });
 });
+
+it("gives a clean zero at the freezing point", () => {
+  expect(between(32, "f", "c")).toBe(0);
+  expect(between(491.67, "r", "c")).toBe(0);
+});

@@ -63,7 +63,7 @@ export const content = defineContent({
     {
       question: "Does editing reduce the quality?",
       answer:
-        "The number of pixels stays the same unless you crop. JPG and WebP are compressed once when you download, at high quality. Choose PNG if you want to edit the file again later.",
+        "The number of pixels stays the same unless you crop or straighten. JPG and WebP are compressed once when you download, at high quality. Choose PNG if you want to edit the file again later.",
     },
     {
       question: "Can I undo a change?",

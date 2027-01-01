@@ -68,7 +68,7 @@ export const content = defineContent({
     {
       question: "Should I use UUID v4 or v7?",
       answer:
-        "Use v7 for database keys, because it keeps the index in time order. Use v4 when the ID is visible to others and shouldn't reveal when it was made.",
+        "Use v7 for database keys, because it keeps the index in time order. SQL Server is the exception: it sorts `uniqueidentifier` by the last bytes first, which are random in v7. Use v4 when the ID is visible to others and shouldn't reveal when it was made.",
     },
     {
       question: "Are these IDs unique to me?",

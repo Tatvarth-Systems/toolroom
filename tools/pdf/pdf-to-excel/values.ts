@@ -19,8 +19,17 @@ export type ValueOptions = {
 /** Longer digits are account and reference numbers, which a spreadsheet would round or show as 1.2E+15. */
 const MOST_DIGITS = 11;
 
-const CURRENCY = /^(₹|Rs\.?|INR|\$|USD|€|EUR|£|GBP)\s*/i;
-const SIGNS: Record<string, string> = { "₹": "₹", $: "$", "€": "€", "£": "£" };
+const CODES = String.raw`₹|Rs\.?|INR|US\$|\$|USD|€|EUR|£|GBP|¥|JPY|CHF|AED|AUD|CAD|SGD`;
+const CURRENCY = new RegExp(`^(${CODES})\\s*`, "i");
+/** In many countries the currency stands behind the amount. */
+const CURRENCY_BEHIND = new RegExp(`(?<=\\d)\\s*(${CODES})$`, "i");
+const SIGNS: Record<string, string> = {
+  "₹": "₹",
+  $: "$",
+  "€": "€",
+  "£": "£",
+  "¥": "¥",
+};
 
 /** An amount with the mark for credit or debit behind it. */
 const MARKED = /^(.*\d.*?)\s*(cr|dr)\.?$/i;
@@ -54,6 +63,8 @@ export const readNumber = (
     rest = rest.slice(currency[0].length);
     strip();
   }
+  const behind = currency ? null : CURRENCY_BEHIND.exec(rest);
+  if (behind) rest = rest.slice(0, behind.index);
   const isShare = /\d\s*%$/.test(rest);
   if (isShare) rest = rest.replace(/\s*%$/, "");
   // Accounting programs print the minus behind the amount.
@@ -73,7 +84,14 @@ export const readNumber = (
   const symbol = currency && SIGNS[currency[1]];
   return isShare
     ? { value: Number((value / 100).toPrecision(12)), format: `0${places}%` }
-    : { value: value || 0, format: symbol ? `"${symbol}"${base}` : base };
+    : {
+        value: value || 0,
+        format: symbol
+          ? `"${symbol}"${base}`
+          : behind && SIGNS[behind[1]]
+            ? `${base} "${SIGNS[behind[1]]}"`
+            : base,
+      };
 };
 
 /** Finds out whether amounts are written like 1,234.56 or like 1.234,56. */
@@ -81,8 +99,9 @@ export const guessDecimal = (tables: readonly string[][][]): Decimal => {
   let [points, commas] = [0, 0];
   for (const cell of tables.flat(2)) {
     if (!/\d/.test(cell)) continue;
-    if (/\d\.\d{2}\)?\s*(?:cr|dr|-)?\.?$/i.test(cell)) points += 1;
-    else if (/\d,\d{2}\)?\s*(?:cr|dr|-)?\.?$/i.test(cell)) commas += 1;
+    const amount = cell.trim().replace(CURRENCY_BEHIND, "");
+    if (/\d\.\d{2}\)?\s*(?:cr|dr|-)?\.?$/i.test(amount)) points += 1;
+    else if (/\d,\d{2}\)?\s*(?:cr|dr|-)?\.?$/i.test(amount)) commas += 1;
   }
   return commas > points ? "," : ".";
 };

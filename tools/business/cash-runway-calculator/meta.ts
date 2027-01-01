@@ -29,6 +29,6 @@ export const meta = defineTool({
     "msme-interest-calculator",
   ],
   addedAt: "2026-12-17",
-  updatedAt: "2026-12-17",
+  updatedAt: "2026-12-30",
   status: "stable",
 });

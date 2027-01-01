@@ -4,6 +4,7 @@ import {
   parseColor,
   readableOn,
   round,
+  type Color,
 } from "@/lib/color";
 
 import { fade, px } from "../_kit/css";
@@ -35,9 +36,16 @@ const LINE_HEIGHT = 1.25;
 const DEPTH = 5;
 const WHITE = parseColor("#ffffff")!;
 
+/** Returns the width of the border. An outline always has one. */
+const borderWidth = ({ fill, border }: ButtonStyle): number =>
+  fill === "outline" ? Math.max(1, border) : border;
+
 /** Returns the height of the finished button in pixels. */
 export const buttonHeight = (style: ButtonStyle): number =>
-  round(style.fontSize * LINE_HEIGHT + 2 * (style.paddingY + style.border), 1);
+  round(
+    style.fontSize * LINE_HEIGHT + 2 * (style.paddingY + borderWidth(style)),
+    1,
+  );
 
 /** Changes a color under the pointer, always away from the text so that contrast only grows. */
 const hovered = (color: string, text: string): string =>
@@ -45,6 +53,22 @@ const hovered = (color: string, text: string): string =>
     color,
     luminance(parseColor(text)!) > luminance(parseColor(color)!) ? -0.07 : 0.07,
   );
+
+/** How many points between the two colors of a gradient are measured. */
+const GRADIENT_POINTS = 32;
+
+/** Returns the lowest contrast between a text and any part of a gradient, whose middle can be worse than both ends. */
+const gradientContrast = (first: Color, second: Color, text: Color): number => {
+  let lowest = Infinity;
+  for (let point = 0; point <= GRADIENT_POINTS; point += 1) {
+    const share = point / GRADIENT_POINTS;
+    const [r, g, b] = (["r", "g", "b"] as const).map(
+      (channel) => first[channel] + (second[channel] - first[channel]) * share,
+    );
+    lowest = Math.min(lowest, contrastRatio(text, { r, g, b, alpha: 1 }));
+  }
+  return lowest;
+};
 
 /** Returns the lowest contrast between text and button, at rest and under the pointer. An outline is measured on a white page. */
 export const buttonContrast = (style: ButtonStyle): number => {
@@ -56,10 +80,7 @@ export const buttonContrast = (style: ButtonStyle): number => {
       contrastRatio(color, parseColor(readableOn(color))!),
     );
   return style.fill === "gradient"
-    ? Math.min(
-        contrastRatio(text, color),
-        contrastRatio(text, parseColor(style.second)!),
-      )
+    ? gradientContrast(color, parseColor(style.second)!, text)
     : contrastRatio(text, color);
 };
 
@@ -115,7 +136,7 @@ export const buttonCss = (style: ButtonStyle, selector = ".button"): string => {
   const { fill, color, text, shadow } = style;
   const outline = fill === "outline";
   const { rest, lifted, pressed } = shadowStates(style);
-  const border = outline ? Math.max(1, style.border) : style.border;
+  const border = borderWidth(style);
   const background = {
     solid: color,
     gradient: `linear-gradient(135deg, ${color}, ${style.second})`,
@@ -146,11 +167,12 @@ export const buttonCss = (style: ButtonStyle, selector = ".button"): string => {
       Boolean(rest) && `box-shadow: ${rest}`,
       "cursor: pointer",
       "transition: 0.15s ease-out",
-      "transition-property: background-color, color, filter, transform, box-shadow",
+      "transition-property: background-color, color, transform, box-shadow",
     ]),
     rule(`${selector}:hover`, [
       fill === "solid" && `background: ${hovered(color, text)}`,
-      fill === "gradient" && "filter: saturate(1.25)",
+      fill === "gradient" &&
+        `background: linear-gradient(135deg, ${hovered(color, text)}, ${hovered(style.second, text)})`,
       outline && `color: ${readableOn(parseColor(color)!)}`,
       outline && `background: ${color}`,
       style.lift && `transform: ${up}`,

@@ -170,15 +170,17 @@ const CsvJoin = () => {
             />
             {kind !== "left-only" && kind !== "right-only" && (
               <>
-                <SegmentedControl
-                  label="When B has the key more than once"
-                  value={matches}
-                  options={[
-                    { value: "first", label: "First match" },
-                    { value: "all", label: "Every match" },
-                  ]}
-                  onChange={setMatches}
-                />
+                {kind !== "full" && (
+                  <SegmentedControl
+                    label="When B has the key more than once"
+                    value={matches}
+                    options={[
+                      { value: "first", label: "First match" },
+                      { value: "all", label: "Every match" },
+                    ]}
+                    onChange={setMatches}
+                  />
+                )}
                 <Checkbox
                   label="Add a Found in B column"
                   checked={flag}

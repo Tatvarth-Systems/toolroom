@@ -41,7 +41,7 @@ export const content = defineContent({
     {
       heading: "Watch the clock changes",
       paragraphs: [
-        "India doesn't change its clocks, but Europe and North America do, and not on the same day. A weekly call fixed at 8:00 pm in India will move by an hour in New York in March and again in November. Check the date of the next call here in those weeks.",
+        "India doesn't change its clocks, but Europe and most of North America do, and not on the same day. A weekly call fixed at 8:00 pm in India will move by an hour in New York in March and again in November. Check the date of the next call here in those weeks.",
         "Also look at the weekday. Friday evening in California is already Saturday in India. The table marks any place that is on another day, and treats Saturday and Sunday as days off. In some countries the weekend is Friday and Saturday, so check those yourself.",
       ],
     },

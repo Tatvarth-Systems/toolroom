@@ -315,6 +315,8 @@ const readRun = (words: readonly string[]): Result<Read> => {
       ...Object.values((service.environment ?? {}) as object),
       ...Object.values((service.labels ?? {}) as object),
       ...command,
+      entrypoint ?? "",
+      JSON.stringify(service.healthcheck ?? ""),
     ].some((text) => String(text).includes("$"))
   )
     notes.push(

@@ -25,6 +25,6 @@ export const meta = defineTool({
   icon: ShoppingBasket,
   related: ["discount-calculator", "percentage-calculator", "weight-converter"],
   addedAt: "2026-12-22",
-  updatedAt: "2026-12-22",
+  updatedAt: "2026-12-30",
   status: "stable",
 });

@@ -99,6 +99,23 @@ describe("Canada", () => {
     expect(publicHolidays(region, 2027)).toHaveLength(count),
   );
 
+  it("moves Canada Day and Quebec's holiday from a Sunday to Monday", () => {
+    // Both are Sundays in 2029.
+    expect(weekdaysOff("ca-qc", 2029)).toEqual(
+      expect.arrayContaining(["06-25", "07-02"]),
+    );
+    for (const region of ["ca", "ca-on", "ca-bc", "ca-ab"] as const) {
+      expect(weekdaysOff(region, 2029)).toContain("07-02");
+      expect(weekdaysOff(region, 2028)).not.toContain("07-02");
+    }
+  });
+
+  it("has Truth and Reconciliation Day in British Columbia from 2023", () => {
+    expect(weekdaysOff("ca-bc", 2022)).not.toContain("09-30");
+    expect(weekdaysOff("ca", 2022)).toContain("09-30");
+    expect(weekdaysOff("ca-bc", 2024)).toContain("09-30");
+  });
+
   it("matches the dates that Alberta publishes", () => {
     /** Lists all dates of a year in Alberta. */
     const dates = (year: number) =>
@@ -171,4 +188,13 @@ describe("holidaysBetween", () => {
       expect(publicHolidays(value, 2050)).toEqual([]);
     }
   });
+});
+
+it("has the UK's single-year bank holidays", () => {
+  expect(weekdaysOff("gb-eng", 2022).join(" ")).toBe(
+    "01-03 04-15 04-18 05-02 06-02 06-03 08-29 09-19 12-26 12-27",
+  );
+  expect(weekdaysOff("gb-nir", 2023)).toContain("05-08");
+  expect(weekdaysOff("gb-sct", 2026)).toContain("06-15");
+  expect(weekdaysOff("gb-eng", 2026)).not.toContain("06-15");
 });

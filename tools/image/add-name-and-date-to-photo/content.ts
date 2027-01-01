@@ -27,7 +27,7 @@ export const content = defineContent({
       heading: "Letters that stay readable",
       paragraphs: [
         "The text is made as large as the strip allows. A long name makes both lines smaller, so give the strip more height or shorten a middle name if the form permits it. Names in Hindi, Tamil and other scripts work as well, drawn with the fonts of your device.",
-        "After shrinking to a few kilobytes, small letters suffer first. Look at the finished picture here at its real size: what you can't read on your screen, the examiner can't either.",
+        "After shrinking to a few kilobytes, small letters suffer first. Open the saved file at 100% and look at it: what you can't read on your screen, the examiner can't either.",
       ],
     },
   ],

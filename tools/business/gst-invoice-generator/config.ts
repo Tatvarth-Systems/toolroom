@@ -62,7 +62,7 @@ export const config: DocumentConfig = {
     },
     number: "INV/26-27/001",
     date: "2026-12-17",
-    dueDate: "2027-01-17",
+    dueDate: "2027-01-16",
     lines: [
       {
         id: "1",

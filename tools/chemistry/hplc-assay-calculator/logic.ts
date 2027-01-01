@@ -34,3 +34,10 @@ export const contentOf = (
 /** Turns a result on the sample as it is into one on the dried or anhydrous basis. */
 export const onDriedBasis = (asIs: number, loss: number): number =>
   (asIs * 100) / (100 - loss);
+
+/** Rounds a result to as many decimals as the limit was typed with, as it is before it is compared. */
+export const roundLike = (value: number, limit: string): number => {
+  const places = /\.(\d*)\D*$/.exec(limit.trim())?.[1].length ?? 0;
+  // The tiny margin lifts halves such as 1.005, which are stored a hair too low.
+  return Number((value * (1 + 1e-12)).toFixed(Math.min(places, 20)));
+};

@@ -51,3 +51,21 @@ it("stops at 25 lakh", () => {
     }).amount,
   ).toBe(2_500_000);
 });
+
+it("counts all leave at credit, not only the days that are paid", () => {
+  const { forEarned } = leavePay({
+    pay: 100_000,
+    earned: 100,
+    half: 0,
+    most: 60,
+  });
+  expect(
+    taxFreeLeave({
+      average: 90_000,
+      earnedDays: 100,
+      years: 10,
+      received: forEarned,
+      claimed: 0,
+    }).amount,
+  ).toBe(200_000);
+});

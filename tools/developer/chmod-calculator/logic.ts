@@ -61,7 +61,11 @@ export const toAssignment = (mode: number): string =>
   }).join(",");
 
 /** Applies one part of a letter form, such as go-w, to a mode. */
-const applyClause = (mode: number, clause: string): number | undefined => {
+const applyClause = (
+  mode: number,
+  clause: string,
+  folder: boolean,
+): number | undefined => {
   const found = /^([ugoa]*)((?:[-+=][rwxXst]*)+)$/.exec(clause);
   if (!found) return undefined;
   const who = !found[1] || found[1].includes("a") ? "ugo" : found[1];
@@ -74,8 +78,8 @@ const applyClause = (mode: number, clause: string): number | undefined => {
       all |= (7 << shift) | special;
       for (const right of RIGHTS)
         if (letters.includes(right.letter)) bits |= right.bit << shift;
-      // X gives execute only where somebody has it already.
-      if (letters.includes("X") && next & 0o111) bits |= 1 << shift;
+      // X gives execute to folders, and to files only where somebody has it already.
+      if (letters.includes("X") && (folder || next & 0o111)) bits |= 1 << shift;
       if (letters.includes("s") && id !== "others") bits |= special;
     }
     if (letters.includes("t") && (!found[1] || /[ao]/.test(found[1])))
@@ -91,10 +95,15 @@ const applyClause = (mode: number, clause: string): number | undefined => {
 };
 
 /** Reads digits, the text ls shows, or chmod letters; letters such as +x change the mode given. */
-export const readMode = (input: string, current: number): Result<number> => {
+export const readMode = (
+  input: string,
+  current: number,
+  folder = false,
+): Result<number> => {
   const text = input
     .trim()
-    .replace(/^chmod\s+(?:-\S+\s+)*/, "")
+    // -R is an option of the command, while -x takes a right away.
+    .replace(/^chmod\s+(?:-(?![rwxXst]+\s)\S+\s+)*/, "")
     .split(/\s+/)[0];
   if (/^(?:0o)?[0-7]{1,5}$/.test(text)) {
     const mode = parseInt(text.replace("0o", ""), 8);
@@ -120,7 +129,7 @@ export const readMode = (input: string, current: number): Result<number> => {
     );
   let mode: number | undefined = current;
   for (const clause of text.split(","))
-    mode = mode === undefined ? undefined : applyClause(mode, clause);
+    mode = mode === undefined ? undefined : applyClause(mode, clause, folder);
   return mode === undefined
     ? failure("Write it like 755, rwxr-xr-x or u=rwx,go=rx.")
     : success(mode);

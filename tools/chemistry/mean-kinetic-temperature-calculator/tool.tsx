@@ -61,7 +61,7 @@ const writeCount = (count: number): string =>
 
 /** Writes the time of a reading as it stood in the log. */
 const writeTime = (time = 0): string =>
-  new Date(time).toLocaleString(undefined, {
+  new Date(time).toLocaleString("en-GB", {
     timeZone: "UTC",
     dateStyle: "medium",
     timeStyle: "short",
@@ -137,6 +137,13 @@ const MeanKineticTemperatureCalculator = () => {
     from !== undefined && to !== undefined
       ? outsideRange(readings, from, to)
       : undefined;
+  // What goes beyond the permitted excursions, which are wider than the range for room temperature.
+  const [floor, ceiling] = stored?.allowed ?? range;
+  const beyond =
+    floor !== undefined && ceiling !== undefined
+      ? outsideRange(readings, floor, ceiling)
+      : undefined;
+  const cool = (outside?.below ?? 0) - (beyond?.below ?? 0);
   const judged = worst?.value ?? value;
   const windowName = hours === 24 ? "24 hours" : "30 days";
 
@@ -153,16 +160,21 @@ const MeanKineticTemperatureCalculator = () => {
           level: "missing",
           text: `The highest reading is above ${stored.peak}°C. MKT can't excuse that.`,
         });
-      if (outside && interval && outside.longest * interval.usual > 24 * HOUR)
+      if (beyond && interval && beyond.longest * interval.usual > 24 * HOUR)
         checks.push({
           level: "missing",
-          text: "It stayed above the range for more than 24 hours at a stretch.",
+          text: `It stayed above ${ceiling}°C for more than 24 hours at a stretch.`,
         });
     }
-    if (outside?.below)
+    if (beyond?.below)
       checks.push({
         level: "missing",
-        text: `${writeCount(outside.below)} below ${from}°C. MKT hides cold, and freezing ruins many vaccines and injections.`,
+        text: `${writeCount(beyond.below)} below ${floor}°C. MKT hides cold, and freezing ruins many vaccines and injections.`,
+      });
+    if (cool > 0)
+      checks.push({
+        level: "advice",
+        text: `${writeCount(cool)} between ${floor} and ${from}°C. The US Pharmacopeia permits that as an excursion. Record it.`,
       });
     if (outside?.above)
       checks.push({

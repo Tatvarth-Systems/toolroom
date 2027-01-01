@@ -8,6 +8,7 @@ import {
   outsideRange,
   readLog,
   readTemperature,
+  STORAGE,
   worstWindow,
 } from "./logic";
 
@@ -138,4 +139,15 @@ describe("windows and excursions", () => {
       longest: 4,
     });
   });
+});
+
+it("room temperature permits 15 to 30°C, a fridge nothing below 2°C", () => {
+  const cool = [{ celsius: 18 }, { celsius: 26 }];
+  const { allowed } = STORAGE.find(({ value }) => value === "room")!;
+  expect(outsideRange(cool, allowed[0], allowed[1])).toMatchObject({
+    below: 0,
+    above: 0,
+  });
+  const fridge = STORAGE.find(({ value }) => value === "cold")!;
+  expect(outsideRange([{ celsius: 1 }], fridge.allowed[0], 8).below).toBe(1);
 });

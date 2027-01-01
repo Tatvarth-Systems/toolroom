@@ -32,8 +32,8 @@ export const ACTIVITIES = [
 /** Energy in a kilogram of body fat, the usual rule of thumb, in kcal. */
 export const KCAL_PER_KG = 7700;
 
-// Amounts below these shouldn't be suggested without a doctor. They are the upper ends of the
-// low-calorie ranges in the NHLBI clinical guidelines, checked 22 December 2026.
+// Amounts below these shouldn't be suggested without a doctor. They sit inside the
+// low-calorie ranges of the NHLBI clinical guidelines: 1,000 to 1,200 for women and 1,200 to 1,600 for men.
 export const LOWEST_KCAL: Readonly<Record<Sex, number>> = {
   female: 1200,
   male: 1500,

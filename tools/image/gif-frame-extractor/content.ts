@@ -57,7 +57,7 @@ export const content = defineContent({
     {
       question: "Do the frames lose quality?",
       answer:
-        "Not as PNG, which is chosen from the start. JPG and AVIF are saved with a small loss that is hard to see.",
+        "Not as PNG, which is chosen from the start. JPG, WebP and AVIF are saved with a small loss that is hard to see.",
     },
     {
       question: "Can I extract frames from a video or a moving WebP?",

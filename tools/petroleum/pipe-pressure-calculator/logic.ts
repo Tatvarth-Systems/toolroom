@@ -2,8 +2,9 @@ import { hoopPressure, hoopStress, WALLS } from "../_kit/pipes";
 
 /**
  * Design factors by location class: Table 1 of PNGRB's T4S regulations for natural gas pipelines
- * (text of July 2025), 49 CFR 192.111 and ASME B31.8 agree on them. Liquid lines use 0.72 by PNGRB's
- * T4S for petroleum products and 49 CFR 195.106. Checked on 2026-12-30.
+ * (text of July 2025, amended on 26 November 2026) and 49 CFR 192.111 agree on them. ASME B31.8 also has 0.80
+ * for class 1, division 1. Liquid lines use 0.72 by PNGRB's T4S for petroleum products, except at some
+ * crossings, and by 49 CFR 195.106. Checked on 2026-12-31.
  */
 export const LINES = [
   { value: "1", label: "Gas, class 1 (0.72)", factor: 0.72, test: 1.25 },

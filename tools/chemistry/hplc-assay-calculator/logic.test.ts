@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { spreadOf } from "../_kit/statistics";
-import { contentOf, onDriedBasis, standardStrength } from "./logic";
+import { contentOf, onDriedBasis, roundLike, standardStrength } from "./logic";
 
 // Worked examples of the Indian Pharmacopoeia Commission, guidance document IPC/GD/10 version 1.1,
 // section 8 (8 July 2022).
@@ -64,4 +64,11 @@ describe("HPLC assay", () => {
       0.5 * 0.99 * 0.98,
     );
   });
+});
+
+it("rounds a result like its limit before the two are compared", () => {
+  expect(roundLike(97.996, "98.0")).toBe(98);
+  expect(roundLike(97.94, "98.0")).toBe(97.9);
+  expect(roundLike(97.996, "98.000")).toBe(97.996);
+  expect(roundLike(102.4, "102")).toBe(102);
 });

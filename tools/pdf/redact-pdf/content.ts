@@ -26,8 +26,8 @@ export const content = defineContent({
     {
       heading: "What else is taken out",
       paragraphs: [
-        "A file says more than its pages do. Title, author, attached files, bookmarks and notes of programs are left out of the new file. You can keep the bookmarks if none of them names what you have covered.",
-        "Pages without marks stay as they are, with text that can be selected and searched. If you want to be thorough, turn every page into a picture. That also leaves out hidden text, form data and the words of comments everywhere, but the file gets larger and screen readers can no longer read it.",
+        "A file says more than its pages do. Title, author, attached files, bookmarks and notes of programs are left out of the new file. You can keep the bookmarks if none of them names what you have covered. Files pinned to a page are left out as well.",
+        "Pages without marks stay as they are, with text that can be selected and searched. A photo on such a page also keeps what its camera noted. If you want to be thorough, turn every page into a picture. That also leaves out hidden text, form data and the words of comments everywhere, but the file gets larger and screen readers can no longer read it.",
       ],
     },
   ],

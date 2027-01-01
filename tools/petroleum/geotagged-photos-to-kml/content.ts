@@ -39,7 +39,7 @@ export const content = defineContent({
       heading: "Why a photo has no location",
       paragraphs: [
         "WhatsApp and most messengers remove the location when they send a picture. Ask for the original by cable, by cloud folder, or sent as a document. Screenshots and edited copies often have none either.",
-        "Otherwise the camera wasn't allowed to use the location. On Android, open the camera settings and switch on location tags. On an iPhone, look under Settings, Privacy, Location Services, Camera. Phones also need a moment outdoors: a photo taken right after leaving a building may carry the last place where the phone had a signal.",
+        "Otherwise the camera wasn't allowed to use the location. On Android, open the camera settings and switch on location tags. On an iPhone, look under Settings, Privacy & Security, Location Services, Camera. Phones also need a moment outdoors: a photo taken right after leaving a building may carry the last place where the phone had a signal.",
       ],
     },
     {
@@ -60,7 +60,7 @@ export const content = defineContent({
     {
       question: "Do my photos get uploaded?",
       answer:
-        "No. They are opened by your browser on your own device. You can load the page, switch off the internet and use it just the same.",
+        "No. They are opened by your browser on your own device. The page needs the internet only to load its own code, never for your photos.",
     },
     {
       question: "Does it read photos from an iPhone?",

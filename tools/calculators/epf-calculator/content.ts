@@ -68,7 +68,7 @@ export const content = defineContent({
     {
       heading: "The pension is separate",
       paragraphs: [
-        "Money that goes to EPS doesn't add to your balance. After at least ten years of service it pays a monthly pension from the age of 58, based on your average pensionable pay over the last 60 months.",
+        "Money that goes to EPS doesn't add to your balance. After at least ten years of service it pays a monthly pension from the age of 58, based on your average pensionable pay over the last 60 months. The higher ceiling of ₹25,000 counts only for service since 17 September 2026. Earlier years keep the ceiling of their time.",
       ],
       formula: ["Monthly pension = pensionable salary × years of service ÷ 70"],
     },

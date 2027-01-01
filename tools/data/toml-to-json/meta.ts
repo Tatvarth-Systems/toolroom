@@ -25,6 +25,6 @@ export const meta = defineTool({
   icon: FileCog,
   related: ["yaml-to-json", "json-formatter", "xml-to-json"],
   addedAt: "2026-12-22",
-  updatedAt: "2026-12-22",
+  updatedAt: "2026-12-30",
   status: "stable",
 });

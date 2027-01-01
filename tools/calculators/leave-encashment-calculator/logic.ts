@@ -52,6 +52,7 @@ export const taxFreeLeave = ({
 }: {
   /** Average monthly pay of the last ten months. */
   average: number;
+  /** Earned leave at credit, whether all of it is paid or not. */
   earnedDays: number;
   years: number;
   /** Paid for earned leave. */

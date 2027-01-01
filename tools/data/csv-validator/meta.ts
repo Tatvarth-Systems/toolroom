@@ -25,6 +25,6 @@ export const meta = defineTool({
   icon: ShieldCheck,
   related: ["csv-cleaner", "csv-encoding-fixer", "csv-viewer"],
   addedAt: "2026-12-22",
-  updatedAt: "2026-12-22",
+  updatedAt: "2026-12-30",
   status: "stable",
 });

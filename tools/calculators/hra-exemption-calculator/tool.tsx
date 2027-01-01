@@ -161,7 +161,7 @@ const HraExemptionCalculator = () => {
                     onChange={(value) => change(row.id, { months: value })}
                   />
                   <SelectField
-                    label="City"
+                    label="City of the rented home"
                     value={row.city}
                     onChange={(value) => change(row.id, { city: value })}
                     options={CITIES}

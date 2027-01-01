@@ -50,8 +50,10 @@ const SINGLE_ZONES: readonly SafeZone[] = [
   {
     id: "reels",
     name: "Instagram and Facebook Reels",
-    basis: "reported",
-    note: "Meta shows this zone in its ad editor but prints no numbers. Widely used are 14% at the top, 35% at the bottom and 6% at the sides.",
+    basis: "official",
+    source:
+      "https://www.facebook.com/business/ads-guide/update/image/instagram-reels",
+    note: "Meta's own figures for ads: about 14% at the top, 35% at the bottom and 6% at each side. Ordinary reels cover a little less.",
     parts: edges(
       { top: 270, bottom: 672, left: 65, right: 65 },
       { top: "Top bar", bottom: "Name, caption, sound and buttons" },
@@ -61,7 +63,7 @@ const SINGLE_ZONES: readonly SafeZone[] = [
     id: "stories",
     name: "Instagram and Facebook Stories",
     basis: "reported",
-    note: "Meta prints no numbers. Widely used are 14% at the top and 20% at the bottom. For ads, use the Reels zone.",
+    note: "Widely used for ordinary stories are 14% at the top and 20% at the bottom. For ads Meta names the same figures as for Reels, so use that zone.",
     parts: edges(
       { top: 270, bottom: 384, left: 65, right: 65 },
       { top: "Progress bar and name", bottom: "Reply box" },

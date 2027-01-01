@@ -55,7 +55,7 @@ export const content = defineContent({
     {
       heading: "Common reasons for a wrong value",
       paragraphs: [
-        "A wet sample uses up anhydride and reads too high. Too large a sample leaves too little reagent; methods want a good excess, so repeat with less if the sample used up most of the blank. Old reagent changes the blank, which is why it runs beside every series.",
+        "Water in the sample uses up anhydride, so too little may be left for the OH groups and the value reads too low. Too large a sample leaves too little reagent; methods want a good excess, so repeat with less if the sample used up most of the blank. Old reagent changes the blank, which is why it runs beside every series.",
         "Take the NCO content from the certificate of the drum, as it falls when moisture gets in. For epoxy systems, use the [epoxy hardener ratio calculator](/tools/epoxy-hardener-ratio-calculator) instead.",
       ],
     },

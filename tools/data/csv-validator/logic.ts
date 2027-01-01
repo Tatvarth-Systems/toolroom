@@ -1,5 +1,7 @@
 import { looksLikeFormula, parseCsv, type Delimiter } from "../_table/csv";
+import { hasInvisible } from "../_table/invisible";
 import { isStrictNumber, parseLooseNumber } from "../_table/table";
+import { repairMojibake } from "../csv-encoding-fixer/logic";
 
 export type Severity = "error" | "warning" | "info";
 
@@ -33,9 +35,12 @@ const SEVERITY_ORDER: Record<Severity, number> = {
   warning: 1,
   info: 2,
 };
-const INVISIBLE =
-  /[\u200B-\u200D\u2060\u00AD\u00A0\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/;
-const MOJIBAKE = /Ã[\u0080-\u00BF]|â€|â‚¬|â‚¹|Â[\u00A0-\u00BF]/;
+/** Letters that garbled text starts with, checked first because most cells have none. */
+const MAYBE_GARBLED = /[ÂÃÄÅÐÑÎÏØÙÚÛâãäåæçèéàáêëìíîïðñòó]/;
+
+/** Tells whether a cell holds UTF-8 text that was read in a Western encoding, such as Ã© or à¤¨. */
+const isGarbled = (cell: string): boolean =>
+  MAYBE_GARBLED.test(cell) && repairMojibake(cell).fixed > 0;
 
 /** Collects findings, merging repeats of the same kind and keeping the first few line numbers and a total. */
 const createTally = () => {
@@ -76,6 +81,18 @@ export const validateCsv = (
     );
   }
 
+  for (const line of parsed.bareQuotes)
+    tally.add(
+      "bare-quote",
+      {
+        severity: "warning",
+        rule: "Quote in an unquoted value",
+        message:
+          "Has a \" although the value isn't in quotes, which strict programs refuse",
+      },
+      line,
+    );
+
   // Blank lines are kept by this parse so they can be reported; drop them from everything else.
   const rows: { cells: string[]; line: number }[] = [];
   parsed.rows.forEach((cells, index) => {
@@ -114,7 +131,63 @@ export const validateCsv = (
   const columnName = (index: number) =>
     names[index]?.trim() || `Column ${index + 1}`;
 
+  /** Looks for damaged, invisible and formula-like text in one cell. */
+  const checkCell = (cell: string, index: number, line: number) => {
+    const column = columnName(index);
+    if (cell.includes("\uFFFD")) {
+      tally.add(
+        `replacement:${index}`,
+        {
+          severity: "error",
+          rule: "Unreadable characters",
+          message:
+            "Contains �, so the file was probably read in the wrong encoding",
+          column,
+        },
+        line,
+      );
+    } else if (isGarbled(cell)) {
+      tally.add(
+        `mojibake:${index}`,
+        {
+          severity: "warning",
+          rule: "Garbled characters",
+          message:
+            "Contains sequences like Ã© or â‚¹, a sign of an encoding mix-up",
+          column,
+        },
+        line,
+      );
+    }
+    if (hasInvisible(cell) || cell.includes("\u00A0")) {
+      tally.add(
+        `invisible:${index}`,
+        {
+          severity: "warning",
+          rule: "Invisible characters",
+          message: "Contains zero-width, non-breaking or control characters",
+          column,
+        },
+        line,
+      );
+    }
+    if (looksLikeFormula(cell)) {
+      tally.add(
+        `formula:${index}`,
+        {
+          severity: "warning",
+          rule: "Formula-like value",
+          message:
+            "Starts with =, +, - or @, so a spreadsheet may run it as a formula",
+          column,
+        },
+        line,
+      );
+    }
+  };
+
   if (header) {
+    header.cells.forEach((name, index) => checkCell(name, index, header.line));
     const seen = new Map<string, number>();
     header.cells.forEach((name, index) => {
       if (name.trim() === "") {
@@ -201,44 +274,7 @@ export const validateCsv = (
       fullRows.set(joined, row.line);
     }
     row.cells.forEach((cell, index) => {
-      const column = columnName(index);
-      if (cell.includes("\uFFFD")) {
-        tally.add(
-          `replacement:${index}`,
-          {
-            severity: "error",
-            rule: "Unreadable characters",
-            message:
-              "Contains �, so the file was probably read in the wrong encoding",
-            column,
-          },
-          row.line,
-        );
-      } else if (MOJIBAKE.test(cell)) {
-        tally.add(
-          `mojibake:${index}`,
-          {
-            severity: "warning",
-            rule: "Garbled characters",
-            message:
-              "Contains sequences like Ã© or â‚¹, a sign of an encoding mix-up",
-            column,
-          },
-          row.line,
-        );
-      }
-      if (INVISIBLE.test(cell)) {
-        tally.add(
-          `invisible:${index}`,
-          {
-            severity: "warning",
-            rule: "Invisible characters",
-            message: "Contains zero-width, non-breaking or control characters",
-            column,
-          },
-          row.line,
-        );
-      }
+      checkCell(cell, index, row.line);
       if (cell !== "" && cell !== cell.trim()) {
         tally.add(
           `space:${index}`,
@@ -246,20 +282,7 @@ export const validateCsv = (
             severity: "warning",
             rule: "Extra spaces",
             message: "Values with spaces at the start or end",
-            column,
-          },
-          row.line,
-        );
-      }
-      if (looksLikeFormula(cell)) {
-        tally.add(
-          `formula:${index}`,
-          {
-            severity: "warning",
-            rule: "Formula-like value",
-            message:
-              "Starts with =, +, - or @, so a spreadsheet may run it as a formula",
-            column,
+            column: columnName(index),
           },
           row.line,
         );

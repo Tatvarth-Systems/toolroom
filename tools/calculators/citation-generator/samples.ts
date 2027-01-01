@@ -44,8 +44,8 @@ export const SAMPLES: Readonly<Record<KindId, Source>> = {
     container: "The maltreatment of children",
     editors: [{ first: "S. M.", last: "Smith" }],
     publisher: "MTP",
-    date: { year: "2012", month: 0, day: "" },
-    pages: "83-95",
+    date: { year: "1978", month: 0, day: "" },
+    pages: "83-94",
   },
   journal: {
     ...blankSource("journal"),
@@ -53,7 +53,8 @@ export const SAMPLES: Readonly<Record<KindId, Source>> = {
       { first: "Christopher J.", last: "Soto" },
       { first: "Oliver P.", last: "John" },
     ],
-    title: "The next Big Five Inventory (BFI-2)",
+    title:
+      "The next Big Five Inventory (BFI-2): Developing and assessing a hierarchical model with 15 facets to enhance bandwidth, fidelity, and predictive power",
     container: "Journal of Personality and Social Psychology",
     date: { year: "2017", month: 0, day: "" },
     volume: "113",

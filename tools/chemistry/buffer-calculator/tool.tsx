@@ -234,7 +234,7 @@ const BufferCalculator = () => {
                 },
               ]}
             />
-            {plan.ionic > 0.5 && (
+            {plan.ionic > 0.4 && (
               <p className="text-sm leading-relaxed text-muted">
                 This is a strong solution, so the real pH can differ by more
                 than usual. Rely on the meter.

@@ -116,6 +116,9 @@ const daysText = ({ values, special }: CronField): string => {
 /** Describes which days match. */
 const dateText = ({ day, weekday }: Cron): string => {
   if (day.all && weekday.all) return "every day";
+  // Without a star, one matching field is enough, so 1-31 beside a weekday means every day.
+  if (!day.star && !weekday.star && (day.all || weekday.all))
+    return "every day";
   if (day.all) return `on ${weekdaysText(weekday)}`;
   if (weekday.all) return `on ${daysText(day)}`;
   return day.star || weekday.star

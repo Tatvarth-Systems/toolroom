@@ -19,7 +19,7 @@ export const content = defineContent({
     {
       heading: "Sorting by number, length or at random",
       paragraphs: [
-        "Number in the line finds the first number in each line and sorts by its value, so a list of prices, scores or file sizes lands in true numeric order. It understands thousands separators in Indian and international style (`1,25,000` and `125,000`), decimals and minus signs, so `-5 °C` sorts below `3 °C`. A hyphen joined to a word, as in `SKU-42`, isn't treated as a minus. Lines without any number go to the end in both directions, and the summary says how many there were.",
+        "Number in the line finds the first number in each line and sorts by its value, so a list of prices, scores or distances lands in true numeric order. Units are not read, so `900 KB` counts as more than `2 GB`. It understands thousands separators in Indian and international style (`1,25,000` and `125,000`), decimals and minus signs, so `-5 °C` sorts below `3 °C`. A hyphen joined to a word, as in `SKU-42`, isn't treated as a minus. Lines without any number go to the end in both directions, and the summary says how many there were.",
         "Line length sorts from shortest to longest, counting an emoji or an accented letter as one character, which helps when you need to find the longest product names or fit options into a narrow menu. Random order shuffles the lines using your browser's cryptographic random generator, with every order equally likely; press Shuffle again for a new one. Reverse current order flips the list exactly as it is, without sorting it first.",
       ],
       table: {

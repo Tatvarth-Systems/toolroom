@@ -56,7 +56,8 @@ export const payBill = (bill: Bill) => {
     gst,
     gross,
     retention,
-    isRetentionFull: room < (value * bill.retention) / 100,
+    isRetentionFull:
+      bill.retention > 0 && room <= (value * bill.retention) / 100,
     incomeTax,
     gstTds,
     cess,

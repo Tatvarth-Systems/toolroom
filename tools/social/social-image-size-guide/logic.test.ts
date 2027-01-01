@@ -38,7 +38,7 @@ describe("judge", () => {
     );
     expect(judgeFor("x-profile", 400, 400, 3_000_000)).toMatchObject({
       level: "advice",
-      text: expect.stringMatching(/^The file is larger than/),
+      text: "The file is larger than 2 MB",
     });
   });
 });

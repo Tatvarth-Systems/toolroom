@@ -18,7 +18,12 @@ import {
   type XmlNode,
 } from "../_kit/xml";
 import { acceptChanges, isChange } from "./changes";
-import { readableDate, type CleanOptions, type OfficeReport } from "./logic";
+import {
+  listPeople,
+  readableDate,
+  type CleanOptions,
+  type OfficeReport,
+} from "./logic";
 
 /** Properties in docProps/core.xml and docProps/app.xml that say something about people or history. */
 const PROPERTIES: Record<string, string> = {
@@ -106,10 +111,31 @@ const readDetails = async (office: Office) => {
       label: "Preview picture",
       value: "The first page, as it was",
     });
+  const editors = await readEditors(office);
+  if (editors.length)
+    details.push({ label: "Edited by", value: listPeople(editors) });
   // Where the file lay, which often holds the name of the account.
   for (const place of await readPlaces(office))
     details.push({ label: "Folder on a computer", value: place });
   return { details, label };
+};
+
+/** PowerPoint keeps a list of recent changes, with the name and account of everyone who made them. */
+const CHANGES_INFO = /^changesInfos?$/;
+
+/** Finds names that PowerPoint and Excel note for purposes of their own. */
+const readEditors = async (office: Office): Promise<string[]> => {
+  const people: (string | undefined)[] = [];
+  for (const key of targetsOf(office, CHANGES_INFO))
+    for (const node of findAll(await office.readXml(key), "chgData"))
+      people.push(readAttribute(node, "name") ?? readAttribute(node, "userId"));
+  if (office.kind === "excel" && !office.binary)
+    for (const node of findAll(
+      await office.readXml(office.main),
+      "fileSharing",
+    ))
+      people.push(readAttribute(node, "userName"));
+  return unique(people).filter((name) => name !== "Author");
 };
 
 /** Tells whether a link leads to the template a Word file was made from. */
@@ -264,6 +290,7 @@ const cleanDetails = async (office: Office) => {
       );
   }
   office.unlink(({ type }, from) => !from && type === "thumbnail");
+  office.unlink(({ type }) => CHANGES_INFO.test(type));
   if (office.unlink(isTemplate).length)
     for (const key of office
       .parts()
@@ -281,6 +308,9 @@ const cleanDetails = async (office: Office) => {
         (node.name === "AlternateContent" &&
           findAll(node, "absPath").length > 0),
     );
+    // Who set a password for changes. Excel wants a name there, so it gets a neutral one.
+    for (const node of findAll(xml, "fileSharing"))
+      changeAttribute(node, "userName", "Author");
     office.write(office.main, xml);
   }
 };
@@ -393,9 +423,19 @@ const cleanStories = async (office: Office, options: CleanOptions) => {
       changeAttribute(node, "w:author", "Author");
       changeAttribute(node, "w:initials", "A");
       changeAttribute(node, "w:date", undefined);
+      changeAttribute(node, "w16du:dateUtc", undefined);
     });
     office.write(key, xml);
   }
+  // Newer versions of Word note the time of each comment once more, in world time.
+  if (options.comments === "nameless")
+    for (const key of targetsOf(office, /^commentsExtensible$/)) {
+      const xml = await office.readXml(key);
+      walkXml(xml, (node) =>
+        changeAttribute(node, "w16cex:dateUtc", undefined),
+      );
+      office.write(key, xml);
+    }
   if (office.parts().includes("word/settings.xml")) {
     const xml = await office.readXml("word/settings.xml");
     removeAll(xml, ({ name }) => name === "rsids");

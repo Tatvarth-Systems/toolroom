@@ -16,6 +16,7 @@ describe("checkAbn", () => {
       "51 824 753 556",
       "ABN: 51-824-753-556",
       "abn 51 824 753 556",
+      "ABN51824753556",
     ]) {
       expect(checkAbn(text)).toEqual({
         abn: "51 824 753 556",

@@ -19,7 +19,7 @@ export const content = defineContent({
     {
       heading: "Where the figures come from",
       paragraphs: [
-        "Only Google prints exact numbers. Its drawing for upright YouTube ads, which also run in Shorts, keeps 288 pixels free at the top, 672 at the bottom, 48 on the left and 192 on the right. Meta shows a safe zone in its ad editor and TikTok offers templates to download, but we found no numbers on their pages. The figures for those apps are the ones most widely used, and the page marks them as approximate.",
+        "Google and Meta print numbers, both for ads. Google's drawing for upright YouTube ads, which also run in Shorts, keeps 288 pixels free at the top, 672 at the bottom, 48 on the left and 192 on the right. [Meta's guide](https://www.facebook.com/business/ads-guide/update/image/instagram-reels) asks for about 14% at the top, 35% at the bottom and 6% at each side, for Reels and Stories alike. TikTok offers templates to download, but we found no numbers on its pages. The figures for TikTok and for ordinary stories are the ones most widely used, and the page marks them as approximate.",
       ],
       table: {
         caption: "Covered edges on a screen of 1080 × 1920 pixels",
@@ -50,7 +50,7 @@ export const content = defineContent({
     {
       question: "What is the safe zone of a Reel?",
       answer:
-        "A common rule is to leave 14% free at the top, 35% at the bottom and 6% at each side. On 1080 × 1920 pixels that leaves an area of about 950 × 980 pixels. Meta itself doesn't print these numbers on its help page.",
+        "Meta advises for ads to leave 14% free at the top, 35% at the bottom and 6% at each side. On 1080 × 1920 pixels that leaves an area of about 950 × 980 pixels. Ordinary reels have no such button, so this leaves a margin.",
     },
     {
       question: "Is one zone safe in all apps?",

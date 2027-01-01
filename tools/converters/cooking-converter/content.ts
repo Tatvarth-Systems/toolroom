@@ -42,7 +42,7 @@ export const content = defineContent({
       heading: "US cups and metric cups",
       paragraphs: [
         "An American recipe means a cup of about 237 ml. Many cup sets sold in India and Australia hold 250 ml, nearly 6% more. If you use the same set for everything, the proportions stay right and most dishes come out fine. The mix-up starts when some ingredients are weighed and others go in by cup.",
-        "Spoons differ a little as well. A US tablespoon is about 14.8 ml and a metric one 15 ml. Older Australian recipes use a 20 ml tablespoon, so measure those as four teaspoons.",
+        "Spoons differ a little as well. A US tablespoon is about 14.8 ml and a metric one 15 ml. Australian recipes usually mean a 20 ml tablespoon, so measure those as four teaspoons.",
       ],
     },
     {

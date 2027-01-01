@@ -42,7 +42,7 @@ export const content = defineContent({
     {
       heading: "Notice pay and holiday come on top",
       paragraphs: [
-        "Redundancy pay is only one part of the money. You are also due notice: one week if you have been there for less than two years, then one week for each full year, up to 12. You either work it or get paid instead. Your contract may promise longer notice.",
+        "Redundancy pay is only one part of the money. You are also due notice: one week once you have been there for a month, then from two years one week for each full year, up to 12. You either work it or get paid instead. Your contract may promise longer notice.",
         "Holiday you have earned but not taken must be paid too. The [holiday entitlement calculator](/tools/uk-holiday-entitlement-calculator) works out how many days that is.",
       ],
     },

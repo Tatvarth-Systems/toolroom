@@ -24,6 +24,6 @@ export const meta = defineTool({
   icon: Images,
   related: ["images-to-pdf", "extract-images-from-pdf", "crop-pdf"],
   addedAt: "2026-12-23",
-  updatedAt: "2026-12-23",
+  updatedAt: "2026-12-30",
   status: "stable",
 });

@@ -34,7 +34,7 @@ export const content = defineContent({
     {
       heading: "Sizes from the source",
       paragraphs: [
-        "These sizes come from LinkedIn's help pages for [profiles](https://www.linkedin.com/help/linkedin/answer/a568217) and for [company pages](https://www.linkedin.com/help/linkedin/answer/a563309). Many guides still give an older, slightly taller size for company covers.",
+        "These sizes come from LinkedIn's help pages for [profiles](https://www.linkedin.com/help/linkedin/answer/a568217) and for [company pages](https://www.linkedin.com/help/linkedin/answer/a563309). Many guides still give an older, smaller size for company covers, 1128 × 191.",
         "LinkedIn compresses what you upload. Its own advice is to prefer photos to logos, since fine lines and small letters suffer most. Use large words, and save as PNG if the edges look soft after uploading. This page isn't connected to LinkedIn, and you add the picture to your profile yourself.",
       ],
     },

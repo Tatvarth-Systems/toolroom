@@ -229,6 +229,8 @@ export const checkTags = (
     else add("good", `Your picture has a good shape, ${width} × ${height}.`);
     if (size > 8 * 1024 * 1024)
       add("missing", "Your picture is larger than 8 MB, Facebook's limit.");
+    else if (size > 5_000_000)
+      add("advice", "Your picture is larger than 5 MB, LinkedIn's limit.");
   }
   return checks;
 };

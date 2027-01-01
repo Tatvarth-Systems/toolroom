@@ -248,7 +248,11 @@ const DmarcForm = () => {
               }
             />
             <Checkbox
-              label="Still testing, please don't apply the policy"
+              label={
+                plan.policy === "reject"
+                  ? "Still testing, send failing mail to spam for now"
+                  : "Still testing, please don't apply the policy"
+              }
               disabled={plan.policy === "none"}
               checked={plan.testing && plan.policy !== "none"}
               onChange={(event) =>

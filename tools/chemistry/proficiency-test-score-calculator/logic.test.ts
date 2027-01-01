@@ -37,6 +37,12 @@ describe("scores", () => {
   });
 });
 
+it("judges results that lie exactly on a limit", () => {
+  expect(judge(zScore(1.1, 1, 0.05))).toBe("good");
+  expect(judge(zScore(1.15, 1, 0.05))).toBe("action");
+  expect(judgeEn(uncertaintyScore(1.1, 0.6, 0.3, 0.4))).toBe("good");
+});
+
 describe("horwitz", () => {
   it("matches aflatoxin M1 at 0.572 ppb in Thompson's paper", () => {
     expect(horwitz(0.572e-9) * 1e9).toBeCloseTo(0.126, 3);

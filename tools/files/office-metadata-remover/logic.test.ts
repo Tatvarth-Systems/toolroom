@@ -106,6 +106,33 @@ describe("acceptChanges", () => {
 });
 
 describe("Word files", () => {
+  it("leaves no date behind when names are taken off", async () => {
+    const file = await pack(sampleDocument([]), "a.docx", {
+      "word/document.xml": (text) =>
+        text.replace("<w:ins ", '<w:ins w16du:dateUtc="2026-05-01T04:30:00Z" '),
+      "word/commentsExtensible.xml":
+        '<w16cex:commentsExtensible><w16cex:commentExtensible w16cex:durableId="1" w16cex:dateUtc="2026-05-01T04:30:00Z"/></w16cex:commentsExtensible>',
+      "word/_rels/document.xml.rels": link(
+        "x",
+        "commentsExtensible",
+        "commentsExtensible.xml",
+      ),
+    });
+    const made = await cleanOffice(file, {
+      ...ALL,
+      comments: "nameless",
+      changes: "nameless",
+    });
+    const office = await openOffice(made.data);
+    const texts = await Promise.all(
+      ["word/document.xml", "word/commentsextensible.xml"].map(async (key) =>
+        (await office.read(key)).text(),
+      ),
+    );
+    expect(texts[1]).toContain("durableId");
+    expect(texts.join()).not.toMatch(/dateUtc/);
+  });
+
   const people = /Ravi|Asha|Naik|rsid/;
 
   it("reports people, comments and changes", async () => {
@@ -189,6 +216,28 @@ describe("Word files", () => {
 });
 
 describe("PowerPoint files", () => {
+  it("takes out the list of who changed what", async () => {
+    const file = await pack(
+      samplePresentation([new Blob(["x"], { type: "image/jpeg" })]),
+      "a.pptx",
+      {
+        "ppt/changesInfos/changesInfo1.xml":
+          '<pc:chgInfo><pc:docChgLst><pc:chgData name="Asha Rao" userId="ab12@contoso.com"/></pc:docChgLst></pc:chgInfo>',
+        "ppt/_rels/presentation.xml.rels": link(
+          "z",
+          "changesInfo",
+          "changesInfos/changesInfo1.xml",
+        ),
+      },
+    );
+    expect((await inspectOffice(file)).details).toContainEqual({
+      label: "Edited by",
+      value: "Asha Rao",
+    });
+    const office = await openOffice((await cleanOffice(file, ALL)).data);
+    expect(office.parts().filter((key) => /changesinfo/.test(key))).toEqual([]);
+  });
+
   it("takes out notes, comments and what leads to them", async () => {
     const jpg = new Blob(["x"], { type: "image/jpeg" });
     const file = await pack(samplePresentation([jpg]), "a.pptx", {
@@ -230,6 +279,23 @@ describe("PowerPoint files", () => {
 });
 
 describe("Excel files", () => {
+  it("replaces the name of who set a password for changes", async () => {
+    const file = await pack(sampleWorkbook(), "a.xlsx", {
+      "xl/workbook.xml": (text) =>
+        text.replace(
+          "<sheets>",
+          '<fileSharing userName="Asha Rao" reservationPassword="1"/><sheets>',
+        ),
+    });
+    expect((await inspectOffice(file)).details).toContainEqual({
+      label: "Edited by",
+      value: "Asha Rao",
+    });
+    const office = await openOffice((await cleanOffice(file, ALL)).data);
+    const book = await (await office.read("xl/workbook.xml")).text();
+    expect(book).toContain('userName="Author"');
+  });
+
   it("takes out notes with their shapes, and paths", async () => {
     const file = await pack(sampleWorkbook(), "a.xlsx", {
       "xl/workbook.xml": (text) =>

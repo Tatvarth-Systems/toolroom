@@ -82,6 +82,26 @@ export const readCountry = (cell: string): CountryCode | undefined => {
 /** Excel writes long numbers as 9.87654E+11 and loses the last digits for good. */
 const SCIENTIFIC = /^\d(?:[.,]\d+)?e\+?\d+$/i;
 
+/** Splits a cell into phone numbers, keeping a slash after an area code (0664/1234567) inside its number. */
+const splitNumbers = (text: string, country: CountryCode): string[] => {
+  const halves = text.split("/");
+  if (halves.length === 2) {
+    const whole = halves.join(" ");
+    const valid = (part: string) =>
+      parsePhoneNumberFromString(part, country)?.isValid() ?? false;
+    const areaCode = /^\s*(?:\+|\(?0)[\d\s()]*$/.test(halves[0]);
+    if (
+      areaCode && halves[0].replace(/\D/g, "").length < 6
+        ? true
+        : valid(whole) && !halves.every(valid)
+    )
+      return [whole];
+  }
+  return text
+    .split(/\s*(?:[/;|,\n]|\bor\b)\s*/i)
+    .filter((part) => part.replace(/\D/g, "").length >= 6);
+};
+
 /** Reads one cell as a phone number, guessing the country only where the number doesn't say it. */
 export const readPhone = (cell: string, country: CountryCode): PhoneResult => {
   // An apostrophe is how people force text in Excel, and ".0" is what number columns turn into.
@@ -93,9 +113,7 @@ export const readPhone = (cell: string, country: CountryCode): PhoneResult => {
   if (!text) return { status: "empty", note: "Blank" };
   if (SCIENTIFIC.test(text))
     return { status: "invalid", note: "Shortened by Excel, digits are lost" };
-  const [first, ...others] = text
-    .split(/\s*(?:[/;|,\n]|\bor\b)\s*/i)
-    .filter((part) => part.replace(/\D/g, "").length >= 6);
+  const [first, ...others] = splitNumbers(text, country);
   if (!first) {
     const digits = text.replace(/\D/g, "").length;
     return {
@@ -113,8 +131,8 @@ export const readPhone = (cell: string, country: CountryCode): PhoneResult => {
   if (direct?.isValid())
     return { status: "ok", note: more || "OK", phone: direct };
 
-  // Lists often lose the plus sign, or dial out with 00 in countries that don't use it.
-  const digits = first.replace(/\D/g, "").replace(/^00/, "");
+  // Lists often lose the plus sign, or dial out with 00 or 011 in countries that don't use it.
+  const digits = first.replace(/\D/g, "").replace(/^(?:00|011)/, "");
   const restored =
     first.startsWith("+") || digits.startsWith("0")
       ? undefined

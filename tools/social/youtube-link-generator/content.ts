@@ -11,7 +11,7 @@ export const content = defineContent({
     {
       heading: "Send people to the right moment",
       paragraphs: [
-        "Forty minutes of a lecture, and the answer sits at 31:20. A link with a start time takes people there. YouTube's own Share window can do it as well, but only while you have the video open, and in the phone app the option is easy to miss. Here you paste the address and type the time as minutes and seconds.",
+        "Forty minutes of a lecture, and the answer sits at 31:20. A link with a start time takes people there. YouTube's own Share window can do it as well, but only while you have the video open. Here you paste the address and type the time as minutes and seconds.",
         "The link you get is also cleaner. Addresses copied from the app carry a code after `si=` that says which share the click came from. This page rebuilds the address from the video's ID, so such extras are gone. If you paste a link that has a start time already, it is taken over and you can change it.",
       ],
       table: {
@@ -59,7 +59,7 @@ export const content = defineContent({
     {
       question: "Can a YouTube link have an end time?",
       answer:
-        "Not a normal link. Only the embedded player on a website knows an end, so use Stop at and the embed code. Or make a clip on YouTube itself, if the channel allows it.",
+        "Not a normal link. Only the embedded player on a website knows an end, so use Stop at and the embed code. Viewers can no longer make new clips on YouTube: press reports say it ended that in April 2026.",
     },
     {
       question: "Why does the embedded video say it is unavailable?",

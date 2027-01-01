@@ -1,4 +1,5 @@
 import { toCsv } from "@/lib/csv";
+import { numberLocale } from "@/lib/money";
 
 import { tally } from "../_kit/extract";
 import { findNumbers, type NumberStyle } from "../_kit/numbers";
@@ -42,8 +43,8 @@ export type NumberResult = { numbers: ExtractedNumber[]; stats?: NumberStats };
 
 /** Counts the digits after the decimal point, to round sums without floating-point noise. */
 const decimals = (value: number): number => {
-  const text = String(value);
-  return text.includes("e") ? 0 : (text.split(".")[1]?.length ?? 0);
+  const [digits, exponent = "0"] = String(value).split("e");
+  return Math.max(0, (digits.split(".")[1]?.length ?? 0) - Number(exponent));
 };
 
 /** Adds up the listed numbers and finds their average, smallest and largest. */
@@ -51,16 +52,24 @@ export const numberStats = (
   values: readonly number[],
 ): NumberStats | undefined => {
   if (!values.length) return undefined;
-  const places = Math.min(10, Math.max(...values.map(decimals)));
+  // One at a time: Math.max(...values) fails on very long lists.
+  let [places, min, max] = [0, Infinity, -Infinity];
+  for (const value of values) {
+    places = Math.max(places, decimals(value));
+    min = Math.min(min, value);
+    max = Math.max(max, value);
+  }
   const sum = Number(
-    values.reduce((total, value) => total + value, 0).toFixed(places),
+    values
+      .reduce((total, value) => total + value, 0)
+      .toFixed(Math.min(20, places)),
   );
   return {
     count: values.length,
     sum,
     average: sum / values.length,
-    min: Math.min(...values),
-    max: Math.max(...values),
+    min,
+    max,
   };
 };
 
@@ -97,6 +106,17 @@ export const extractNumbers = (
 
   return { numbers, stats: numberStats(numbers.map((number) => number.value)) };
 };
+
+/** Writes a total for people: every decimal a sum needs, and a few for an average. */
+export const writeStat = (value: number, average = false): string =>
+  value.toLocaleString(
+    numberLocale(),
+    average && Math.abs(value) >= 1
+      ? { maximumFractionDigits: 4 }
+      : average
+        ? { maximumSignificantDigits: 4 }
+        : { maximumFractionDigits: 10 },
+  );
 
 /** Writes a number for the result list: as found, or as a plain value. */
 export const writeNumber = (number: ExtractedNumber, plain: boolean): string =>

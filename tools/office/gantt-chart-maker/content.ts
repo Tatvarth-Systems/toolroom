@@ -49,7 +49,7 @@ export const content = defineContent({
             "2+3",
             "Leaves three working days in between, such as paint that dries",
           ],
-          ["2-1", "Starts one working day before row 2 ends"],
+          ["2-1", "Starts on the last working day of row 2"],
         ],
       },
     },

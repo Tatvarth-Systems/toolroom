@@ -2,8 +2,7 @@
  * House rent allowance under Schedule III (Sl. No. 11) of the Income-tax Act, 2025.
  *
  * The least-of-three rule and the city list are rule 279 of the Income-tax Rules, 2026 (G.S.R.
- * 198(E), 20 March 2026), read on a site that reprints the rules and matched against KPMG's summary.
- * Checked on 28 December 2026.
+ * 198(E), 20 March 2026), read on incometaxindia.gov.in on 30 December 2026.
  */
 export const HALF_CITIES = [
   "Mumbai",

@@ -45,7 +45,7 @@ export const content = defineContent({
       heading: "How exact is it?",
       paragraphs: [
         "The clocks follow your device. Phones and computers set themselves over the internet and are normally right to within a second or so. If your own time at the top is wrong, all the others will be wrong by the same amount, so correct your device first.",
-        "Daylight saving is handled by the time zone data in your browser. To see a time on another date, use the [time zone converter](/tools/time-zone-converter).",
+        "Daylight saving is handled by the time zone data in your browser. For places that changed their rules in 2026, such as Vancouver, Winnipeg and Casablanca, this page makes the correction itself. To see a time on another date, use the [time zone converter](/tools/time-zone-converter).",
       ],
     },
     {

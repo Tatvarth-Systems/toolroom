@@ -34,7 +34,16 @@ export const pullTags = (text: string): { rest: string; tags: string[] } => {
     rest += text.slice(from, index);
     const after = text.slice(index + tag.length + 1).split("\n", 1)[0];
     // More than tags and signs behind it means that it is part of what is said.
-    if (/[\p{L}\p{N}]/u.test(after.replace(/[#＃][\p{L}\p{M}\p{N}_]+/gu, "")))
+    const before = text.slice(0, index).split("\n").at(-1) ?? "";
+    // A tag that ends a sentence, as in "We bake #bread.", belongs to it as well.
+    const isLastWord =
+      /^\s*[.,!?;:…]/u.test(after) &&
+      /[\p{L}\p{M}\p{N}]\s+$/u.test(before) &&
+      !/[#＃][\p{L}\p{M}\p{N}_]+\s+$/u.test(before);
+    if (
+      isLastWord ||
+      /[\p{L}\p{N}]/u.test(after.replace(/[#＃][\p{L}\p{M}\p{N}_]+/gu, ""))
+    )
       rest += tag;
     from = index + tag.length + 1;
   }

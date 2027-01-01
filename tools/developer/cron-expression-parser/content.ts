@@ -61,7 +61,7 @@ export const content = defineContent({
       heading: "Time zones and clock changes",
       paragraphs: [
         "Cron uses the clock of the machine or service it runs on, and that is often UTC. A job set for 9 runs at 14:30 in India if the server is on UTC. Pick the server's zone above, and compare with the UTC time shown on the right of each run.",
-        "In countries that change their clocks, a time between 1 and 3 at night may not exist on one day of the year and may come twice on another. Runs that fall in the missing hour are marked, because schedulers treat them differently. Keep important jobs out of those hours, or run them in UTC. To convert a single moment, use the [Unix Timestamp Converter](/tools/unix-timestamp-converter).",
+        "In countries that change their clocks, a time at night, often between 1 and 4, may not exist on one day of the year and may come twice on another. Runs that fall in the missing hour are marked, because schedulers treat them differently. Keep important jobs out of those hours, or run them in UTC. To convert a single moment, use the [Unix Timestamp Converter](/tools/unix-timestamp-converter).",
       ],
     },
   ],

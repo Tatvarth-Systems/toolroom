@@ -112,7 +112,12 @@ const Calculator401k = () => {
     if (result.missedMatch >= 1)
       checks.push({
         level: "missing",
-        text: `You leave ${dollars(result.missedMatch)} of your employer's match behind in ${LIMITS.year}. Put in ${percent(match[0].upTo + match[1].upTo)} of pay to get all of it.`,
+        text: `You leave ${dollars(result.missedMatch)} of your employer's match behind in ${LIMITS.year}. Put in ${percent(Math.ceil(result.matchNeeds * 100 - 1e-6) / 100)} of pay to get ${result.cappedMatch >= 1 ? "as much as the limits allow" : "all of it"}.`,
+      });
+    else if (result.cappedMatch >= 1)
+      checks.push({
+        level: "advice",
+        text: `The legal limits on deposits come before the end of your employer's match, so ${dollars(result.cappedMatch)} of it is out of reach in ${LIMITS.year}.`,
       });
     else if (result.years[0].employer > 0)
       checks.push({

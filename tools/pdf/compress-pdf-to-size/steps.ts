@@ -49,3 +49,11 @@ export const readLimit = (
     ? Math.floor(value * (unit === "KB" ? 1000 : 1_000_000))
     : undefined;
 };
+
+/** Writes a file size with a thousand bytes to one KB, the way limits are counted here. */
+export const limitText = (bytes: number): string => {
+  const [value, unit] =
+    bytes >= 1_000_000 ? [bytes / 1_000_000, "MB"] : [bytes / 1000, "KB"];
+  // Rounded up, so that a file just above the limit never looks as if it fits.
+  return `${Math.ceil(value * (unit === "MB" ? 100 : 10)) / (unit === "MB" ? 100 : 10)} ${unit}`;
+};

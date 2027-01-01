@@ -11,8 +11,8 @@ export const content = defineContent({
     {
       heading: "A fair draw, every time",
       paragraphs: [
-        "Each draw shuffles the whole list with the Fisher–Yates method, using your browser's cryptographic random number generator, the same source used to make passwords and encryption keys. Every entry has exactly the same chance of landing in any position, so every name is equally likely to win, and nobody, including this site, can predict or steer the result. Winners are taken from the top of the shuffled list and backups from just below them, so a person can never win twice in one draw.",
-        "Repeated names are counted once by default, ignoring capital letters and extra spaces, so `Priya Shah` and `priya shah ` are the same entry. Untick Count each name once if extra entries are meant to give extra chances, for example when each purchase or each correct answer earns a ticket. Blank lines are always ignored.",
+        "Each draw shuffles the whole list with the Fisher–Yates method, using your browser's cryptographic random number generator, the same source used to make passwords and encryption keys. Every entry has exactly the same chance of landing in any position, so every name is equally likely to win, and nobody, including this site, can predict or steer the result. Winners are taken from the top of the shuffled list and backups from just below them, so no entry can win twice in one draw.",
+        "Repeated names are counted once by default, ignoring capital letters and spaces at the start or end, so `Priya Shah` and `priya shah ` are the same entry. Untick Count each name once if extra entries are meant to give extra chances, for example when each purchase or each correct answer earns a ticket. Blank lines are always ignored.",
       ],
     },
     {
@@ -60,7 +60,7 @@ export const content = defineContent({
     {
       question: "Can the same person win twice?",
       answer:
-        "No. Winners and backups are all different entries. If someone is in the list twice, they count once unless you untick Count each name once.",
+        "Not while Count each name once is ticked, because someone listed twice then counts once. If you untick it, each entry is a separate ticket, so a person with several entries can win more than once.",
     },
     {
       question: "How are random teams made?",

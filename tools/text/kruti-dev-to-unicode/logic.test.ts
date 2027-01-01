@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import {
-  countLatinLetters,
+  countUnshown,
   hasDevanagari,
   krutiToUnicode,
   unicodeToKruti,
@@ -71,6 +71,26 @@ const WORDS: readonly (readonly [string, string])[] = [
 ];
 
 describe("krutiToUnicode", () => {
+  it.each([
+    ["laLÑfr", "संस्कृति"],
+    ["'kfä", "शक्ति"],
+    ["mÌs';", "उद्देश्य"],
+    ["fpÍh", "चिट्टी"],
+    ["[+kku", "ख़ान"],
+    ["Dke", "कम"],
+    ["ek=kk", "मात्रा"],
+    ["Nk=k", "छात्रा"],
+    ["esaa", "में"],
+  ])("reads the other code in %s", (kruti, hindi) =>
+    expect(krutiToUnicode(kruti)).toBe(hindi.normalize("NFC")),
+  );
+
+  it("writes signs so that they read back, and counts the ones it can't", () => {
+    for (const text of ["सही; हाँ", "ह्रास"])
+      expect(krutiToUnicode(unicodeToKruti(text))).toBe(text);
+    expect(countUnshown("100% सही; [हाँ]")).toBe(3);
+  });
+
   it.each(WORDS)("reads %s as %s", (kruti, unicode) => {
     expect(krutiToUnicode(kruti)).toBe(unicode);
   });
@@ -121,6 +141,6 @@ describe("detection", () => {
   it("finds Devanagari and English letters", () => {
     expect(hasDevanagari("Hkkjr")).toBe(false);
     expect(hasDevanagari("भारत")).toBe(true);
-    expect(countLatinLetters("भारत India 2")).toBe(5);
+    expect(countUnshown("भारत India 2")).toBe(5);
   });
 });

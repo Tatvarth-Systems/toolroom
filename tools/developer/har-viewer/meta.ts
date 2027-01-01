@@ -27,6 +27,6 @@ export const meta = defineTool({
   icon: ChartGantt,
   related: ["curl-converter", "http-status-codes", "secret-redactor"],
   addedAt: "2026-12-22",
-  updatedAt: "2026-12-22",
+  updatedAt: "2026-12-30",
   status: "stable",
 });

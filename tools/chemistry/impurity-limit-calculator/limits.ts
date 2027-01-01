@@ -1,6 +1,7 @@
 /**
  * Acceptable intakes for a lifetime, in ng a day. NDMA, NDEA: EMA/409815/2020 Rev. 24. Categories:
- * EMA/451665/2023 (12 October 2023); FDA uses 26.5 instead of 18 for category 1. Read 30 December 2026.
+ * EMA/451665/2023 (12 October 2023). FDA's list of acceptable intakes uses 26.5 instead of 18 for category 1.
+ * Read 30 and 31 December 2026.
  */
 export const INTAKES = [
   { value: "ndma", label: "NDMA, 96 ng a day", intake: 96 },
@@ -13,10 +14,10 @@ export const INTAKES = [
   { value: "own", label: "Another intake", intake: undefined },
 ] as const;
 
-/** Factors for treatments shorter than a lifetime, as in Q&A 24 of the same EMA document; FDA lists 6.67 for the third. */
+/** Factors for treatments shorter than a lifetime, as in Q&A 24 of the same EMA document. EMA rounds the third to 6.7, FDA (24 September 2026) has 6.67. */
 export const DURATIONS = [
   { value: "life", label: "More than 10 years", factor: 1 },
-  { value: "years", label: "Over 1 and up to 10 years", factor: 6.7 },
+  { value: "years", label: "Over 1 and up to 10 years", factor: 6.67 },
   { value: "year", label: "Over 1 and up to 12 months", factor: 13.3 },
   { value: "month", label: "Up to 1 month", factor: 80 },
 ] as const;

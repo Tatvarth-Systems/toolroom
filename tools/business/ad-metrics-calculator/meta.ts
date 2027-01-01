@@ -30,6 +30,6 @@ export const meta = defineTool({
     "engagement-rate-calculator",
   ],
   addedAt: "2026-12-17",
-  updatedAt: "2026-12-17",
+  updatedAt: "2026-12-30",
   status: "stable",
 });

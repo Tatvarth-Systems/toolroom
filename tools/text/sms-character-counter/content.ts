@@ -43,7 +43,7 @@ export const content = defineContent({
     {
       heading: "Hindi, regional languages and emoji",
       paragraphs: [
-        "Messages in Hindi, Tamil, Bengali, Marathi or any other Indian script always go as Unicode, so plan for 70 characters per SMS and 67 per part. Emoji also force Unicode, and most emoji take two of the 70 places because they sit outside the basic Unicode range. A short Hindi OTP message is usually fine in one SMS; a long promotional one can run to four or five.",
+        "Messages in Hindi, Tamil, Bengali, Marathi or any other Indian script almost always go as Unicode, so plan for 70 characters per SMS and 67 per part. Emoji also force Unicode, and most emoji take two of the 70 places because they sit outside the basic Unicode range. A short Hindi OTP message is usually fine in one SMS; a long promotional one can run to four or five.",
         "In India, businesses send promotional and transactional SMS through templates registered on a DLT platform under TRAI rules. The template text decides the encoding and segment count in exactly the same way, so check the full message, with sample values filled in for the variables, before you register it.",
       ],
     },

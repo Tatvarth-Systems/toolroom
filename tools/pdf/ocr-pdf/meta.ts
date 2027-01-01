@@ -24,6 +24,6 @@ export const meta = defineTool({
   icon: ScanText,
   related: ["pdf-to-text", "pdf-to-word", "images-to-pdf", "compress-pdf"],
   addedAt: "2026-12-23",
-  updatedAt: "2026-12-23",
+  updatedAt: "2026-12-30",
   status: "stable",
 });

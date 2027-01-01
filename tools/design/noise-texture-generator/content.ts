@@ -56,7 +56,7 @@ export const content = defineContent({
     {
       question: "How do I put grain on top of a photo?",
       answer:
-        "Add your photo as another layer at the end of background-image, after the url with the grain, and remove the gradient. The blend mode then applies to the photo.",
+        "Add your photo as another layer at the end of background-image, after the url with the grain, and remove the gradient if there is one. For the blend mode, write two values, such as `background-blend-mode: soft-light, normal`. The first one is for the grain, the second one keeps the photo as it is.",
     },
     {
       question: "Why is my PNG so large?",

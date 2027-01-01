@@ -13,14 +13,14 @@ export const content = defineContent({
       heading: "What a JSON formatter does",
       paragraphs: [
         "JSON (JavaScript Object Notation) is the format most web APIs, configuration files and databases use to exchange data. To save space it is often sent as a single long line, which is hard for people to read. A formatter, also called a beautifier or pretty printer, adds line breaks and indentation so the structure of objects and arrays is easy to follow.",
-        "Minifying does the opposite. It strips every space and line break that JSON doesn't need, producing the smallest version of the same data. That is useful when you paste JSON into an environment variable, a URL or a request body, or when you want to compare payload sizes.",
+        "Minifying does the opposite. It strips every space and line break that JSON doesn't need, leaving the data itself as it was, down to the last digit of a long number. That is useful when you paste JSON into an environment variable, a URL or a request body, or when you want to compare payload sizes.",
       ],
     },
     {
       heading: "Validation with errors you can act on",
       paragraphs: [
         "Every time you edit the input, the formatter checks it against the JSON specification. Valid JSON is formatted instantly. Invalid JSON gets a plain-English message with the line and column of the first problem, plus a button that moves your cursor to it.",
-        "The most common mistakes are trailing commas after the last item, single quotes instead of double quotes, property names without quotes, comments, and unescaped line breaks inside strings. These are all allowed in JavaScript, which is why they slip into JSON so often, but strict JSON parsers reject every one of them. The error messages name each of these cases directly.",
+        "The most common mistakes are trailing commas after the last item, single quotes instead of double quotes, property names without quotes, comments, and unescaped line breaks inside strings. JavaScript allows most of these, which is why they slip into JSON so often, but strict JSON parsers reject every one of them. The error messages name each of these cases directly.",
       ],
     },
     {

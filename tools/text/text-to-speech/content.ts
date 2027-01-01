@@ -28,12 +28,12 @@ export const content = defineContent({
           ["Windows", "Settings, Time and language, Speech, Manage voices"],
           [
             "macOS",
-            "System Settings, Accessibility, Spoken Content, System voice",
+            "System Settings, Accessibility, Read & Speak (Spoken Content before macOS 26), System voice",
           ],
           ["Android", "Settings, Accessibility, Text-to-speech output"],
           [
             "iPhone and iPad",
-            "Settings, Accessibility, Spoken Content, Voices",
+            "Settings, Accessibility, Read & Speak (Spoken Content before iOS 26), Voices",
           ],
         ],
       },

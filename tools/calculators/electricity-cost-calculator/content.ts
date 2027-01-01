@@ -45,7 +45,7 @@ export const content = defineContent({
     {
       heading: "Which rate to use for one appliance",
       paragraphs: [
-        "To see what an extra hour of cooling costs, use the rate of the highest slab you reach, because that is what the extra units are charged at. The average rate on your bill makes savings look smaller than they are. The bill option shows it as the rate for one more unit.",
+        "To see what an extra hour of cooling costs, use the rate of the highest slab you reach, because that is what the extra units are charged at. The average rate on your bill often makes savings look smaller than they are. The bill option shows it as the rate for one more unit.",
       ],
     },
     {

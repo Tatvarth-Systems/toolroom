@@ -19,7 +19,7 @@ export const content = defineContent({
       heading: "Which curve for what",
       paragraphs: [
         "Things that appear should start fast and settle gently, as if they had been on their way already. Things that leave may start slowly and speed up, since nobody needs to follow them out. For movements from one place to another on the screen, a curve that is gentle at both ends works best.",
-        "The names in CSS are a bit confusing. `ease-out` slows down at the end, and it is the one you want for most things that come in. The default, `ease`, does much the same in a milder form: after half the time, 80% of the way is done.",
+        "The names in CSS are a bit confusing. `ease-out` slows down at the end, and it is the one you want for most things that come in. The default, `ease`, starts a little more gently and then hurries: after half the time, 80% of the way is done, against 68% with `ease-out`.",
       ],
       table: {
         caption: "Starting points",
@@ -37,7 +37,7 @@ export const content = defineContent({
       heading: "Common mistakes",
       paragraphs: [
         "Too long is the most frequent one. An animation that looks elegant the first time gets annoying the tenth time. Test at full speed, not only in slow motion, and shorten it until it nearly feels too quick.",
-        "Overshooting suits position and size, but not color or opacity. Those stop at their limits, so the extra swing can't be seen. A single curve can't bounce several times either. For that you need keyframes or the newer `linear()` function.",
+        "Overshooting suits position and size, but not color or opacity. Those often sit at their limits already, such as an opacity of 1, and then the extra swing can't be seen. A single curve can't bounce several times either. For that you need keyframes or the newer `linear()` function.",
         "Some people get dizzy from movement on screens. Wrap large animations in a `prefers-reduced-motion` rule. The [CSS Loader Generator](/tools/css-loader-generator) shows how that looks in code.",
       ],
     },

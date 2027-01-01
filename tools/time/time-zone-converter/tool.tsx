@@ -119,7 +119,7 @@ const TimeZoneConverter = () => {
       {answer?.note && (
         <p role="status" className="text-sm text-muted">
           {answer.note === "skipped"
-            ? "Clocks jump forward over this time, so it doesn't exist on that day. The time just after the change is used."
+            ? "Clocks jump forward over this time, so it doesn't exist on that day. It is read as the same number of minutes after the change."
             : "Clocks go back on this day, so this time happens twice. The first one is used."}
         </p>
       )}

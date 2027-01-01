@@ -1,4 +1,4 @@
-/** Days charged for a death or a total disablement by IS 3786:1983, appendix A. Read on 2026-12-30. */
+/** Days charged for a death or a total disablement by IS 3786:1983, appendix A. The 2022 edition is only sold by BIS. Read on 2026-12-30. */
 export const DEATH_DAYS = 6000;
 
 export const BASES = [

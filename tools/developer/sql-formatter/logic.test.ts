@@ -127,6 +127,20 @@ describe("minifySql", () => {
     expect(minify("SELECT 'a'\n  'b'")).toBe("SELECT 'a'\n'b'");
   });
 
+  it("handles comments and quotes that only some databases have", () => {
+    expect(minify("SELECT 1 /* a /* b */ c */, 2", "transactsql")).toBe(
+      "SELECT 1,2",
+    );
+    expect(minify("SELECT 1 // one\n, 2", "snowflake")).toBe("SELECT 1,2");
+    expect(minify("SELECT --+ INDEX(t i)\n a FROM t", "plsql")).toBe(
+      "SELECT /*+ INDEX(t i) */ a FROM t",
+    );
+    expect(minify("SELECT '''it's  ok''',  1", "bigquery")).toBe(
+      "SELECT '''it's  ok''',1",
+    );
+    expect(minify("SELECT 1 /*M! + 1 */", "mariadb")).toContain("/*M! + 1 */");
+  });
+
   it("points at quotes and comments that aren't closed", () => {
     expect(minify("SELECT 'a")).toContain("end quote");
     expect(minify("SELECT /* a")).toContain("never closed");

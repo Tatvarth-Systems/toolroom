@@ -121,6 +121,20 @@ const detect = (start: Uint8Array, end: Uint8Array): MimeEntry | undefined => {
   return byExtension(kind?.[1] ?? "zip");
 };
 
+/** Other endings that fit a type found by its contents. */
+const ALSO_FITS: Record<string, RegExp> = {
+  exe: /^(?:dll|sys|scr|cpl|ocx|drv|com)$/,
+  gz: /^(?:tgz|svgz)$/,
+  zip: /^(?:kmz|pages|numbers|key|xpi|ipa|usdz|3mf|whl)$/,
+  docx: /^(?:docm|dotx|dotm)$/,
+  xlsx: /^(?:xlsm|xltx|xltm|xlsb)$/,
+  pptx: /^(?:pptm|potx|potm|ppsx|ppsm)$/,
+  pem: /^(?:crt|cer|key|csr|pub)$/,
+  tif: /^(?:cr2|nef|arw|dng|pef)$/,
+  pdf: /^ai$/,
+  heic: /^(?:heif|hif)$/,
+};
+
 /** Works out a file's type from its first and last bytes and its name. */
 export const identifyFile = (
   name: string,
@@ -135,7 +149,11 @@ export const identifyFile = (
     entry,
     by,
     mismatch:
-      extension && !entry.extensions.includes(extension)
+      extension &&
+      !entry.extensions.includes(extension) &&
+      !ALSO_FITS[entry.extensions[0]]?.test(extension) &&
+      // An ending this page doesn't know isn't wrong, unless it hides a program.
+      (named || entry.extensions[0] === "exe")
         ? extension
         : undefined,
   });

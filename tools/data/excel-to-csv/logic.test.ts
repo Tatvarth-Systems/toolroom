@@ -105,6 +105,24 @@ describe("readWorkbook", () => {
 });
 
 describe("cellText", () => {
+  it("writes durations over a day and times in a 1904 workbook", () => {
+    const hours = { t: "n", v: 27.5 / 24, z: "[h]:mm" } as const;
+    expect(cellText(hours, "plain")).toBe("27:30:00");
+    const time = { t: "n", v: 9.25 / 24, z: "h:mm" } as const;
+    expect(cellText(time, "plain", true)).toBe("09:15:00");
+    expect(cellText({ t: "n", v: 0, z: "dd/mm/yyyy" }, "plain", true)).toBe(
+      "1904-01-01",
+    );
+  });
+
+  it("shows lakh grouping", () => {
+    const cell = { t: "n", v: 1234567.5, w: "1234567.5" } as const;
+    expect(cellText({ ...cell, z: "[$₹-4009]#,##,##0.00" }, "shown")).toBe(
+      "₹12,34,567.50",
+    );
+    expect(cellText({ ...cell, z: "General" }, "shown")).toBe("1234567.5");
+  });
+
   it("writes errors and blanks sensibly", () => {
     expect(cellText(undefined, "plain")).toBe("");
     expect(cellText({ t: "e", v: 7, w: "#DIV/0!" }, "plain")).toBe("#DIV/0!");

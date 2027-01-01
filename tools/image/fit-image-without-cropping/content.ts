@@ -44,7 +44,7 @@ export const content = defineContent({
     {
       heading: "Size and quality",
       paragraphs: [
-        "Left at As large as needed, the photo itself isn't scaled and only gains space around it. Only a result of more than 60 million pixels is made smaller. Many apps shrink pictures on upload anyway, so 1080 or 2160 pixels make smaller files that look the same there. Small photos are enlarged to reach the number you choose, which makes them softer.",
+        "Left at As large as needed, the photo itself isn't scaled and only gains space around it. Only a result of more than 60 million pixels is made smaller. Many apps shrink pictures on upload anyway, so a smaller file looks the same there. The number is the longer side: 1080 pixels suit a square, and 1920 an upright picture. Small photos are enlarged to reach the number you choose, which makes them softer.",
         "With several files, every photo gets the same shape, whatever it looked like before. That makes a shop page or a catalog look tidy at once. If the edges can go after all, [Image Cropper](/tools/image-cropper) cuts to the same shapes, and you decide which part stays.",
       ],
     },

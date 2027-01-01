@@ -90,6 +90,9 @@ const BatchFormulaCalculator = () => {
   const hasFiller = used.some(({ share }) => share.value === undefined);
   const isShort = basis === "percent" && !hasFiller && sum < 100 - 1e-6;
   const excess = batch && kilograms ? batch.total - kilograms : 0;
+  // Without an ingredient that fills up, impure ones make the batch heavier than asked for.
+  const heavier = batch && kilograms ? Math.max(1, batch.total / kilograms) : 1;
+  const finished = (size.number ?? 0) * heavier;
   const hasPrice = Boolean(batch && batch.unpriced < batch.lines.length);
   const checks: Check[] = [];
   if (isShort)
@@ -100,7 +103,7 @@ const BatchFormulaCalculator = () => {
   if (batch && !isShort && excess > kilograms! * 1e-6)
     checks.push({
       level: "advice",
-      text: `Impure ingredients add ${formatMass(excess * 1000, 4)} to the batch. Leave the share of water or solvent blank and it is taken off there.`,
+      text: `Impure ingredients add ${formatMass(excess * 1000, 4)} to the batch. ${basis === "percent" ? "Leave the share of water or solvent blank and it is taken off there." : "With shares in percent, one can stay blank and is reduced by that amount."}`,
     });
   if (batch && hasPrice && batch.unpriced)
     checks.push({
@@ -220,7 +223,7 @@ const BatchFormulaCalculator = () => {
               <ResultHero
                 label="Weigh in altogether"
                 value={formatMass(batch.total * 1000)}
-                note={`Gives about ${formatMass((size.number ?? 0) * 1000)} of finished product`}
+                note={`Gives about ${formatMass(finished * 1000)} of finished product`}
               />
               {hasPrice && (
                 <ResultRows
@@ -232,7 +235,7 @@ const BatchFormulaCalculator = () => {
                     },
                     {
                       label: "For each kg of finished product",
-                      value: formatNumber(batch.cost / (size.number ?? 1), 2),
+                      value: formatNumber(batch.cost / finished, 2),
                       strong: true,
                     },
                   ]}

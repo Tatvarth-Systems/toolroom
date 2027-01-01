@@ -32,6 +32,6 @@ export const meta = defineTool({
   icon: ArrowDownAZ,
   related: ["remove-duplicate-lines", "compare-two-lists", "line-counter"],
   addedAt: "2026-12-22",
-  updatedAt: "2026-12-22",
+  updatedAt: "2026-12-30",
   status: "stable",
 });

@@ -33,6 +33,6 @@ export const meta = defineTool({
     "office-metadata-remover",
   ],
   addedAt: "2026-12-23",
-  updatedAt: "2026-12-23",
+  updatedAt: "2026-12-30",
   status: "stable",
 });

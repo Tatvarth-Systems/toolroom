@@ -26,10 +26,10 @@ export const content = defineContent({
         head: ["Setting", "Marks as blank"],
         rows: [
           ["Only empty pages", "Pages without a single clear mark"],
-          ["Ignore specks", "Pages with a little dirt from the scanner"],
+          ["Ignore specks", "Pages with a few small dots from the scanner"],
           [
             "Ignore a page number too",
-            "Pages that hold only a number or a very short line",
+            "Pages that hold only a number or a short line, or more dirt",
           ],
         ],
       },

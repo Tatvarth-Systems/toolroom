@@ -43,7 +43,7 @@ export const content = defineContent({
       heading: "What a GST invoice must show",
       paragraphs: [
         "Rule 46 of the CGST Rules lists the details. For a sale to a registered business you need: your name, address and GSTIN; the customer's name, address and GSTIN; a serial number and date; the HSN or SAC code, description, quantity and unit; the taxable value after any discount; the rate and amount of each tax; the place of supply with its state, if it is in another state; the delivery address if different; whether reverse charge applies; and a signature.",
-        "The form has a place for each of these, and the list above the preview tells you what is still missing. If a customer isn't registered, their name, address and state are only compulsory once the taxable value reaches ₹50,000.",
+        "The form has a place for each of these, and the list above the preview tells you what is still missing. If a customer isn't registered, their name, address and state are only compulsory once the taxable value reaches ₹50,000. Services sold online or through an e-commerce operator are an exception: those invoices always need the customer's state.",
         "How many digits of HSN you need depends on last year's turnover: four up to ₹5 crore, six above that. Businesses up to ₹5 crore can leave the code off bills to unregistered customers.",
       ],
     },
@@ -72,7 +72,7 @@ export const content = defineContent({
     {
       heading: "What this tool doesn't do",
       paragraphs: [
-        "It can't make e-invoices. If your turnover has gone over ₹5 crore in any year since 2017-18, invoices to other registered businesses need an Invoice Reference Number from the government portal, and a PDF from here won't count as a valid invoice for those sales. It doesn't work out compensation cess either, and it doesn't file anything: you still report the sale in your GSTR-1.",
+        "It can't make e-invoices. If your turnover has gone over ₹5 crore in any year since 2017-18, invoices to other registered businesses and for exports need an Invoice Reference Number from the government portal, and a PDF from here won't count as a valid invoice for those sales. From 1 January 2027 this also covers the invoices you make out yourself for reverse charge purchases from unregistered sellers and for imported services. It doesn't work out compensation cess either, and it doesn't file anything: you still report the sale in your GSTR-1.",
       ],
     },
   ],

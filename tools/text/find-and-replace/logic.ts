@@ -37,10 +37,15 @@ export const findAndReplace = ({
   rules,
   options,
 }: ReplaceTask): ReplaceReport => {
-  let result = text;
+  // In a pattern, ^ and $ would also match inside a Windows line break, so those are made plain and put back.
+  const windows = options.regex && /\r\n/.test(text) && !/(?<!\r)\n/.test(text);
+  let result = windows ? text.replace(/\r\n/g, "\n") : text;
   const reports = rules.map((rule): RuleReport => {
     if (!rule.find) return { count: 0 };
-    const built = buildPattern(rule.find, options);
+    const built = buildPattern(
+      windows ? rule.find.replace(/\\r\??\\n/g, "\\n") : rule.find,
+      options,
+    );
     if (!built.ok) return { count: 0, error: built.error };
     const template = readEscapes(rule.replace);
     const adaptCase =
@@ -68,7 +73,7 @@ export const findAndReplace = ({
     return { count };
   });
   return {
-    text: result,
+    text: windows ? result.replace(/\n/g, "\r\n") : result,
     rules: reports,
     total: reports.reduce((sum, report) => sum + report.count, 0),
   };

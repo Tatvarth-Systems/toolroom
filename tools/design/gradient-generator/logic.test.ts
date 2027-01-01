@@ -47,9 +47,7 @@ describe("gradientCss", () => {
 describe("mixing", () => {
   it("goes grey in sRGB but not in OKLCH", () => {
     expect(mixColors("#0000ff", "#ffff00", 0.5, "srgb")).toBe("#808080");
-    expect(mixColors("#0000ff", "#ffff00", 0.5, "oklch")).not.toMatch(
-      /^#(..)\1\1$/,
-    );
+    expect(mixColors("#0000ff", "#ffff00", 0.5, "oklch")).toBe("#00cfbd");
   });
 
   it("keeps the ends unchanged", () => {

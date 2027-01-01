@@ -40,6 +40,16 @@ describe("identifyFile", () => {
     expect(identify("a.jpeg", "\xff\xd8\xff\xe0")).toBe("jpg contents");
   });
 
+  it("accepts endings that share a format, and ones it doesn't know", () => {
+    expect(identify("a.dll", "MZ\x90\0")).toBe("exe contents");
+    expect(identify("a.tgz", "\x1f\x8b\x08")).toBe("gz contents");
+    expect(identify("a.crt", "-----BEGIN CERTIFICATE-----")).toBe(
+      "pem contents",
+    );
+    expect(identify("a.xyz", "PK\x03\x04")).toBe("zip contents");
+    expect(identify("photo.xyz", "MZ\x90\0")).toBe("exe contents xyz");
+  });
+
   it("looks inside ZIP files and containers", () => {
     expect(identify("a.zip", "PK\x03\x04", "..word/document.xml")).toBe(
       "docx contents zip",

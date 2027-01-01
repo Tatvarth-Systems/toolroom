@@ -18,8 +18,8 @@ export const content = defineContent({
         caption: "Pitches to compare",
         head: ["Pitch", "Sounds like"],
         rows: [
-          ["50 Hz", "The hum of a power line in most countries"],
-          ["100 to 250 Hz", "A deep voice"],
+          ["100 Hz", "The hum of a transformer where the mains has 50 Hz"],
+          ["90 to 250 Hz", "The pitch at which most adults speak"],
           ["440 Hz", "The A that orchestras tune to"],
           ["1,000 Hz", "The usual test tone"],
           ["8,000 Hz", "The hiss of an S"],

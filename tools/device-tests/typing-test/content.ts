@@ -11,7 +11,7 @@ export const content = defineContent({
     {
       heading: "How the speed is worked out",
       paragraphs: [
-        "Words differ in length, so typing tests count five characters, with spaces, as one word. Only words that are fully right count for your main result. The line With mistakes counted in shows what you'd have reached with everything you typed.",
+        "Words differ in length, so typing tests count five characters, with spaces, as one word. Only words that are fully right count for your main result, and the one you are in the middle of when time runs out counts as far as it is right. The line With mistakes counted in shows what you'd have reached with everything you typed.",
         "An example: in 2 minutes you typed 420 characters, and 400 of them belong to correct words. 400 ÷ 5 ÷ 2 = 40 words a minute. With mistakes counted in it's 42.",
       ],
       formula: ["Words a minute = characters in correct words ÷ 5 ÷ minutes"],

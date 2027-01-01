@@ -18,7 +18,7 @@ export const content = defineContent({
     {
       heading: "Moving accounts out of Google Authenticator",
       paragraphs: [
-        "Google Authenticator doesn't show keys, but it can export them. In the app, open the menu, choose Transfer codes, then Export codes, and pick the accounts. It shows a QR code that holds the keys of all of them. Give this page a picture of that code and it lists each account with its key and its own setup QR code, which any other authenticator app can scan.",
+        "Google Authenticator doesn't show keys, but it can export them. In the app, open the menu, choose Transfer codes, then Export codes, and pick the accounts. It shows a QR code that holds their keys, or several codes one after another if you have many accounts. Give this page a picture of each code and it lists each account with its key and its own setup QR code, which any other authenticator app can scan.",
         "Some phones block screenshots in the app, so you may need to photograph the screen with a second device. Treat that picture like a bunch of keys and delete it afterwards, from the cloud as well.",
       ],
     },

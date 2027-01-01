@@ -155,7 +155,14 @@ export const splitText = (text: string, options: SplitOptions): Part[] => {
     const sections = options.atDashes
       ? text.split(/^[ \t]*-{3,}[ \t]*$/m)
       : [text];
-    for (let round = 0; round < 4; round++) {
+    const { measure = measurePlain } = options;
+    const whole = text.trim();
+    // Text that fits needs no label, so no room is kept for one.
+    const fits =
+      sections.length === 1 &&
+      measure(whole).reduce((sum, { cost }) => sum + cost, 0) <= size;
+    if (fits) pieces = [whole];
+    for (let round = 0; round < 4 && !fits; round++) {
       const room = Math.max(
         1,
         size -

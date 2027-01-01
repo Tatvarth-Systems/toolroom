@@ -13,6 +13,31 @@ const options: SchemaOptions = {
 };
 
 describe("detectFormats", () => {
+  it("names a format only when validators accept the value", () => {
+    for (const ok of [
+      "https://example.com/a%20b?q=1#x",
+      "http://[::1]:80/",
+      "2026-01-31T23:59:60Z",
+      "2026-01-31T10:15:00.5+05:30",
+      "a.b+c@mail.example.co.in",
+    ])
+      expect(detectFormats(ok).size).toBe(1);
+    for (const bad of [
+      "https://example.com/पुणे",
+      "https://example.com/{id}",
+      "http://x.com/a|b",
+      "http://x.com/%zz",
+      "2026-01-31T10:10:60Z",
+      "2026-01-31T10:10:00+99:99",
+      "2026-01-31 10:10:00Z",
+      "a..b@x.com",
+      "राम@example.com",
+      "<a@b.com>",
+      "a@b_c.com",
+    ])
+      expect([bad, ...detectFormats(bad)]).toEqual([bad]);
+  });
+
   it("recognises common string formats", () => {
     expect([...detectFormats("2026-11-02T10:15:00+05:30")]).toEqual([
       "date-time",

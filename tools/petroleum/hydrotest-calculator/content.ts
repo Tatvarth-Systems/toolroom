@@ -12,7 +12,7 @@ export const content = defineContent({
     {
       heading: "The gauge has dropped by 1.4 bar. Is it a leak?",
       paragraphs: [
-        "It is the end of a 24-hour hold. The contractor says that the water cooled overnight, and you have to sign or refuse. Both can be true, so the question is how much of the drop the temperature explains. For a 24 inch line at 122 bar, water that cools from 26.4 to 26.0 °C explains 1.37 bar. The missing 0.03 bar are far below the limit, and the test has passed.",
+        "It is the end of a 24-hour hold. The contractor says that the water cooled overnight, and you have to sign or refuse. Both can be true, so the question is how much of the drop the temperature explains. For a 24 inch line at 122 bar, water that cools from 26.4 to 26.0 °C explains 1.38 bar. The missing 0.02 bar are far below the limit, and the test has passed.",
         "Water wants to swell and shrink about eight times as much as steel does. Locked in a pipe, it can't, so the pressure moves. The page compares how both grow, and allows for the pipe that gives a little and the water that is squeezed.",
       ],
       formula: [
@@ -49,7 +49,7 @@ export const content = defineContent({
       heading: "The limits in India",
       paragraphs: [
         "PNGRB's technical standards for natural gas pipelines and for petroleum product pipelines ask for a hold of at least 24 hours. The change that temperature doesn't explain may be 0.3 bar at most. The test pressure is 1.25 times the design pressure for oil, fuel and gas lines in class 1 and 2, and 1.5 times for gas in class 3 and 4. The stress must stay below 95% of the yield strength.",
-        "We read these texts in December 2026, the one for gas in its version of July 2025. Your contract can ask for more. The method is the one in Engineers India's test specification, with newer data for water.",
+        "We read these texts in December 2026, the one for gas with its amendment of 26 November 2026. Your contract can ask for more. The method is the one in Engineers India's test specification, with newer data for water. That specification reads A and B at the end of the test. This page reads them halfway between start and end, which gives the same for a few tenths of a degree and a truer figure for more.",
       ],
     },
     {

@@ -21,15 +21,15 @@ export const content = defineContent({
         rows: [
           [
             "Balanced",
-            "Up to 150 dots per inch",
+            "About 150 dots per inch",
             "Email, chat, office printing",
           ],
           [
             "High quality",
-            "Up to 220 dots per inch",
+            "About 220 dots per inch",
             "Brochures and careful printing",
           ],
-          ["Smallest", "Up to 96 dots per inch", "Reading on a screen only"],
+          ["Smallest", "About 96 dots per inch", "Reading on a screen only"],
           [
             "No quality loss",
             "Untouched",

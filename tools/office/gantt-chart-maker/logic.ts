@@ -281,9 +281,11 @@ export const schedulePlan = (plan: Plan): Schedule => {
 
   const bars = tasks.map((task, index): Bar => {
     const isMilestone = !task.isHeading && task.days === 0;
-    // A milestone after other work falls on the day that work ends, not on the next morning.
+    const day = fixed[index];
+    const earliest = day === undefined ? 0 : calendar.indexOf(day);
+    // A milestone after other work falls on the day that work ends, not on the next morning, but never before its own date.
     const startIndex =
-      isMilestone && links[index].length && early[index] > 0
+      isMilestone && links[index].length && early[index] > earliest
         ? early[index] - 1
         : early[index];
     return {

@@ -12,14 +12,14 @@ export const content = defineContent({
     {
       heading: "Why a card works",
       paragraphs: [
-        "Most happy customers would write a review, but not one that takes ten minutes to find. A code on the counter removes the search: point the camera, tap, write. The right moment is just after the meal, the haircut or the repair, while the person is still in the shop.",
+        "Most happy customers would write a review, but not one that takes ten minutes to find. A code on the counter removes the search: point the camera, tap, write. A good moment is just after the meal, the haircut or the repair. Leave it at an invitation: Google doesn't want customers pushed to write while they are still in the shop.",
         "Google gives you a QR code too, in the same place as the link. It is a bare picture. This page puts it on a card with your name and a clear request, in the size you need, several on one sheet.",
       ],
     },
     {
       heading: "Which size for which place",
       paragraphs: [
-        "A code should be about a tenth as wide as the distance it is scanned from. The small card is for the hand, the poster can be read from across a room.",
+        "A code should be about a tenth as wide as the distance it is scanned from. The small card is for the hand, the poster works from about a metre away.",
       ],
       table: {
         caption: "Sizes and where they fit",
@@ -35,7 +35,7 @@ export const content = defineContent({
     {
       heading: "What Google allows, and what it doesn't",
       paragraphs: [
-        "You may ask for reviews. You may not pay for them, and a discount, a free coffee or a prize draw counts as payment. You may not ask only the customers you expect to be happy, and you may not ask for particular words or for five stars.",
+        "You may ask for reviews. You may not pay for them, and a discount, a free coffee or a prize draw counts as payment. You may not ask only the customers you expect to be happy, and you may not ask for particular words, for the name of an employee or for five stars. Don't set your staff a number of reviews to collect either.",
         "Google can remove reviews that break these rules, and restrict the business. The texts offered here stay on the safe side: they ask how it was, and they are the same for everybody. Be careful if you change them.",
       ],
     },

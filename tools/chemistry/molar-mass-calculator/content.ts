@@ -34,7 +34,7 @@ export const content = defineContent({
       heading: "Hydrates: weigh what is in the bottle",
       paragraphs: [
         "Many salts hold water in their crystals. Copper sulfate from the bottle is usually CuSO₄·5H₂O at about 249.7 g/mol, while the dry salt has only 159.6 g/mol. If a method asks for the dry salt and you weigh the blue crystals, your solution comes out more than a third too weak.",
-        "Read the formula on the label, including the part after the dot, and type all of it. You can write the dot as a full stop, an asterisk or a raised dot: `CuSO4.5H2O` works. Half a water, as in plaster of Paris, is `CaSO4.0.5H2O`.",
+        "Read the formula on the label, including the part after the dot, and type all of it. You can write the dot as a full stop, an asterisk or a raised dot: `CuSO4.5H2O` works. In a double salt such as `K2SO4*2CaSO4*2H2O` use the asterisk, because a full stop before a number can also be a decimal point. Half a water, as in plaster of Paris, is `CaSO4.0.5H2O`.",
       ],
       table: {
         caption: "Dry salt and hydrate, in g/mol",

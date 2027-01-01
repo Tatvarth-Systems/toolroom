@@ -54,6 +54,8 @@ const normalize = (text: string): string =>
     })
     .replace(/[−–—]/g, "-")
     .replace(/[•∙⋅*×]/g, "·")
+    // Labels also leave the dot out, as in CuSO4 5H2O.
+    .replace(/(?<=[A-Za-z\d)\]])\s+(?=\d+(?:\.\d+)?\s*H2O)/g, "·")
     // A full stop is a hydrate dot in CuSO4.5H2O and NH2OH.HCl, but a decimal point in Fe0.95O.
     .replace(/\s*[·.]\s*((?:\d+(?:\.\d+)?)?H2O|[A-Z([{])/g, "·$1")
     .replace(/\s+/g, "");
@@ -154,6 +156,9 @@ const splitCharge = (text: string): { body: string; charge: number } => {
   const sign = signs[0] === "-" ? -1 : 1;
   const stem = body.slice(0, body.length - digits.length);
   const isSingle = /^[A-Z][a-z]?$/.test(stem);
+  // Behind a square bracket the number belongs to the charge: [Fe(CN)6]3- is one ion.
+  if (digits.length === 1 && signs.length === 1 && stem.endsWith("]"))
+    return { body: stem, charge: sign * Number(digits) };
   if (digits && signs.length === 1) {
     // Ca2+ can only mean the ion, but O2- and I3- could be either, and so could SO42-.
     if (isSingle && sign > 0 && digits.length === 1)

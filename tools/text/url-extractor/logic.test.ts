@@ -15,6 +15,34 @@ const links = (text: string, change: Partial<LinkOptions> = {}) =>
   );
 
 describe("extractLinks", () => {
+  it("separates joined links and trims closing marks", () => {
+    const urls = (text: string, stripTracking = false) =>
+      extractLinks(text, { ...DEFAULT_LINK_OPTIONS, stripTracking }).links.map(
+        ({ url }) => url,
+      );
+    expect(
+      urls(
+        "https://x.example/a,https://y.example/b “https://z.example/c” https://w.example/d।",
+      ),
+    ).toEqual([
+      "https://x.example/a",
+      "https://y.example/b",
+      "https://z.example/c",
+      "https://w.example/d",
+    ]);
+    expect(urls("https://x.example/it's 'https://x.example/b'")).toEqual([
+      "https://x.example/it's",
+      "https://x.example/b",
+    ]);
+    expect(urls("https://web.example/2020/https://x.example/")).toHaveLength(1);
+    expect(
+      urls(
+        "https://x.example/?q=a%20b&arr[]=1&utm_source=m&flag&igsh=1#top",
+        true,
+      ),
+    ).toEqual(["https://x.example/?q=a%20b&arr[]=1&flag#top"]);
+  });
+
   it("finds links in running text without the punctuation around them", () => {
     expect(
       links(

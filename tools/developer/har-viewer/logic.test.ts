@@ -170,6 +170,19 @@ describe("readHar", () => {
 });
 
 describe("cleanHar", () => {
+  it("removes logins inside addresses", () => {
+    const { text, removed } = cleanHar(
+      {
+        log: {
+          entries: [{ request: { url: "https://asha:pw1@a.example/x" } }],
+        },
+      },
+      { bodies: false },
+    );
+    expect(text).toContain("https://[removed]@a.example/x");
+    expect(removed).toBe(1);
+  });
+
   it.each([true, false])(
     "removes every secret (bodies removed: %s)",
     (bodies) => {

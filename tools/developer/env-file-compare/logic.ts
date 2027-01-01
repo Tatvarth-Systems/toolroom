@@ -113,7 +113,7 @@ export const readEnv = (text: string): EnvFile => {
       broken.length > 0 &&
         `Not a setting, so it was skipped: line ${list(broken)}.`,
       spaced.length > 0 &&
-        `Spaces around the = sign: ${list(spaced)}. A shell and Docker don't accept that.`,
+        `Spaces around the = sign: ${list(spaced)}. A shell and docker run don't accept that.`,
       hash.length > 0 &&
         `Has a # without quotes: ${list(hash)}. Some programs cut the value off there, so put it in quotes.`,
     ].filter((note) => note !== false),

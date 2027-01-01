@@ -31,7 +31,14 @@ describe("paidYears", () => {
   it("rounds up only above six months", () => {
     expect(paidYears({ years: 7, months: 6, days: 0 }, "leaving")).toBe(7);
     expect(paidYears({ years: 7, months: 6, days: 1 }, "leaving")).toBe(8);
+    expect(paidYears({ years: 10, months: 7, days: 0 }, "disablement")).toBe(
+      11,
+    );
+  });
+
+  it("pays part years by the month after death and on fixed-term contracts", () => {
     expect(paidYears({ years: 1, months: 3, days: 0 }, "death")).toBe(1.25);
+    expect(paidYears({ years: 1, months: 6, days: 0 }, "fixed-term")).toBe(1.5);
   });
 });
 
@@ -67,6 +74,7 @@ describe("findGratuity", () => {
     [0, 11, "fixed-term", "too-short"],
     [1, 0, "fixed-term", "due"],
     [0, 3, "death", "due"],
+    [0, 3, "disablement", "due"],
   ] as const)("%d years %d months, %s: %s", (years, months, ending, status) => {
     expect(
       findGratuity({ years, months, days: 0 }, ending, 26_000).status,

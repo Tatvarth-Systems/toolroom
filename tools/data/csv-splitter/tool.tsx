@@ -20,6 +20,7 @@ import {
 import { DataInput, useDataSource } from "../_table/data-input";
 import { formatCount } from "../_table/format";
 import { ORDERS_CSV } from "../_table/samples";
+import { originalHeader } from "../_table/table";
 import { createZip } from "../_table/zip";
 import { splitRows, type SplitBy } from "./logic";
 
@@ -70,10 +71,12 @@ const CsvSplitter = () => {
   const base = (source.file?.name ?? "data").replace(/\.[^.]+$/, "") || "data";
   /** Writes one part as CSV, with the header row when asked. */
   const partText = (rows: string[][]) =>
-    writeCsv(hasHeader && repeatHeader ? [headers, ...rows] : rows, {
-      delimiter,
-      bom: output.bom,
-    });
+    writeCsv(
+      hasHeader && repeatHeader && parsed
+        ? [originalHeader(parsed.rows, headers.length), ...rows]
+        : rows,
+      { delimiter, bom: output.bom },
+    );
   /** Downloads every part as one ZIP archive. */
   const downloadAll = () => {
     if (!result) return;

@@ -14,6 +14,7 @@ const order = (value: string, more: Partial<Import> = {}): Import => {
     dutyBase: place.dutyBase,
     taxRate: Number(place.taxRate),
     taxOnFreight: place.taxOnFreight,
+    taxOnLocal: place.taxOnLocal,
     reclaimTax: true,
     usFees: value === "us" ? "sea" : "none",
     ...more,
@@ -34,18 +35,18 @@ describe("landImport", () => {
     expect(result.landed / result.goods).toBeCloseTo(1.292, 3);
   });
 
-  it("gives the UK example, with duty and VAT on freight", () => {
+  it("gives the UK example, with duty on freight and VAT on local costs too", () => {
     expect(landImport(order("uk"))).toMatchObject({
       dutyValue: 4640,
       duty: 278.4,
-      taxValue: 4918.4,
-      tax: 983.68,
+      taxValue: 5168.4,
+      tax: 1033.68,
       landed: 5168.4,
-      cash: 6152.08,
+      cash: 6202.08,
     });
     const kept = landImport(order("uk", { reclaimTax: false }));
-    expect(kept.landed).toBe(6152.08);
-    expect(kept.cash).toBe(6152.08);
+    expect(kept.landed).toBe(6202.08);
+    expect(kept.cash).toBe(6202.08);
   });
 
   it("leaves freight out of Canadian GST and in Australian GST", () => {

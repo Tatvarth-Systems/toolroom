@@ -13,7 +13,7 @@ export const content = defineContent({
       paragraphs: [
         "Most editors replace one thing at a time. Here you can line up as many rules as you need, such as a company's old name, its old email domain and its old phone number, and every rule runs over the whole text, one after another. Each rule works on the result of the rules above it, so order matters when one rule's output contains another rule's search text. Under each rule you see how many matches it replaced, which makes a typo in a search term obvious straight away.",
         "With Match case off, `cat` also finds `Cat` and `CAT`. Keep capitals then gives each replacement the same capitals as the text it replaces, the way a careful editor would: replacing `cat` with `dog` turns `Cat` into `Dog` and `CAT` into `DOG`, and replacing `acme traders` with `globex supplies` turns `Acme Traders` into `Globex Supplies`. Tick Match case to find only the exact spelling and insert the replacement exactly as typed.",
-        "Whole words only stops a search from matching inside longer words, so replacing `cat` leaves `category` and `education` alone. Unlike many tools, it understands word boundaries in every script, so it works the same for Hindi, Tamil or Marathi words as for English.",
+        "Whole words only stops a search from matching inside longer words, so replacing `cat` leaves `category` and `education` alone. Unlike many tools, it knows the letters of every script, so it works the same for Hindi, Tamil or Marathi words as for English. In Chinese, Japanese and Thai, which put no spaces between words, leave it off.",
       ],
     },
     {
@@ -41,7 +41,7 @@ export const content = defineContent({
     {
       heading: "Regular expressions",
       paragraphs: [
-        "Tick Regular expressions to use patterns in Find. Use `$1`, `$2` and so on for numbered groups in the replacement, `$<name>` for named groups, `$&` for the whole match and `$$` for a dollar sign. `^` and `$` match at the start and end of every line, not just the whole text. Patterns run in Unicode mode, so `.` matches an emoji or an accented letter as one character, though it also means an unneeded backslash, such as `\\-` outside square brackets, is reported as an error.",
+        "Tick Regular expressions to use patterns in Find. Use `$1`, `$2` and so on for numbered groups in the replacement, `$<name>` for named groups, `$&` for the whole match and `$$` for a dollar sign. `^` and `$` match at the start and end of every line, not just the whole text. Patterns run in Unicode mode, so `.` matches a simple emoji such as 😀 as one character (a flag or an emoji with a skin tone is two or more), though it also means an unneeded backslash, such as `\\-` outside square brackets, is reported as an error.",
         "Rules run in a separate background process, and a pattern that takes longer than a second and a half is stopped rather than freezing your browser. To build and debug a pattern with live highlighting and an explanation of each part, use the [Regex Tester](/tools/regex-tester), then paste it here. For everyday cleanup, such as straightening quotes or removing hidden characters, the [Text Cleaner](/tools/text-cleaner) needs no rules at all.",
       ],
     },

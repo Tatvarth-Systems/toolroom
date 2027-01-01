@@ -26,7 +26,7 @@ export const content = defineContent({
       heading: "Styling options",
       paragraphs: [
         'If your site already has table styles, set the class and leave inline styles off. Bootstrap, for example, styles any table with `class="table"`, and adding `table-striped` gives alternating row colours. Tailwind\'s typography plugin styles plain tables inside prose without a class at all.',
-        "Inline styles add borders, padding and a shaded header directly to each element. They make the table look the same wherever it is pasted, which matters in HTML emails, where most email apps ignore style sheets, and in editors that strip `<style>` blocks.",
+        "Inline styles add borders, padding and a shaded header directly to each element. They make the table look the same wherever it is pasted, which matters in HTML emails, where style sheets are dropped when you paste into a message and by some email apps, and in editors that strip `<style>` blocks.",
       ],
       table: {
         caption: "Which options to use where",
@@ -67,7 +67,7 @@ export const content = defineContent({
     {
       question: "How do I make a table look right in an email?",
       answer:
-        "Tick Inline styles. Most email apps ignore style sheets, so borders, padding and header shading have to be written on each element, which this option does.",
+        "Tick Inline styles. Style sheets are removed when you paste into a message, and some email apps ignore them altogether. Borders, padding and header shading written on each element are safe, and this option does that.",
     },
     {
       question: "Is the generated HTML accessible?",

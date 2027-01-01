@@ -32,6 +32,6 @@ export const meta = defineTool({
     "quote-image-maker",
   ],
   addedAt: "2026-12-24",
-  updatedAt: "2026-12-24",
+  updatedAt: "2026-12-30",
   status: "stable",
 });

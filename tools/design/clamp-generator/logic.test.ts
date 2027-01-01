@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { PRESETS, worstZoom, zoomGain } from "./logic";
+import { PRESETS, SAFARI_ZOOM, worstZoom, zoomGain } from "./logic";
 
 const screens = { minScreen: 360, maxScreen: 1280 };
 
@@ -15,6 +15,16 @@ describe("zoom", () => {
         expect(
           worstZoom({ minSize: 20, maxSize: 50, minScreen, maxScreen }).gain,
         ).toBeGreaterThanOrEqual(2);
+  });
+
+  it("needs closer sizes in Safari, which zooms in less far", () => {
+    const sizes = { minSize: 20, ...screens };
+    expect(
+      worstZoom({ ...sizes, maxSize: 30 }, SAFARI_ZOOM).gain,
+    ).toBeGreaterThanOrEqual(2);
+    expect(worstZoom({ ...sizes, maxSize: 40 }, SAFARI_ZOOM).gain).toBeLessThan(
+      2,
+    );
   });
 
   it("notices text that can't be enlarged enough", () => {

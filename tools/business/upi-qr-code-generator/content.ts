@@ -3,7 +3,7 @@ import { defineContent } from "@/catalog/types";
 export const content = defineContent({
   howTo: [
     "Type your UPI ID exactly as your payment app shows it.",
-    "Add the name customers should see when they scan.",
+    "Add your name or your shop's name.",
     "Enter an amount to fix the price, or leave it blank so the customer types it.",
     "Scan the code with your own phone to check it, then download or print.",
   ],
@@ -48,7 +48,7 @@ export const content = defineContent({
     {
       heading: "Payment links on a phone",
       paragraphs: [
-        "Copy payment link gives you the same link as text. On a phone with a UPI app, opening it goes to the payment screen. Many chat apps don't make these links tappable, so on WhatsApp the PNG picture is usually the better choice.",
+        "Copy payment link gives you the same link as text. On a phone with a UPI app, opening it goes to the payment screen. Many chat apps don't make these links tappable, so on WhatsApp the PNG picture is usually the better choice. Apps limit payments from a saved picture, often to ₹2,000. For more, send your UPI ID as text, or let the customer scan the code from another screen.",
         "Sending a bill as well? The [GST invoice generator](/tools/gst-invoice-generator) puts a code for the exact balance on the invoice.",
       ],
     },
@@ -84,7 +84,7 @@ export const content = defineContent({
     {
       question: "Why does the app show a different name from mine?",
       answer:
-        "Many apps show the name registered with the bank instead of the one in the code, so that payers can see who really gets the money. That is normal.",
+        "Since the end of June 2025, UPI apps have to show the name registered with the bank for payments to people and small merchants, not the one in the code. Payers can then see who really gets the money.",
     },
     {
       question: "Is my UPI ID sent anywhere?",

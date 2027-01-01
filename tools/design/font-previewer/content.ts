@@ -62,7 +62,7 @@ export const content = defineContent({
     {
       question: "Why can't I open a .ttc file?",
       answer:
-        "It is a collection of several fonts in one file, and browsers can't load those. Font editors and some free converters can split it into single files.",
+        "It is a collection of several fonts in one file. Some browsers show only the first of them and others none, so this page doesn't open it. Font editors and some free converters can split it into single files.",
     },
     {
       question: "Can I try Google Fonts?",

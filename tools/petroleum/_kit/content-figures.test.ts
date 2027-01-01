@@ -99,8 +99,8 @@ it("the hydrotest text says what the tool says", () => {
     endCelsius: 26,
     length: 24,
   });
-  expect(fixed(-explained, 2)).toBe("1.37");
-  expect(fixed(-unexplained, 2)).toBe("0.03");
+  expect(fixed(-explained, 2)).toBe("1.38");
+  expect(fixed(-unexplained, 2)).toBe("0.02");
 });
 
 it("the pressure table fits the tool", () => {

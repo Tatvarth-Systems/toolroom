@@ -8,6 +8,7 @@ import {
   releaseAll,
   releaseKey,
   summarize,
+  tapKey,
 } from "./logic";
 
 const a = { code: "KeyA", key: "a" };
@@ -63,6 +64,15 @@ describe("pressing keys", () => {
     });
     expect(test.counts).toEqual({ PrintScreen: 1 });
     expect(test.held).toEqual([]);
+  });
+  it("doesn't leave Caps Lock of a Mac held", () => {
+    const caps = { code: "CapsLock", key: "CapsLock" };
+    const test = tapKey(tapKey(EMPTY, { ...caps, time: 0 }), {
+      ...caps,
+      time: 900,
+    });
+    expect(test).toMatchObject({ held: [], counts: { CapsLock: 2 }, most: 1 });
+    expect(test.bounces).toEqual({});
   });
   it("ignores the release of a key that was pressed elsewhere", () =>
     expect(releaseKey(EMPTY, { ...a, time: 5 }).counts).toEqual({}));

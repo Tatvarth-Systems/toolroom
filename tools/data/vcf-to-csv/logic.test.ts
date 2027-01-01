@@ -53,6 +53,29 @@ const V4 = [
 ].join("\n");
 
 describe("parseVcf", () => {
+  it("keeps spaces and semicolons in quoted-printable text", () => {
+    const [contact] = parseVcf(
+      [
+        "BEGIN:VCARD",
+        "VERSION:2.1",
+        "N;ENCODING=QUOTED-PRINTABLE:Rao=3B Sons;Asha;;;",
+        "NOTE;ENCODING=QUOTED-PRINTABLE:Hello there=",
+        " world",
+        "TITLE;QUOTED-PRINTABLE;CHARSET=UTF-8:=E0=A4=B0=E0=A4=BE=",
+        "=E0=A4=AE",
+        "BDAY;value=date;X-APPLE-OMIT-YEAR=1604:1604-05-21",
+        "END:VCARD",
+      ].join("\r\n"),
+    );
+    expect(contact).toMatchObject({
+      last: "Rao; Sons",
+      first: "Asha",
+      note: "Hello there world",
+      title: "राम",
+      birthday: "--05-21",
+    });
+  });
+
   it("reads a vCard 3.0 contact with Apple labels, escapes and structured fields", () => {
     const [asha] = parseVcf(V3);
     expect(asha).toMatchObject({
@@ -168,6 +191,11 @@ describe("helpers", () => {
   it("guards formulas but leaves phone numbers alone", () => {
     expect(guardCell("=HYPERLINK(1)")).toBe("'=HYPERLINK(1)");
     expect(guardCell("+91 98450 12345")).toBe("+91 98450 12345");
+    expect(guardCell("+91 98450 12345 (cell); 080 2222 3333 (work)")).toBe(
+      "+91 98450 12345 (cell); 080 2222 3333 (work)",
+    );
+    expect(guardCell("-2+3+cmd|' /C calc'!A0")).toBe("'-2+3+cmd|' /C calc'!A0");
+    expect(guardCell("-SUM(A1)")).toBe("'-SUM(A1)");
   });
 
   it("unfolds continuation lines", () => {

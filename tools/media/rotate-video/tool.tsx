@@ -100,7 +100,7 @@ const Editor = ({ entry }: { entry: OpenMedia }) => {
         </Button>
         <Button variant="secondary" onClick={() => setTurn(flip(turn, "down"))}>
           <CaretsToAxisDashedHorizontal aria-hidden="true" />
-          Upside down
+          Flip top to bottom
         </Button>
       </div>
       <div className="space-y-2">

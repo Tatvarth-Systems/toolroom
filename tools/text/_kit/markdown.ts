@@ -35,6 +35,11 @@ export const renderMarkdown = (
   const marked = new Marked(
     { gfm: true, breaks: options.breaks, async: false },
     {
+      tokenizer: {
+        // A footnote looks like the address of a link, and its text would vanish. Undefined leaves it as text.
+        def: (source: string) =>
+          /^ {0,3}\[\^/.test(source) ? undefined : false,
+      },
       renderer: {
         heading: ({ tokens, depth }: Tokens.Heading) => {
           if (!options.headingIds) return false;
@@ -47,6 +52,14 @@ export const renderMarkdown = (
   );
   return marked.parse(markdown, { async: false });
 };
+
+// DOMPurify drops an ID that is also a name in the page's own code, such as "links" or "title".
+// On a heading it can do no harm there, and links to the heading need it.
+if (typeof window !== "undefined")
+  DOMPurify.addHook("uponSanitizeAttribute", (node, data) => {
+    if (data.attrName === "id" && /^H[1-6]$/.test(node.nodeName))
+      data.forceKeepAttr = true;
+  });
 
 /** Removes scripts, event handlers, javascript: links, frames and style blocks, keeping ordinary HTML. */
 export const sanitizeHtml = (html: string): string =>

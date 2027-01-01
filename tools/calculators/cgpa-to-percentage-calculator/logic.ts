@@ -2,7 +2,7 @@
 export type Rule = { less: number; times: number; plus: number };
 
 // Checked on the institutions' own sites on 22 December 2026: CBSE circular 24/2010; Anna University
-// ACOE conversion note; VTU "CGPA standard formula" page and its 2022 B.E./B.Tech regulations;
+// ACOE conversion note; VTU "CGPA standard formula" page and its 2022 and 2025 B.E./B.Tech regulations;
 // JNTU Hyderabad R25 B.Tech regulations.
 export const RULES = [
   {
@@ -16,7 +16,7 @@ export const RULES = [
   {
     id: "10",
     label: "CGPA × 10",
-    usedBy: "Anna University, and VTU's 2022 scheme",
+    usedBy: "Anna University, and VTU's 2022 and 2025 schemes",
     less: 0,
     times: 10,
     plus: 0,

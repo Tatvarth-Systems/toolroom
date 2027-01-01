@@ -17,10 +17,14 @@ import {
   releaseAll,
   releaseKey,
   summarize,
+  tapKey,
 } from "./logic";
 
 /** Presses of Escape in a row that end the test, so that nobody is caught without a mouse. */
 const WAY_OUT = 3;
+
+/** Tells whether the visitor uses a Mac. Only for use in the browser. */
+const isMac = (): boolean => /Mac/.test(navigator.platform);
 
 /** Keyboard Tester: lights up each key that works and finds the ones that don't. */
 const KeyboardTester = () => {
@@ -29,8 +33,7 @@ const KeyboardTester = () => {
   const [isOn, setIsOn] = useState(false);
   const [test, setTest] = useState(EMPTY);
   const escapes = useRef(0);
-  const layout =
-    chosen ?? (isHydrated && /Mac/.test(navigator.platform) ? "mac" : "full");
+  const layout = chosen ?? (isHydrated && isMac() ? "mac" : "full");
   const { total, done, left, others, bouncing } = summarize(test, layout);
   const size = sizeOf(layout);
   const last = test.log[0];
@@ -43,8 +46,9 @@ const KeyboardTester = () => {
       event.stopPropagation();
       const { code, key, repeat, timeStamp: time } = event;
       if (repeat) return;
+      const note = code === "CapsLock" && isMac() ? tapKey : pressKey;
       setTest((current) =>
-        pressKey(current, { code: code || key || "Unknown", key, time }),
+        note(current, { code: code || key || "Unknown", key, time }),
       );
       escapes.current = code === "Escape" ? escapes.current + 1 : 0;
       if (escapes.current < WAY_OUT) return;
@@ -57,8 +61,9 @@ const KeyboardTester = () => {
       event.preventDefault();
       event.stopPropagation();
       const { code, key, timeStamp: time } = event;
+      const note = code === "CapsLock" && isMac() ? tapKey : releaseKey;
       setTest((current) =>
-        releaseKey(current, { code: code || key || "Unknown", key, time }),
+        note(current, { code: code || key || "Unknown", key, time }),
       );
     };
     /** Lets go of everything, because a key released elsewhere isn't reported. */
@@ -108,6 +113,7 @@ const KeyboardTester = () => {
         {isOn
           ? "Press every key once. Press Esc three times in a row to stop. Don’t combine Ctrl or Command with W, T, N or Q: the browser still acts on those."
           : "Start the test, then press every key once. Each key that works turns green."}
+        {layout === "mac" && " Hold fn for F1 to F12."}
       </p>
       <div
         role="region"

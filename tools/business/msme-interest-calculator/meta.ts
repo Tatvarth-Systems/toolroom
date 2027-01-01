@@ -31,6 +31,6 @@ export const meta = defineTool({
     "uk-late-payment-interest-calculator",
   ],
   addedAt: "2026-12-17",
-  updatedAt: "2026-12-17",
+  updatedAt: "2026-12-30",
   status: "stable",
 });

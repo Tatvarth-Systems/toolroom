@@ -18,7 +18,10 @@ export const content = defineContent({
         caption: "Dates, in the order they are used",
         head: ["Source", "Where it is found"],
         rows: [
-          ["Date taken", "Inside JPG, HEIC and RAW files, and in MP4 and MOV"],
+          [
+            "Date taken",
+            "Inside JPG, HEIC and most RAW files (DNG, CR2, NEF, ARW, ORF, PEF, SRW; not CR3, RAF or RW2), and in MP4 and MOV",
+          ],
           ["File name", "IMG_20260114_093012, or IMG-20260114-WA0007"],
           ["Last change", "Only if you allow it, since it may be wrong"],
           ["None", "The file goes into the folder No date"],
@@ -77,7 +80,7 @@ export const content = defineContent({
     {
       question: "Why is a video a few hours off?",
       answer:
-        "Most cameras store the time of a video in world time, and it is shown in the time zone of your computer. Around midnight or after a journey, that can be another day.",
+        "Phones usually store the time of a video in world time, and it is shown in the time zone of your computer. Many cameras store their own local time instead, which then looks shifted. Around midnight or after a journey, that can be another day.",
     },
   ],
 });

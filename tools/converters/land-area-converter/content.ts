@@ -16,7 +16,7 @@ export const content = defineContent({
       heading: "A bigha isn't one fixed size",
       paragraphs: [
         "An acre is the same everywhere. A bigha is not. It was set locally, and its size still changes from state to state and sometimes from one district to the next. In West Bengal it is 14,400 square feet. Around Patna it is close to 27,225 square feet, nearly twice as much.",
-        "So a price per bigha means little until you know which bigha. The sizes for West Bengal and Bihar follow the figures published by those states. The others are the sizes in common use, because we found no official table for them. Your khatauni, jamabandi, patta or registry document decides, not a converter.",
+        "So a price per bigha means little until you know which bigha. The sizes for West Bengal, Bihar and Assam follow official figures. The others are the sizes in common use, because we found no official table for them. Your khatauni, jamabandi, patta or registry document decides, not a converter.",
       ],
       table: {
         caption: "Bigha sizes used by this page",
@@ -31,7 +31,7 @@ export const content = defineContent({
     {
       heading: "Katha, dhur, biswa and other parts",
       paragraphs: [
-        "The bigha divides differently too. In Bihar 20 dhur make a katha and 20 katha make a bigha. In West Bengal 16 chatak make a katha and 20 katha make a bigha. In Assam only 5 katha make a bigha, and each katha has 20 lecha. In parts of North and West India a bigha is 20 biswa.",
+        "The bigha divides differently too. In Bihar 20 dhur make a katha and 20 katha make a bigha. In West Bengal 16 chatak make a katha and 20 katha make a bigha. In Assam only 5 katha make a bigha, and each katha has 20 lecha, also spelled lessa. In parts of North and West India a bigha is 20 biswa.",
         "The katha is the easiest to get wrong. It is 720 square feet in West Bengal, 2,880 in Assam and about 1,361 near Patna. Bihar's own revenue glossary says its size varies from region to region within the state.",
       ],
     },

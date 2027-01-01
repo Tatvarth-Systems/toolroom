@@ -35,15 +35,16 @@ describe("referenceRate", () => {
     ]);
   });
 
-  it("ignores the November 2026 rise until 2027, and says that rate isn't settled", () => {
+  it("ignores the November 2026 rise until 2027, and says when a rate isn't settled", () => {
     expect(referenceRate(day("2026-12-01"))).toMatchObject({
       rate: 3.75,
       provisional: false,
     });
     expect(referenceRate(day("2027-01-01"))).toMatchObject({
       rate: 4,
-      provisional: true,
+      provisional: false,
     });
+    expect(referenceRate(day("2027-07-01"))?.provisional).toBe(true);
   });
 
   it("has no rate for debts older than the list", () => {

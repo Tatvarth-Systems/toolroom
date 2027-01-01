@@ -24,6 +24,6 @@ export const meta = defineTool({
   icon: TableProperties,
   related: ["csv-to-html-table", "csv-viewer", "csv-to-excel"],
   addedAt: "2026-12-22",
-  updatedAt: "2026-12-22",
+  updatedAt: "2026-12-30",
   status: "stable",
 });

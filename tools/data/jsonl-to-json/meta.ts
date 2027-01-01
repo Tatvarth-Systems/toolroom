@@ -25,6 +25,6 @@ export const meta = defineTool({
   icon: ListTree,
   related: ["csv-to-json", "json-to-csv", "json-formatter"],
   addedAt: "2026-12-22",
-  updatedAt: "2026-12-22",
+  updatedAt: "2026-12-30",
   status: "stable",
 });

@@ -37,7 +37,7 @@ export const content = defineContent({
       heading: "Small and see-through GIFs",
       paragraphs: [
         "Old GIFs are often only 200 or 300 pixels wide. Enlarging makes such a file fit for apps with a minimum size, but it can't add detail. The picture gets softer, not sharper.",
-        "A video has no see-through parts. Stickers and logos get the color you choose behind them. Take the color of the page on which the video will stand.",
+        "An ordinary video has no see-through parts. Stickers and logos get the color you choose behind them. Take the color of the page on which the video will stand.",
       ],
     },
     {

@@ -23,6 +23,12 @@ const BACKSLASH = new Set<SqlDialect>([
   "snowflake",
   "spark",
 ]);
+/** Dialects whose comments can hold other comments. */
+const NESTED_COMMENTS = new Set<SqlDialect>([
+  "postgresql",
+  "transactsql",
+  "duckdb",
+]);
 /** Dialects where # starts a comment. */
 const HASH_COMMENTS = new Set<SqlDialect>(["mysql", "mariadb", "bigquery"]);
 const PAIRS: Record<string, string> = {
@@ -107,16 +113,20 @@ export const minifySql = (
       (!mysql || /^--(?:\s|$)/.test(text.slice(i, i + 3)));
     if (
       dashes ||
+      (dialect === "snowflake" && text.startsWith("//", i)) ||
       (char === "#" && HASH_COMMENTS.has(dialect) && text[i + 1] !== "{")
     ) {
-      const end = text.indexOf("\n", i);
-      skip(end < 0 ? text.length : end, true);
+      const lineEnd = text.indexOf("\n", i);
+      const end = lineEnd < 0 ? text.length : lineEnd;
+      // Oracle also reads hints in this form, which would swallow the rest of the line.
+      if (dialect === "plsql" && text[i + 2] === "+")
+        add(`/*+ ${text.slice(i + 3, end).trim()} */`, end);
+      else skip(end, true);
       continue;
     }
     if (text.startsWith("/*", i)) {
       let end = text.indexOf("*/", i + 2);
-      if (dialect === "postgresql") {
-        // PostgreSQL comments can hold other comments.
+      if (NESTED_COMMENTS.has(dialect)) {
         const marks = /\/\*|\*\//g;
         marks.lastIndex = i;
         let depth = 0;
@@ -130,7 +140,11 @@ export const minifySql = (
         }
       }
       if (end < 0) return failureAt(text, i, "This comment is never closed");
-      if (text[i + 2] === "+" || text[i + 2] === "!")
+      if (
+        text[i + 2] === "+" ||
+        text[i + 2] === "!" ||
+        /^\/\*M!/.test(text.slice(i, i + 4))
+      )
         add(text.slice(i, end + 2), end + 2);
       else skip(end + 2, false);
       continue;
@@ -157,6 +171,17 @@ export const minifySql = (
       if (end < 0)
         return failureAt(text, i, `This ${dollar} text is never closed`);
       add(text.slice(i, end + dollar.length), end + dollar.length, true);
+      continue;
+    }
+    const triple =
+      dialect === "bigquery" && /^(?:'''|""")/.exec(text.slice(i, i + 3))?.[0];
+    if (triple) {
+      let end = i + 3;
+      while (end < text.length && !text.startsWith(triple, end))
+        end += text[end] === "\\" ? 2 : 1;
+      if (end >= text.length)
+        return failureAt(text, i, "This text is missing its end quotes");
+      add(text.slice(i, end + 3), end + 3, true);
       continue;
     }
     const bracket =

@@ -24,6 +24,6 @@ export const meta = defineTool({
   icon: TextCursorInput,
   related: ["sign-pdf", "pdf-editor", "merge-pdf", "flatten-pdf"],
   addedAt: "2026-12-23",
-  updatedAt: "2026-12-23",
+  updatedAt: "2026-12-30",
   status: "stable",
 });

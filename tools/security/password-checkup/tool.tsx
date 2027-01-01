@@ -12,6 +12,7 @@ import { formatNumber, plural } from "@/tools/text/_kit/format";
 import { StatGrid } from "@/tools/text/_kit/stat-grid";
 
 import { STRENGTH_NAMES, type StrengthLevel } from "../_kit/guess-time";
+import { useEarlyStrength } from "../_kit/use-early-strength";
 import {
   findReused,
   findSimilar,
@@ -163,6 +164,8 @@ const PasswordCheckup = () => {
   const [shown, setShown] = useState(false);
   const [sample, setSample] = useState(false);
   const job = useRef(0);
+
+  useEarlyStrength();
 
   /** Forgets everything that was read. */
   const clear = () => {

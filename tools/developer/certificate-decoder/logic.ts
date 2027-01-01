@@ -168,8 +168,12 @@ const readKey = (node: DerNode): { key: string; weakKey: boolean } => {
     return { key: `RSA, ${size} bits`, weakKey: size < 2048 };
   }
   if (oid === "1.2.840.10045.2.1") {
-    const curve = readOid(parameter.content);
-    return { key: `ECDSA, ${CURVES[curve] ?? curve}`, weakKey: false };
+    // A curve can also be written out in full instead of by its number.
+    const curve = parameter?.tag === 0x06 && readOid(parameter.content);
+    return {
+      key: `ECDSA, ${curve ? (CURVES[curve] ?? curve) : "with a curve of its own"}`,
+      weakKey: false,
+    };
   }
   return { key: SIGNATURES[oid] ?? oid, weakKey: false };
 };
@@ -188,9 +192,13 @@ const readExtensions = (
 > => {
   const found = new Map(
     node
-      ? readDer(node.content).map((extension) => {
+      ? readDer(node.content).flatMap((extension) => {
           const parts = readDer(extension.content);
-          return [readOid(parts[0].content), readDer(parts.at(-1)!.content)[0]];
+          const oid = readOid(parts[0].content);
+          // Private extensions may hold anything, so only the standard ones are read.
+          return oid.startsWith("2.5.29.")
+            ? [[oid, readDer(parts.at(-1)!.content)[0]] as const]
+            : [];
         })
       : [],
   );
@@ -278,6 +286,15 @@ const readRequest = (bytes: Bytes): Certificate => {
   };
 };
 
+/** Reads a file without a label, which holds a certificate or a request. */
+const readUnlabelled = (bytes: Bytes): Certificate => {
+  try {
+    return readCertificate(bytes);
+  } catch {
+    return readRequest(bytes);
+  }
+};
+
 /** Reads every certificate in a PEM text or a DER file. */
 export const readCertificates = (
   input: string | Bytes,
@@ -302,11 +319,15 @@ export const readCertificates = (
     const pem = readPem(input);
     if (!pem.ok) return pem;
     blocks = pem.value.filter(({ label }) => /CERTIFICATE/.test(label));
-  } else blocks = [{ label: "CERTIFICATE", bytes: input }];
+  } else blocks = [{ label: "", bytes: input }];
   try {
     return success({
       certificates: blocks.map(({ label, bytes }) =>
-        label.endsWith("REQUEST") ? readRequest(bytes) : readCertificate(bytes),
+        !label
+          ? readUnlabelled(bytes)
+          : label.endsWith("REQUEST")
+            ? readRequest(bytes)
+            : readCertificate(bytes),
       ),
       notes,
     });

@@ -21,8 +21,8 @@ export const content = defineContent({
         rows: [
           ["2", "About 70%", "Reports, scripts, articles"],
           ["4", "About 50%", "Slides, drafts with normal text"],
-          ["6 or 8", "About 35 to 45%", "Slides with large type"],
-          ["9 or 16", "About 25 to 33%", "Overviews and picture sheets"],
+          ["6 or 8", "About a third", "Slides with large type"],
+          ["9 or 16", "About 22 to 33%", "Overviews and picture sheets"],
         ],
       },
     },
@@ -30,7 +30,7 @@ export const content = defineContent({
       heading: "Why not just use the print window?",
       paragraphs: [
         "Most print windows offer several pages per sheet too, but the setting differs between programs and printers, and it is gone the next time. Here you get a file. It looks the same at home, at the office and in a copy shop, and you can send it to somebody else to print.",
-        "You also decide on things that print windows rarely offer: the space between pages, an order that runs down the columns or starts from the right, and a grid of your own such as 3 by 5.",
+        "You also set the space between pages, which print windows rarely offer, and the order and a grid of your own such as 3 by 5, which Acrobat has but many other programs lack.",
       ],
     },
     {

@@ -12,6 +12,7 @@ import {
   type PDFObject,
 } from "@cantoo/pdf-lib";
 
+import { Problem } from "./problems";
 import {
   name,
   readArray,
@@ -24,6 +25,7 @@ import {
   type PageNode,
   type Structure,
 } from "./structure";
+import { trimResources } from "./trim-resources";
 
 /** A page of the new file: one from a source, turned if wanted, or an empty one. Sizes are in points. */
 export type Pick =
@@ -35,6 +37,8 @@ export type AssembleOptions = {
   titles?: readonly string[];
   /** Leaves out all bookmarks. */
   withoutBookmarks?: boolean;
+  /** Stops when a page can't be checked for things that only left-out pages show. */
+  strict?: boolean;
 };
 
 /** Brings any angle into 0, 90, 180 or 270. */
@@ -252,7 +256,7 @@ const copyFileSettings = (
 export const assemble = async (
   sources: readonly Structure[],
   picks: readonly Pick[],
-  { titles, withoutBookmarks }: AssembleOptions = {},
+  { titles, withoutBookmarks, strict }: AssembleOptions = {},
 ): Promise<PDFDocument> => {
   const result = await PDFDocument.create({ updateMetadata: false });
   const { context } = result;
@@ -279,6 +283,15 @@ export const assemble = async (
       if (!first.has(ref)) first.set(ref, index);
     });
     if (!first.size) return;
+    // What only the other pages show must not come along in a list that all pages share.
+    if (first.size < source.pages.length) {
+      const kept = source.pages.filter(({ page }) => first.has(page.ref));
+      const unread = trimResources(from, kept);
+      if (strict && unread.size)
+        throw new Problem(
+          `Page ${source.pages.indexOf([...unread][0]) + 1} can't be checked for hidden remains. Choose to turn every page into a picture.`,
+        );
+    }
 
     const replaced = new Map<PDFRef, PDFObject>();
     const dropped = new Set<PDFObject>();

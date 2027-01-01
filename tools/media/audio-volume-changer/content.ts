@@ -37,7 +37,7 @@ export const content = defineContent({
       heading: "Making several files equally loud",
       paragraphs: [
         "Two songs with the same peak can differ a lot in how loud they seem. That is why All equally loud measures in LUFS, a unit made to match hearing. Long pauses are left out of the measurement, so they don't confuse it.",
-        "Apple asks for around -16 LUFS for podcasts, and Spotify plays music at about -14 by default. A file far from that is turned up or down by the app anyway. For a playlist, a course or an audiobook of your own, the exact number matters less than using the same one everywhere.",
+        "Apple asks for around -16 LUFS for podcasts, and Spotify plays music at about -14 by default. A file that is louder is simply turned down there, so extra volume gains nothing. For a playlist, a course or an audiobook of your own, the exact number matters less than using the same one everywhere.",
       ],
     },
     {

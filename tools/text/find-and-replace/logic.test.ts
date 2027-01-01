@@ -21,6 +21,20 @@ const run = (
   });
 
 describe("findAndReplace", () => {
+  it("treats Windows line breaks in patterns as one", () => {
+    /** Runs one pattern over a Windows text. */
+    const run = (find: string, replace: string) =>
+      findAndReplace({
+        text: "a\r\nb",
+        rules: [{ find, replace }],
+        options: { ...DEFAULT_REPLACE_OPTIONS, regex: true },
+      }).text;
+    expect(run("\\n", ", ")).toBe("a, b");
+    expect(run("\\r\\n", ", ")).toBe("a, b");
+    expect(run("^", "- ")).toBe("- a\r\n- b");
+    expect(run("$", ";")).toBe("a;\r\nb;");
+  });
+
   it("replaces every match and counts them", () => {
     expect(
       run("cat and Cat and CAT", [{ find: "cat", replace: "dog" }]),

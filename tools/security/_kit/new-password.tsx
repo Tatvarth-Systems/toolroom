@@ -10,6 +10,7 @@ import { randomString } from "@/tools/developer/_kit/random";
 
 import { SecretField } from "./secret-field";
 import { StrengthMeter } from "./strength-meter";
+import { useEarlyStrength } from "./use-early-strength";
 
 /** Letters and digits that can't be mistaken for each other when read aloud or copied by hand. */
 const LETTERS = [..."abcdefghjkmnpqrstuvwxyz23456789"];
@@ -42,6 +43,7 @@ export const NewPasswordFields = ({
 }) => {
   const { password, repeated } = value;
   const typed = useDeferredValue(password);
+  useEarlyStrength();
   const checker = useBrowserModule(password ? loadStrength : loadNothing);
   const strength = useMemo(
     () => (typed ? checker?.checkStrength(typed, NO_WORDS) : undefined),

@@ -7,7 +7,7 @@ export const meta = defineTool({
   name: "Photo Organizer",
   seoTitle: "Sort Photos into Folders by Date Taken, Free",
   description:
-    "Sort photos and videos into year and month folders by the date they were taken. Reads JPG, HEIC, RAW and MP4, even WhatsApp names. Nothing is uploaded.",
+    "Sort photos and videos into year and month folders by the date they were taken. Reads JPG, HEIC, most RAW and MP4, even WhatsApp names. Nothing is uploaded.",
   tagline: "Thousands of photos, sorted into folders by year and month.",
   category: "files",
   group: "organize",
@@ -31,6 +31,6 @@ export const meta = defineTool({
     "image-compressor",
   ],
   addedAt: "2026-12-24",
-  updatedAt: "2026-12-24",
+  updatedAt: "2026-12-30",
   status: "stable",
 });

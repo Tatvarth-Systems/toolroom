@@ -32,6 +32,6 @@ export const meta = defineTool({
     "income-tax-calculator",
   ],
   addedAt: "2026-12-28",
-  updatedAt: "2026-12-28",
+  updatedAt: "2026-12-30",
   status: "stable",
 });

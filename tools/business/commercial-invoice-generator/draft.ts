@@ -108,7 +108,7 @@ export const EXAMPLE: CustomsDraft = {
       id: "2",
       description: "Linen tea towels, printed",
       details: "100% flax, woven, 50 × 70 cm",
-      hsCode: "6302.91",
+      hsCode: "6302.99",
       origin: "Portugal",
       quantity: "30",
       unit: "pcs",

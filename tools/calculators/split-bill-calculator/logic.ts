@@ -42,7 +42,7 @@ export const splitEqually = (
 
 export type OrderSplit = {
   subtotal: number;
-  /** What each rupee of menu price came to on the final bill. */
+  /** What each rupee of menu price came to, with the tip. */
   factor: number;
   tip: number;
   total: number;
@@ -51,20 +51,21 @@ export type OrderSplit = {
   shares: number[];
 };
 
-/** Splits a bill by what each person ordered; tax, service charge, discount and tip follow in proportion. */
+/** Splits a bill by what each person ordered; tax, service charge, discount and a tip on the amount before tax follow in proportion. */
 export const splitByOrder = (
   own: readonly number[],
   shared: number,
   bill: number,
   tipPercent: number,
+  tax = 0,
 ): OrderSplit => {
   const had = own.map((amount) => amount + shared / own.length);
   const subtotal = had.reduce((sum, amount) => sum + amount, 0);
-  const tip = (bill * tipPercent) / 100;
+  const tip = ((bill - tax) * tipPercent) / 100;
   const total = bill + tip;
   return {
     subtotal,
-    factor: subtotal > 0 ? bill / subtotal : 0,
+    factor: subtotal > 0 ? total / subtotal : 0,
     tip,
     total,
     had,

@@ -19,7 +19,7 @@ export const content = defineContent({
       heading: "Kinds of TIFF that work",
       paragraphs: [
         "TIFF is less a format than a box with many possible contents. This tool reads black and white fax pages, gray and color scans, files with 16 bits per color, and pictures packed with LZW, ZIP, JPEG or not at all. A note about the orientation is followed, so pages stand upright.",
-        "Print shops use CMYK, with four inks instead of three screen colors. Such files open too, but their colors are only calculated roughly, without the profile of the printing press. For work where the exact shade counts, export from the design program.",
+        "Print shops use CMYK, with four inks instead of three screen colors. Such files open too, unless they are packed as JPEG, but their colors are only calculated roughly, without the profile of the printing press. For work where the exact shade counts, export from the design program.",
       ],
       table: {
         caption: "JPG or PNG for a scan",
@@ -60,7 +60,7 @@ export const content = defineContent({
     {
       question: "Why does my TIFF file not open?",
       answer:
-        "A few rare kinds aren't supported, such as files that store each color in a separate layer. Open the file in the program that made it and save it as an ordinary RGB TIFF.",
+        "A few rare kinds aren't supported, such as files that store each color in a separate layer or use Lab colors. Open the file in the program that made it and save it as an ordinary RGB TIFF.",
     },
     {
       question: "Is the scan resolution kept?",

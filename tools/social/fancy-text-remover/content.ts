@@ -5,7 +5,7 @@ export const content = defineContent({
     "Paste the text with styled letters.",
     "The plain version appears beside it.",
     "Tick the option for digits if ² or ① should become 2 or 1 as well.",
-    "If the text is upside down, press Turn it back.",
+    "If the page notices upside-down text, press Turn it back.",
     "Copy the plain text or download it.",
   ],
   sections: [
@@ -19,7 +19,7 @@ export const content = defineContent({
     {
       heading: "What it leaves alone",
       paragraphs: [
-        "A careless cleaner does harm. Taking away every accent turns `résumé` into `resume` and damages names in Vietnamese or Yoruba. This one keeps accents that belong to a letter, and removes marks only when three or more pile up on it. Hindi, Tamil, Arabic and Chinese stay as they are, and so do emoji.",
+        "A careless cleaner does harm. Taking away every accent turns `résumé` into `resume` and damages names in Vietnamese or Yoruba. This one keeps accents that belong to a letter, and removes marks only when three or more pile up on it. In glitch text the real accents go with the pile, so check such words. Hindi, Tamil, Arabic and Chinese stay as they are, and so do emoji.",
         "Small digits need a decision. In `m²` the raised 2 carries a meaning, and `m2` would be wrong in a text about flats. Digits like ², ₂ and ① therefore stay, unless you tick the box. The same caution applies to phonetics: a few signs of the phonetic alphabet are the same characters as small capitals, so don't run pronunciations through this tool.",
       ],
       table: {
@@ -62,7 +62,7 @@ export const content = defineContent({
     {
       question: "Will it change my emoji or accents?",
       answer:
-        "No. Emoji, accents and letters of other alphabets are kept. Only letters in dark boxes, such as the blood group signs A and B, count as styled letters.",
+        "No. Emoji, accents and letters of other alphabets are kept. The exceptions are letters in dark boxes or circles, such as the blood group signs A and B or the metro sign, which count as styled letters, and accents under a pile of glitch marks.",
     },
     {
       question: "Is it safe for customer data?",

@@ -31,6 +31,6 @@ export const meta = defineTool({
     "add-name-and-date-to-photo",
   ],
   addedAt: "2026-12-23",
-  updatedAt: "2026-12-23",
+  updatedAt: "2026-12-30",
   status: "stable",
 });

@@ -30,14 +30,28 @@ it("matches the known fractions of a lying cylinder", () => {
     expect(litresAt(tank, depth) / full).toBeCloseTo(share, 5);
 });
 
-it("dished ends hold 0.0847 D³ each", () => {
+it("dished ends hold 0.081 D³ each, as the drawn shape does", () => {
+  // A crown of radius 1 and a knuckle of radius 0.06 on a tank 1 wide, cut into thin slices.
+  const [crown, knuckle, center] = [1, 0.06, 0.44];
+  const sunk = Math.sqrt((crown - knuckle) ** 2 - center ** 2);
+  const [height, joint] = [crown - sunk, sunk / (crown - knuckle) - sunk];
+  let drawn = 0;
+  for (let step = 0; step < 20_000; step += 1) {
+    const z = ((step + 0.5) * height) / 20_000;
+    const radius =
+      z < joint
+        ? center + Math.sqrt(knuckle ** 2 - z ** 2)
+        : Math.sqrt(crown ** 2 - (z + sunk) ** 2);
+    drawn += (Math.PI * radius ** 2 * height) / 20_000;
+  }
+  expect(drawn).toBeCloseTo(0.081, 4);
   const tank: Tank = {
     shape: "lying",
     diameter: 2,
     length: 0,
     end: ENDS[1].depth,
   };
-  expect(litresAt(tank, 2)).toBeCloseTo(2 * 0.0847 * 8 * 1000, 6);
+  expect(litresAt(tank, 2)).toBeCloseTo(2 * 0.081 * 8 * 1000, 6);
 });
 
 it("handles standing tanks and boxes, and finds the dip again", () => {

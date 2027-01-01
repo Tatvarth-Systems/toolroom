@@ -18,6 +18,7 @@ import {
   drawLabel,
   labelText,
   LEAST_SIDE,
+  needsMarkInUs,
   pictogramsOf,
   readAdvice,
   readHazards,
@@ -157,7 +158,12 @@ const GhsLabelMaker = () => {
   if (advice.unknown.length)
     checks.push({
       level: "missing",
-      text: `Unknown or withdrawn: ${advice.unknown.join(", ")}. Write the sentence itself instead.`,
+      text: `Unknown code: ${advice.unknown.join(", ")}. Write the sentence itself instead.`,
+    });
+  if (needsMarkInUs(hazards))
+    checks.push({
+      level: "advice",
+      text: "For the US, the label also needs the exclamation mark. The skull replaces it only for acute toxicity there. UN and EU rules leave it out.",
     });
   if (!label.fits)
     checks.push({

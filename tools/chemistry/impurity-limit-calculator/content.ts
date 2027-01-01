@@ -41,7 +41,7 @@ export const content = defineContent({
       heading: "Which acceptable intake applies",
       paragraphs: [
         "Look for your nitrosamine by name first, in Appendix 1 of the EMA questions and answers or in FDA's list. Both are updated often. Only if it isn't there does the potency category (CPCA) count, which follows from the structure. For category 1 the agencies differ: EMA uses 18 ng and FDA 26.5 ng.",
-        "Since autumn 2026 both agencies accept higher intakes for treatments of up to 10 years, with factors of 80, 13.3 and about 6.7. FDA doesn't recommend this for interim limits, and the use must fit the approved treatment. Agree on it with the authority before you change a specification.",
+        "Since autumn 2026 both agencies accept higher intakes for treatments of up to 10 years, with factors of 80, 13.3 and 6.67, which EMA rounds to 6.7. FDA doesn't recommend this for interim limits, and the use must fit the approved treatment. Agree on it with the authority before you change a specification.",
       ],
     },
     {
@@ -73,7 +73,7 @@ export const content = defineContent({
     {
       heading: "Where the figures come from",
       paragraphs: [
-        "The solvent table is from ICH Q3C(R9) of 2024. The nitrosamine figures are from revision 24 of EMA's questions and answers and its Appendix 2, read on 30 December 2026. FDA's figure for category 1 is taken from reports about its guidance, so compare it with FDA's own page. To move between ppm, mg/L and percent, use the [concentration converter](/tools/concentration-converter).",
+        "The solvent table is from ICH Q3C(R9) of 2024. The nitrosamine figures are from revision 24 of EMA's questions and answers and its Appendix 2, read on 30 December 2026. FDA's figure for category 1 is from its own list of acceptable intakes, read a day later. To move between ppm, mg/L and percent, use the [concentration converter](/tools/concentration-converter).",
       ],
     },
   ],

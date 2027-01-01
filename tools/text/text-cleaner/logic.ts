@@ -38,7 +38,7 @@ export type CleanChange = { step: CleanStep; count: number };
  * digits are not matched; a keycap such as 1️⃣ loses only its emoji marks and keeps the digit.
  */
 const EMOJI =
-  /(?:\p{Emoji_Presentation}|\p{Extended_Pictographic}\u{FE0F})(?:\p{Emoji_Modifier}|\u{FE0F}|\u{200D}(?:\p{Emoji_Presentation}|\p{Extended_Pictographic}\u{FE0F}?))*|\p{Regional_Indicator}+|\u{FE0F}?\u{20E3}/gu;
+  /(?:\p{Emoji_Presentation}|\p{Extended_Pictographic}\u{FE0F}|\p{Emoji_Modifier_Base}\p{Emoji_Modifier})(?:\p{Emoji_Modifier}|\u{FE0F}|[\u{E0020}-\u{E007F}]|\u{200D}(?:\p{Emoji_Presentation}|\p{Extended_Pictographic}\u{FE0F}?))*|\p{Regional_Indicator}+|\u{FE0F}?\u{20E3}/gu;
 
 /** Latin letters that don't break apart into a base letter and an accent. */
 const LETTER_SWAPS: Readonly<Record<string, string>> = {
@@ -64,7 +64,17 @@ export const removeAccents = (
   text: string,
 ): { text: string; count: number } => {
   let count = 0;
-  const result = text.replace(ACCENTED, (char) => {
+  // Put accents typed as marks of their own, as in file names from a Mac, into their letters first.
+  const joined = text.replace(
+    /[A-Za-z\u00C0-\u024F\u1E00-\u1EFF][\u0300-\u036f]+/g,
+    (letter) => {
+      const whole = letter.normalize("NFC");
+      const bare = whole.replace(/[\u0300-\u036f]/g, "");
+      if (bare !== whole && !/[\u00C0-\u024F\u1E00-\u1EFF]/.test(bare)) count++;
+      return bare;
+    },
+  );
+  const result = joined.replace(ACCENTED, (char) => {
     const plain =
       LETTER_SWAPS[char] ??
       char.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
@@ -102,6 +112,13 @@ export const cleanUpText = (
   const changes: CleanChange[] = [];
   let result = text;
 
+  // Before the invisible characters go, as they hold joined emoji and some flags together.
+  if (options.emoji) {
+    const done = removeAll(result, EMOJI);
+    result = done.text;
+    changes.push({ step: "emoji", count: done.count });
+  }
+
   if (options.invisible || options.spaces || options.punctuation) {
     const inspection = inspectText(result);
     for (const [step, kinds] of Object.entries(INSPECTOR_KINDS) as [
@@ -128,7 +145,6 @@ export const cleanUpText = (
     (value: string) => { text: string; count: number },
   ][] = [
     ["markdown", stripMarkdown],
-    ["emoji", (value) => removeAll(value, EMOJI)],
     ["accents", removeAccents],
     ["nonAscii", (value) => removeAll(value, /[^\0-\x7f]/gu)],
   ];

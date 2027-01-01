@@ -15,3 +15,10 @@ describe("spreadOf", () => {
     expect(spreadOf([])).toBeUndefined();
   });
 });
+
+it("finds no spread in equal results", () => {
+  expect(spreadOf(Array.from({ length: 10 }, () => 5.1))).toMatchObject({
+    mean: 5.1,
+    deviation: 0,
+  });
+});

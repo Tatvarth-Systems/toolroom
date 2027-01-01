@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { FileSpreadsheet } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -65,6 +65,12 @@ const BatchRenameFiles = () => {
   const { files } = state;
   const [options, setOptions] = useState<RenameOptions>(DEFAULT_OPTIONS);
   const [start, setStart] = useState("1");
+
+  // Loads the worker ahead of time, so that the page also works without a connection later.
+  useEffect(() => {
+    const worker = createWorker?.();
+    return () => worker?.terminate();
+  }, []);
   const [onlyChanged, setOnlyChanged] = useState(false);
   const pattern = useRef<HTMLDivElement>(null);
 

@@ -127,7 +127,7 @@ const FRACTION_MARKS: Readonly<Record<string, number>> = {
 };
 
 const MARKS = Object.keys(FRACTION_MARKS).join("");
-const AMOUNT = `(?:\\d+\\s*[${MARKS}]|[${MARKS}]|\\d+\\s+\\d+\\s*[/⁄]\\s*\\d+|\\d+\\s*[/⁄]\\s*\\d+|\\d{1,3}(?:,\\d{3})+(?!\\d)|\\d+[.,]\\d+|\\d+)`;
+const AMOUNT = `(?:\\d+-?\\s*[${MARKS}]|\\d+-\\d+\\s*[/⁄]\\s*\\d+|[${MARKS}]|\\d+\\s+\\d+\\s*[/⁄]\\s*\\d+|\\d+\\s*[/⁄]\\s*\\d+|\\d{1,3}(?:,\\d{3})+(?!\\d)|\\d+[.,]\\d+|\\d+)`;
 const UNIT_NAMES = UNITS.flatMap(({ names }) => names)
   .sort((a, b) => b.length - a.length)
   .map((name) => name.replaceAll(".", "\\."))
@@ -136,17 +136,30 @@ const LINE = new RegExp(
   `^(\\s*(?:[-*•]\\s+)?)(${AMOUNT})(?:\\s*(?:-|–|—|to)\\s*(${AMOUNT}))?(?:\\s*(${UNIT_NAMES})(?![\\p{L}])\\.?)?\\s*(.*)$`,
   "iu",
 );
+/** An amount with its unit, and maybe a smaller one after it, as in "1 lb 2 oz". */
+const MEASURED = `(${AMOUNT})\\s*(${UNIT_NAMES})(?![\\p{L}])\\.?(?:\\s*(${AMOUNT})\\s*(${UNIT_NAMES})(?![\\p{L}])\\.?)?`;
 /** A second amount in brackets, as in "1 cup (120 g) flour". */
-const BRACKET = new RegExp(
-  `^\\((?:about\\s+)?(${AMOUNT})\\s*(${UNIT_NAMES})\\.?\\)\\s*`,
+const BRACKET = new RegExp(`^\\((?:about\\s+)?${MEASURED}\\)\\s*`, "iu");
+/** The same amount in other units after a slash, as in "500 g/1 lb 2 oz flour". */
+const SLASH = new RegExp(`^/\\s*${MEASURED}\\s*`, "iu");
+/** An amount to add to the first, as in "1 cup + 2 tbsp flour". */
+const PLUS = new RegExp(
+  `^(\\+|plus\\b|and\\b|&)?\\s*(${AMOUNT})\\s*(${UNIT_NAMES})(?![\\p{L}])\\.?\\s*`,
   "iu",
 );
+/** A tin's size, as in "9x13 inch pan" or "8-inch tin", which must not grow with the recipe. */
+const TIN =
+  /^(?:[x×]\s*[\d.]+\s*(?:-?\s*(?:inch|in\b|cm\b|["″”])|(?:pan|tin|dish|tray)\b)|-?\s*(?:inch|in\b|cm\b|["″”]).*\b(?:pan|tin|dish|tray|skillet)\b)/i;
 
-/** Reads "1 1/2", "1½", "0.5", "0,5" or "1,000". */
+/** Reads "1 1/2", "1-1/2", "1½", "0.5", "0,5" or "1,000". */
 export const readAmount = (text: string): number => {
   const mark = [...text].find((letter) => letter in FRACTION_MARKS);
-  if (mark) return Number(text.replace(mark, "") || 0) + FRACTION_MARKS[mark];
-  const fraction = /^(?:(\d+)\s+)?(\d+)\s*[/⁄]\s*(\d+)$/.exec(text);
+  if (mark)
+    return (
+      Number(text.replace(mark, "").replace("-", "") || 0) +
+      FRACTION_MARKS[mark]
+    );
+  const fraction = /^(?:(\d+)[\s-]+)?(\d+)\s*[/⁄]\s*(\d+)$/.exec(text);
   if (fraction)
     return (
       Number(fraction[1] ?? 0) +
@@ -167,7 +180,7 @@ const unitNamed = (name: string | undefined): RecipeUnit | undefined =>
 const INGREDIENT_WORDS: readonly (readonly [RegExp, string | undefined])[] = [
   // Things that share a word with a known ingredient but weigh something else.
   [
-    /\b(peanut|almond|nut|cocoa|apple) butter|butter ?(milk|beans?|nut)|(coconut|condensed|evaporated|powdered) milk|milk powder|rice (vinegar|wine|noodles?|flour|paper|krispies)|(coconut|rye|rice|oat|spelt) flour|(sea|kosher|flaky) salt|(palm|vanilla|caster|superfine) sugar|sugar snap|coconut (oil|cream|water)|rose ?water|orange blossom water|water ?(melon|cress|chestnut)/i,
+    /\b(peanut|almond|nut|cocoa|apple) butter|butter ?(milk|beans?|nut)|(coconut|condensed|evaporated|powdered) milk|milk powder|rice (vinegar|wine|noodles?|flour|paper|krispies)|(coconut|rye|rice|oat|spelt) flour|(sea|kosher|flaky) salt|(coconut|palm|vanilla|caster|superfine) sugar|\b(cooked|leftover) (\w+ )?rice|sugar snap|coconut (oil|cream|water)|rose ?water|orange blossom water|water ?(melon|cress|chestnut)/i,
     undefined,
   ],
   [/\balmond (flour|meal)|ground almonds/i, "almond-flour"],
@@ -306,6 +319,18 @@ const writeAmount = (
   return density ? spoonText(size / density, cups) : ouncesText(size);
 };
 
+/** Adds a second amount to a first; undefined when the units are of different kinds, such as cups and grams. */
+const addUp = (
+  first: number,
+  unit: RecipeUnit,
+  second: number,
+  other: RecipeUnit,
+  cups: CupSize,
+): number | undefined =>
+  unit.kind === other.kind
+    ? first + (second * sizeOf(other, cups)) / sizeOf(unit, cups)
+    : undefined;
+
 export type ScaledLine = {
   text: string;
   /** False when no amount was found, so the line is as it was typed. */
@@ -325,23 +350,59 @@ export const scaleLine = (
   // "350°F oven" or "20 minutes" is an instruction and must not grow with the recipe.
   if (!unitName && /^(?:°|º|degrees|minutes?\b|mins?\b|hours?\b|%)/i.test(tail))
     return { text: line, changed: false };
+  // So is "350 F oven" without the degree sign, and the size of a tin.
+  if (
+    !unitName &&
+    (TIN.test(tail) || (/^[cf]\b/i.test(tail) && readAmount(first) >= 90))
+  )
+    return { text: line, changed: false };
   let amount = readAmount(first);
   let top = last ? readAmount(last) : undefined;
   let unit = unitNamed(unitName);
   let rest = tail;
 
-  // "1 cup (120 g) flour": the bracket is the author's own conversion, which beats a worked-out one.
+  // "1 cup + 2 tbsp" is one amount, and so is "1 lb 2 oz" without a sign.
+  let extra = "";
+  const plus = unit && top === undefined && PLUS.exec(rest);
+  const added = plus ? unitNamed(plus[3]) : undefined;
+  if (
+    unit &&
+    plus &&
+    added &&
+    (plus[1] || (unit.id === "pound" && added.id === "ounce"))
+  ) {
+    const more = readAmount(plus[2]);
+    const total = addUp(amount, unit, more, added, cups);
+    rest = rest.slice(plus[0].length);
+    if (total === undefined)
+      extra = ` + ${writeAmount(more * factor, added, units, cups, rest)}`;
+    else amount = total;
+  }
+
+  // "1 cup (120 g) flour" or "500 g/1 lb 2 oz flour": the author's own conversion beats a worked-out one.
   const bracket = unit && BRACKET.exec(rest);
-  if (bracket) {
-    const other = unitNamed(bracket[2]);
-    const value = readAmount(bracket[1]);
-    rest = rest.slice(bracket[0].length);
+  const twin = bracket || (unit && SLASH.exec(rest));
+  if (twin) {
+    const other = unitNamed(twin[2]);
+    const smaller = unitNamed(twin[4]);
+    const value =
+      other && smaller
+        ? (addUp(
+            readAmount(twin[1]),
+            other,
+            readAmount(twin[3]),
+            smaller,
+            cups,
+          ) ?? readAmount(twin[1]))
+        : readAmount(twin[1]);
+    rest = rest.slice(twin[0].length);
     if (other && units !== "same" && other.system === units) {
       amount = value;
       top = undefined;
       unit = other;
     } else if (other && units === "same") {
-      rest = `(${writeAmount(value * factor, other, "same", cups, rest)}) ${rest}`;
+      const text = writeAmount(value * factor, other, "same", cups, rest);
+      rest = `${bracket ? `(${text})` : `/ ${text}`} ${rest}`;
     }
   }
 
@@ -349,8 +410,11 @@ export const scaleLine = (
   const write = (value: number) =>
     writeAmount(value * factor, unit, units, cups, rest);
   const text =
-    top === undefined ? write(amount) : `${write(amount)} to ${write(top)}`;
-  return { text: `${start}${text} ${rest}`.trimEnd(), changed: true };
+    top === undefined
+      ? `${write(amount)}${extra}`
+      : `${write(amount)} to ${write(top)}`;
+  const linked = text === "a pinch" && rest ? `${text} of` : text;
+  return { text: `${start}${linked} ${rest}`.trimEnd(), changed: true };
 };
 
 /** Scales a whole list, leaving headings and blank lines alone. */

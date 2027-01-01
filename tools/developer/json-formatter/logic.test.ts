@@ -34,6 +34,14 @@ describe("formatJson", () => {
     ).toMatchObject({ output: '{\n\t"a": 1\n}' });
   });
 
+  it("keeps every digit of a number and repeated keys", () => {
+    const source =
+      '{"id":12345678901234567890,"price":1.10,"id":1e400,"2":1.0}';
+    expect(minifyJson(source, { sortKeys: false })).toMatchObject({
+      output: source,
+    });
+  });
+
   it("sorts keys at every depth when asked", () => {
     const result = formatJson('{"b":{"d":1,"c":2},"a":0}', {
       indent: "2",

@@ -12,7 +12,7 @@ export const content = defineContent({
     {
       heading: "Getting the file small enough",
       paragraphs: [
-        "GIF is an old format and packs moving pictures badly. A few seconds can be larger than the whole video they came from. Four things decide about the size, and they are listed here by how much they help.",
+        "GIF is an old format and packs moving pictures badly. A few seconds can be larger than the whole video they came from. Four things decide about the size.",
       ],
       table: {
         caption: "What makes a GIF smaller",

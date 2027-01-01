@@ -32,7 +32,7 @@ export const content = defineContent({
     {
       heading: "How each score is worked out",
       paragraphs: [
-        "All six use the published formulas. Words, sentences and letters are counted directly; syllables are counted by English spelling rules, as every readability tool does, and are right for nearly all common words. Gunning Fog counts complex words of three or more syllables but, as its author intended, not words that only reach three syllables through an `-es`, `-ed` or `-ing` ending, following the usual reading of Gunning’s rule. It does not try to spot names, so a text full of long place names scores a little harder.",
+        "All six use the published formulas. Words, sentences and letters are counted directly; syllables are counted by English spelling rules, as every readability tool does, and are right for most common words, though not for every one. Gunning Fog counts complex words of three or more syllables but, as its author intended, not words that only reach three syllables through an `-es`, `-ed` or `-ing` ending, following the usual reading of Gunning’s rule. It does not try to spot names, so a text full of long place names scores a little harder.",
         "The scores rarely agree exactly, because each weighs different things. Coleman-Liau and the Automated Readability Index count letters rather than syllables, and SMOG looks only at long words. The average grade smooths these out. If one score is far from the rest, it usually points at one feature of the text, such as many long words in short sentences.",
       ],
       formula: [
@@ -48,7 +48,7 @@ export const content = defineContent({
       heading: "Making text easier to read",
       paragraphs: [
         "The highlighted text shows where to start. Sentences over 25 words are marked amber and those over 35 red. Split them at an `and`, a `which` or a semicolon, or move a side point into its own sentence. Plain-language guides for government and public services suggest keeping the average around 15 to 20 words, with a mix of short and longer sentences so the text doesn't sound clipped.",
-        "Sentences that look passive, such as `the form was signed by the manager`, are marked orange. Passive voice is not wrong, and it is the right choice when the person acting doesn't matter. But active sentences (`the manager signed the form`) are usually shorter and clearer about who does what. The check looks for a form of `be` or `get` followed by a past participle, so it can flag phrases such as `was tired` that are not truly passive; treat each mark as a question, not a rule.",
+        "Sentences that look passive, such as `the form was signed by the manager`, are marked orange, unless they already have the colour of a long one. Passive voice is not wrong, and it is the right choice when the person acting doesn't matter. But active sentences (`the manager signed the form`) are usually shorter and clearer about who does what. The check looks for a form of `be` or `get` followed by a past participle, so it can flag phrases such as `was tired` that are not truly passive; treat each mark as a question, not a rule.",
         "Swapping long words for short ones helps too: `use` for `utilise`, `help` for `facilitate`, `about` for `approximately`. Then check again; the scores update as you type.",
       ],
     },

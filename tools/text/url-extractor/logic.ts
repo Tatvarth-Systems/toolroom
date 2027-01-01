@@ -1,6 +1,7 @@
 import { toCsv } from "@/lib/csv";
 
 import { filterByTerms, tally, type Found } from "../_kit/extract";
+import { isTracking } from "../../developer/url-parser/logic";
 
 export type LinkSort = "found" | "az" | "domain";
 
@@ -37,11 +38,23 @@ export type LinkResult = {
   cleaned: number;
 };
 
-const LINK = /\b(?:https?:\/\/|www\.)[^\s<>"'`{}|\\^]+/giu;
+/** A link up to a space, a quote or a comma that the next link follows; an apostrophe stays only before a letter. */
+const LINK =
+  /\b(?:https?:\/\/|www\.)(?:(?![,;]https?:\/\/)[^\s<>"'`{}|\\^]|'(?=\p{L}))+/giu;
 
-/** Query parameters added by ad and email platforms to track clicks. */
-const TRACKING =
-  /^(?:utm_\w+|fbclid|gclid|gbraid|wbraid|dclid|msclkid|yclid|igshid|mc_cid|mc_eid|_hsenc|_hsmi|mkt_tok|si)$/i;
+/** Takes tracking parameters out of an address and leaves every other character as it was. */
+const withoutTracking = (link: string): string => {
+  const [address, ...hash] = link.split("#");
+  const at = address.indexOf("?");
+  if (at < 0) return link;
+  const parts = address.slice(at + 1).split("&");
+  const kept = parts.filter((part) => !isTracking(part.split("=")[0]));
+  if (kept.length === parts.length) return link;
+  return [
+    address.slice(0, at) + (kept.length ? `?${kept.join("&")}` : ""),
+    ...hash,
+  ].join("#");
+};
 
 /** Removes punctuation that ends the sentence around a link rather than the link itself. */
 export const trimLink = (link: string): string => {
@@ -49,7 +62,7 @@ export const trimLink = (link: string): string => {
   for (;;) {
     const last = url.at(-1);
     if (!last) return url;
-    if (".,;:!?'\"*".includes(last)) url = url.slice(0, -1);
+    if (".,;:!?'\"*”’»…।॥、。".includes(last)) url = url.slice(0, -1);
     else if (last === ")" && url.split("(").length <= url.split(")").length - 1)
       url = url.slice(0, -1);
     else if (last === "]" && url.split("[").length <= url.split("]").length - 1)
@@ -83,19 +96,14 @@ export const extractLinks = (
     const domain = url.hostname.replace(/^www\./, "");
     let value = /^www\./i.test(written) ? `https://${written}` : written;
     if (options.stripTracking) {
-      const names = [...url.searchParams.keys()].filter((name) =>
-        TRACKING.test(name),
-      );
-      if (names.length) {
-        for (const name of names) url.searchParams.delete(name);
-        value = url.href;
-        cleaned++;
-      }
+      const clean = withoutTracking(value);
+      if (clean !== value) cleaned++;
+      value = clean;
     }
     found.push(
       options.domainsOnly
         ? { value: domain, key: domain, domain }
-        : { value, key: url.href.replace(/\/$/, ""), domain },
+        : { value, key: new URL(value).href.replace(/\/$/, ""), domain },
     );
   }
 

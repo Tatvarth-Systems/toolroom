@@ -4,7 +4,8 @@
  * Read on 30 December 2026: Public Procurement Policy for MSEs Order, 2012 (L1 + 15%, 25% of the
  * tender), Public Procurement (Preference to Make in India) Order, 2017 as revised on 19 July 2024,
  * para 3A (L1 + 20%, 50% of the quantity), and the Department of Expenditure's memorandum
- * F.1/4/2021-PPD of 18 May 2023, para 4(c), on applying both together.
+ * F.1/4/2021-PPD of 18 May 2023, para 4(c), on applying both together. Read on 31 December 2026: annexure 34
+ * of the Manual for Procurement of Goods, 2024, which works through several MSEs and a bidder with both rights.
  */
 export const MSE_BAND = 15;
 export const MSE_SHARE = 25;
@@ -74,13 +75,12 @@ export const awardTender = (
     left -= given;
   };
   if (!first.isMse && mses.length) {
-    // Every bid here is for the full quantity, so a proportionate share is an equal one.
-    let open = share((quantity * MSE_SHARE) / 100);
-    mses.forEach(({ id }, index) => {
-      const part = Math.min(open, share(open / (mses.length - index)));
-      give(id, part, "mse");
-      open -= part;
-    });
+    // Every bid here is for the full quantity, so a proportionate share is an equal one. Each is rounded up,
+    // as in the manual: 25 pieces for two are 13 each. Once the quarter is reached, nobody else gets more.
+    const quarter = (quantity * MSE_SHARE) / 100;
+    for (const { id } of mses)
+      if (quantity - left < quarter - 1e-9)
+        give(id, share(quarter / mses.length), "mse");
   }
   if (!first.isLocal && locals[0])
     give(locals[0].id, share((left * LOCAL_SHARE) / 100), "local");

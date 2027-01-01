@@ -44,6 +44,11 @@ const loadPng = once(async () => {
   return codec;
 });
 
+/** Loads what writes the three usual formats, so that they work without a connection later. */
+export const warmUpEncoders = async (): Promise<void> => {
+  await Promise.all([loadJpeg(), loadPng(), loadWebp()]);
+};
+
 /** Copies a result out of the memory of a codec. */
 const copyOut = (result: Uint8Array | null): Bytes => {
   if (!result?.length) throw new RangeError("The codec gave nothing.");

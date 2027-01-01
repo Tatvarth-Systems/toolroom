@@ -128,6 +128,8 @@ const SvgOptimizer = () => {
       (settings.removeScripts
         ? "Contained scripts, which have been removed."
         : "Contains scripts. Remove them unless you know what they do."),
+    facts.symbols > 0 &&
+      `Contains ${pluralize(facts.symbols, "symbol")}, which a page shows by their IDs. IDs and hidden parts therefore stay, and the pictures here may be empty.`,
     facts.texts > 0 &&
       "Contains real text. It looks different on devices without its font, unless you turn it into paths in your drawing program.",
     facts.links > 0 &&

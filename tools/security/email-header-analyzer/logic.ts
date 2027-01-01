@@ -114,8 +114,16 @@ const withoutComments = (text: string): string => {
 const readChecks = (
   headers: readonly Header[],
 ): { checks: Check[]; checkedBy: string } => {
+  /** Tells whether a header holds check results. */
+  const isResult = (header?: Header) =>
+    header?.name.toLowerCase() === "authentication-results";
+  // Only the topmost is written by the visitor's own mail server. A sender can forge the ones below,
+  // even with the same server name. Some servers write one line per check, directly below each other.
+  const top = headers.findIndex(isResult);
+  let end = top;
+  while (isResult(headers[end])) end += 1;
   const lines = headers
-    .filter(({ name }) => name.toLowerCase() === "authentication-results")
+    .slice(Math.max(0, top), Math.max(0, end))
     .map(({ value }) => {
       const text = withoutComments(value);
       const first = text.split(";")[0].trim();
@@ -124,24 +132,21 @@ const readChecks = (
         text,
       };
     });
-  // Only the topmost is written by the visitor's own mail server. A sender can forge the ones below.
   const checkedBy = lines[0]?.server ?? "";
-  const trusted = lines
-    .filter(({ server }) => server === checkedBy)
-    .map(({ text }) => text)
-    .join("; ");
-  /** Finds the results of one method; a pass counts more than other signatures that failed. */
+  const trusted = lines.filter(({ server }) => server === checkedBy);
+  /** Finds the results of one method in the first line that has any; a pass there counts more than other signatures that failed. */
   const find = (method: Check["method"], domains: RegExp): Check => {
-    const parts = trusted
-      .split(";")
-      .filter((part) => new RegExp(`(?:^|\\s)${method}\\s*=`, "i").test(part))
-      .map((part) => ({
-        method,
-        result: new RegExp(`(?:^|\\s)${method}\\s*=\\s*(\\w+)`, "i")
-          .exec(part)![1]
-          .toLowerCase(),
-        domain: domains.exec(part)?.[1].toLowerCase().replace(/^.*@/, "") ?? "",
-      }));
+    const named = new RegExp(`(?:^|\\s)${method}\\s*=`, "i");
+    const line = trusted
+      .map(({ text }) => text.split(";").filter((part) => named.test(part)))
+      .find((found) => found.length);
+    const parts = (line ?? []).map((part) => ({
+      method,
+      result: new RegExp(`(?:^|\\s)${method}\\s*=\\s*(\\w+)`, "i")
+        .exec(part)![1]
+        .toLowerCase(),
+      domain: domains.exec(part)?.[1].toLowerCase().replace(/^.*@/, "") ?? "",
+    }));
     return (
       parts.find(({ result }) => result === "pass") ??
       parts[0] ?? { method, result: "missing", domain: "" }

@@ -26,26 +26,36 @@ type JsonObject = Record<string, unknown>;
 const isObject = (value: unknown): value is JsonObject =>
   typeof value === "object" && value !== null && !Array.isArray(value);
 
+/** Sets a key as an own property, so a header such as __proto__ stays plain data. */
+const setOwn = (target: JsonObject, key: string, value: unknown) =>
+  Object.defineProperty(target, key, {
+    value,
+    enumerable: true,
+    writable: true,
+    configurable: true,
+  });
+
 /** Sets `a.b.c` inside an object, falling back to a flat key when the path clashes with an existing value. */
 export const setPath = (target: JsonObject, key: string, value: unknown) => {
   const parts = key.split(".");
   if (parts.length === 1 || parts.some((part) => part === "")) {
-    target[key] = value;
+    setOwn(target, key, value);
     return;
   }
   let node = target;
   for (const part of parts.slice(0, -1)) {
-    if (node[part] === undefined) node[part] = {};
+    if (!Object.hasOwn(node, part)) setOwn(node, part, {});
     const next = node[part];
     if (!isObject(next)) {
-      target[key] = value;
+      setOwn(target, key, value);
       return;
     }
     node = next;
   }
   const leaf = parts.at(-1) as string;
-  if (isObject(node[leaf])) target[key] = value;
-  else node[leaf] = value;
+  if (Object.hasOwn(node, leaf) && isObject(node[leaf]))
+    setOwn(target, key, value);
+  else setOwn(node, leaf, value);
 };
 
 /** Converts CSV or other delimited text to JSON; returns null when there is nothing to convert. */
@@ -62,11 +72,21 @@ export const csvToJson = (
     if (row.length !== expected) {
       issues.push({
         line: parsed.lines[index],
-        message: `Has ${row.length} cells where the first row has ${expected}; missing cells were left empty.`,
+        message: `Has ${row.length} cells where the first row has ${expected}; ${row.length < expected ? "the missing cells were left empty" : "the extra ones are in columns of their own"}.`,
       });
     }
   });
 
+  // With both "customer" and "customer.name", the dotted one stays flat whichever comes first.
+  const plain = new Set(table.headers);
+  const flat = new Set(
+    table.headers.filter((header) => {
+      const parts = header.split(".");
+      return parts.some(
+        (_, index) => index > 0 && plain.has(parts.slice(0, index).join(".")),
+      );
+    }),
+  );
   const cell = (value: string) => coerceCell(value, options);
   const value =
     options.shape === "arrays"
@@ -77,8 +97,9 @@ export const csvToJson = (
       : table.rows.map((row) => {
           const record: JsonObject = {};
           table.headers.forEach((header, index) => {
-            if (options.nested) setPath(record, header, cell(row[index]));
-            else record[header] = cell(row[index]);
+            if (options.nested && !flat.has(header))
+              setPath(record, header, cell(row[index]));
+            else setOwn(record, header, cell(row[index]));
           });
           return record;
         });

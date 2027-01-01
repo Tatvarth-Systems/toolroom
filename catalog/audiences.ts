@@ -122,7 +122,7 @@ export const audiences = [
       {
         question: "Is my assignment uploaded anywhere?",
         answer:
-          "No. Essays, notes and files stay in your browser while you work on them, and nothing is stored once you close the tab.",
+          "No. Essays, notes and files stay in your browser while you work on them, and nothing is kept once you close the tab, unless you ask a tool to remember it.",
       },
     ],
     featured: [

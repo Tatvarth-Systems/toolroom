@@ -71,6 +71,14 @@ describe("convertList", () => {
 });
 
 describe("quoteItem", () => {
+  it("quotes long IDs in JSON and doubles backticks", () => {
+    expect(quoteItem("12345678901234567890", "double", true)).toBe(
+      '"12345678901234567890"',
+    );
+    expect(quoteItem("42", "double", true)).toBe("42");
+    expect(quoteItem("a`b", "backtick", false)).toBe("`a``b`");
+  });
+
   it("quotes with backticks and leaves plain text alone", () => {
     expect(quoteItem("id", "backtick", false)).toBe("`id`");
     expect(quoteItem("5", "single", false)).toBe("'5'");

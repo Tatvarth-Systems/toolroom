@@ -11,7 +11,6 @@ import {
   OptionBar,
   StatusLine,
 } from "@/tools/data/_table/controls";
-import { stringifyJson } from "@/tools/data/_table/format";
 
 import { utf8Encode } from "../_kit/bytes";
 import {
@@ -116,13 +115,10 @@ const JwtGenerator = () => {
                 onClick={() =>
                   payload.ok &&
                   setPayloadText(
-                    stringifyJson(
-                      withLifetime(
-                        payload.value,
-                        Math.floor(Date.now() / 1000),
-                        seconds,
-                      ),
-                      "2",
+                    withLifetime(
+                      payload.value,
+                      Math.floor(Date.now() / 1000),
+                      seconds,
                     ),
                   )
                 }

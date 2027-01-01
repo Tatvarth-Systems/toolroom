@@ -70,6 +70,8 @@ describe("taxOn, old regime", () => {
 describe("roundToTen", () => {
   it("drops paise first, then rounds at five", () => {
     expect([4.99, 5, 14.99, 15].map(roundToTen)).toEqual([0, 10, 10, 20]);
+    // Paise are dropped, never rounded up to the next rupee.
+    expect(roundToTen(774.996)).toBe(770);
   });
 });
 

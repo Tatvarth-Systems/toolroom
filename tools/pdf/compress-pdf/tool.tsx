@@ -19,13 +19,13 @@ const LEVELS = [
   {
     value: "balanced",
     label: "Balanced",
-    hint: "Good on screens and office printers. Pictures up to 150 dpi.",
+    hint: "Good on screens and office printers. Pictures at about 150 dpi.",
     settings: { dpi: 150, quality: 0.72 },
   },
   {
     value: "light",
     label: "High quality",
-    hint: "For careful printing. Pictures up to 220 dpi.",
+    hint: "For careful printing. Pictures at about 220 dpi.",
     settings: { dpi: 220, quality: 0.82 },
   },
   {

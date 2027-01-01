@@ -9,6 +9,23 @@ const read = (result: ReturnType<typeof tomlToJson>) =>
     : [`${result.error.message} @${result.error.line}:${result.error.column}`];
 
 describe("tomlToJson", () => {
+  it("refuses dates that don't exist", () => {
+    expect(read(tomlToJson('x = 1\na = 2026-02-30 # "', "2"))[0]).toBe(
+      "2026-02-30 isn't a date in the calendar @2:5",
+    );
+    expect(read(tomlToJson("a = [2026-04-31]", "2"))[0]).toContain(
+      "2026-04-31",
+    );
+    expect(
+      read(
+        tomlToJson(
+          'a = "= 2026-02-30"\n2026-02-30 = 1\nb = 2024-02-29T10:00:00Z',
+          "none",
+        ),
+      )[0],
+    ).toBe('{"a":"= 2026-02-30","2026-02-30":1,"b":"2024-02-29T10:00:00Z"}');
+  });
+
   it("converts tables, lists of tables and dotted keys", () => {
     expect(
       JSON.parse(
@@ -56,6 +73,22 @@ describe("tomlToJson", () => {
 });
 
 describe("jsonToToml", () => {
+  it("writes long and decimal numbers as they are", () => {
+    const [output, ...notes] = read(
+      jsonToToml(
+        '{"m":9007199254740993,"v":0.30000000000000004,"p":1.0,"s":"1.0"}',
+      ),
+    );
+    expect(output).toBe(
+      'm = 9007199254740993\nv = 0.30000000000000004\np = 1.0\ns = "1.0"\n',
+    );
+    expect(notes).toEqual([]);
+    expect(read(jsonToToml('{"a":12345678901234567890}'))[1]).toContain(
+      "64-bit",
+    );
+    expect(read(jsonToToml('{"a":1,"a":2}'))[1]).toContain("“a”");
+  });
+
   it("writes tables that read back the same", () => {
     const data = {
       name: "x",
@@ -76,13 +109,11 @@ describe("jsonToToml", () => {
     expect(read(jsonToToml('{"a":[1,null]}'))[0]).toContain("replace a[1]");
   });
 
-  it("refuses a list at the top and warns about rounding", () => {
+  it("refuses a list at the top and keeps a 64-bit number", () => {
     expect(read(jsonToToml("[1]"))[0]).toContain("must be an object");
     expect(
-      read(
-        jsonToToml('{"a":9223372036854775807,"b":"9223372036854775807"}'),
-      )[1],
-    ).toContain("9223372036854775807 is too large");
+      read(jsonToToml('{"a":9223372036854775807,"b":"9223372036854775807"}')),
+    ).toEqual(['a = 9223372036854775807\nb = "9223372036854775807"\n']);
     expect(read(jsonToToml('{"b":"9223372036854775807"}'))).toHaveLength(1);
   });
 });

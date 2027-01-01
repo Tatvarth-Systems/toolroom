@@ -33,6 +33,8 @@ export type RepairResult = {
   partial: Failure[];
   /** Files that couldn't be rescued. */
   lost: Failure[];
+  /** Files that can't be judged without a password or another program. */
+  unchecked: Failure[];
   /** Whether nothing was wrong with the ZIP. */
   healthy: boolean;
 };
@@ -99,6 +101,7 @@ export const repairZip = async (
   const broken: (PlacedFile & { reason: string })[] = [];
   const folders: string[] = [];
   const lost: Failure[] = [];
+  const unchecked: Failure[] = [];
   const seen = new Set<string>();
   const listed = new Set<string>();
   let clean = true;
@@ -157,7 +160,7 @@ export const repairZip = async (
 
     if (header.locked || (header.method !== 0 && header.method !== 8)) {
       clean = false;
-      lost.push({
+      unchecked.push({
         name: path,
         reason: header.locked
           ? "It is locked with a password, so its content can't be checked."
@@ -217,7 +220,13 @@ export const repairZip = async (
   for (const raw of listed)
     if (!seen.has(raw) && !/[/\\]$/.test(raw))
       lost.push({ name: safePath(raw), reason: "Its data isn't there." });
-  if (!good.length && !broken.length && !lost.length && !folders.length)
+  if (
+    !good.length &&
+    !broken.length &&
+    !lost.length &&
+    !unchecked.length &&
+    !folders.length
+  )
     throw new Problem(
       "No files were found in it. It may be another kind of file with the ending .zip, or its content is gone.",
     );
@@ -241,6 +250,7 @@ export const repairZip = async (
     good: uniquePaths(good.map(({ path }) => path)),
     partial: broken.map(({ path, reason }) => ({ name: path, reason })),
     lost,
+    unchecked,
     healthy: clean && listed.size > 0 && !lost.length,
   };
 };

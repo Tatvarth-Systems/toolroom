@@ -12,6 +12,7 @@ import {
   errorText,
   INDENT_OPTIONS,
   InlineSelect,
+  Notes,
   OptionBar,
   StatusLine,
 } from "../_table/controls";
@@ -224,6 +225,7 @@ const XmlToJson = () => {
         error={result && !result.ok ? errorText(result.error) : undefined}
         success={result?.ok ? (toJson ? "Valid XML" : "Valid JSON") : undefined}
       />
+      <Notes notes={result?.ok ? result.notes : []} />
     </div>
   );
 };

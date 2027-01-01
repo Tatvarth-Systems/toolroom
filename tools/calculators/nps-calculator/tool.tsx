@@ -56,7 +56,7 @@ const NpsCalculator = () => {
   );
   const age = figure("age", { min: 18, max: 84, integer: true });
   const retire = figure("retire", {
-    min: Math.max(60, (age.number ?? 0) + 1),
+    min: Math.max(sector === "government" ? 60 : 0, (age.number ?? 0) + 1),
     max: 85,
     integer: true,
   });
@@ -93,6 +93,14 @@ const NpsCalculator = () => {
 
   const checks: Check[] = answer
     ? [
+        ...((retire.number ?? 60) < 60
+          ? [
+              {
+                level: "advice",
+                text: "Before 60 this split needs 15 years in NPS, and some schemes ask for longer. In a company's NPS it needs retirement. Otherwise 80% has to buy a pension once the savings pass ₹5 lakh.",
+              } as const,
+            ]
+          : []),
         ...(answer.taxed > 0
           ? [
               {
@@ -110,14 +118,14 @@ const NpsCalculator = () => {
           ? [
               {
                 level: "advice",
-                text: "With savings up to ₹8 lakh you may take all of it as money, without a pension.",
+                text: "With savings up to ₹8 lakh you may take all of it as money, without a pension. The law frees only 60% of it from tax.",
               } as const,
             ]
           : answer.balance <= MIDDLE_BAND
             ? [
                 {
                   level: "advice",
-                  text: "Between ₹8 lakh and ₹12 lakh a lump sum limit of ₹6 lakh is reported. Ask your NPS office before you plan with more.",
+                  text: "Between ₹8 lakh and ₹12 lakh there is a second choice: ₹6 lakh as money, and the rest paid out over at least 6 years or used for a pension.",
                 } as const,
               ]
             : []),
@@ -154,7 +162,11 @@ const NpsCalculator = () => {
             <NumberField label="Your age" {...age.props} />
             <NumberField
               label="Age when you stop"
-              hint="From 60 up to 85"
+              hint={
+                sector === "government"
+                  ? "From 60 up to 85"
+                  : "From 60, or after 15 years in NPS. Up to 85"
+              }
               {...retire.props}
             />
             <NumberField

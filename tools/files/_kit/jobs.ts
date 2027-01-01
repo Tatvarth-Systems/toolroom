@@ -6,7 +6,9 @@ export const jobs = {
   /** Loads the ZIP code ahead of time, so that the tools also work when the connection is gone. */
   warmUp: async () => {
     await Promise.all([
+      import("./zip-read"),
       import("./zip-write"),
+      import("../repair-zip/logic"),
       import("./crc"),
       import("../zip-splitter/logic"),
       import("../zip-password-remover/logic"),
@@ -55,6 +57,7 @@ export const jobs = {
         ]);
       if (archives)
         await Promise.all([
+          import("./archive-read"),
           import("./archive-write"),
           import("./engine").then((m) => m.warmUpEngine()),
         ]);

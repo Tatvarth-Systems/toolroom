@@ -74,6 +74,25 @@ describe("readCertificates", () => {
     );
   });
 
+  it("reads a raw request, and a certificate with a private extension", () => {
+    const pem = readPem(REQUEST);
+    const raw = pem.ok && readCertificates(pem.value[0].bytes);
+    expect(raw && raw.ok && raw.value.certificates[0].kind).toBe("request");
+    // Made with openssl; it holds the extension 1.3.6.1.4.1.55555.1.
+    expect(
+      read(`-----BEGIN CERTIFICATE-----
+MIIBYDCCAQegAwIBAgIUcR7TLsKHVEXrs+MTjv3nd8Jfl94wCgYIKoZIzj0EAwIw
+FjEUMBIGA1UEAwwLZGV2LmV4YW1wbGUwHhcNMjYxMjMxMTMxNTUwWhcNMzYxMjI4
+MTMxNTUwWjAWMRQwEgYDVQQDDAtkZXYuZXhhbXBsZTBZMBMGByqGSM49AgEGCCqG
+SM49AwEHA0IABCKoqlM+ApdRgy3k8OBfbWJB+rh0qG2DmW9gkzeGUarlTRxiIZAB
+vmYRiIPV1bv9ITR4qcF6OPEXYFk3tXQkONyjMzAxMBYGA1UdEQQPMA2CC2Rldi5l
+eGFtcGxlMBcGCSsGAQQBg7IDAQQKDAhvd24gZGF0YTAKBggqhkjOPQQDAgNHADBE
+AiAJjYO1Rrg5kbUSv2AWpPG2uYiwEic6Xq7jUcWmwbO7jgIgQUzhZ04CvsAiPRfx
+jw5KNPI+DbwKpHSmcse3AITc/ys=
+-----END CERTIFICATE-----`)[0].names,
+    ).toEqual(["dev.example"]);
+  });
+
   it("explains what it can't read", () => {
     expect(readCertificates("hello").ok).toBe(false);
     expect(readCertificates(new Uint8Array([1, 2, 3])).ok).toBe(false);

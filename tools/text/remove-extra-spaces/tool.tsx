@@ -88,7 +88,9 @@ const RemoveExtraSpaces = () => {
       summary={
         result.removed > 0
           ? `${plural(result.removed, "extra character")} removed`
-          : "No extra spaces found"
+          : result.text !== text
+            ? "Unusual spaces turned into plain ones"
+            : "No extra spaces found"
       }
     />
   );

@@ -29,6 +29,6 @@ export const meta = defineTool({
   icon: FileOutput,
   related: ["pdf-to-word", "markdown-to-pdf", "merge-pdf", "protect-pdf"],
   addedAt: "2026-12-23",
-  updatedAt: "2026-12-23",
+  updatedAt: "2026-12-30",
   status: "beta",
 });

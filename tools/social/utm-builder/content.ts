@@ -31,7 +31,7 @@ export const content = defineContent({
     {
       heading: "The channel is decided by your wording",
       paragraphs: [
-        "Google Analytics 4 sorts visits into channels such as Organic Social, Email or Paid Search, and it does so by comparing your words with fixed lists. This page applies the rules Google publishes, so you see the outcome before you post. The medium `social` always leads to Organic Social, and `email` to Email. The medium `paid_social` counts as paid, since it starts with paid.",
+        "Google Analytics 4 sorts visits into channels such as Organic Social, Email or Paid Search, and it does so by comparing your words with fixed lists. This page applies the rules Google publishes, so you see the outcome before you post. The medium `social` usually leads to Organic Social, and `email` to Email, unless the source or the campaign name fits an earlier rule. The medium `paid_social` counts as paid, since it starts with paid.",
         "The lists hold surprises. The version we read on 24 December 2026 has `facebook`, `ig` and `whatsapp` among the social sources, but not `x`, `threads` or `insta`. A link tagged `x` and `post` therefore lands in Unassigned, while `x` and `social` works. A campaign name with the word shop in it can move a newsletter to Organic Shopping. Google may change its lists, so treat the channel shown here as a careful forecast.",
       ],
     },

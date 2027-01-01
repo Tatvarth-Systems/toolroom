@@ -19,7 +19,8 @@ const PIPE_STRETCH = 0.884e-6;
 
 /**
  * Limits of PNGRB's T4S regulations: 0.3 bar unaccounted, at least 24 hours, and no more than 95% of
- * SMYS. Gas lines: text of July 2025, schedule 1D. Oil and fuel lines: clause 4.10.2. Read on 2026-12-30.
+ * SMYS. Gas lines: text of July 2025 with the amendment of 26 November 2026, which left these limits alone.
+ * Oil and fuel lines: clause 4.10.2. Read on 2026-12-31.
  */
 export const LIMIT = 0.3;
 
@@ -51,10 +52,17 @@ export type Hold = {
   length: number;
 };
 
-/** Compares the change in pressure with what the temperature explains. */
+/**
+ * Compares the change in pressure with what the temperature explains. EIL reads the water factors at the end
+ * of the test. Halfway between start and end is the same for small changes and right for larger ones.
+ */
 export const checkHold = (pipe: Pipe, hold: Hold) => {
   const { startBar, endBar, startCelsius, endCelsius, length } = hold;
-  const factors = barPerDegree(pipe, endBar, endCelsius);
+  const factors = barPerDegree(
+    pipe,
+    (startBar + endBar) / 2,
+    (startCelsius + endCelsius) / 2,
+  );
   const degrees = endCelsius - startCelsius;
   const explained = factors.rate * degrees;
   const measured = endBar - startBar;

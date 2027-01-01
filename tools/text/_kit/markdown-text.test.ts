@@ -12,6 +12,13 @@ describe("headingSlug", () => {
     const seen = new Map<string, number>();
     expect(headingSlug("Getting Started!", seen)).toBe("getting-started");
     expect(headingSlug("Getting Started", seen)).toBe("getting-started-1");
+    for (const [heading, slug] of [
+      ["foo", "foo"],
+      ["foo", "foo-1"],
+      ["foo-1", "foo-1-1"],
+      ["foo", "foo-2"],
+    ])
+      expect(headingSlug(heading, seen)).toBe(slug);
     expect(headingSlug("API_v2 — notes", seen)).toBe("api_v2--notes");
   });
 });
@@ -21,7 +28,11 @@ describe("firstHeading", () => {
     expect(firstHeading("Intro\n\n## Sub\n\n# Release **notes** #\n")).toBe(
       "Release notes",
     );
-    expect(firstHeading("## Only a subheading")).toBeUndefined();
+    expect(firstHeading("## Only a subheading")).toBe("Only a subheading");
+    expect(firstHeading("```bash\n# install\n```\n\nGuide\n=====")).toBe(
+      "Guide",
+    );
+    expect(firstHeading("no heading\n\n---\n\n- a\n---")).toBeUndefined();
   });
 });
 

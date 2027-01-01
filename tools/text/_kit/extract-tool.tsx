@@ -51,7 +51,10 @@ export const ExtractTool = ({
     const html = event.clipboardData.getData("text/html");
     if (!html) return;
     event.preventDefault();
-    source.setText(html);
+    // Office writes the addresses of its own file formats into the page, which aren't links.
+    source.setText(
+      html.replace(/\sxmlns(?::\w+)?=(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, ""),
+    );
   };
 
   return (

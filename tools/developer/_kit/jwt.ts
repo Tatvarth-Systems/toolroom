@@ -6,6 +6,7 @@ import {
   utf8Encode,
   type Bytes,
 } from "./bytes";
+import { readJsonText, writeJsonText } from "./json-text";
 import { certificatePublicKey, readPem, writeDer } from "./pem";
 import { failure, success, type Result } from "./result";
 
@@ -14,6 +15,8 @@ export type JsonObject = Record<string, unknown>;
 export type DecodedJwt = {
   header: JsonObject;
   payload: JsonObject;
+  /** Header and payload laid out for reading, with every digit of long numbers. */
+  texts: { header: string; payload: string };
   signature: Bytes;
   /** The exact text the signature covers: header.payload. */
   signed: string;
@@ -69,8 +72,11 @@ export const isJwtAlgorithm = (alg: unknown): alg is JwtAlgorithm =>
 export const isSharedSecret = (alg: JwtAlgorithm): boolean =>
   JWT_ALGORITHMS[alg].kind === "hmac";
 
-/** Decodes one Base64URL part of a token as a JSON object. */
-const readPart = (part: string, name: string): Result<JsonObject> => {
+/** Decodes one Base64URL part of a token as a JSON object and lays out its text. */
+const readPart = (
+  part: string,
+  name: string,
+): Result<{ value: JsonObject; text: string }> => {
   const bytes = fromBase64(part);
   if (!bytes.ok)
     return failure(`The ${name} isn't valid Base64: ${bytes.error}`);
@@ -78,7 +84,10 @@ const readPart = (part: string, name: string): Result<JsonObject> => {
   try {
     const value: unknown = JSON.parse(text ?? "");
     if (value && typeof value === "object" && !Array.isArray(value))
-      return success(value as JsonObject);
+      return success({
+        value: value as JsonObject,
+        text: writeJsonText(readJsonText(text ?? ""), "  "),
+      });
   } catch {
     // Falls through to the message below.
   }
@@ -91,7 +100,8 @@ const readPart = (part: string, name: string): Result<JsonObject> => {
 export const decodeJwt = (input: string): Result<DecodedJwt> => {
   const token = input
     .trim()
-    .replace(/^authorization:\s*/i, "")
+    .replace(/^["']|["'],?$/g, "")
+    .replace(/^authorization["']?:\s*["']?/i, "")
     .replace(/^bearer\s+/i, "")
     .replace(/^["']|["']$/g, "")
     .replace(/\s+/g, "");
@@ -112,8 +122,9 @@ export const decodeJwt = (input: string): Result<DecodedJwt> => {
   if (!signature.ok)
     return failure(`The signature isn't valid Base64: ${signature.error}`);
   return success({
-    header: header.value,
-    payload: payload.value,
+    header: header.value.value,
+    payload: payload.value.value,
+    texts: { header: header.value.text, payload: payload.value.text },
     signature: signature.value,
     signed: `${parts[0]}.${parts[1]}`,
   });
@@ -302,17 +313,20 @@ export const verifyJwt = async (
   );
 };
 
-/** Encodes a value as the Base64URL JSON used in tokens. */
-const encodePart = (value: unknown): string =>
-  toBase64(utf8Encode(JSON.stringify(value)), {
-    urlSafe: true,
-    padding: false,
-  });
+/** Encodes a value, or JSON that is already written, as the Base64URL text used in tokens. */
+const encodePart = (value: JsonObject | string): string =>
+  toBase64(
+    utf8Encode(typeof value === "string" ? value : JSON.stringify(value)),
+    {
+      urlSafe: true,
+      padding: false,
+    },
+  );
 
-/** Builds and signs a token; the algorithm comes from the header's alg. */
+/** Builds and signs a token from a payload or its JSON text; the algorithm comes from the header's alg. */
 export const signJwt = async (
   header: JsonObject & { alg: JwtAlgorithm },
-  payload: JsonObject,
+  payload: JsonObject | string,
   key: string | Bytes,
 ): Promise<Result<string>> => {
   const imported = await importKey(header.alg, key, "sign");

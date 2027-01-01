@@ -135,7 +135,11 @@ export const MIME_TYPES: readonly MimeEntry[] = [
   { extensions: ["ogv"], mime: "video/ogg", name: "Ogg video" },
   { extensions: ["mov"], mime: "video/quicktime", name: "QuickTime video" },
   { extensions: ["avi"], mime: "video/x-msvideo", name: "AVI video" },
-  { extensions: ["mkv"], mime: "video/x-matroska", name: "Matroska video" },
+  {
+    extensions: ["mkv"],
+    mime: "video/matroska",
+    name: "Matroska video, formerly video/x-matroska",
+  },
   { extensions: ["wmv"], mime: "video/x-ms-wmv", name: "Windows video" },
   { extensions: ["flv"], mime: "video/x-flv", name: "Flash video" },
   { extensions: ["mpeg", "mpg"], mime: "video/mpeg", name: "MPEG video" },
@@ -230,8 +234,8 @@ export const MIME_TYPES: readonly MimeEntry[] = [
   { extensions: ["cer"], mime: "application/pkix-cert", name: "Certificate" },
   {
     extensions: ["p12", "pfx"],
-    mime: "application/x-pkcs12",
-    name: "Certificate with key",
+    mime: "application/pkcs12",
+    name: "Certificate with key, formerly application/x-pkcs12",
   },
   {
     extensions: ["asc"],
@@ -255,8 +259,8 @@ export const MIME_TYPES: readonly MimeEntry[] = [
   { extensions: ["usdz"], mime: "model/vnd.usdz+zip", name: "Apple AR model" },
   {
     extensions: ["swf"],
-    mime: "application/x-shockwave-flash",
-    name: "Flash, no longer supported",
+    mime: "application/vnd.adobe.flash.movie",
+    name: "Flash, no longer supported, formerly application/x-shockwave-flash",
   },
   {
     extensions: ["torrent"],

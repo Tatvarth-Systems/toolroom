@@ -26,7 +26,7 @@ export const content = defineContent({
     {
       heading: "Born on 29 February",
       paragraphs: [
-        "In a year without a 29 February, this calculator puts the birthday on 28 February. Laws differ. The United Kingdom and Hong Kong use 1 March, while New Zealand uses 28 February. If a legal age depends on that one day, find out which rule applies where you live.",
+        "In a year without a 29 February, this calculator puts the birthday on 28 February. Laws differ. In the United Kingdom and Hong Kong it is 1 March. If a legal age depends on that one day, find out which rule applies where you live.",
       ],
     },
     {

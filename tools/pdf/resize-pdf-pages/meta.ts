@@ -24,6 +24,6 @@ export const meta = defineTool({
   icon: Scaling,
   related: ["crop-pdf", "pdf-pages-per-sheet", "pdf-header-footer"],
   addedAt: "2026-12-23",
-  updatedAt: "2026-12-23",
+  updatedAt: "2026-12-30",
   status: "stable",
 });

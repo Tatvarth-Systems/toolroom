@@ -31,6 +31,6 @@ export const meta = defineTool({
   icon: GitCompareArrows,
   related: ["remove-duplicate-lines", "csv-compare", "diff-checker"],
   addedAt: "2026-12-22",
-  updatedAt: "2026-12-22",
+  updatedAt: "2026-12-30",
   status: "stable",
 });

@@ -15,7 +15,7 @@ export type TextTableOptions = {
 type ColumnAlign = "left" | "center" | "right" | "none";
 
 const WIDE =
-  /[\u1100-\u115F\u2E80-\uA4CF\uAC00-\uD7A3\uF900-\uFAFF\uFE30-\uFE4F\uFF00-\uFF60\uFFE0-\uFFE6]|\p{Extended_Pictographic}/u;
+  /[\u1100-\u115F\u2E80-\uA4CF\uAC00-\uD7A3\uF900-\uFAFF\uFE30-\uFE4F\uFF00-\uFF60\uFFE0-\uFFE6\u{20000}-\u{3FFFF}]|\p{Emoji_Presentation}|\uFE0F|^\p{Regional_Indicator}{2}/u;
 const segmenter = new Intl.Segmenter(undefined, { granularity: "grapheme" });
 
 /** Returns how many monospace columns text takes up: wide CJK characters and emoji count as two. */

@@ -49,7 +49,10 @@ export type Scene = (typeof SCENES)[number]["id"];
 export const stepScene = (index: number, by: number): number =>
   (index + by + SCENES.length) % SCENES.length;
 
-const USUAL_RATES = [30, 48, 50, 60, 72, 75, 90, 100, 120, 144, 165, 180, 240];
+const USUAL_RATES = [
+  30, 48, 50, 60, 72, 75, 90, 100, 120, 144, 165, 170, 175, 180, 200, 240, 280,
+  300, 360, 480, 500,
+];
 
 /** Works out the refresh rate from the times of the frames; undefined with too few frames. */
 export const refreshRate = (times: readonly number[]): number | undefined => {
@@ -59,11 +62,17 @@ export const refreshRate = (times: readonly number[]): number | undefined => {
     .filter((gap) => gap > 0)
     .sort((a, b) => a - b);
   if (gaps.length < 30) return undefined;
-  const rate = 1000 / gaps[Math.floor(gaps.length / 2)];
-  return (
-    USUAL_RATES.find((usual) => Math.abs(rate - usual) / usual < 0.03) ??
-    Math.round(rate)
+  const middle = gaps[Math.floor(gaps.length / 2)];
+  // The mean, as Safari rounds times to whole milliseconds. Skipped frames would spoil it.
+  const usualGaps = gaps.filter(
+    (gap) => gap > middle * 0.5 && gap < middle * 1.5,
   );
+  const rate =
+    (1000 * usualGaps.length) / usualGaps.reduce((sum, gap) => sum + gap, 0);
+  const nearest = USUAL_RATES.reduce((best, usual) =>
+    Math.abs(usual - rate) < Math.abs(best - rate) ? usual : best,
+  );
+  return Math.abs(rate - nearest) / nearest < 0.02 ? nearest : Math.round(rate);
 };
 
 /** Smallest side of a field of the touch test in pixels, about the width of a fingertip. */

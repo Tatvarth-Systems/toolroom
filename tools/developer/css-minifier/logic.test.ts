@@ -48,6 +48,17 @@ describe("minifyCss", () => {
     expect(minify("[a = 'b  c' i] .d{e:f}")).toBe("[a = 'b  c' i] .d{e:f}");
   });
 
+  it("doesn't change what a selector matches", () => {
+    expect(minify(".a/**/.b{c:d}")).toBe(".a.b{c:d}");
+    expect(minify("a /* x */ .b{c:d}")).toBe("a .b{c:d}");
+    expect(minify("@scope (.a :hover){b{c:d}}")).toBe(
+      "@scope (.a :hover){b{c:d}}",
+    );
+    expect(minify("@supports selector(a :hover){b{c:d}}")).toBe(
+      "@supports selector(a :hover){b{c:d}}",
+    );
+  });
+
   it("leaves strings, addresses and escapes alone", () => {
     expect(
       minify(

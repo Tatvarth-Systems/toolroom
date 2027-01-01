@@ -48,7 +48,7 @@ export const content = defineContent({
     {
       heading: "Keys that a web page can't see",
       paragraphs: [
-        "Fn is handled inside the keyboard and is usually not reported, so it is drawn with a dashed line. The power key and some keys for volume or brightness stay with the system too. The Windows key and Command do light up, but the system may open a menu at the same time.",
+        "Fn is handled inside the keyboard and is usually not reported, so it is drawn with a dashed line. The power key and some keys for volume or brightness stay with the system too. On a Mac the top row sets brightness and sound unless you hold fn, so hold it while you press F1 to F12. The Windows key and Command do light up, but the system may open a menu at the same time.",
         "A few shortcuts belong to the browser. Ctrl or Command with W closes the tab even during the test, so press the keys one at a time.",
       ],
     },

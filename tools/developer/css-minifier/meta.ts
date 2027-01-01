@@ -25,6 +25,6 @@ export const meta = defineTool({
   icon: Minimize2,
   related: ["html-formatter", "svg-to-jsx", "base64-encoder"],
   addedAt: "2026-12-22",
-  updatedAt: "2026-12-22",
+  updatedAt: "2026-12-30",
   status: "stable",
 });

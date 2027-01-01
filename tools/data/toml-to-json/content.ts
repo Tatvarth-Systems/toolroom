@@ -63,7 +63,7 @@ export const content = defineContent({
     {
       question: "How do I check whether a TOML file is valid?",
       answer:
-        "Paste it in. You see Valid TOML when it can be read, or the first error with its line and column. It can't tell whether a tool knows the setting names you used.",
+        "Paste it in. You see Valid TOML when it can be read, or the first error with its line and column. The check follows TOML 1.1 of December 2025, so a program that only knows 1.0 may still refuse line breaks inside `{ }`, `\\e` or a time without seconds. It can't tell whether a tool knows the setting names you used.",
     },
     {
       question:

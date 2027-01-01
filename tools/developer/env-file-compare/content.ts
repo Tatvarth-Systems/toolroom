@@ -40,12 +40,16 @@ export const content = defineContent({
         rows: [
           [
             "`PORT = 3000`",
-            "Shells and Docker don't accept the spaces",
+            "Shells and `docker run` don't accept the spaces, though Compose does",
             "`PORT=3000`",
           ],
           ["`PASS=a#b`", "Some programs cut it off at the #", "`PASS='a#b'`"],
           ["`NAME` twice", "Some take the first, some the last", "Keep one"],
-          ["`KEY: value`", "That is YAML", "`KEY=value`"],
+          [
+            "`KEY: value`",
+            "Docker Compose reads it, most other programs don't",
+            "`KEY=value`",
+          ],
         ],
       },
     },

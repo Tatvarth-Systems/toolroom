@@ -31,7 +31,7 @@ export type FrequencyResult = {
 
 /** Between two words, anything but spaces, hyphens and apostrophes ends a phrase (a full stop, comma or line break). */
 const PHRASE_BREAK = /[^\s\-'’]/u;
-const DIGITS = /^\p{N}+$/u;
+const DIGITS = /^\p{N}[\p{N}.,:]*$/u;
 
 /** Splits text into runs of words that can form phrases, breaking at punctuation and line breaks. */
 const wordRuns = (text: string, matchCase: boolean): string[][] => {

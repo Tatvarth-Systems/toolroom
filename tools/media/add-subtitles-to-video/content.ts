@@ -42,7 +42,7 @@ export const content = defineContent({
     {
       heading: "Fonts and languages",
       paragraphs: [
-        "The fonts here hold Latin, Greek and Cyrillic letters. For Hindi, Arabic, Chinese and other scripts, a font of your own device steps in, so the look may differ between two computers. The preview shows what you will get. Italics and bold from the file are kept, but colors and positions of an ASS file are not.",
+        "The fonts here hold Latin, Greek and Cyrillic letters, apart from the headline font, which has only Latin ones. For Hindi, Arabic, Chinese and other scripts, a font of your own device steps in, so the look may differ between two computers. The preview shows what you will get. Italics and bold from the file are kept, but colors and positions of an ASS file are not.",
       ],
     },
     {

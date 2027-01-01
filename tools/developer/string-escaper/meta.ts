@@ -27,6 +27,6 @@ export const meta = defineTool({
   icon: Quote,
   related: ["json-formatter", "html-entity-encoder", "regex-tester"],
   addedAt: "2026-12-22",
-  updatedAt: "2026-12-22",
+  updatedAt: "2026-12-30",
   status: "stable",
 });

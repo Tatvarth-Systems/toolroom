@@ -21,4 +21,7 @@ it("recognises files by their first bytes", () => {
 it("returns nothing for text and very short input", () => {
   expect(detect("48656c6c6f")).toBeUndefined();
   expect(detect("")).toBeUndefined();
+  // Words that begin like a picture or a song: "BMW cars and", "ID3 tags are".
+  expect(detect("424d57206361727320616e64")).toBeUndefined();
+  expect(detect("49443320746167732061726520")).toBeUndefined();
 });

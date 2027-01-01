@@ -305,13 +305,15 @@ export const outsideRange = (
 
 /**
  * Storage conditions with their limits as reported from USP <1079.2> (official 1 August 2025) by two
- * makers of monitoring systems, Controlant and Eupry, read 30 December 2026. The chapter itself is sold by USP.
+ * makers of monitoring systems, Controlant and Eupry, read 31 December 2026. The chapter itself is sold by USP.
+ * Outside `range` but inside `allowed` is a permitted excursion. Beyond it, up to the peak, 24 hours are the most.
  */
 export const STORAGE = [
   {
     value: "cold",
     label: "Refrigerated, 2 to 8°C",
     range: [2, 8],
+    allowed: [2, 8],
     limit: 8,
     peak: 15,
     hours: 24,
@@ -320,6 +322,7 @@ export const STORAGE = [
     value: "room",
     label: "Room temperature, 20 to 25°C",
     range: [20, 25],
+    allowed: [15, 30],
     limit: 25,
     peak: 40,
     hours: 720,
@@ -328,6 +331,7 @@ export const STORAGE = [
     value: "hot",
     label: "Hot climates (zone IVb), 15 to 30°C",
     range: [15, 30],
+    allowed: [15, 30],
     limit: 30,
     peak: 40,
     hours: 720,

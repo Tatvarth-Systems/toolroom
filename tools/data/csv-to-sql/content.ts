@@ -19,7 +19,7 @@ export const content = defineContent({
     {
       heading: "How column types are chosen",
       paragraphs: [
-        "A column becomes an integer when every non-empty value is a whole number, switching to BIGINT when a value passes 2,147,483,647. Decimal values get a DECIMAL or NUMERIC type with enough digits for the largest value. Columns of only `true` and `false` become booleans, and ISO dates such as `2026-01-31` become DATE, or a date-time type when there is a time as well. Everything else is text.",
+        "A column becomes an integer when every non-empty value is a whole number, switching to BIGINT when a value passes 2,147,483,647. Decimal values get a DECIMAL or NUMERIC type with enough digits for the largest value, and values with an exponent, such as `1.5e30`, a floating-point type. Columns of only `true` and `false` become booleans, and ISO dates such as `2026-01-31` become DATE, or a date-time type when there is a time as well. Times with a zone, such as `10:15:00Z`, get a type that keeps the zone in PostgreSQL and SQL Server and stay text in MySQL and SQLite. Everything else is text.",
         "Values with leading zeros stay text so the zeros aren't lost, and columns whose header says they hold codes, such as PIN, ZIP, phone, mobile, PAN or GSTIN, are always text, because they are identifiers rather than amounts. Untick Detect number, date and boolean columns to make every column text, which is the safest choice when you'd rather set the types yourself.",
       ],
       table: {
@@ -44,7 +44,7 @@ export const content = defineContent({
       heading: "Safe quoting for each database",
       paragraphs: [
         "Every table and column name is quoted the way the database expects: backticks for MySQL, square brackets for SQL Server and double quotes for PostgreSQL and SQLite. That lets headers with spaces, capitals or reserved words such as `order` work without errors.",
-        "Text values are escaped so a value can never break out of its string. Apostrophes are doubled, as in `'O''Brien'`. MySQL also treats a backslash as an escape character by default, so backslashes are doubled there too. SQL Server strings get the `N` prefix, which keeps Hindi, Tamil and other non-Latin text intact in NVARCHAR columns. Empty cells become NULL unless you turn that off.",
+        "Text values are escaped so a value can never break out of its string. Apostrophes are doubled, as in `'O''Brien'`. MySQL also treats a backslash as an escape character by default, so backslashes are doubled there too. SQL Server strings get the `N` prefix, which keeps Hindi, Tamil and other non-Latin text intact in NVARCHAR columns. Empty cells become NULL. With Empty cells as NULL off, text columns get an empty string instead; number, date and true / false columns can't hold one, so there it stays NULL.",
       ],
     },
     {

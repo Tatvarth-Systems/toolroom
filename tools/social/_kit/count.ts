@@ -1,6 +1,7 @@
 import { graphemes, utf8Bytes } from "@/tools/text/_kit/segment";
 import { trimLink } from "@/tools/text/url-extractor/logic";
 
+import { DOMAIN_ENDINGS } from "./domain-endings";
 import type { Fold } from "./platforms";
 
 /**
@@ -10,7 +11,7 @@ import type { Fold } from "./platforms";
  * - "mastodon": links count as 23, and mentions without their server.
  * - "graphemes": characters as people see them.
  * - "utf16": units of JavaScript. Used where a platform doesn't say how it
- *   counts, because no usual way gives more, so text that fits here fits there.
+ *   counts. It takes most emoji for two or more, so it is on the careful side.
  */
 export type CountRule = "x" | "threads" | "mastodon" | "graphemes" | "utf16";
 
@@ -21,9 +22,15 @@ export type Unit = { text: string; cost: number };
 export const LINK_COST = 23;
 
 const WEB_LINK = /https?:\/\/[^\s<>"]+/giu;
-// X also turns addresses without https:// into links. These endings cover almost all of them.
-const ANY_LINK =
-  /https?:\/\/[^\s<>"]+|(?<![@\p{L}\p{N}_.-])(?:[a-z0-9-]+\.)+(?:com|org|net|in|io|co|ai|app|dev|me|tv|info|biz|shop|store|online|site|xyz|edu|gov|uk|us|ca|au|de|fr|eu|ly|gg)\b(?:\/[^\s<>"]*)?/giu;
+/** Signs that X takes for a part of the path. Letters such as 次 end the link. */
+const PATH = String.raw`[\w\p{Script=Latin}\p{Script=Cyrillic}!*'();:=+,.$/%#[\]~@|&?\-]*`;
+/** A domain in Latin letters, or whatever else stands behind https://. */
+const HOST = String.raw`(?:(?:[a-z0-9-]+\.)+[a-z0-9-]+(?![\p{Script=Latin}\p{Script=Cyrillic}])|[^\s<>"/?#、。，！？「」]+)`;
+// X also turns addresses without https:// into links, if their ending exists.
+const ANY_LINK = new RegExp(
+  `https?://${HOST}(?::\\d+)?(?:[/?#]${PATH})?|(?<![@#$\\p{L}\\p{N}_.-])(?:[a-z0-9-]+\\.)+([a-z]{2,})(?![\\w-])(?::\\d+)?(?:/${PATH})?`,
+  "giu",
+);
 const MASTODON_MENTION = /(?<![\p{L}\p{N}_/])@\w+@[\w.-]+\w/gu;
 
 const EMOJI =
@@ -61,14 +68,14 @@ const wholes = (
   rule: CountRule,
 ): { start: number; text: string; cost: number }[] => {
   if (rule !== "x" && rule !== "mastodon") return [];
-  const links = [...text.matchAll(rule === "x" ? ANY_LINK : WEB_LINK)].map(
-    (match) => ({
+  const links = [...text.matchAll(rule === "x" ? ANY_LINK : WEB_LINK)]
+    .filter(([, ending]) => !ending || DOMAIN_ENDINGS.has(ending.toLowerCase()))
+    .map((match) => ({
       start: match.index,
       // `trimLink` also decodes &amp;, which would change the length.
       text: match[0].includes("&amp;") ? match[0] : trimLink(match[0]),
       cost: LINK_COST,
-    }),
-  );
+    }));
   if (rule === "x") return links;
   const mentions = [...text.matchAll(MASTODON_MENTION)]
     .filter(

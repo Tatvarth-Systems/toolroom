@@ -38,6 +38,14 @@ describe("reviewPage", () => {
     expect(first).toMatch(/noindex/);
   });
 
+  it("doesn't take the value of another rule for none", () => {
+    const page = GOOD.replace(
+      "</head>",
+      '<meta name="robots" content="index, max-image-preview:none"></head>',
+    );
+    expect(faults(page).join("\n")).not.toMatch(/leave this page out/);
+  });
+
   it("finds what a bare page lacks", () => {
     const found = faults(
       '<h3>Hi</h3><h5></h5><img src="x.png"><a href="http://example.com"></a><a href="/a">Read more</a>',

@@ -82,6 +82,9 @@ describe("displayWidth", () => {
     expect(displayWidth("abc")).toBe(3);
     expect(displayWidth("日本")).toBe(4);
     expect(displayWidth("👍🏽")).toBe(2);
+    expect(displayWidth("🇮🇳")).toBe(2);
+    expect(displayWidth("𠀀")).toBe(2);
+    expect(displayWidth("©™")).toBe(2);
     expect(displayWidth("नमस्ते")).toBe(3);
   });
 });

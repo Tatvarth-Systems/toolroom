@@ -11,7 +11,11 @@ export type Spread = {
 export const spreadOf = (values: readonly number[]): Spread | undefined => {
   const count = values.length;
   if (!count) return undefined;
-  const mean = values.reduce((sum, value) => sum + value, 0) / count;
+  // Equal results are caught here, because their sum can be off by a hair.
+  const isEqual = values.every((value) => value === values[0]);
+  const mean = isEqual
+    ? values[0]
+    : values.reduce((sum, value) => sum + value, 0) / count;
   if (count < 2) return { count, mean };
   const deviation = Math.sqrt(
     values.reduce((sum, value) => sum + (value - mean) ** 2, 0) / (count - 1),

@@ -22,6 +22,7 @@ import {
   toMilliseconds,
   toTimestamp,
   UNITS,
+  upToDateZone,
   type Moment,
   type Unit,
 } from "./logic";
@@ -70,7 +71,7 @@ const MomentDetails = ({ moment, zone }: { moment: Moment; zone: string }) => {
         {
           label: "Date and time",
           value: date.toLocaleString(undefined, {
-            timeZone: zone,
+            timeZone: upToDateZone(ms, zone),
             dateStyle: "full",
             timeStyle: "long",
           }),

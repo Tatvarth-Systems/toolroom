@@ -46,7 +46,24 @@ describe("valueComparer", () => {
   });
 });
 
+describe("amounts", () => {
+  it("sees changes in long numbers and in the currency", () => {
+    const equal = valueComparer(options);
+    expect(equal("50100123456789014", "50100123456789015")).toBe(false);
+    expect(equal("50100123456789014", "50,100,123,456,789,014")).toBe(true);
+    expect(equal("₹500", "$500")).toBe(false);
+    expect(equal("₹500", "Rs. 500.00")).toBe(true);
+    expect(equal("₹500", "500")).toBe(true);
+  });
+});
+
 describe("compareTables", () => {
+  it("keeps columns apart that differ only in capitals", () => {
+    const table = { headers: ["id", "Name", "name"], rows: [["1", "A", "B"]] };
+    const result = compareTables(table, table, { ...options, key: "id" });
+    expect(result).toMatchObject({ ok: true, changed: [], unchanged: 1 });
+  });
+
   it("matches rows by key and lists every kind of change", () => {
     const result = compareTables(before, after, options);
     expect(result).toEqual({
@@ -63,7 +80,7 @@ describe("compareTables", () => {
       removed: [
         {
           key: "A3",
-          row: { sku: "A3", name: "Bag", price: "899", stock: "5" },
+          row: { SKU: "A3", name: "Bag", price: "899", stock: "5" },
         },
       ],
       changed: [
@@ -124,13 +141,15 @@ describe("changeRows", () => {
     const result = compareTables(before, after, options);
     if (!result.ok) throw new Error("expected a result");
     expect(changeRows(result, "wide")).toEqual([
-      ["Change", "SKU", "name", "price", "colour"],
-      ["changed", "A1", "Notebook", "120 → 135", "red"],
-      ["added", "A4", "Bottle", "350", "green"],
-      ["removed", "", "Bag", "899", ""],
+      ["Change", "SKU", "name", "price", "colour", "stock"],
+      ["changed", "A1", "Notebook", "120 → 135", "red", ""],
+      ["added", "A4", "Bottle", "350", "green", ""],
+      ["removed", "A3", "Bag", "899", "", "5"],
     ]);
     expect(changeRows(result, "long")).toEqual([
       ["Change", "Row", "Column", "Before", "After"],
+      ["column added", "", "colour", "", ""],
+      ["column removed", "", "stock", "", ""],
       ["changed", "A1", "price", "120", "135"],
       ["added", "A4", "", "", ""],
       ["removed", "A3", "", "", ""],

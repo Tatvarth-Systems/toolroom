@@ -6,7 +6,6 @@ import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { NumberField } from "@/components/ui/number-field";
 import { SegmentedControl } from "@/components/ui/segmented-control";
-import { formatBytes } from "@/tools/data/_table/format";
 
 import { outputName } from "../_kit/file-name";
 import { SinglePdf } from "../_kit/pdf-input";
@@ -15,7 +14,7 @@ import { runJob } from "../_kit/run-job";
 import type { OpenPdf } from "../_kit/types";
 import type { Task } from "../_kit/use-task";
 import { fitAsPictures } from "./fit-pictures";
-import { readLimit, STEPS } from "./steps";
+import { limitText, readLimit, STEPS } from "./steps";
 
 const UNITS = [
   { value: "KB", label: "KB" },
@@ -63,7 +62,7 @@ const fit: Task<Input, Outcome> = async (
       return {
         file,
         isGood: false,
-        headline: `${formatBytes(file.data.length)} is the smallest possible here`,
+        headline: `${limitText(file.data.length)} is the smallest possible here`,
         notes: [
           "Pages as pictures would be even larger, so text stayed text. Leave out pages, or split the file and send it in parts.",
         ],
@@ -73,7 +72,7 @@ const fit: Task<Input, Outcome> = async (
       isGood: drawn.fits,
       headline: drawn.fits
         ? `Fits into ${wanted}`
-        : `${formatBytes(drawn.file.data.length)} is the smallest possible here`,
+        : `${limitText(drawn.file.data.length)} is the smallest possible here`,
       notes: [
         drawn.fits
           ? `Pages are pictures with ${drawn.dpi} dots per inch. ${sizeChange(before, drawn.file.data.length)}.`
@@ -89,13 +88,13 @@ const fit: Task<Input, Outcome> = async (
     notes: fits
       ? [
           settings
-            ? `Pictures have up to ${settings.dpi} dots per inch now. Text you can select is untouched. ${sizeChange(before, file.data.length)}.`
+            ? `Pictures were brought down to about ${settings.dpi} dots per inch where they had clearly more. Text you can select is untouched. ${sizeChange(before, file.data.length)}.`
             : before <= limit
               ? "Your file was within the limit already, so its pictures weren't touched."
               : "Packing it more tightly was enough. No picture lost quality.",
         ]
       : [
-          `${formatBytes(file.data.length)} is the smallest while text stays text. The rest is fonts, text and drawings.`,
+          `${limitText(file.data.length)} is the smallest while text stays text. The rest is fonts, text, drawings, and pictures of kinds that are left alone, such as black and white scans.`,
         ],
   };
 };

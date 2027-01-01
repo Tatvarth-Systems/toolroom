@@ -29,6 +29,6 @@ export const meta = defineTool({
   icon: Target,
   related: ["compress-pdf", "split-pdf", "pdf-size-analyzer"],
   addedAt: "2026-12-23",
-  updatedAt: "2026-12-23",
+  updatedAt: "2026-12-30",
   status: "stable",
 });

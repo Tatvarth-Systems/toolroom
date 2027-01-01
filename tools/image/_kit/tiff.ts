@@ -55,6 +55,14 @@ export const readTiff = async (
     throw new Problem(
       "This TIFF file uses printing colors in a rare form that can't be read here. Save it as RGB first.",
     );
+  if (kind >= 8 && kind <= 10)
+    throw new Problem(
+      "This TIFF file uses Lab colors, which can't be read here. Save it as RGB first.",
+    );
+  if (kind === 5 && [6, 7].includes(tag(chosen, 259, 1)))
+    throw new Problem(
+      "This TIFF file holds printing colors packed as JPEG, which can't be read here. Save it as RGB first, or with LZW.",
+    );
   decodeImage(buffer, chosen);
   const profile = chosen.t34675;
   const { width, height } = chosen;

@@ -68,7 +68,7 @@ export const content = defineContent({
     {
       question: "Does the Jira output work in Confluence?",
       answer:
-        "Yes, in places that accept wiki markup, such as the Jira text editor and Confluence's markup insert. The new Confluence editor can also paste a Markdown table.",
+        "Yes, in places that accept wiki markup, such as the Jira text editor and Confluence's markup insert.",
     },
     {
       question: "Is my data uploaded?",

@@ -26,6 +26,17 @@ export const earnedPerPeriod = (
 export const earnedByHours = (worked: number, forEvery: number): number =>
   worked / forEvery;
 
+/** Splits hours earned into the part that still fits under the limit and the part that is lost. */
+export const keepUnder = (
+  earned: number,
+  start: number,
+  cap = Infinity,
+): { earned: number; lost: number } => {
+  // A balance that starts above the limit stays; it only stops growing.
+  const kept = Math.min(earned, Math.max(0, cap - start));
+  return { earned: kept, lost: earned - kept };
+};
+
 /** Gives the date of a payday, counted from the first one. */
 export const paydayAt = (
   first: DayNumber,
@@ -74,10 +85,9 @@ export const growPto = ({
   for (let index = 0; index < MAX_STEPS; index += 1) {
     const day = paydayAt(first, period, index);
     if (day > until) break;
-    // A balance that starts above the limit stays; it only stops growing.
-    const earned = Math.min(perPeriod, Math.max(0, cap - balance));
+    const { earned, lost } = keepUnder(perPeriod, balance, cap);
     balance += earned;
-    rows.push({ day, earned, lost: perPeriod - earned, balance });
+    rows.push({ day, earned, lost, balance });
   }
   return rows;
 };

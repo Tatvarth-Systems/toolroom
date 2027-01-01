@@ -28,6 +28,6 @@ export const meta = defineTool({
   icon: CircleGauge,
   related: ["power-converter", "energy-converter", "temperature-converter"],
   addedAt: "2026-12-22",
-  updatedAt: "2026-12-22",
+  updatedAt: "2026-12-30",
   status: "stable",
 });

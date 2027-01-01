@@ -7,7 +7,7 @@ export const meta = defineTool({
   name: "Merge Videos",
   seoTitle: "Merge Videos: Join Clips into One, No Watermark",
   description:
-    "Join several clips into one video. Put them in order, mix upright and wide ones, add a fade and save. Alike clips are joined without quality loss, no upload.",
+    "Join several clips into one video. Put them in order, mix upright and wide ones, add a fade and save. Alike clips can often be copied as they are.",
   tagline: "Join several clips into one video, in the order you like.",
   category: "media",
   group: "video",
@@ -30,6 +30,6 @@ export const meta = defineTool({
     "video-resizer",
   ],
   addedAt: "2026-12-24",
-  updatedAt: "2026-12-24",
+  updatedAt: "2026-12-30",
   status: "stable",
 });

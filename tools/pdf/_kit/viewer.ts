@@ -63,6 +63,9 @@ const RIGHTS = [
   PermissionFlag.MODIFY_CONTENTS,
   PermissionFlag.COPY,
   PermissionFlag.ASSEMBLE,
+  PermissionFlag.PRINT_HIGH_QUALITY,
+  // This right covers filling in forms too, so a missing right to fill in alone changes nothing.
+  PermissionFlag.MODIFY_ANNOTATIONS,
 ];
 
 /** Opens a file for viewing, or says whether it needs a password or is damaged. */

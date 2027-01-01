@@ -12,7 +12,7 @@ export type Target = {
 };
 
 /** Largest file when only the smallest one is known, in KB. */
-const ROOMY = 10_000;
+export const ROOMY = 10_000;
 
 /** Turns what a form wants into a recipe for a JPG of exactly that size. */
 export const recipeFor = (

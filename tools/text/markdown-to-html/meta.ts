@@ -24,6 +24,6 @@ export const meta = defineTool({
   icon: FileType,
   related: ["html-to-markdown", "markdown-to-pdf", "markdown-editor"],
   addedAt: "2026-12-22",
-  updatedAt: "2026-12-22",
+  updatedAt: "2026-12-30",
   status: "stable",
 });

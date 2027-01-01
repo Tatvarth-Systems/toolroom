@@ -20,7 +20,7 @@ export type UpiResult = {
 
 /** Checks the form and builds the payment link when there is enough to pay someone. */
 export const readUpiForm = ({ id, name, amount, note }: UpiForm): UpiResult => {
-  const read = readNumber(amount, { exclusiveMin: true });
+  const read = readNumber(amount, { min: 0.01 });
   const errors = {
     id:
       id.trim() && !isUpiId(id)

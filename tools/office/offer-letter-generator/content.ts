@@ -19,7 +19,7 @@ export const content = defineContent({
     {
       heading: "What an appointment letter has to say",
       paragraphs: [
-        "The central rules of May 2026 list the particulars. Choose Appointment letter and they appear as a table at the end of the letter. We took the list from published summaries of rule 6 and not from the gazette, and your state may have rules of its own, so let your adviser confirm it.",
+        "The central rules of May 2026 list the particulars. Choose Appointment letter and they appear as a table at the end of the letter. The list follows rule 6 in the gazette of 8 May 2026, G.S.R. 345(E). Your state may have rules of its own, so let your adviser confirm it.",
       ],
       table: {
         caption: "Particulars in the central rules",

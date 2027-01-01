@@ -12,8 +12,8 @@ export const content = defineContent({
     {
       heading: "Holidays for the US, UK, Canada and Australia",
       paragraphs: [
-        "Choose your country or region and its public holidays are printed on their days: US federal holidays, bank holidays for England and Wales, Scotland or Northern Ireland, the statutory holidays of Canada and its four largest provinces, and the holidays of each Australian state. Those for the US, the UK and Canada follow the rules in the law, so they are right for other years too. Australian dates are here for 2027.",
-        "If a holiday falls on a weekend, the calendar shows both the day itself and the day off. Christmas Day 2027 is a Saturday. American offices close on Friday the 24th, while people in the UK and Australia have Monday the 27th and Tuesday the 28th off.",
+        "Choose your country or region and its public holidays are printed on their days: US federal holidays, bank holidays for England and Wales, Scotland or Northern Ireland, the statutory holidays of Canada and its four largest provinces, and the holidays of each Australian state. Those for the US, the UK and Canada follow the rules in the law, so they are right for other years too. Australian dates are here for 2027, without Victoria's Friday before the AFL Grand Final, whose date wasn't yet known in December 2026.",
+        "If a holiday falls on a weekend, the calendar shows both the day itself and the day off for the US, the UK and Australia. In Canada only Canada Day and Quebec's National Holiday move, from a Sunday to Monday. For the others the rules differ, so add such a day yourself. Christmas Day 2027 is a Saturday. American offices close on Friday the 24th, while people in the UK and Australia have Monday the 27th and Tuesday the 28th off.",
       ],
       table: {
         caption: "Weekends of three days or more in 2027",
@@ -32,6 +32,7 @@ export const content = defineContent({
           ["9 to 11 October", "Columbus Day", "–"],
           ["24 to 26 December", "Christmas", "–"],
           ["25 to 28 December", "–", "Christmas"],
+          ["31 December to 2 January", "New Year's Day 2028", "–"],
         ],
       },
     },
@@ -54,7 +55,7 @@ export const content = defineContent({
     {
       heading: "One day of leave, four or five free days",
       paragraphs: [
-        "Three holidays fall on a Tuesday or Thursday, one working day away from the weekend. With leave on Friday, 16 April, Ram Navami on Thursday and Mahavir Jayanti on Monday join up: five free days from 15 to 19 April. Leave on 25 January gives four days around Republic Day. Leave on 22 March gives four days with Holi, and leave on 21 May four days after Buddha Purnima.",
+        "Four holidays fall on a Tuesday or Thursday, one working day away from the weekend. With leave on Friday, 16 April, Ram Navami on Thursday and Mahavir Jayanti on Monday join up: five free days from 15 to 19 April. Leave on 25 January gives four days around Republic Day. Leave on 22 March gives four days with Holi, and leave on 21 May four days after Buddha Purnima.",
       ],
     },
     {

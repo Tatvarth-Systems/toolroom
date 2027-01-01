@@ -154,11 +154,13 @@ export const testPath = (
     .flatMap((group) => group.rules)
     .filter(({ path: rule }) => rule && matchesPath(rule, path));
   const rule = rules.reduce<Rule | undefined>((best, next) => {
-    if (!best || next.path.length > best.path.length) return next;
+    // Compared as they are sent: one letter of Hindi is nine characters then.
+    const longer = best
+      ? canonical(next.path).length - canonical(best.path).length
+      : 1;
+    if (!best || longer > 0) return next;
     // Of two equally long rules, the one that allows wins.
-    return next.path.length === best.path.length && next.allow && !best.allow
-      ? next
-      : best;
+    return longer === 0 && next.allow && !best.allow ? next : best;
   }, undefined);
   return { allowed: rule?.allow ?? true, rule, agent: chosen };
 };
@@ -308,9 +310,13 @@ const linesOf = (text: string): string[] =>
     .map((line) => line.trim())
     .filter(Boolean);
 
-/** Adds the slash that a path needs at its start. */
+/** Cuts a whole address down to its path, and adds the slash that a path needs at its start. */
 const asPath = (text: string): string =>
-  /^[/*]/.test(text) ? text : `/${text}`;
+  /^(?:https?:\/\/|www\.)/i.test(text)
+    ? (pathOf(text) ?? text)
+    : /^[/*]/.test(text)
+      ? text
+      : `/${text}`;
 
 /** Writes a robots.txt from the choices on the page. */
 export const writeRobots = (plan: Plan): string => {

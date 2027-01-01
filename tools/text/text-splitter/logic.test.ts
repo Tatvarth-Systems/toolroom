@@ -14,6 +14,14 @@ const split = (text: string, change: Partial<SplitOptions>): string[] =>
   );
 
 describe("splitText", () => {
+  it("keeps text that fits in one part", () => {
+    const text = "word ".repeat(56).trim();
+    expect(text).toHaveLength(279);
+    expect(splitText(text, DEFAULT_SPLIT_OPTIONS)).toEqual([
+      { text, characters: 279 },
+    ]);
+  });
+
   it("returns no parts for empty text", () => {
     expect(splitText("  \n", DEFAULT_SPLIT_OPTIONS)).toEqual([]);
   });

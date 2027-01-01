@@ -24,7 +24,7 @@ export type CaseOptions = {
   keepAcronyms: boolean;
 };
 
-const WORD = /[\p{L}\p{N}]+(?:['’][\p{L}\p{N}]+)*/gu;
+const WORD = /[\p{L}\p{N}][\p{L}\p{M}\p{N}]*(?:['’][\p{L}\p{M}\p{N}]+)*/gu;
 
 /** True when text has lower-case letters, so its capitals were typed on purpose. */
 const hasLowerCase = (text: string): boolean => /\p{Ll}/u.test(text);
@@ -44,11 +44,17 @@ const lowerKeeping = (text: string, keep: boolean): string =>
 /** Capitalises the first letter of each sentence and the word "I". */
 const sentenceCase = (text: string, keep: boolean): string =>
   lowerKeeping(text, keep)
-    .replace(/\bi(?=\b|['’](?:m|ve|ll|d)\b)/g, "I")
+    .replace(/\bi(?=\b|['’](?:m|ve|ll|d)\b)(?!\.\s?e\b)/g, "I")
     .replace(
-      /(^|[.!?]\s+|\n\s*)(["'“‘(\[]*)(\p{L})/gu,
-      (_, before: string, opening: string, letter: string) =>
-        before + opening + letter.toLocaleUpperCase(),
+      // "e.g." and the like don't end a sentence.
+      /(^|(?<!\b(?:e\.g|i\.e|vs|cf|viz))[.!?]\s+|\n\s*)(["'“‘(\[]*)(\p{L}[\p{L}\p{M}\p{N}]*)/giu,
+      (whole, before: string, opening: string, word: string) =>
+        // iPhone and eBay keep their small first letter.
+        keep && hasOwnCapitals(word)
+          ? whole
+          : before +
+            opening +
+            word.replace(/^./u, (letter) => letter.toLocaleUpperCase()),
     );
 
 /** Capitalises every word. */
@@ -92,9 +98,10 @@ const inverseCase = (text: string): string =>
 export const identifierWords = (line: string): string[] =>
   line
     .replace(/['’]/g, "")
-    .replace(/([\p{Ll}\p{N}])(\p{Lu})/gu, "$1 $2")
+    .replace(/([\p{Ll}\p{M}\p{N}])(\p{Lu})/gu, "$1 $2")
     .replace(/(\p{Lu})(\p{Lu}\p{Ll})/gu, "$1 $2")
-    .split(/[^\p{L}\p{N}]+/u)
+    // Vowel signs, accents and joiners belong to the letter before them.
+    .split(/[^\p{L}\p{M}\p{N}\u200c\u200d]+/u)
     .filter(Boolean);
 
 /** Joins words into one programming-style name. */

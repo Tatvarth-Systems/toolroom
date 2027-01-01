@@ -12,7 +12,7 @@ export const content = defineContent({
       heading: "Why some gradients turn grey in the middle",
       paragraphs: [
         "Take a gradient from blue to yellow. In plain CSS, the browser averages the red, green and blue values, and halfway between these two that gives `#808080`, a dull grey. It happens with many pairs from opposite sides of the color wheel.",
-        'Current browsers can mix colors in better ways. In OKLab the middle of the same gradient is a soft blue, `#6cabc7`. In OKLCH the gradient travels around the color wheel and passes through a strong green, `#00baae`. You can switch between them under "How colors mix" and see the difference at once.',
+        'Current browsers can mix colors in better ways. In OKLab the middle of the same gradient is a soft blue, `#6cabc7`. In OKLCH the gradient travels around the color wheel and passes through a strong turquoise, `#00cfbd`. You can switch between them under "How colors mix" and see the difference at once.',
       ],
       table: {
         caption: "Three ways to mix",

@@ -15,12 +15,8 @@ import {
   StatusLine,
 } from "../_table/controls";
 import { DataInput, useDataSource } from "../_table/data-input";
-import {
-  formatCount,
-  parseJson,
-  stringifyJson,
-  type JsonIndent,
-} from "../_table/format";
+import { parseExactJson, repeatedNote, writeExact } from "../_table/exact-json";
+import { formatCount, type JsonIndent } from "../_table/format";
 import { OutputPanel } from "../_table/output-panel";
 import { API_RESPONSE_JSON } from "../_table/samples";
 import { flattenJson, unflattenJson, type ArrayStyle } from "./logic";
@@ -49,7 +45,10 @@ const JsonFlatten = () => {
   const [indent, setIndent] = useState<JsonIndent>("2");
 
   const text = useDeferredValue(source.text);
-  const parsed = useMemo(() => (text.trim() ? parseJson(text) : null), [text]);
+  const parsed = useMemo(
+    () => (text.trim() ? parseExactJson(text) : null),
+    [text],
+  );
   const topLevelList = parsed?.ok && Array.isArray(parsed.value);
   const result = useMemo(() => {
     if (!parsed?.ok) return null;
@@ -67,7 +66,16 @@ const JsonFlatten = () => {
   ]);
   const output = useMemo(
     () =>
-      result && "value" in result ? stringifyJson(result.value, indent) : "",
+      result && "value" in result
+        ? writeExact(
+            result.value,
+            indent === "none"
+              ? undefined
+              : indent === "tab"
+                ? "\t"
+                : Number(indent),
+          )
+        : "",
     [result, indent],
   );
 
@@ -184,7 +192,10 @@ const JsonFlatten = () => {
       {result && "value" in result && (
         <>
           <StatusLine success={summary()} />
-          {result.warnings.map((warning) => (
+          {[
+            ...repeatedNote(parsed?.ok ? parsed.repeated : []),
+            ...result.warnings,
+          ].map((warning) => (
             <p key={warning} className="text-sm text-warning">
               {warning}
             </p>

@@ -1,9 +1,9 @@
 /**
  * Pay of executives and non-unionised supervisors in central PSUs on the 2017 scales.
  *
- * Scales, increment, perks and house rent: Department of Public Enterprises memorandum
- * W-02/0028/2017-DPE(WC)-GL-XIII/17 of 3 August 2017. IDA: DPE's quarterly memoranda, the last one
- * of 27 October 2026. Read on 30 December 2026, when the rate for January 2027 was not out yet.
+ * Scales, increment and perks: Department of Public Enterprises memorandum W-02/0028/2017-DPE(WC)-GL-XIII/17
+ * of 3 August 2017. House rent: GL-XIV/17 of the next day. IDA: DPE's quarterly memoranda, the last one
+ * of 27 October 2026. Read on 31 December 2026, when the rate for January 2027 was not out yet.
  */
 export const IDA_NOW = 59.1;
 export const IDA_BEFORE = 55.7;

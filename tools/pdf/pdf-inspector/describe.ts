@@ -217,7 +217,11 @@ export const findAdvice = ({
         ]
       : []),
     ...(isXfa
-      ? [{ text: "The form is made in XFA, which only Adobe's programs show." }]
+      ? [
+          {
+            text: "The form is made in XFA, which few programs besides Adobe's and Firefox show.",
+          },
+        ]
       : []),
     ...(missing.length
       ? [

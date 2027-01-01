@@ -18,10 +18,10 @@ export const toRem = (pixels: number, root: number): number =>
 /** Turns rem into pixels. */
 export const toPx = (rem: number, root: number): number => round(rem * root, 4);
 
-// Comments, strings, addresses and media queries come first, so that lengths inside them are not
+// Comments, strings, addresses, escaped class names such as .w-\[16px\] and media queries come first, so that lengths inside them are not
 // taken for lengths of the page.
 const PARTS =
-  /(\/\*[\s\S]*?(?:\*\/|$)|"(?:[^"\\\n]|\\[\s\S])*"|'(?:[^'\\\n]|\\[\s\S])*'|url\([^)]*\))|(@media[^{;]*)|(?<![\w.-])([+-]?(?:\d+(?:\.\d+)?|\.\d+))(px|rem)\b/gi;
+  /(\/\*[\s\S]*?(?:\*\/|$)|"(?:[^"\\\n]|\\[\s\S])*"|'(?:[^'\\\n]|\\[\s\S])*'|url\([^)]*\)|(?<!:)\/\/[^\n]*|[.#](?:[\w-]*\\[^\n])+[\w-]*)|(@media[^{;]*)|(?<![\w.-])([+-]?(?:\d+(?:\.\d+)?|\.\d+))(px|rem)\b/gi;
 
 export type ConvertOptions = {
   direction: Direction;

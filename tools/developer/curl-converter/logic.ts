@@ -538,7 +538,11 @@ const writePhp = (request: HttpRequest): Code => {
   if (timeout)
     options.push(["CURLOPT_TIMEOUT_MS", String(Math.round(timeout * 1000))]);
   if (proxy) options.push(["CURLOPT_PROXY", phpText(proxy)]);
-  if (insecure) options.push(["CURLOPT_SSL_VERIFYPEER", "false"]);
+  if (insecure)
+    options.push(
+      ["CURLOPT_SSL_VERIFYPEER", "false"],
+      ["CURLOPT_SSL_VERIFYHOST", "0"],
+    );
   const names =
     body?.type === "form" ? body.parts.map((part) => part.name) : [];
   return {

@@ -50,7 +50,7 @@ export const content = defineContent({
       paragraphs: [
         "Baking time. A doubled recipe in two pans takes the usual time. In one deeper pan it takes longer, at a slightly lower heat. Check with a skewer instead of the clock. A halved recipe is done sooner.",
         "Strong flavours. When you go beyond double, start with about three quarters of the extra salt, chilli and spice, then taste. For big jumps in a cake, go easy on baking powder too.",
-        "Eggs. For half an egg, beat one and use about 25 g, or 2 tablespoons if it is large.",
+        "Eggs. For half an egg, beat one and use about 25 g, or 1 1/2 tablespoons if it is large.",
       ],
     },
     {

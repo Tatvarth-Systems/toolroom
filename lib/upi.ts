@@ -1,7 +1,7 @@
 export type UpiRequest = {
   /** UPI ID of whoever receives the money, e.g. shop@bank. */
   id: string;
-  /** Name shown to the payer. */
+  /** Name of the receiver. Since June 2025 apps show the bank's own record of it instead. */
   name: string;
   /** Fixed amount in rupees; leave out to let the payer type it. */
   amount?: number;

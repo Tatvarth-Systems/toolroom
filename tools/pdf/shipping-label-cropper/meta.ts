@@ -24,6 +24,6 @@ export const meta = defineTool({
   icon: Package,
   related: ["crop-pdf", "split-pdf", "merge-pdf"],
   addedAt: "2026-12-23",
-  updatedAt: "2026-12-23",
+  updatedAt: "2026-12-30",
   status: "stable",
 });

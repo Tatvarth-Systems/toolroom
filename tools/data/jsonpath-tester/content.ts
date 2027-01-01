@@ -43,8 +43,8 @@ export const content = defineContent({
     {
       heading: "Filters",
       paragraphs: [
-        "Inside a filter, `@` is the item being tested. Compare fields with `==`, `!=`, `<`, `<=`, `>` and `>=`, combine conditions with `&&` and `||`, and test whether a field exists by naming it alone, as in `$.data[?(@.coupon)]`. Strings go in single quotes: `$.data[?(@.customer.address.state == 'Goa')]`. String helpers such as `@.id.startsWith('ord_')` and lengths such as `@.items.length > 1` work too.",
-        "If an item doesn't have the field a filter reads, that item is skipped rather than stopping the whole query, which matches how most people expect optional fields to behave. Filters written in the newer standard form without parentheses, such as `[?@.total > 1000]`, are accepted and shown as they were read.",
+        "Inside a filter, `@` is the item being tested. Compare fields with `==`, `!=`, `<`, `<=`, `>` and `>=`, combine conditions with `&&` and `||`, and name a field alone, as in `$.data[?(@.coupon)]`, to find items where it has a value other than null, 0, false or empty text. Strings go in single quotes: `$.data[?(@.customer.address.state == 'Goa')]`. String helpers such as `@.id.startsWith('ord_')` and lengths such as `@.items.length > 1` work too.",
+        "An item without the field that `==`, `<` or `>` reads is skipped rather than stopping the whole query, while `@.coupon != 'X'` and `!@.coupon` also match items that have no coupon at all. Filters without parentheses, as the standard RFC 9535 writes them (`[?@.total > 1000]`), are accepted and shown as they were read. The standard's functions, such as `length()` and `match()`, aren't supported, and in longer filters the text `'5'` equals the number 5.",
       ],
     },
     {

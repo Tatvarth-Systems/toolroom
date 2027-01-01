@@ -41,7 +41,7 @@ export const content = defineContent({
     {
       heading: "What changed in 2026",
       paragraphs: [
-        "In May 2026 DMARC became an official internet standard, RFC 9989. The tags `pct`, `rf` and `ri` were retired. `t=y` now marks a test, and `np` sets a policy for subdomains that don't exist. Old records keep working, because receivers skip what they don't know. Many guides still recommend pct=50, which newer receivers ignore, so mail may be treated more strictly than you expect.",
+        "In May 2026 DMARC became an official internet standard, RFC 9989. The tags `pct`, `rf` and `ri` were retired. `t=y` now marks a test, which lowers the policy by one step: reject acts like quarantine, and quarantine like none. `np` now sets a policy for subdomains that don't exist. Old records keep working, because receivers skip what they don't know. Many guides still recommend pct=50, which newer receivers ignore, so mail may be treated more strictly than you expect.",
         "To see whether a real mail passed, open its source and put the header into the [Email Header Analyzer](/tools/email-header-analyzer).",
       ],
     },

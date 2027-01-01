@@ -12,7 +12,8 @@ import {
   StatusLine,
 } from "../_table/controls";
 import { DataInput, useDataSource } from "../_table/data-input";
-import { formatCount, parseJson } from "../_table/format";
+import { parseExactJson, writeExact } from "../_table/exact-json";
+import { formatCount } from "../_table/format";
 import { OutputPanel } from "../_table/output-panel";
 import { API_RESPONSE_JSON } from "../_table/samples";
 import { generateSchema, type Draft } from "./logic";
@@ -34,13 +35,16 @@ const JsonSchemaGenerator = () => {
   const [itemsAsSamples, setItemsAsSamples] = useState(false);
 
   const text = useDeferredValue(source.text);
-  const parsed = useMemo(() => (text.trim() ? parseJson(text) : null), [text]);
+  const parsed = useMemo(
+    () => (text.trim() ? parseExactJson(text) : null),
+    [text],
+  );
   const topLevelList =
     parsed?.ok && Array.isArray(parsed.value) ? parsed.value : null;
   const output = useMemo(
     () =>
       parsed?.ok
-        ? JSON.stringify(
+        ? writeExact(
             generateSchema(parsed.value, {
               draft,
               title,
@@ -50,7 +54,6 @@ const JsonSchemaGenerator = () => {
               examples,
               itemsAsSamples,
             }),
-            null,
             2,
           )
         : "",

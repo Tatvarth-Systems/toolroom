@@ -100,6 +100,15 @@ describe("schedulePlan", () => {
     ]);
   });
 
+  it("keeps a milestone off the days before its own date", () => {
+    /** Gives the day of a milestone that waits for row 1 and has an earliest date. */
+    const day = (start: string) =>
+      dates(plan([{ days: 3 }, { days: 0, after: "1", start }]))[1][0];
+    expect(day("2027-01-20")).toBe("2027-01-20");
+    expect(day("2027-01-07")).toBe("2027-01-07");
+    expect(day("2027-01-05")).toBe("2027-01-06");
+  });
+
   it("finds the tasks that decide the end", () => {
     const { bars } = schedulePlan(
       plan([{ days: 5 }, { days: 2 }, { days: 1, after: "1, 2" }]),

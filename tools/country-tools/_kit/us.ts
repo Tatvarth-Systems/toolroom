@@ -81,7 +81,7 @@ export const topRate = (
 ): number => {
   if (taxable <= 0) return 0;
   const index = FEDERAL[year].brackets[status].findIndex(
-    (end) => taxable <= end * scale,
+    (end) => taxable < end * scale,
   );
   return TAX_RATES[index === -1 ? TAX_RATES.length - 1 : index];
 };

@@ -40,7 +40,7 @@ export const content = defineContent({
     {
       heading: "Limits and windows",
       paragraphs: [
-        "Chapter 1079.2 of the US Pharmacopeia ties MKT to a window, because a long log can hide any spike. For refrigerated goods it is reported as 24 hours with an MKT of at most 8°C and no reading above 15°C. For controlled room temperature it is 30 days, at most 25°C and no spike above 40°C. An excursion shouldn't last longer than 24 hours.",
+        "Chapter 1079.2 of the US Pharmacopeia ties MKT to a window, because a long log can hide any spike. For refrigerated goods it is reported as 24 hours with an MKT of at most 8°C and no reading above 15°C. For controlled room temperature it is the days in your possession, or 30 days if you don't know them, with an MKT of at most 25°C. Excursions between 15 and 30°C are permitted there, and spikes up to 40°C for no longer than 24 hours. This page always uses 30 days.",
         "If your log is longer than the window, this page slides the window along and shows the worst one. We read these limits in summaries by two makers of monitoring systems, not in the chapter itself, so compare them with your own copy. Indian and European rules have their own wording.",
       ],
     },

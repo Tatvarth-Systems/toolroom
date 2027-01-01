@@ -11,8 +11,8 @@ export const content = defineContent({
     {
       heading: "How title case works",
       paragraphs: [
-        "In title case the important words of a heading start with a capital and the small connecting words stay in lower case: `The Lord of the Rings`, not `The Lord Of The Rings`. Every style guide agrees on the basics. The first and last words are always capitalised, as is the first word after a colon, which starts a subtitle. Nouns, verbs, adjectives, adverbs and pronouns are always capitalised, even short ones such as `Is`, `Be` and `It`. Articles (`a`, `an`, `the`) stay in lower case in the middle of a title.",
-        "Where the guides differ is prepositions and conjunctions. Chicago and MLA lower every preposition however long, so `through`, `without` and `between` stay small. APA and AP lower only words of three letters or fewer and capitalise the rest, so they write `Through` and `Without`. Chicago keeps `so` and `yet` capitalised, while MLA lowers them along with the other coordinating conjunctions.",
+        "In title case the important words of a heading start with a capital and the small connecting words stay in lower case: `The Lord of the Rings`, not `The Lord Of The Rings`. The style guides agree on the basics. The first word is always capitalised, as is the first word after a colon, which starts a subtitle; Chicago, AP and MLA also capitalise the last word, while APA has no rule for it. Nouns, verbs, adjectives, adverbs and pronouns are always capitalised, even short ones such as `Is`, `Be` and `It`. Articles (`a`, `an`, `the`) stay in lower case in the middle of a title.",
+        "Where the guides differ is prepositions and conjunctions. MLA lowers every preposition however long, so `through`, `without` and `between` stay small. Chicago did the same until its 18th edition of 2024, which capitalises prepositions of five letters or more: `Through` and `Without`, but still `with` and `from`. APA and AP lower only words of three letters or fewer, so they write `With` and `From` too. AP also capitalises the `to` of a verb, as in `To Be`; the tool can't tell that `to` from the preposition and keeps it small. Chicago keeps `so` and `yet` capitalised, while MLA lowers them along with the other coordinating conjunctions.",
       ],
       table: {
         caption: "Which words each style keeps in lower case",
@@ -28,7 +28,7 @@ export const content = defineContent({
           ],
           [
             "Long prepositions: about, through, without",
-            "Lower",
+            "Capital",
             "Capital",
             "Capital",
             "Lower",
@@ -76,7 +76,7 @@ export const content = defineContent({
     {
       question: "What words are not capitalised in a title?",
       answer:
-        "Articles (a, an, the), short prepositions (of, in, to, on, at) and short conjunctions (and, but, or) stay in lower case unless they are the first or last word. Chicago and MLA also lower longer prepositions such as through.",
+        "Articles (a, an, the), short prepositions (of, in, to, on, at) and short conjunctions (and, but, or) stay in lower case unless they are the first word or, outside APA, the last. MLA also lowers longer prepositions such as through, and Chicago those of up to four letters, such as with.",
     },
     {
       question: "Is the word after a colon capitalised in a title?",
@@ -91,7 +91,7 @@ export const content = defineContent({
     {
       question: "What is the difference between APA and Chicago title case?",
       answer:
-        "APA capitalises every word of four letters or more, including prepositions such as with and from. Chicago keeps all prepositions in lower case regardless of length.",
+        "APA capitalises every word of four letters or more, including prepositions such as with and from. Chicago keeps prepositions of up to four letters in lower case and, since its 18th edition, capitalises longer ones.",
     },
     {
       question: "Can I convert several headings at once?",

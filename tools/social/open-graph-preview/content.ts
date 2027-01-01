@@ -59,7 +59,7 @@ export const content = defineContent({
     {
       question: "What size should an og:image have?",
       answer:
-        "1200 × 630 pixels is what Facebook recommends for sharp screens, and the shape suits other platforms as well. Stay below 8 MB.",
+        "1200 × 630 pixels is what Facebook recommends for sharp screens, and the shape suits other platforms as well. Stay below 5 MB, the limit of LinkedIn. Facebook takes up to 8 MB.",
     },
     {
       question: "Why does my link still show the old picture?",

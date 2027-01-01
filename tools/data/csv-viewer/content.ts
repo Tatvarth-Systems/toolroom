@@ -3,7 +3,7 @@ import { defineContent } from "@/catalog/types";
 export const content = defineContent({
   howTo: [
     "Press Open file and choose a `.csv`, `.tsv` or `.txt` file, drop it onto the box, or paste the contents. Press Sample to try it.",
-    "Check that the separator and header row look right; both are detected for you.",
+    "Check that the separator, which is detected for you, looks right. Untick First row is headers if the file has no header row.",
     "Click a column heading to sort by it. Click again to reverse the order, and a third time to go back to the original order.",
     "Type in the search box to show only matching rows, in every column or one column you pick.",
     "See the selected column's stats on the side, then copy or download the rows you are looking at.",

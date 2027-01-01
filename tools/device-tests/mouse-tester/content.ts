@@ -48,7 +48,7 @@ export const content = defineContent({
       heading: "How often the mouse reports",
       paragraphs: [
         "A mouse tells the computer its place many times a second. At 125 Hz a report comes every 8 milliseconds, at 1,000 Hz every single millisecond. For office work you won't feel a difference. In fast games some people do.",
-        "The value here is an estimate. Browsers often bundle or thin out reports. Chrome and Edge pass on more of them than Safari and Firefox, which may show no more than the refresh rate of your screen. A low value alone doesn't prove a slow mouse, but a high one can't come from nowhere.",
+        "The value here is an estimate. Browsers often bundle or thin out reports. Chrome, Edge and recent versions of Firefox pass on more of them than Safari and older browsers, which may show no more than the refresh rate of your screen. A low value alone doesn't prove a slow mouse, but a high one can't come from nowhere.",
       ],
       formula: ["Time between reports = 1,000 ÷ rate in Hz"],
     },

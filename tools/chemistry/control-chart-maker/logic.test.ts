@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { checkRules, limitsFrom, readResults, RULES } from "./logic";
+import { checkRules, limitsFrom, readResults, RULES, scoreOf } from "./logic";
 
 const ALL = RULES.map(({ id }) => id);
 
@@ -58,4 +58,16 @@ describe("limitsFrom", () => {
     const { results } = readResults("9\n10\n11\n50");
     expect(limitsFrom(results, 3)).toMatchObject({ mean: 10, deviation: 1 });
   });
+});
+
+it("a result exactly on a limit doesn't break it", () => {
+  for (const [value, mean, deviation] of [
+    [5.4, 5.1, 0.1],
+    [7.15, 7, 0.05],
+    [10.3, 10, 0.1],
+  ])
+    expect(checkRules([scoreOf(value, mean, deviation)], ["1-3s"])).toEqual([
+      [],
+    ]);
+  expect(checkRules([scoreOf(5.41, 5.1, 0.1)], ["1-3s"])).toEqual([["1-3s"]]);
 });

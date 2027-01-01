@@ -120,6 +120,11 @@ const ElectricityCostCalculator = () => {
       : [];
   const totalUsed = running.reduce((sum, item) => sum + item.used, 0);
   const unitRate = rate.number ?? 0;
+  /** Writes a price per unit in full, since many tariffs go past two decimals. */
+  const rateText = (value: number): string =>
+    roundTo(value) === value
+      ? exact(value)
+      : `${symbol}${symbol.length > 1 ? " " : ""}${formatNumber(value, 4)}`;
 
   const readSlabs = slabs.rows.map((row) => ({
     upTo: readNumber(row.upTo, { exclusiveMin: true, max: 1e7 }),
@@ -163,7 +168,7 @@ const ElectricityCostCalculator = () => {
           },
         ]
       : []),
-    { label: "Rate for one more unit", value: exact(bill.nextRate) },
+    { label: "Rate for one more unit", value: rateText(bill.nextRate) },
   ];
 
   return (
@@ -417,7 +422,7 @@ const ElectricityCostCalculator = () => {
                       : line.from === 0
                         ? `First ${formatNumber(line.units)} units`
                         : `Next ${formatNumber(line.units)}, from ${formatNumber(line.from)} to ${formatNumber(line.to)}`,
-                  sum: `${formatNumber(line.units)} × ${exact(line.rate)}`,
+                  sum: `${formatNumber(line.units)} × ${rateText(line.rate)}`,
                   result: exact(line.cost),
                 })),
                 ...(bill.fixed > 0

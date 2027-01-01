@@ -75,7 +75,7 @@ const ChmodCalculator = () => {
   const [draft, setDraft] = useState("644");
   const [target, setTarget] = useState<"file" | "folder">("file");
   const folder = target === "folder";
-  const read = readMode(draft, mode);
+  const read = readMode(draft, mode, folder);
   /** Sets the mode from a box or a button. */
   const change = (next: number) => {
     setMode(next);
@@ -84,11 +84,13 @@ const ChmodCalculator = () => {
   /** Follows what is typed; letters such as +x wait for Enter, because they build on the current mode. */
   const type = (text: string) => {
     setDraft(text);
-    const next = readMode(text, mode);
+    const next = readMode(text, mode, folder);
     if (
       next.ok &&
       !/[-+=]/.test(
-        text.replace(/^chmod\s+-\S+/, "").replace(/^[-dlrwxsStT]{9,10}/, ""),
+        text
+          .replace(/^chmod\s+-(?![rwxXst]+\s)\S+/, "")
+          .replace(/^[-dlrwxsStT]{9,10}/, ""),
       )
     )
       setMode(next.value);

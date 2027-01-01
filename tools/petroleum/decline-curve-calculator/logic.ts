@@ -14,6 +14,8 @@ export type Row = {
   /** Days since the first row, and days until the next one. */
   day: number;
   days: number;
+  /** Day that the rate belongs to: the middle of the month for a total. */
+  at: number;
   /** Production for each day. */
   rate: number;
 };
@@ -89,6 +91,7 @@ export const readHistory = (text: string, isTotal: boolean): History => {
     const days = next ? (next.time - time) / DAY : usual;
     return {
       day: (time - found[0].time) / DAY,
+      at: (time - found[0].time) / DAY + (isTotal ? days / 2 : 0),
       days,
       rate: isTotal ? value / days : value,
     };
@@ -218,11 +221,11 @@ export const pickPoints = (rows: readonly Row[], isFromPeak: boolean) => {
   );
   const from = isFromPeak ? peak : 0;
   return {
-    startDay: rows[from]?.day ?? 0,
+    startDay: rows[from]?.at ?? 0,
     points: rows
       .slice(from)
       .filter(({ rate }) => rate > 0)
-      .map(({ day, rate }) => ({ years: (day - rows[from].day) / YEAR, rate })),
+      .map(({ at, rate }) => ({ years: (at - rows[from].at) / YEAR, rate })),
   };
 };
 

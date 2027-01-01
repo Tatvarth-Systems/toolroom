@@ -48,7 +48,7 @@ export const content = defineContent({
       heading: "Gas in a section before it is vented",
       paragraphs: [
         "A valve has to be changed, and the section between two stations must be emptied. How much gas goes up? At 60 bar, 1 km of 24 inch pipe holds about 18,000 standard m³, or 13 tonnes. The number belongs in the permit, in the loss account and in the emission report.",
-        "Gas is counted at 15 °C and 1.01325 bar. At pipeline pressure it takes less room than the simple gas law says, and factor Z corrects this. The page works it out from the gravity, which is precise to about 2% for clean, sweet gas. For gas with much CO2 or for custody figures, use your gas analysis and the method in your contract.",
+        "Gas is counted at 15 °C and 1.01325 bar. At pipeline pressure it takes less room than the simple gas law says, and factor Z corrects this. The page works it out from the gravity, which is precise to about 2% for clean, sweet gas up to 80 bar at normal ground temperatures, and to about 3% in colder gas or at higher pressure. For gas with much CO2 or for custody figures, use your gas analysis and the method in your contract.",
       ],
       table: {
         caption: "Gas in 1 km of pipe at 25 °C, gravity 0.6",

@@ -43,7 +43,7 @@ const FILE_SAMPLE_RATE = 22_050;
 
 /** Formats seconds as m:ss. */
 const duration = (seconds: number): string =>
-  `${Math.floor(seconds / 60)}:${String(Math.round(seconds % 60)).padStart(2, "0")}`;
+  `${Math.floor(Math.round(seconds) / 60)}:${String(Math.round(seconds) % 60).padStart(2, "0")}`;
 
 /** Translate text to Morse code and back, and play or download it as sound. */
 const MorseCodeTranslator = () => {
@@ -77,7 +77,7 @@ const MorseCodeTranslator = () => {
   const timing = useMemo(
     () => ({
       wpm,
-      spacingWpm: spacing === "wide" ? Math.max(5, Math.round(wpm / 2)) : wpm,
+      spacingWpm: spacing === "wide" ? wpm / 2 : wpm,
     }),
     [wpm, spacing],
   );

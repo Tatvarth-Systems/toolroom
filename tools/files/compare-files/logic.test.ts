@@ -59,6 +59,10 @@ describe("hiddenReasons", () => {
       "spaces at the end of lines",
       "empty lines at the end",
     ]);
+    expect(hiddenReasons("a \r\nb\nc\n", "a\nb\r\nc\n")).toEqual([
+      "line endings (Windows or Unix)",
+      "spaces at the end of lines",
+    ]);
     expect(hiddenReasons("a\n", "b\n")).toBeUndefined();
     expect(hiddenReasons("a\r\nb", "a\nc")).toBeUndefined();
   });

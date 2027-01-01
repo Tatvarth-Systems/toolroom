@@ -1,13 +1,11 @@
-import { roundTo } from "@/lib/money";
-
 /**
  * Income tax of a resident individual for tax year 2026-27 (1 April 2026 to 31 March 2027), on
  * income taxed at the normal slab rates.
  *
  * New regime slabs (section 202), rebate (156), standard deduction (19), deductions (22, 123, 124,
- * 126) and rounding (516) were read in the Income-tax Act, 2025, as passed by the Lok Sabha. Old
- * regime slabs, surcharge and cess come from published summaries of the Finance Act, 2026, which
- * also say it left the slabs alone. Checked on 28 December 2026.
+ * 126) and rounding (516) were read in the Income-tax Act, 2025. Old regime slabs, surcharge, its
+ * relief and cess were read in the Finance Act, 2026 (section 3 and First Schedule, Part III).
+ * Checked on 30 December 2026.
  */
 export const TAX_YEAR = "2026-27";
 
@@ -81,7 +79,7 @@ export const slabsFor = (regime: Regime, age: AgeBand): readonly Slab[] =>
 
 /** Rounds to the nearest ten rupees, after dropping paise, as section 516 asks. */
 export const roundToTen = (value: number): number =>
-  Math.round(Math.floor(roundTo(value)) / 10) * 10;
+  Math.round(Math.floor(value + 1e-6) / 10) * 10;
 
 export type SlabTax = { from: number; upTo: number; rate: number; tax: number };
 

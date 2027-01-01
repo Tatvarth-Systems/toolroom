@@ -77,6 +77,8 @@ describe("cleanLink", () => {
     const link = "https://www.amazon.in/dp/B0ABC?tag=asha-21";
     expect(clean(link)).toBe(link);
     expect(cleanLink(link, true).after).toBe("https://www.amazon.in/dp/B0ABC");
+    const shop = "https://www.flipkart.com/p/x?affid=asha&affExtParam1=mail";
+    expect(clean(shop)).toBe(shop);
     expect(cleanLink("https://bit.ly/3abc", false).short).toBe(true);
   });
 });

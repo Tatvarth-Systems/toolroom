@@ -12,6 +12,7 @@ import { InlineSelect, OptionBar } from "@/tools/data/_table/controls";
 import {
   describeDistance,
   toIsoInZone,
+  upToDateZone,
 } from "@/tools/time/unix-timestamp-converter/logic";
 
 import { NoteList } from "../_kit/note-list";
@@ -210,7 +211,7 @@ const RunList = ({ cron, zone }: { cron: Cron; zone: string }) => {
         >
           <span className="font-medium tabular-nums">
             {new Date(ms).toLocaleString(undefined, {
-              timeZone: zone,
+              timeZone: upToDateZone(ms, zone),
               weekday: "short",
               year: "numeric",
               month: "short",

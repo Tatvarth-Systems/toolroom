@@ -4,7 +4,7 @@ export const content = defineContent({
   howTo: [
     "Drop one or more pictures onto the box.",
     "Press Left or Right to turn a picture by a quarter.",
-    "Press Mirror to swap left and right, or Upside down to flip it over.",
+    "Press Mirror to swap left and right, or Flip top to bottom.",
     "Move the Straighten slider until the lines match the horizon or a wall.",
     "With several pictures, click one to edit it, or change all together.",
   ],
@@ -19,8 +19,8 @@ export const content = defineContent({
     {
       heading: "Turning, mirroring, flipping",
       paragraphs: [
-        "A turn by a quarter or a half moves pixels to a new place and changes none of them. Mirror swaps left and right, as if you looked at the picture from behind. That is what front cameras do to selfies: the writing on your shirt reads backwards. Mirror it once more and it reads normally.",
-        "Upside down flips top and bottom. That isn't the same as turning by 180 degrees, as text would then still be readable from the other side of the table.",
+        "A turn by a quarter or a half moves pixels to a new place and changes none of them. Mirror swaps left and right, as if you looked at the picture from behind. Front cameras show you like a mirror, and some phones and apps save the photo that way, so the writing on your shirt reads backwards. Mirror it once more and it reads normally.",
+        "Flip top to bottom turns the picture over like a page on a calendar. That isn't the same as turning by 180 degrees, as text would then still be readable from the other side of the table.",
       ],
     },
     {

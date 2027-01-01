@@ -38,7 +38,7 @@ export const content = defineContent({
       heading: "When the old regime wins",
       paragraphs: [
         "The old regime taxes more of your income but allows many deductions. What matters is how large they are together. The table shows the total you need, besides the standard deduction of ₹50,000, before the old regime costs no more than the new.",
-        "Few people reach these sums without both a home loan or a high rent and full savings under section 123. The calculator works out your own figure.",
+        "Above ₹50 lakh the surcharge moves the figure, up or down. Few people reach these sums without both a home loan or a high rent and full savings under section 123. The calculator works out your own figure.",
       ],
       table: {
         caption: "Deductions the old regime needs, age below 60",
@@ -47,7 +47,7 @@ export const content = defineContent({
           ["₹13 lakh", "₹26,000", "₹6,87,500"],
           ["₹15 lakh", "₹97,500", "₹5,43,800"],
           ["₹20 lakh", "₹1,92,400", "₹7,08,400"],
-          ["₹25 lakh and above", "₹3,19,800 at ₹25 lakh", "₹8,00,000"],
+          ["₹25 lakh to ₹50 lakh", "₹3,19,800 at ₹25 lakh", "₹8,00,000"],
         ],
       },
     },
@@ -73,7 +73,7 @@ export const content = defineContent({
       heading: "What this calculator leaves out",
       paragraphs: [
         "It covers a person living in India whose income is taxed at the slab rates: salary, pension, interest, rent. Gains on shares, mutual funds or property, lottery wins and crypto have their own rates, and the rebate works differently there. It also doesn't handle business losses or arrears.",
-        "An employer's NPS share is allowed up to 14% of basic pay in the new regime. The old regime uses 10%, or 14% for government staff, and this page uses 10%. Rates were last checked on 28 December 2026. The next Budget can change them for the year after.",
+        "An employer's NPS share is allowed up to 14% of basic pay and dearness allowance in the new regime. The old regime uses 10%, or 14% for government staff, and this page uses 10%. Rates were last checked on 30 December 2026. The next Budget can change them for the year after.",
       ],
     },
   ],

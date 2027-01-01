@@ -70,3 +70,20 @@ describe("wording", () => {
     expect(gapFrom(60, 60)).toBe("same time");
   });
 });
+
+it("knows the places that changed their rules in 2026, whatever the browser's data", () => {
+  const winter = Date.UTC(2027, 0, 15, 12);
+  /** Reads a zone's offset in hours in January 2027. */
+  const hours = (zone: string) => wallAt(winter, zone).offset / 60;
+  expect(
+    [
+      "America/Vancouver",
+      "America/Edmonton",
+      "America/Winnipeg",
+      "Africa/Casablanca",
+      "America/Havana",
+    ].map(hours),
+  ).toEqual([-7, -6, -5, 0, -4]);
+  expect(hours("America/New_York")).toBe(-5);
+  expect(wallAt(Date.UTC(2026, 0, 15), "America/Vancouver").offset).toBe(-480);
+});

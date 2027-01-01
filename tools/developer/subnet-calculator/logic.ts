@@ -93,6 +93,8 @@ const KINDS: readonly [string, string][] = [
   ["127.0.0.0/8", "This computer (loopback)"],
   ["169.254.0.0/16", "Link-local, used when no address was assigned"],
   ["100.64.0.0/10", "Shared by internet providers (carrier-grade NAT)"],
+  ["192.0.0.0/24", "Set aside for internet protocols"],
+  ["192.88.99.0/24", "Former relay addresses for 6to4"],
   ["192.0.2.0/24", "Reserved for examples"],
   ["198.51.100.0/24", "Reserved for examples"],
   ["203.0.113.0/24", "Reserved for examples"],
@@ -108,6 +110,13 @@ const KINDS: readonly [string, string][] = [
   ["ff00::/8", "Multicast"],
   ["2001:db8::/32", "Reserved for examples"],
   ["3fff::/20", "Reserved for examples"],
+  ["2001::/32", "Teredo, an old way to reach IPv6 over IPv4"],
+  ["2001:2::/48", "Reserved for speed tests"],
+  ["2002::/16", "6to4, an old way to reach IPv6 over IPv4"],
+  ["64:ff9b::/96", "IPv4 addresses reached over IPv6 (NAT64)"],
+  ["64:ff9b:1::/48", "NAT64 inside a network"],
+  ["100::/64", "Discarded on purpose"],
+  ["5f00::/16", "Segment routing inside a network"],
   ["2000::/3", "Public internet"],
 ];
 

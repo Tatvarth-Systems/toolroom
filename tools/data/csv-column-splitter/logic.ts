@@ -32,7 +32,14 @@ export const splitOn = (
   pattern: RegExp,
   limit: SplitOptions["limit"],
 ): string[] => {
-  if (limit === "all") return value.split(pattern);
+  if (limit === "all") {
+    // split() also returns what the pattern's own groups caught, which isn't part of the data.
+    const groups =
+      (new RegExp(`${pattern.source}|`, "u").exec("")?.length ?? 1) - 1;
+    return value
+      .split(pattern)
+      .filter((_, index) => index % (groups + 1) === 0);
+  }
   const matches = [
     ...value.matchAll(
       new RegExp(

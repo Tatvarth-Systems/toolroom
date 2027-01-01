@@ -388,13 +388,13 @@ export const REAGENTS: readonly Reagent[] = [
     name: "Sodium carbonate",
     formula: "Na2CO3",
     cas: "497-19-8",
-    also: ["soda ash", "washing soda"],
+    also: ["soda ash"],
   },
   {
     name: "Sodium carbonate decahydrate",
     formula: "Na2CO3·10H2O",
     cas: "6132-02-1",
-    also: ["washing soda crystals"],
+    also: ["washing soda", "washing soda crystals"],
   },
   {
     name: "Sodium chloride",
@@ -424,7 +424,7 @@ export const REAGENTS: readonly Reagent[] = [
     name: "Sodium hypochlorite",
     formula: "NaClO",
     cas: "7681-52-9",
-    also: ["bleach", "liquid chlorine"],
+    also: ["bleach"],
   },
   {
     name: "Sodium metabisulfite",
@@ -475,7 +475,7 @@ export const REAGENTS: readonly Reagent[] = [
     name: "Sodium thiosulfate pentahydrate",
     formula: "Na2S2O3·5H2O",
     cas: "10102-17-7",
-    also: ["hypo", "sodium thiosulphate"],
+    also: ["hypo"],
   },
   {
     name: "Sucrose",
@@ -518,7 +518,6 @@ export const REAGENTS: readonly Reagent[] = [
     name: "Triethanolamine",
     formula: "C6H15NO3",
     cas: "102-71-6",
-    also: ["TEA"],
   },
   {
     name: "Tris",

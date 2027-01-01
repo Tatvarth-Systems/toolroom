@@ -36,9 +36,16 @@ export const oneOrMany = (text?: string): string | string[] => {
   return lines.length > 1 ? lines : (lines[0] ?? "");
 };
 
-/** Reads a price such as "₹1,250" as 1250; undefined when it isn't one. */
+/** Reads a price such as "₹1,250" as 1250 and "49,90 €" as 49.9; undefined when it isn't one. */
 export const readPrice = (text = ""): number | undefined => {
-  const value = text.replace(/[₹$€£,\s]/g, "");
+  const plain = text.replace(/[₹$€£\s]/g, "");
+  // A comma stands before the cents when it comes last, once, and has one or two digits behind it.
+  const isComma = /^[\d.]*,\d{1,2}$/.test(plain);
+  const value = isComma
+    ? plain.replaceAll(".", "").replace(",", ".")
+    : /^\d{1,3}(?:\.\d{3}){2,}$/.test(plain)
+      ? plain.replaceAll(".", "")
+      : plain.replaceAll(",", "");
   return /^\d+(?:\.\d+)?$/.test(value) ? Number(value) : undefined;
 };
 
@@ -149,7 +156,12 @@ export const fieldProblem = (field: SchemaField, value = ""): string => {
         ? ""
         : "Write each line like Mon-Fri 09:30-18:00.";
     case "trail":
-      return linesOf(text).every((line) => /\|\s*https?:\/\/\S+$/i.test(line))
+      // The last step is the page itself, so Google doesn't need its address.
+      return linesOf(text).every(
+        (line, index, all) =>
+          /\|\s*https?:\/\/\S+$/i.test(line) ||
+          (index === all.length - 1 && !line.includes("|")),
+      )
         ? ""
         : "Write each line like Recipes | https://example.com/recipes.";
     default:

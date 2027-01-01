@@ -26,6 +26,6 @@ export const meta = defineTool({
   icon: BadgeCheck,
   related: ["key-pair-generator", "jwt-decoder", "csp-generator"],
   addedAt: "2026-12-22",
-  updatedAt: "2026-12-22",
+  updatedAt: "2026-12-30",
   status: "stable",
 });

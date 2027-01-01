@@ -32,6 +32,6 @@ export const meta = defineTool({
     "file-metadata-viewer",
   ],
   addedAt: "2026-12-23",
-  updatedAt: "2026-12-23",
+  updatedAt: "2026-12-30",
   status: "stable",
 });

@@ -29,7 +29,7 @@ export const content = defineContent({
       heading: "Zoom is where many fluid sizes fail",
       paragraphs: [
         "When people zoom in, the page acts as if the screen had become narrower. Fluid text then gets smaller while it is being enlarged, and part of the zoom is lost. With extreme values, the text hardly grows at all. Accessibility rules (WCAG 1.4.4) want text to reach twice its size.",
-        "A simple rule keeps you safe: the largest size should be at most 2.5 times the smallest. Beyond that, it depends on the widths. The zoom check goes through all common screens and warns you when text can't reach 200%. Never use `vw` alone for text either, because then zooming has no effect.",
+        "A simple rule helps: the largest size should be at most 2.5 times the smallest. That is enough for browsers that zoom in up to 500%, such as Chrome, Edge and Firefox. Safari on a Mac stops at 300%, where only 1.5 times is always enough. The zoom check goes through all common screens and tells you when text can't reach 200%. Never use `vw` alone for text either, because then zooming has no effect.",
       ],
     },
     {

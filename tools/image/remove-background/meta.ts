@@ -30,7 +30,7 @@ export const meta = defineTool({
     "photo-editor",
   ],
   addedAt: "2026-12-23",
-  updatedAt: "2026-12-23",
+  updatedAt: "2026-12-30",
   status: "beta",
   featured: true,
 });

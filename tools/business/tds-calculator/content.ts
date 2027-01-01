@@ -39,7 +39,7 @@ export const content = defineContent({
       heading: "194C and 194J are now section 393",
       paragraphs: [
         "The Income-tax Act, 2025 replaced the 1961 Act on 1 April 2026. The familiar 194 series is gone, and nearly all TDS apart from salary now sits in the tables of section 393. A contractor payment, once 194C, is section 393(1), serial number 6(i). The chart below gives the old and new places side by side.",
-        "The figures here were read from the Act and the Finance Act, 2026 and last checked on 17 December 2026. They cover payments to people resident in India.",
+        "The figures here were read from the Act and the Finance Act, 2026 and last checked on 30 December 2026. They cover payments to people resident in India.",
       ],
       table: {
         caption: "TDS rates and limits for 2026-27, payments to residents",
@@ -76,7 +76,7 @@ export const content = defineContent({
     {
       heading: "Who has to deduct, and when",
       paragraphs: [
-        "For most payments, companies, firms and trusts deduct whatever their size. Individuals and HUFs deduct only if last year's turnover was over ₹1 crore in business or ₹50 lakh in a profession. Below that, you still deduct on monthly rent over ₹50,000, on property of ₹50 lakh or more, and on contractor or professional bills that pass ₹50 lakh in the year.",
+        "For most payments, companies, firms and trusts deduct whatever their size. Individuals and HUFs deduct only if last year's turnover was over ₹1 crore in business or ₹50 lakh in a profession. Below that, you still deduct on monthly rent over ₹50,000, on property of ₹50 lakh or more, and on contractor, professional or commission bills that pass ₹50 lakh in the year.",
         "Deduct when you pay or when you enter the bill in your books, whichever comes first. A bill booked in March and paid in April belongs to March.",
       ],
       formula: [

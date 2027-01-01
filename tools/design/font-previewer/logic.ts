@@ -30,6 +30,10 @@ type Tables = Map<string, DataView>;
 const tagAt = (view: DataView, at: number): string =>
   String.fromCharCode(...[0, 1, 2, 3].map((i) => view.getUint8(at + i)));
 
+/** Tells whether a file is a collection (.ttc), which holds several fonts. */
+export const isCollection = (file: ArrayBuffer): boolean =>
+  file.byteLength >= 4 && tagAt(new DataView(file), 0) === "ttcf";
+
 /** Unpacks one compressed table of a WOFF file. */
 const inflate = async (packed: Uint8Array<ArrayBuffer>): Promise<DataView> => {
   const stream = new Blob([packed])

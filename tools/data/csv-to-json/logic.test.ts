@@ -18,6 +18,26 @@ const convert = (text: string, overrides: Partial<CsvToJsonOptions> = {}) =>
   JSON.parse(csvToJson(text, { ...options, ...overrides })?.output ?? "null");
 
 describe("csvToJson", () => {
+  it("keeps headers that are names of JavaScript's own", () => {
+    const output = csvToJson(
+      "__proto__.polluted,__proto__,constructor\nyes,1,2",
+      {
+        ...options,
+        nested: true,
+      },
+    )?.output;
+    expect(({} as Record<string, unknown>).polluted).toBeUndefined();
+    expect(output).toBe(
+      '[{"__proto__.polluted":"yes","__proto__":1,"constructor":2}]',
+    );
+  });
+
+  it("keeps a dotted header flat beside a plain one, in either order", () => {
+    expect(convert("customer.name,customer\ny,x", { nested: true })).toEqual([
+      { "customer.name": "y", customer: "x" },
+    ]);
+  });
+
   it("returns null for empty input", () => {
     expect(csvToJson("  \n", options)).toBeNull();
   });

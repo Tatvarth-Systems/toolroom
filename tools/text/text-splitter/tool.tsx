@@ -18,7 +18,11 @@ import { WholeNumberInput } from "@/tools/developer/_kit/whole-number-input";
 
 import { formatNumber, plural } from "../_kit/format";
 import { ProseInput } from "../_kit/prose-input";
+import { graphemes } from "../_kit/segment";
+import { unitsOf } from "../../social/_kit/count";
+import { textLimit } from "../../social/_kit/platforms";
 import { LIMIT_PRESETS } from "../character-counter/logic";
+import { countSms, SMS_LIMITS } from "../sms-character-counter/logic";
 import {
   splitText,
   type PartLabel,
@@ -52,9 +56,31 @@ const FIT_IDS = [
 const FITS = [
   ...LIMIT_PRESETS.filter((preset) =>
     (FIT_IDS as readonly string[]).includes(preset.id),
-  ).map((preset) => ({ value: String(preset.limit), label: preset.label })),
+  ).map((preset) => ({ value: preset.id, label: preset.label })),
   { value: "custom", label: "Custom length" },
 ];
+
+/** Gives the limit and the way of counting for a place, and for an SMS also for its alphabet. */
+const fitFor = (
+  id: string,
+  text: string,
+  custom: number,
+): Pick<SplitOptions, "size" | "measure"> => {
+  if (id === "custom") return { size: custom };
+  if (id !== "sms") {
+    const { limit, count } = textLimit(id as Parameters<typeof textLimit>[0]);
+    return { size: limit, measure: (part) => unitsOf(part, count) };
+  }
+  const { encoding } = countSms(text);
+  return {
+    size: SMS_LIMITS[encoding].single,
+    measure: (part) =>
+      graphemes(part).map((letter) => ({
+        text: letter,
+        cost: encoding === "gsm" ? countSms(letter).units : letter.length,
+      })),
+  };
+};
 
 const LABELS = [
   { value: "none", label: "No numbers" },
@@ -79,17 +105,24 @@ const TextSplitter = () => {
     lines: 20,
     sentences: 5,
   });
-  const [fit, setFit] = useState("280");
+  const [fit, setFit] = useState("x");
   const [keepWords, setKeepWords] = useState(true);
   const [label, setLabel] = useState<PartLabel>("end");
 
   const options: SplitOptions = useMemo(
-    () => ({ by, size: sizes[by], keepWords, label }),
-    [by, sizes, keepWords, label],
+    () => ({
+      by,
+      keepWords,
+      label,
+      ...(by === "characters"
+        ? fitFor(fit, text, sizes.characters)
+        : { size: sizes[by] }),
+    }),
+    [by, sizes, fit, text, keepWords, label],
   );
   const parts = useMemo(() => splitText(text, options), [text, options]);
   const all = parts.map((part) => part.text).join("\n\n");
-  const limit = by === "characters" ? sizes.characters : undefined;
+  const limit = by === "characters" ? options.size : undefined;
 
   /** Sets the size for the current way of splitting. */
   const setSize = (size: number) =>
@@ -109,10 +142,7 @@ const TextSplitter = () => {
             label="Fit to"
             value={fit}
             options={FITS}
-            onChange={(value) => {
-              setFit(value);
-              if (value !== "custom") setSize(Number(value));
-            }}
+            onChange={setFit}
           />
         )}
         {(by !== "characters" || fit === "custom") && (

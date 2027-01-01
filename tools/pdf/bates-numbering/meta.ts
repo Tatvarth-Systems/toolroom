@@ -24,6 +24,6 @@ export const meta = defineTool({
   icon: ListOrdered,
   related: ["add-page-numbers-to-pdf", "pdf-header-footer", "merge-pdf"],
   addedAt: "2026-12-23",
-  updatedAt: "2026-12-23",
+  updatedAt: "2026-12-30",
   status: "stable",
 });

@@ -75,6 +75,18 @@ describe("reading and writing", () => {
     ]);
   });
 
+  it("reads classes and spelled-out characters of web subtitles", () => {
+    const read = readCues(
+      "WEBVTT\n\n00:01.000 --> 00:02.000\n<i.foreign>Don&#39;t</i> &quot;go&quot; &#x2014; &amp;lt; &unknown;",
+    );
+    expect(read?.cues[0].text).toBe('<i>Don\'t</i> "go" — &lt; &unknown;');
+  });
+
+  it("reads back lyrics that are longer than 100 minutes", () => {
+    const cues = [{ start: 6030, end: 6032, text: "Late" }];
+    expect(readCues(writeCues(cues, "lrc"))?.cues).toEqual(cues);
+  });
+
   it("reads ASS with its own order of fields and leaves drawings out", () => {
     const read = readCues(
       "[Script Info]\nTitle: x\n[Events]\nFormat: Start, End, Text\nDialogue: 0:00:05.00,0:00:06.00,{\\b1\\pos(1,2)}Later, really\\hso\nComment: 0:00:01.00,0:00:02.00,no\nDialogue: 0:00:01.00,0:00:02.00,First\nDialogue: 0:00:01.00,0:00:02.00,{\\p1}m 0 0 l 1 1",

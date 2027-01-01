@@ -90,6 +90,14 @@ export const StatusLine = ({
 );
 
 /** Lists the first few problems found in the input, with line numbers, and how many more there are. */
+export const Notes = ({ notes }: { notes: readonly string[] }) =>
+  notes.map((note) => (
+    <p key={note} className="text-sm text-warning">
+      {note}
+    </p>
+  ));
+
+/** Lists problems found in the input, with their lines. */
 export const IssueList = ({ issues }: { issues: readonly CsvIssue[] }) =>
   issues.length > 0 && (
     <div className="rounded-lg border border-warning/40 bg-warning-soft px-4 py-3 text-sm">

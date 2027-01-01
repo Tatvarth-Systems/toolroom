@@ -68,7 +68,7 @@ export const content = defineContent({
     {
       question: "Can I blur a video or a PDF?",
       answer:
-        "Not with this tool. It opens pictures only. You can cover a screenshot of a PDF page and send that instead.",
+        "Not with this tool. It opens pictures only. For a PDF, use [Redact PDF](/tools/redact-pdf).",
     },
     {
       question: "Why does the saved file have a different size?",

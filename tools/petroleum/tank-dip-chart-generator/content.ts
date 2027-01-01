@@ -77,7 +77,7 @@ export const content = defineContent({
     {
       question: "What are dished ends?",
       answer:
-        "Shallow domes, common on pressed tank heads. The page takes the usual volume of 0.0847 times the diameter cubed for each. Elliptical ends are deeper, a quarter of the diameter.",
+        "Shallow domes, common on pressed tank heads. The page takes the common shape with a crown as wide as the tank and a small knuckle, which holds 0.081 times the diameter cubed. Elliptical ends are deeper, a quarter of the diameter.",
     },
     {
       question: "How do I convert the stick to litres directly?",

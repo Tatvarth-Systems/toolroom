@@ -24,13 +24,16 @@ export const uncertaintyScore = (
   reference: number,
 ) => (result - assigned) / Math.hypot(own, reference);
 
+/** Returns the size of a score without rounding dust, so that 0.1 ÷ 0.05 is exactly 2. */
+const sizeOf = (score: number): number => Math.abs(Number(score.toFixed(9)));
+
 /** Judges a z, z′ or zeta score. */
 export const judge = (score: number): Verdict =>
-  Math.abs(score) <= 2 ? "good" : Math.abs(score) < 3 ? "warning" : "action";
+  sizeOf(score) <= 2 ? "good" : sizeOf(score) < 3 ? "warning" : "action";
 
 /** Judges an En number. */
 export const judgeEn = (score: number): Verdict =>
-  Math.abs(score) <= 1 ? "good" : "action";
+  sizeOf(score) <= 1 ? "good" : "action";
 
 /** Tells whether the uncertainty of the assigned value is too large to leave out: above 0.3 σ. */
 export const isUncertaintyLarge = (sigma: number, uncertainty: number) =>

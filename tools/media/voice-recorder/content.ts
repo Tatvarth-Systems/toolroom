@@ -34,7 +34,7 @@ export const content = defineContent({
         rows: [
           ["MP3, 192 kbps", "Sending, playing everywhere", "1.4 MB"],
           ["MP3, 64 kbps", "Long notes and lectures", "0.5 MB"],
-          ["M4A", "iPhones and Macs", "1.4 MB"],
+          ["M4A", "iPhones and Macs", "1.2 to 1.4 MB"],
           ["WAV or FLAC", "Editing further", "3 to 11 MB"],
         ],
       },

@@ -1,6 +1,7 @@
 import { parseBuffer } from "music-metadata";
 import { describe, expect, it } from "vitest";
 
+import { nameGenre } from "./genres";
 import { joinBytes, readFrames, writeFrames } from "./id3";
 import {
   changeFrames,
@@ -161,13 +162,52 @@ describe("MP3 tags", () => {
   it("takes everything out", async () => {
     const file = makeFile(
       writeFrames(
-        changeFrames({ version: 3, frames: [], start: 0, end: 0 }, SONG),
+        changeFrames(
+          { version: 3, frames: [], start: 0, end: 0, soundEnd: 0 },
+          SONG,
+        ),
         3,
       ),
       SOUND,
     );
     const tag = await readTag(file);
     expect(await bytesOf(writeTag(file, tag, [], "a.mp3"))).toEqual(SOUND);
+  });
+
+  it("finds tags of other kinds behind the sound", async () => {
+    const entry = letters("\x06\0\0\0\0\0\0\0Artist\0Secret");
+    /** Writes the head or the foot of an APE tag. */
+    const edge = (flags: number) => {
+      const bytes = new Uint8Array(32);
+      bytes.set(letters("APETAGEX"));
+      const view = new DataView(bytes.buffer);
+      view.setUint32(8, 2000, true);
+      view.setUint32(12, entry.length + 32, true);
+      view.setUint32(16, 1, true);
+      view.setUint32(20, flags, true);
+      return bytes;
+    };
+    const ape = joinBytes(edge(0xa0000000), entry, edge(0x80000000));
+    const lyrics = letters("LYRICSBEGININD0000210000021LYRICS200");
+    for (const more of [[ape], [lyrics], [lyrics, ape]]) {
+      const tag = await readTag(makeFile(SOUND, ...more));
+      expect(tag.soundEnd).toBe(SOUND.length);
+      // An ordinary change keeps them, as they may hold volume data.
+      expect(tag.end).toBeGreaterThan(SOUND.length);
+    }
+  });
+
+  it.each([
+    ["17", "Rock"],
+    ["(17)", "Rock"],
+    ["(17)Indie", "Indie"],
+    ["80", "Folk"],
+    ["80s", "80s"],
+    ["2Step", "2Step"],
+    ["90's Pop", "90's Pop"],
+    ["999", "999"],
+  ])("names the genre %s", (text, name) => {
+    expect(nameGenre(text)).toBe(name);
   });
 
   it("refuses other files", async () => {

@@ -27,6 +27,7 @@ import {
   earnedByHours,
   earnedPerPeriod,
   growPto,
+  keepUnder,
   MAX_STEPS,
   PAY_PERIODS,
   type PayPeriod,
@@ -94,22 +95,28 @@ const PtoCalculator = () => {
           cap: capHours,
         })
       : undefined;
-  const earned = byPeriod
-    ? rows?.reduce((sum, row) => sum + row.earned, 0)
-    : worked.number !== undefined &&
-        forEvery.number !== undefined &&
-        day.number !== undefined &&
-        !start.error &&
-        !planned.error &&
-        !cap.error
-      ? Math.min(
+  const byHours =
+    worked.number !== undefined &&
+    forEvery.number !== undefined &&
+    day.number !== undefined &&
+    !start.error &&
+    !planned.error &&
+    !cap.error
+      ? keepUnder(
           earnedByHours(worked.number, forEvery.number),
-          Math.max(0, (capHours ?? Infinity) - startHours),
+          startHours,
+          capHours,
         )
       : undefined;
+  const earned = byPeriod
+    ? rows?.reduce((sum, row) => sum + row.earned, 0)
+    : byHours?.earned;
   const balance =
     earned === undefined ? undefined : startHours + earned - usedHours;
-  const lost = rows?.reduce((sum, row) => sum + row.lost, 0) ?? 0;
+  const lost =
+    (byPeriod
+      ? rows?.reduce((sum, row) => sum + row.lost, 0)
+      : byHours?.lost) ?? 0;
 
   const results =
     balance !== undefined && earned !== undefined
@@ -147,7 +154,7 @@ const PtoCalculator = () => {
       ? [
           {
             level: "advice",
-            text: `You reach the limit and lose ${inHours(lost)}. Time off taken before then would avoid it.`,
+            text: `You reach the limit and lose ${inHours(lost)}. ${usedHours ? "Your planned time off is taken off at the end here, so taking it earlier loses less." : "Time off taken before then would avoid it."}`,
           } as const,
         ]
       : []),

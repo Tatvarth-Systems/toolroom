@@ -38,6 +38,6 @@ export const meta = defineTool({
     "background-noise-remover",
   ],
   addedAt: "2026-12-25",
-  updatedAt: "2026-12-25",
+  updatedAt: "2026-12-30",
   status: "stable",
 });

@@ -169,7 +169,11 @@ const checkSha1 = (password: string, hash: string): Verdict => {
 export const checkHash = (password: string, text: string): Verdict => {
   // Lines from an htpasswd file start with "user:".
   const hash = text.trim().replace(/^[^:$\s{]+:(?=[${])/, "");
-  if (/^\$2[abxy]?\$/.test(hash)) {
+  if (hash.startsWith("$2x$"))
+    return refuse(
+      "This is an old, faulty kind of bcrypt, which this page can't check. Set a new password to replace it.",
+    );
+  if (/^\$2[aby]?\$/.test(hash)) {
     const parts = /^\$2[aby]\$(\d\d)\$[./A-Za-z\d]{53}$/.exec(hash);
     if (!parts)
       return refuse(

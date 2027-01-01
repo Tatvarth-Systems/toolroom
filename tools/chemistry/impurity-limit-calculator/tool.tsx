@@ -288,7 +288,8 @@ const Solvents = () => {
   const checks: Check[] = isTested
     ? [
         {
-          level: overFirst ? "advice" : "good",
+          // Class 1 has no daily exposure to fall back on.
+          level: !overFirst ? "good" : exposure ? "advice" : "missing",
           text: overFirst
             ? `${overFirst} of ${read.length} above the fixed limit of ${formatNumber(solvent.ppm)} ppm.`
             : `All at or below the fixed limit of ${formatNumber(solvent.ppm)} ppm.`,

@@ -70,7 +70,7 @@ export const content = defineContent({
     {
       question: "Can I make a stock and dilute it?",
       answer:
-        "Yes, but the pH moves when you dilute, by a few tenths for phosphate from 1 M to 0.1 M. Check it again at the final strength.",
+        "Yes, but the pH moves when you dilute. Phosphate goes up: a tenfold PBS stock at about 6.8 gives 7.4 at normal strength. This page is exact enough up to about 0.5 M only, so set the pH at the final strength.",
     },
     {
       question: "What does buffer capacity mean?",

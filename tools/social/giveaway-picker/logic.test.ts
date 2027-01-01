@@ -63,6 +63,32 @@ describe("readComments", () => {
     ]);
   });
 
+  it("reads names with spaces, whether the time comes before or after the comment", () => {
+    const expected = [
+      { name: "Asha Rao", text: "Count me in" },
+      { name: "Kabir Singh", text: "Me too" },
+    ];
+    for (const text of [
+      "Asha Rao\n3 days ago\nCount me in\nReply\nKabir Singh\n2 days ago\nMe too\nReply",
+      "Asha Rao\nCount me in\n3d\nLike\nReply\nKabir Singh\nMe too\n2d\nLike\nReply",
+    ])
+      expect(readComments(text)).toEqual({
+        layout: "page",
+        comments: expected,
+      });
+    expect(
+      readComments(
+        "kabir_s\n2d\nLove it\nAsha Rao\n3d\nCount me in\nmeera.n\n1d\nYes",
+      ).comments.map(({ name }) => name),
+    ).toEqual(["kabir_s", "Asha Rao", "meera.n"]);
+  });
+
+  it("isn't misled by a time in a plain list", () => {
+    const lines = Array.from({ length: 20 }, (_, index) => `@user${index} hi`);
+    lines[9] = "2 days";
+    expect(readComments(lines.join("\n")).layout).toBe("lines");
+  });
+
   it("returns nothing for empty text", () => {
     expect(readComments(" \n ").comments).toEqual([]);
   });

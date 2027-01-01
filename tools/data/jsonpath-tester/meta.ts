@@ -24,6 +24,6 @@ export const meta = defineTool({
   icon: Crosshair,
   related: ["json-tree-viewer", "json-formatter", "json-diff"],
   addedAt: "2026-12-22",
-  updatedAt: "2026-12-22",
+  updatedAt: "2026-12-30",
   status: "stable",
 });

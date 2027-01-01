@@ -66,3 +66,14 @@ describe("downloads and Windows sizes", () => {
     expect(id("4 GiB")).toBe("gib");
   });
 });
+
+it.each([
+  ["100 Mb", "mbit"],
+  ["100 MB", "mb"],
+  ["100 mb", "mb"],
+  ["1 Gb", "gbit"],
+])("reads the unit in %s", (text, id) =>
+  expect(readMeasure(text, DATA_UNITS, DATA_UNITS[0]).measure?.unit.id).toBe(
+    id,
+  ),
+);

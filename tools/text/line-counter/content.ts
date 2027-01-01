@@ -11,7 +11,7 @@ export const content = defineContent({
     {
       heading: "How lines are counted",
       paragraphs: [
-        "A line is everything between two line breaks. Windows, Mac and Linux line endings are all understood, so a file saved on any system gives the same total. A line break at the very end of the text closes the last line rather than starting a new, empty one. That matches what code editors show and what the `wc -l` command reports for a file that ends with a newline.",
+        "A line is everything between two line breaks. Windows, Mac and Linux line endings are all understood, so a file saved on any system gives the same total. A line break at the very end of the text closes the last line rather than starting a new, empty one. That matches what the `wc -l` command reports for a file that ends with a newline.",
         "Blank lines are counted separately. A line that holds only spaces or tabs looks empty, so it counts as blank too. The With text figure is the one to use when you want to know how many entries a list really has, such as email addresses, product codes or names.",
       ],
     },

@@ -30,6 +30,14 @@ const nested = {
 };
 
 describe("flattenJson", () => {
+  it("warns about keys that read as list positions", () => {
+    const result = flattenJson(
+      { sales: { "2024": 1 } },
+      { separator: ".", arrays: "separator", keepEmpty: true, eachItem: false },
+    );
+    expect("warnings" in result && result.warnings[0]).toContain("“2024”");
+  });
+
   it("flattens objects and lists into one level", () => {
     expect(flattenJson(nested, flat)).toEqual({
       value: {

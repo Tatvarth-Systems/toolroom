@@ -16,7 +16,9 @@ const SECRET_PATTERNS: readonly { name: string; pattern: RegExp }[] = [
   { name: "AWS access key", pattern: /\b(?:AKIA|ASIA)[A-Z\d]{16}\b/g },
   {
     name: "GitHub token",
-    pattern: /\b(?:gh[pousr]_[A-Za-z\d]{36,}|github_pat_\w{40,})/g,
+    // Tokens of GitHub apps can hold a whole JSON Web Token: ghs_12345_eyJ….….…
+    pattern:
+      /\b(?:ghs_\w+?_eyJ[\w-]+\.[\w-]+\.[\w-]*|gh[pousr]_[A-Za-z\d]{36,}|github_pat_\w{40,})/g,
   },
   { name: "GitLab token", pattern: /\bglpat-[\w-]{20,}/g },
   { name: "Slack token", pattern: /\bxox[abeoprs]-[\w-]{10,}/g },

@@ -44,6 +44,8 @@ export type Mp3Tag = {
   frames: readonly Frame[];
   start: number;
   end: number;
+  /** Where the sound ends when the tags of other kinds behind it are left out too. */
+  soundEnd: number;
 };
 
 const TEXT_FIELDS = Object.keys(TEXT_FRAMES) as TextField[];
@@ -108,8 +110,30 @@ const readOldTag = (bytes: Uint8Array): Partial<Fields> => {
     year: text(93, 4),
     comment: text(97, hasTrack ? 28 : 30),
     track: hasTrack ? String(bytes[126]) : "",
-    genre: bytes[127] < 80 ? nameGenre(String(bytes[127])) : "",
+    genre: bytes[127] < 192 ? nameGenre(String(bytes[127])) : "",
   };
+};
+
+/** Finds where the sound ends by stepping over the APE and Lyrics3 tags that some programs put behind it. */
+const findSoundEnd = async (
+  file: Blob,
+  start: number,
+  end: number,
+): Promise<number> => {
+  for (;;) {
+    const foot = await readBytes(file, Math.max(start, end - 32), end);
+    if (foot.length < 32) return end;
+    const view = new DataView(foot.buffer, foot.byteOffset, 32);
+    let size = 0;
+    if (decodeText(0, foot.subarray(0, 8)) === "APETAGEX")
+      // The size leaves out the head, which a bit announces.
+      size =
+        view.getUint32(12, true) + (view.getUint32(20, true) >>> 31 ? 32 : 0);
+    else if (decodeText(0, foot.subarray(23)) === "LYRICS200")
+      size = Number(decodeText(0, foot.subarray(17, 23))) + 15;
+    if (!(size >= 32) || end - size < start) return end;
+    end -= size;
+  }
 };
 
 /** Finds the tag of an MP3 and reads it. */
@@ -142,11 +166,13 @@ export const readTag = async (file: Blob): Promise<Mp3Tag> => {
   );
   const hasOld =
     tail.length === 128 && decodeText(0, tail.subarray(0, 3)) === "TAG";
+  const end = file.size - (hasOld ? 128 : 0);
   const tag: Mp3Tag = {
     version,
     frames: frames ?? [],
     start,
-    end: file.size - (hasOld ? 128 : 0),
+    end,
+    soundEnd: await findSoundEnd(file, start, end),
   };
   return hasOld && !tag.frames.length
     ? { ...tag, frames: changeFrames(tag, readOldTag(tail)) }

@@ -3,7 +3,8 @@ import type { PageSize } from "../_kit/types";
 
 /** Longest side a format can store. */
 const LONGEST: Record<PictureType, number> = {
-  jpg: 65_535,
+  // The format allows 65,535, but the library in browsers cuts pictures off here.
+  jpg: 65_500,
   png: 2 ** 31 - 1,
   webp: 16_383,
 };

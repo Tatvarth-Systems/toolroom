@@ -268,6 +268,14 @@ export const HAZARDS: readonly Hazard[] = [
     advice: "P210 P234 P235 P240 P280 P370+P378 P403 P410 P411 P420 P501",
   },
   {
+    code: "H242",
+    text: "Heating may cause a fire",
+    kind: "Self-reactive substances and organic peroxides Type E, F",
+    pictograms: [2],
+    signal: "Warning",
+    advice: "P210 P234 P235 P240 P280 P370+P378 P403 P410 P411 P420 P501",
+  },
+  {
     code: "H250",
     text: "Catches fire spontaneously if exposed to air",
     kind: "Pyrophoric liquids 1",
@@ -907,6 +915,13 @@ export const ADVICE: Readonly<Record<string, string>> = {
   P308: "IF exposed or concerned:",
   "P308+P316":
     "IF exposed or concerned: Get emergency medical help immediately.",
+  // The UN has replaced P310 to P315, but the EU's list still has them.
+  P310: "Immediately call a POISON CENTER/doctor/...",
+  P311: "Call a POISON CENTER/doctor/...",
+  P312: "Call a POISON CENTER/doctor/... if you feel unwell.",
+  P313: "Get medical advice/attention.",
+  P314: "Get medical advice/attention if you feel unwell.",
+  P315: "Get immediate medical advice/attention.",
   P316: "Get emergency medical help immediately.",
   P317: "Get medical help.",
   P318: "If exposed or concerned, get medical advice.",

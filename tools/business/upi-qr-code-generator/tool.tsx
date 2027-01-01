@@ -99,8 +99,9 @@ const UpiQrCodeGenerator = () => {
           error={errors.id}
         />
         <TextField
-          label="Name the payer sees"
+          label="Your name or your shop's"
           placeholder="Your shop or your name"
+          hint="Printed with the code. Apps show the name your bank has"
           value={form.name}
           onChange={(value) => set({ name: value })}
         />

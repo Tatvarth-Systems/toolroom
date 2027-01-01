@@ -25,7 +25,7 @@ export const meta = defineTool({
   icon: Images,
   related: ["heic-to-jpg", "image-to-webp", "image-compressor", "svg-to-png"],
   addedAt: "2026-12-23",
-  updatedAt: "2026-12-23",
+  updatedAt: "2026-12-30",
   status: "stable",
   featured: true,
 });

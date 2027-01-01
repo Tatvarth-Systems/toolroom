@@ -24,6 +24,6 @@ export const meta = defineTool({
   icon: RotateCw,
   related: ["reorder-pdf-pages", "delete-pdf-pages", "merge-pdf"],
   addedAt: "2026-12-23",
-  updatedAt: "2026-12-23",
+  updatedAt: "2026-12-30",
   status: "stable",
 });

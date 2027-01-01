@@ -184,6 +184,6 @@ export const CURRENCY_OPTIONS = Object.entries(CURRENCY_NAMES).map(
   ([value, name]) => ({ value, label: `${value} – ${name}` }),
 );
 
-/** Says whether sellers must head a taxed invoice "Tax invoice" where this currency is used. */
+/** Says whether sellers usually head a taxed invoice "Tax invoice" where this currency is used. */
 export const saysTaxInvoice = (currency: string): boolean =>
   ["AUD", "SGD", "AED", "ZAR"].includes(currency);

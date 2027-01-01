@@ -3,7 +3,7 @@ import { addMonths, type DayNumber } from "@/lib/dates";
 import { fifteenDays, GRATUITY_CAP } from "../_kit/gratuity";
 
 /** How the job ended, which decides the service needed. */
-export type Ending = "leaving" | "fixed-term" | "death";
+export type Ending = "leaving" | "fixed-term" | "death" | "disablement";
 
 export type Service = { years: number; months: number; days: number };
 
@@ -22,12 +22,16 @@ export const serviceBetween = (
   };
 };
 
-/** Turns service into the years that are paid: a part above six months counts as a whole year. */
+/** Says whether part years are paid by the month, as section 53(2) has it for two kinds of ending. */
+export const isProRata = (ending: Ending): boolean =>
+  ending === "death" || ending === "fixed-term";
+
+/** Turns service into the years that are paid: a part above six months counts as a whole year, unless it is paid pro rata. */
 export const paidYears = (
   { years, months, days }: Service,
   ending: Ending,
 ): number => {
-  if (ending === "death") return years + months / 12;
+  if (isProRata(ending)) return years + months / 12;
   return years + (months > 6 || (months === 6 && days > 0) ? 1 : 0);
 };
 
@@ -58,7 +62,9 @@ export const findGratuity = (
 ): Gratuity => {
   const years = paidYears(service, ending);
   const enough =
-    ending === "death" || service.years >= (ending === "leaving" ? 5 : 1);
+    ending === "death" ||
+    ending === "disablement" ||
+    service.years >= (ending === "leaving" ? 5 : 1);
   const full = fifteenDays(wages) * years;
   return {
     service,

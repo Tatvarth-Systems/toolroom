@@ -62,7 +62,7 @@ export const categories = [
       {
         question: "Can I open a file instead of pasting?",
         answer:
-          "Yes. Most text tools have an Open file button and accept a file dropped on the text box. The file is read on your device, and text saved in older Windows encodings is detected and shown correctly.",
+          "Yes. Most text tools have an Open file button and accept a file dropped on the text box. The file is read on your device, and text in UTF-8, UTF-16 or the older Western Windows encoding is detected and shown correctly.",
       },
       {
         question: "Can you build a text-processing tool for my team?",
@@ -140,7 +140,7 @@ export const categories = [
           "Sort lines, remove duplicate lines, compare two lists and find and replace text. Fast, free text utilities that run in your browser, with nothing uploaded.",
         intro: [
           "Put lists in order, remove repeated lines, see which entries two lists share and replace words across a whole document. To see what changed between two drafts, use the Diff Checker in the developer tools; it works for ordinary text too.",
-          "The list tools read one item per line and agree on what counts as the same item: spaces at the ends are ignored, capitals only if you say so. Sorting is natural, so item 2 comes before item 10, and Hindi and other scripts sort in their own alphabetical order.",
+          "The list tools read one item per line and agree on what counts as the same item: spaces at the ends are ignored, and an option decides whether capitals count. Sorting is natural, so item 2 comes before item 10, and Hindi and other scripts sort in their own alphabetical order.",
         ],
         faq: [
           {
@@ -170,7 +170,7 @@ export const categories = [
           "Turn a column into a comma-separated list, add text to every line, split long text into parts and wrap or reverse lines. Free, in your browser.",
         intro: [
           "Reshape text one line at a time: join a column of values with commas or quotes for SQL and spreadsheets, add a prefix or suffix to every line, split a long text into chunks that fit a limit, and wrap lines to a fixed width.",
-          "Each tool keeps the line endings of your original text and passes its result straight back in with Use as input, so you can chain steps: remove bullets from a pasted list, then turn it into an SQL IN list.",
+          "Most of these tools keep the line endings of your original text, and all pass their result straight back in with Use as input, so you can chain steps: remove bullets from a pasted list, then turn it into an SQL IN list.",
         ],
         faq: [
           {
@@ -182,7 +182,7 @@ export const categories = [
           {
             question: "How do I split a long post into a thread?",
             answer:
-              "Use the Text Splitter with Characters and your platform's limit. Every part fits, numbering such as (1/4) included, and each has its own Copy button.",
+              "Use the Text Splitter with Characters and choose the platform. Every part fits as that platform counts, numbering such as (1/4) included, and each has its own Copy button.",
           },
           {
             question:
@@ -211,7 +211,7 @@ export const categories = [
           {
             question: "Can I download the results as a spreadsheet?",
             answer:
-              "Yes. Every extractor has a CSV download that lists each item with extra detail, such as its domain or the line it was on, and how many times it appeared.",
+              "Yes. Every extractor has a CSV download that lists each item with extra detail, such as its domain or the line it was on, and how many times it appeared when repeats are removed.",
           },
           {
             question: "Is it legal to email addresses I extract?",
@@ -348,7 +348,7 @@ export const categories = [
         name: "Formatters and validators",
         title: "Code formatters and validators",
         description:
-          "Format, validate and minify JSON, XML, SQL, HTML and CSS. Free tools that run locally, so your code never leaves your browser.",
+          "Format JSON, XML, SQL, HTML and CSS, find errors and minify code. Free tools that run locally, so your code never leaves your browser.",
         intro: [
           "Beautify unreadable payloads, validate syntax with errors pinned to the line, and minify code for production. Paste in API responses and config files without sending them to a server.",
           "To turn TOML, YAML or XML into JSON, use the format converters in the data tools.",
@@ -380,7 +380,7 @@ export const categories = [
           "Encode and decode Base64, URLs, HTML entities and JWTs. Free developer encoders that run in your browser, so tokens and secrets stay private.",
         intro: [
           "Convert text and files to Base64, encode values for URLs and HTML, inspect and sign JSON Web Tokens, and escape strings for JSON, SQL, Bash and more. Tokens and keys you paste are handled on your device and never transmitted.",
-          "Each tool works in both directions, so there is no separate page to find for decoding, and each one handles Unicode properly: ₹, Hindi and emoji come back exactly as they went in.",
+          "Most tools work in both directions, so there is no separate page to find for decoding. JWTs have two, one to read and one to sign. All of them handle Unicode properly: ₹, Hindi and emoji come back exactly as they went in.",
         ],
         faq: [
           {
@@ -577,7 +577,7 @@ export const categories = [
           {
             question: "Will converting change my data?",
             answer:
-              "Only the way it is written. Values stay as they are unless you turn on an option that changes them, such as turning number-like text into JSON numbers. Codes with leading zeros, like PIN codes and phone numbers, are always kept as text.",
+              "Only the way it is written. Values stay as they are unless you turn on an option that changes them, such as turning number-like text into JSON numbers. Codes with leading zeros, such as `007` or a phone number like 0120 456 7890, are always kept as text.",
           },
           {
             question:
@@ -773,7 +773,7 @@ export const categories = [
         question:
           "Do the new files still contain the place where a photo was taken?",
         answer:
-          "No. The new files hold the picture without the hidden details of the old one, such as place, time and camera.",
+          "No. The new files hold the picture without the hidden details of the old one, such as place, time and camera. Only the Image DPI Changer leaves them in, as it copies the file and changes one number.",
       },
     ],
     groups: [
@@ -873,7 +873,7 @@ export const categories = [
           {
             question: "Can I edit many pictures at once?",
             answer:
-              "Watermarks, borders and removed backgrounds work on a whole batch, which you download as a ZIP. The other tools here take one picture at a time, since each one needs its own touch.",
+              "Watermarks, borders, turning and removed backgrounds work on a whole batch, which you download as a ZIP. The other tools here take one picture at a time, since each one needs its own touch.",
           },
           {
             question: "Can I go on editing a saved picture later?",
@@ -1221,7 +1221,7 @@ export const categories = [
       {
         question: "Is there a limit on size?",
         answer:
-          "The tools set none. Your device does: a computer handles archives of several gigabytes, while phones close tabs that use too much memory.",
+          "Hardly any: a single email can have up to 500 MB, and the details of photos and documents are read up to the same size. Otherwise your device sets it: a computer handles archives of several gigabytes, while phones close tabs that use too much memory.",
       },
       {
         question: "I don't know what a file is. Where do I start?",
@@ -1243,7 +1243,7 @@ export const categories = [
           "Open ZIP, RAR and 7z files, pack folders, convert or repair archives, add or remove a password, or split a ZIP for email. Free, no upload.",
         intro: [
           "An archive puts many files into one, usually smaller, and keeps their folders. That is handy for sending, but it raises questions: what is in it, can I get at one file, who can open it, and will it fit into an email?",
-          "Each tool here answers one of them. Some open what your computer can't, such as RAR, 7z and TAR.GZ files. New archives are standard ZIP files that Windows, macOS, Android and iPhone open without extra software, unless you choose another kind. The exception is a strong password, which needs a program such as 7-Zip on Windows.",
+          "Each tool here answers one of them. Some open what your device may not, such as RAR, 7z and TAR.GZ files. New archives are standard ZIP files that Windows, macOS, Android and iPhone open without extra software, unless you choose another kind. The exception is a strong password, which needs a program such as 7-Zip on Windows.",
         ],
         faq: [
           {
@@ -1366,7 +1366,7 @@ export const categories = [
           {
             question: "Can these tools open password-protected emails?",
             answer:
-              "Encrypted emails need the key of the recipient, which only their mail program has. Signed emails open normally.",
+              "Encrypted emails need the key of the recipient, which only their mail program has. Most signed emails open normally.",
           },
           {
             question:
@@ -2310,7 +2310,7 @@ export const categories = [
       "Free security tools to make strong passwords and passphrases, encrypt files, clean photos and check suspicious links. Nothing you enter is sent.",
     intro: [
       "Make a strong password, a passphrase you can remember or a PIN nobody guesses. Check how long a password would last, and find the ones you have used twice. Lock messages and files before you send them, take the location out of your photos, and look into a link, email or file that seems wrong.",
-      "Secrets shouldn't travel to a website to be made or checked. Here your own browser does the work with its built-in cryptography, and nothing is transmitted, logged or stored. Most tools keep working when you go offline.",
+      "Secrets shouldn't travel to a website to be made or checked. Here your own browser does the work, and nothing is transmitted, logged or stored. Most tools keep working when you go offline.",
     ],
     icon: ShieldCheck,
     tone: "violet",
@@ -2323,7 +2323,7 @@ export const categories = [
       {
         question: "How are passwords and hashes generated?",
         answer:
-          "With the cryptography built into your browser, the Web Crypto API, which provides secure randomness and standard hash functions. Everything happens on your device.",
+          "Passwords come from the secure random numbers of your browser's Web Crypto API. Hashes are worked out by an open-source library that is part of the page. Everything happens on your device.",
       },
       {
         question: "What is the difference between hashing and encryption?",
@@ -3489,7 +3489,7 @@ export const categories = [
           {
             question: "Is there a size limit?",
             answer:
-              "No fixed one. Files are read in pieces. Results above about 700 MB are written straight to your disk in Chrome and Edge on a computer; elsewhere the memory of the device sets the limit.",
+              "No fixed one. Files are read in pieces. A single result above about 700 MB is mostly written straight to your disk in Chrome and Edge on a computer; elsewhere the memory of the device sets the limit.",
           },
         ],
       },
@@ -3568,7 +3568,7 @@ export const categories = [
           "Record your screen, webcam or voice in the browser and save it as a video or audio file such as MP4 or MP3. No watermark, no app and no upload.",
         intro: [
           "For the lesson, the greeting and the idea that has to be kept at once. Press a button, allow the device and record. What you make is a file on your own computer or phone, not a link to a server.",
-          "Camera, microphone and screen start only when you press the button, and they are switched off when you finish or leave the page. For an important recording, run the Microphone Test among the device tests first.",
+          "Camera, microphone and screen start only when you press the button, and nothing is recorded before that. A camera preview stays on until you turn it off or leave the page. For an important recording, run the Microphone Test among the device tests first.",
         ],
         faq: [
           {

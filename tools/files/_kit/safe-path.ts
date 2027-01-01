@@ -1,5 +1,5 @@
 /** Names that Windows keeps for devices, with or without an ending. */
-const DEVICE_NAME = /^(con|prn|aux|nul|com[0-9]|lpt[0-9])(\.|$)/i;
+const DEVICE_NAME = /^(con|prn|aux|nul|(com|lpt)[0-9¹²³])(\.|$)/i;
 /** Characters that can't be in a file name on Windows, and control characters. */
 const FORBIDDEN = /[<>:"|?*\u0000-\u001f\u007f]/g;
 /** Invisible marks that turn text around, which can make "exe.jpg" out of "gpj.exe". */

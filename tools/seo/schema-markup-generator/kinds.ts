@@ -822,7 +822,7 @@ export const KINDS: readonly SchemaKind[] = [
         label: "Steps, from the top",
         input: "trail",
         need: "required",
-        hint: "One line each: name | address. The last line is this page.",
+        hint: "One line each: name | address. The last line is this page and may stand without its address.",
       },
     ],
     example: {

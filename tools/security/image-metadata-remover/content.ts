@@ -27,7 +27,10 @@ export const content = defineContent({
             "The colour profile, so colours don't change",
           ],
           ["Comments, prompts and C2PA records", "Transparency and animation"],
-          ["Previews and attached videos", "The picture itself, bit for bit"],
+          [
+            "Previews in the EXIF data and attached videos",
+            "The picture itself, bit for bit",
+          ],
         ],
       },
     },

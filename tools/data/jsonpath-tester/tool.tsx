@@ -5,9 +5,10 @@ import { useDeferredValue, useId, useMemo, useState } from "react";
 import { Input } from "@/components/ui/input";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 
-import { errorText, OptionBar, StatusLine } from "../_table/controls";
+import { errorText, Notes, OptionBar, StatusLine } from "../_table/controls";
 import { DataInput, useDataSource } from "../_table/data-input";
-import { formatCount, parseJson } from "../_table/format";
+import { parseExactJson, repeatedNote, writeExact } from "../_table/exact-json";
+import { formatCount } from "../_table/format";
 import { OutputPanel } from "../_table/output-panel";
 import { API_RESPONSE_JSON } from "../_table/samples";
 import { useBrowserModule } from "../_table/use-browser-module";
@@ -40,7 +41,10 @@ const JsonPathTester = () => {
 
   const text = useDeferredValue(source.text);
   const query = useDeferredValue(expression);
-  const parsed = useMemo(() => (text.trim() ? parseJson(text) : null), [text]);
+  const parsed = useMemo(
+    () => (text.trim() ? parseExactJson(text) : null),
+    [text],
+  );
   const logic = useBrowserModule(loadLogic);
   const result = useMemo(
     () => (logic && parsed?.ok ? logic.runQuery(parsed.value, query) : null),
@@ -50,9 +54,8 @@ const JsonPathTester = () => {
   const output = useMemo(() => {
     if (!result?.ok) return "";
     if (show === "values")
-      return JSON.stringify(
+      return writeExact(
         result.matches.map((match) => match.value),
-        null,
         2,
       );
     return result.matches
@@ -99,6 +102,7 @@ const JsonPathTester = () => {
       </div>
 
       {parsed && !parsed.ok && <StatusLine error={errorText(parsed.error)} />}
+      {parsed?.ok && <Notes notes={repeatedNote(parsed.repeated)} />}
       {result && !result.ok && <StatusLine error={result.error} />}
       {result?.ok && (
         <StatusLine

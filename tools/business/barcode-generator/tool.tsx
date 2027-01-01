@@ -60,8 +60,8 @@ const FORMATS = {
     label: "EAN-13, for a product number from GS1",
     field: "EAN-13 number",
     hint: "13 digits, or 12 and the check digit is added",
-    // GS1 keeps numbers starting with 950 for examples like this.
-    example: "9501101530003",
+    // GS1 keeps numbers starting with 952 for examples like this.
+    example: "9521234500018",
   },
   upca: {
     label: "UPC-A, for the US and Canada",

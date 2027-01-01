@@ -238,8 +238,8 @@ const GoogleReviewQrCard = () => {
             )}
             <p className="text-xs leading-relaxed text-muted">
               Scan the code with your own phone before you print. Choose A4 and
-              100% in the print window. Ask every customer, not only the happy
-              ones, and offer nothing in return: Google forbids both.
+              100% in the print window. Google forbids rewards for reviews, and
+              asking only the customers you expect to be happy.
             </p>
           </>
         ) : (

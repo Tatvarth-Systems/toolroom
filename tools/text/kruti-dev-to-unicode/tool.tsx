@@ -8,7 +8,7 @@ import { useDataSource } from "@/tools/data/_table/data-input";
 import { plural } from "../_kit/format";
 import { TextTool } from "../_kit/text-tool";
 import {
-  countLatinLetters,
+  countUnshown,
   hasDevanagari,
   krutiToUnicode,
   unicodeToKruti,
@@ -39,11 +39,11 @@ const KrutiDevToUnicode = () => {
     [toKruti, text],
   );
 
-  const latin = toKruti ? countLatinLetters(text) : 0;
+  const unshown = toKruti ? countUnshown(text) : 0;
   const summary = toKruti
     ? `Converted to Kruti Dev codes. Paste them into Word or another app and choose the Kruti Dev 010 font to see Hindi${
-        latin
-          ? `. ${plural(latin, "English letter")} can't be shown in Kruti Dev and will turn into Hindi letters in that font`
+        unshown
+          ? `. ${plural(unshown, "English letter or sign", "English letters or signs")} can't be shown in Kruti Dev and will turn into Hindi in that font`
           : ""
       }`
     : `Converted to Unicode Hindi: ${plural(output.split(/\s+/).filter(Boolean).length, "word")}`;

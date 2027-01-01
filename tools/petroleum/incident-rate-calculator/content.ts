@@ -41,7 +41,7 @@ export const content = defineContent({
       heading: "Rules that people get wrong",
       paragraphs: [
         "Count contractors, both their hours and their injuries. In most oil and gas work they are the larger part. Take hours really worked, with overtime, without leave. First aid is not counted at all. A case that begins as medical treatment and later leads to a day at home moves to lost time, and last month's figure has to be corrected.",
-        "For a death, IS 3786 charges 6,000 days, and it has a list for permanent injuries. The page adds the 6,000 by itself. For the year so far, add up the hours and the cases of all months and calculate once. The average of twelve monthly rates is wrong, because months with few hours weigh too much.",
+        "For a death, IS 3786 charges 6,000 days, and it has a list for permanent injuries. We read this in the edition of 1983. One of 2022 has replaced it, so compare it with your copy. The page adds the 6,000 by itself. For the year so far, add up the hours and the cases of all months and calculate once. The average of twelve monthly rates is wrong, because months with few hours weigh too much.",
       ],
     },
     {

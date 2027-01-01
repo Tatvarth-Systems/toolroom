@@ -25,6 +25,6 @@ export const meta = defineTool({
   icon: WrapText,
   related: ["remove-extra-spaces", "text-cleaner", "pdf-to-text"],
   addedAt: "2026-12-22",
-  updatedAt: "2026-12-22",
+  updatedAt: "2026-12-30",
   status: "stable",
 });

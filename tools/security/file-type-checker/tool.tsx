@@ -44,7 +44,11 @@ const Report = ({ entry }: { entry: Entry }) => {
       {report && (
         <FindingList
           findings={report.findings}
-          nothing="Name and content fit together. This isn't a virus scan, so a harmful file can still look like this."
+          nothing={`${
+            report.endings.length
+              ? "Name and content fit together."
+              : "The content has no signature that this page knows, so it can't be compared with the name."
+          } This isn't a virus scan, so a harmful file can still look like this.`}
         />
       )}
       {report && report.inside.length > 0 && (

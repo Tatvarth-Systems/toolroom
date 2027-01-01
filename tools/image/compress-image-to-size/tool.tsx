@@ -14,6 +14,7 @@ import { PictureDrop } from "../_kit/picture-drop";
 import { PictureList } from "../_kit/picture-list";
 import { usePictures } from "../_kit/use-pictures";
 import { useResults } from "../_kit/use-results";
+import { useWarmUp } from "../_kit/use-warm-up";
 import { readLimit, type Unit } from "./logic";
 
 const UNITS = [
@@ -46,6 +47,7 @@ const explain = (made: Made) => (
 /** Compress Image to Size: finds the best version of a picture below a file size. */
 const CompressImageToSize = () => {
   const pictures = usePictures();
+  useWarmUp();
   const [most, setMost] = useState("50");
   const [least, setLeast] = useState("");
   const [unit, setUnit] = useState<Unit>("KB");

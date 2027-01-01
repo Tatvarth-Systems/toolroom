@@ -86,6 +86,7 @@ const SplitBillCalculator = () => {
   const order =
     mode === "order" &&
     bill.number !== undefined &&
+    !tax.error &&
     !tip.error &&
     !shared.error &&
     own.every(({ error }) => !error)
@@ -94,6 +95,7 @@ const SplitBillCalculator = () => {
           shared.number ?? 0,
           bill.number,
           tip.number ?? 0,
+          tax.number ?? 0,
         )
       : undefined;
   const byOrder = order && order.subtotal > 0 ? order : undefined;
@@ -106,6 +108,22 @@ const SplitBillCalculator = () => {
     : [0, 0];
 
   const payMore = equal?.shares.filter((share) => share === most).length;
+  const oddOnes =
+    most > least &&
+    (payMore === 1
+      ? `1 person pays ${exact(most)} so it adds up`
+      : `${payMore} people pay ${exact(most)} so it adds up`);
+  /** The tip, worked out on the amount before tax. */
+  const tipSteps =
+    answer && answer.tip > 0
+      ? [
+          {
+            label: "Tip on the bill before tax",
+            sum: `(${exact(bill.number ?? 0)} − ${exact(tax.number ?? 0)}) × ${tip.number}%`,
+            result: exact(answer.tip),
+          },
+        ]
+      : [];
 
   const totals = answer && [
     { label: "Bill", value: exact(bill.number ?? 0) },
@@ -150,15 +168,15 @@ const SplitBillCalculator = () => {
               hint="0 if service is already on the bill"
               {...tip.props}
             />
+            <NumberField
+              label="Tax in the bill"
+              prefix={symbol}
+              hint="Left out when working out the tip"
+              {...tax.props}
+            />
             {mode === "equal" ? (
               <>
                 <NumberField label="People" {...people.props} />
-                <NumberField
-                  label="Tax in the bill"
-                  prefix={symbol}
-                  hint="Left out when working out the tip"
-                  {...tax.props}
-                />
                 <Field id="split-rounding" label="Round each share">
                   <Select
                     id="split-rounding"
@@ -240,12 +258,7 @@ const SplitBillCalculator = () => {
               <ResultHero
                 label="Each person pays"
                 value={exact(least)}
-                note={
-                  most > least &&
-                  (payMore === 1
-                    ? `1 person pays ${exact(most)} so it adds up`
-                    : `${payMore} people pay ${exact(most)} so it adds up`)
-                }
+                note={oddOnes}
               />
             ) : (
               <ResultHero
@@ -258,7 +271,8 @@ const SplitBillCalculator = () => {
             <CopyButton
               value={(equal
                 ? [
-                    `Each person pays: ${exact(most)}`,
+                    `Each person pays: ${exact(least)}`,
+                    ...(oddOnes ? [oddOnes] : []),
                     ...totals.map(({ label, value }) => `${label}: ${value}`),
                   ]
                 : [
@@ -281,15 +295,7 @@ const SplitBillCalculator = () => {
         equal ? (
           <Working
             steps={[
-              ...(equal.tip > 0
-                ? [
-                    {
-                      label: "Tip on the bill before tax",
-                      sum: `(${exact(bill.number ?? 0)} − ${exact(tax.number ?? 0)}) × ${tip.number}%`,
-                      result: exact(equal.tip),
-                    },
-                  ]
-                : []),
+              ...tipSteps,
               {
                 label: "Divide by the people",
                 sum: `${exact(equal.total)} ÷ ${people.number}`,
@@ -315,14 +321,15 @@ const SplitBillCalculator = () => {
                   sum: "Everyone's own items + shared dishes",
                   result: exact(byOrder.subtotal),
                 },
+                ...tipSteps,
                 {
-                  label: "What each 1 on the menu cost on the bill",
-                  sum: `${exact(bill.number ?? 0)} ÷ ${exact(byOrder.subtotal)}`,
+                  label: "What each 1 on the menu came to",
+                  sum: `${exact(byOrder.total)} ÷ ${exact(byOrder.subtotal)}`,
                   result: formatNumber(byOrder.factor, 4),
                 },
                 ...byOrder.had.map((had, index) => ({
                   label: `${index + 1}. ${nameOf(index)}`,
-                  sum: `${exact(had)} × ${formatNumber(byOrder.factor, 4)}${byOrder.tip > 0 ? ` + ${tip.number}% tip` : ""}`,
+                  sum: `${exact(had)} × ${formatNumber(byOrder.factor, 4)}`,
                   result: exact(byOrder.shares[index]),
                 })),
               ]}

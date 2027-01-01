@@ -106,6 +106,17 @@ describe("parseCurl", () => {
     });
   });
 
+  it("knows which options take a value", () => {
+    const { request } = read(
+      "curl --post301 --rate 2/s --libcurl a.c --tlsuser me -b a=1 -b b=2 -A one -A two x.example",
+    );
+    expect(request.url).toBe("http://x.example");
+    expect(request.headers).toEqual([
+      ["Cookie", "a=1; b=2"],
+      ["User-Agent", "two"],
+    ]);
+  });
+
   it("reads forms", () => {
     expect(
       read(

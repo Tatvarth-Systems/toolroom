@@ -18,7 +18,7 @@ export const content = defineContent({
     {
       heading: "The places that are easy to miss",
       paragraphs: [
-        "The details are kept twice, in an old list and in a newer block called XMP. Changing only one leaves the other behind, and some programs show that one. This tool reads both and writes both, so they agree.",
+        "The details are kept twice, in an old list and in a newer block called XMP. Changing only one leaves the other behind, and some programs show that one. This tool reads both and writes both, so they agree. The newer block can also hold entries that the old list lacks, such as a copyright note or an internal number; those are not shown, and saving leaves them out.",
         "There is more in other places. Comments carry the names of their writers, photos can hold the camera and even the place where they were taken, and design programs leave notes for themselves. These are listed under Hidden traces, and one tick takes them out.",
       ],
       table: {

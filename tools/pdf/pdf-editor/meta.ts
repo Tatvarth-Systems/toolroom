@@ -25,7 +25,7 @@ export const meta = defineTool({
   icon: FilePenLine,
   related: ["sign-pdf", "fill-pdf-form", "add-watermark-to-pdf", "redact-pdf"],
   addedAt: "2026-12-23",
-  updatedAt: "2026-12-23",
+  updatedAt: "2026-12-30",
   status: "stable",
   featured: true,
 });

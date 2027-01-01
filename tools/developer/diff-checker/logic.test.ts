@@ -81,6 +81,11 @@ describe("compareTexts", () => {
     ]);
   });
 
+  it("mentions line endings that are mixed inside one text", () => {
+    const result = compareTexts("a\r\nb\nc\n", "a\nb\r\nc\n", EXACT)!;
+    expect(result.notes.join()).toContain("CRLF");
+  });
+
   it("handles large texts quickly", () => {
     const lines = Array.from({ length: 20_000 }, (_, i) => `line ${i}`);
     const changed = lines.map((line, i) => (i % 100 ? line : `${line} new`));

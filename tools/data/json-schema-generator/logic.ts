@@ -1,3 +1,4 @@
+import { ExactNumber } from "../_table/exact-json";
 import { isJsonObject } from "../_table/json-path";
 
 export type Draft = "2020-12" | "07";
@@ -63,7 +64,7 @@ const FORMAT_TESTS: [string, (value: string) => boolean][] = [
     "date-time",
     (value) => {
       const match =
-        /^(\d{4})-(\d{2})-(\d{2})[Tt ](\d{2}):(\d{2}):(\d{2})(\.\d+)?([Zz]|[+-]\d{2}:\d{2})$/.exec(
+        /^(\d{4})-(\d{2})-(\d{2})[Tt](\d{2}):(\d{2}):(\d{2})(\.\d+)?([Zz]|[+-](\d{2}):(\d{2}))$/.exec(
           value,
         );
       return (
@@ -71,7 +72,11 @@ const FORMAT_TESTS: [string, (value: string) => boolean][] = [
         validDate(+match[1], +match[2], +match[3]) &&
         +match[4] < 24 &&
         +match[5] < 60 &&
-        +match[6] < 61
+        (+match[6] < 60 ||
+          // A leap second can only be the last one of a day.
+          (/^60$/.test(match[6]) && /T23:59:60(?:\.\d+)?Z$/i.test(value))) &&
+        +(match[9] ?? 0) < 24 &&
+        +(match[10] ?? 0) < 60
       );
     },
   ],
@@ -82,7 +87,13 @@ const FORMAT_TESTS: [string, (value: string) => boolean][] = [
       return !!match && validDate(+match[1], +match[2], +match[3]);
     },
   ],
-  ["email", (value) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value)],
+  [
+    "email",
+    (value) =>
+      /^[\w!#$%&'*+/=?^`{|}~-]+(?:\.[\w!#$%&'*+/=?^`{|}~-]+)*@(?:[a-z\d](?:[a-z\d-]{0,61}[a-z\d])?\.)+[a-z\d][a-z\d-]{0,61}[a-z\d]$/i.test(
+        value,
+      ),
+  ],
   [
     "uuid",
     (value) =>
@@ -90,7 +101,14 @@ const FORMAT_TESTS: [string, (value: string) => boolean][] = [
         value,
       ),
   ],
-  ["uri", (value) => /^[a-z][a-z0-9+.-]*:\/\/[^\s/?#]+[^\s]*$/i.test(value)],
+  [
+    "uri",
+    // Only characters that RFC 3986 allows: validators refuse पुणे, { } and | in a uri.
+    (value) =>
+      /^[a-z][a-z\d+.-]*:\/\/(?:[\w.~:@!$&'()*+,;=[\]-]|%[\da-f]{2})+(?:[/?#](?:[\w.~:@!$&'()*+,;=/?-]|%[\da-f]{2})*)*$/i.test(
+        value,
+      ),
+  ],
   [
     "ipv4",
     (value) =>
@@ -136,6 +154,9 @@ const addValue = (shape: Shape, value: unknown) => {
       shape.formats = shape.formats
         ? new Set([...shape.formats].filter((format) => found.has(format)))
         : found;
+    } else if (value instanceof ExactNumber) {
+      // 120.0 is written as a decimal, so the next value may well be 120.5.
+      shape.types.add(/^-?\d+$/.test(value.text) ? "integer" : "number");
     } else if (typeof value === "number") {
       shape.types.add(Number.isInteger(value) ? "integer" : "number");
     } else if (typeof value === "boolean") {

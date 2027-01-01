@@ -18,7 +18,7 @@ export const content = defineContent({
     {
       heading: "What the numbers mean",
       paragraphs: [
-        "A shadow is written as up to four lengths and a color, for example `0 8px 20px -6px rgb(0 0 0 / 22%)`. The order is fixed, and only the first two lengths are required.",
+        "A shadow is written as up to four lengths and a color, for example `0 8px 20px -6px rgb(0 0 0 / 22%)`. The order of the lengths is fixed, and only the first two lengths are required.",
         "Spread is the most useful value that people skip. A negative spread makes the shadow smaller than the box, so it peeks out at the bottom only. A spread of 1 pixel without any blur draws a fine line around the box that takes up no space in the layout.",
       ],
       table: {

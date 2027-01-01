@@ -111,9 +111,11 @@ describe("generateRows", () => {
       fields(["company", "city", "pan", "gstin", "upi"]),
       { rows: 100, locale: "in", seed: 9 },
     ).slice(1);
-    for (const [, city, pan, gstin, upi] of rows as string[][]) {
+    for (const [company, city, pan, gstin, upi] of rows as string[][]) {
       expect(isPan(pan)).toBe(true);
-      expect(pan[3]).toBe("C");
+      expect(pan[3]).toBe(
+        company.endsWith("Pvt Ltd") ? "C" : company.endsWith("LLP") ? "F" : "P",
+      );
       expect(checkGstin(gstin).valid).toBe(true);
       expect(gstin.slice(2, 12)).toBe(pan);
       expect(gstin.slice(0, 2)).toBe(

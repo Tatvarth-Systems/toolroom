@@ -55,6 +55,18 @@ describe("services", () => {
     );
   });
 
+  it("starts frame-src with the sources of child-src", () => {
+    const policy = addService(
+      readPolicy("default-src 'self'; child-src https://a.example"),
+      SERVICES[2],
+    );
+    expect(policy.find(({ name }) => name === "frame-src")?.sources).toEqual([
+      "https://a.example",
+      "https://www.youtube.com",
+      "https://www.youtube-nocookie.com",
+    ]);
+  });
+
   it("puts new directives in order", () => {
     expect(
       writePolicy(

@@ -77,6 +77,13 @@ export const readResults = (
 export const limitsFrom = (results: readonly Result[], count: number) =>
   spreadOf(results.slice(0, count).map(({ value }) => value));
 
+/** Returns how many standard deviations a result lies from the mean, without the dust that 5.4 − 5.1 leaves. */
+export const scoreOf = (
+  value: number,
+  mean: number,
+  deviation: number,
+): number => Number(((value - mean) / deviation).toFixed(9));
+
 /** Tells whether the last `count` scores up to an index all pass a test. */
 const lastAll = (
   scores: readonly number[],

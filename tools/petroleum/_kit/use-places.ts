@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { PlaceProblem, type Place, type PlaceFile } from "./places";
 
@@ -24,6 +24,9 @@ const EMPTY: State = {
 export const usePlaces = () => {
   const [state, setState] = useState<State>(EMPTY);
   const round = useRef(0);
+
+  // Loads the reader ahead of time, because in the field the connection is often gone when it is needed.
+  useEffect(() => void loadPlaceFiles().catch(() => undefined), []);
 
   /** Reads files on this device, in place of what was open before. */
   const open = async (files: readonly File[]) => {

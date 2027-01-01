@@ -5,6 +5,8 @@ export type Unit = {
   symbol: string;
   /** Other ways people type the unit, in small letters, e.g. "feet" or "'". */
   aliases?: readonly string[];
+  /** Short forms that only count with exactly these capitals, e.g. "Mb" for megabits next to "MB". */
+  exactAliases?: readonly string[];
   /** How many base units one of this unit is. */
   factor: number;
   /** What to add before multiplying, for scales that don't start at zero, e.g. 273.15 for Celsius. */
@@ -34,8 +36,13 @@ export const toBase = (value: number, unit: Unit): number =>
     : (value + (unit.offset ?? 0)) * unit.factor;
 
 /** Turns an amount of the base unit into another unit. */
-export const fromBase = (base: number, unit: Unit): number =>
-  unit.inverse ? unit.factor / base : base / unit.factor - (unit.offset ?? 0);
+export const fromBase = (base: number, unit: Unit): number => {
+  if (unit.inverse) return unit.factor / base;
+  if (!unit.offset) return base / unit.factor;
+  const value = base / unit.factor - unit.offset;
+  // Taking away 273.15 can leave a speck such as 5.7e-14 where the answer is 0.
+  return Math.abs(value) < Math.abs(unit.offset) * 1e-12 ? 0 : value;
+};
 
 /** Converts an amount between two units of the same kind. */
 export const convert = (value: number, from: Unit, to: Unit): number =>
@@ -110,16 +117,25 @@ export const readPlainNumber = (text: string): number | undefined => {
   return Number.isFinite(value) ? value : undefined;
 };
 
+/** Evens out how a unit is written: small letters, a space for a hyphen, and the micro sign for a Greek mu. */
+const plainName = (name: string): string =>
+  name
+    .toLowerCase()
+    .replace(/([a-z])-(?=[a-z])/g, "$1 ")
+    .replace(/μ/g, "µ");
+
 /** Finds the unit someone typed, by symbol, name or alias. */
 const findTyped = (units: readonly Unit[], text: string): Unit | undefined => {
-  const exact = units.find((unit) => unit.symbol === text);
+  const exact =
+    units.find((unit) => unit.symbol === text) ??
+    units.find((unit) => unit.exactAliases?.includes(text));
   if (exact) return exact;
   // mW is a thousandth and MW a million, so never read one as the other.
   if (/^m[A-Z]/.test(text)) return undefined;
-  const key = text.toLowerCase().replace(/\.$/, "");
+  const key = plainName(text).replace(/\.$/, "");
   return units.find((unit) =>
     [unit.symbol, unit.name, unit.plural, ...(unit.aliases ?? [])].some(
-      (name) => name.toLowerCase() === key,
+      (name) => plainName(name) === key,
     ),
   );
 };

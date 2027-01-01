@@ -24,6 +24,6 @@ export const meta = defineTool({
   icon: Columns3,
   related: ["csv-column-editor", "csv-cleaner", "csv-viewer"],
   addedAt: "2026-12-22",
-  updatedAt: "2026-12-22",
+  updatedAt: "2026-12-30",
   status: "stable",
 });

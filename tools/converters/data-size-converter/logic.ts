@@ -55,7 +55,12 @@ export const DATA_UNITS: readonly Unit[] = [
     ["Megabit", "Mbit"],
     ["Gigabit", "Gbit"],
     ["Terabit", "Tbit"],
-  ]).map((unit) => ({ ...unit, factor: unit.factor / 8 })),
+  ]).map((unit) => ({
+    ...unit,
+    factor: unit.factor / 8,
+    // Mb is megabits and MB megabytes; "kb" in small letters stays kilobytes, like "mb".
+    exactAliases: [`${unit.symbol[0].toUpperCase()}b`],
+  })),
 ];
 
 /** Writes a waiting time with its two largest parts, e.g. "6 min 40 s". */

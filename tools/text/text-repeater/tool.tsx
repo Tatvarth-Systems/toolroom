@@ -55,7 +55,7 @@ const TextRepeater = () => {
     setOptions((current) => ({ ...current, ...change }));
 
   const summary = result.capped
-    ? `Stopped at ${formatNumber(MAX_RESULT)} characters, the most this page makes at once`
+    ? `Stopped early: this page makes up to ${formatNumber(MAX_RESULT)} plain characters at once, and fewer emoji`
     : `${plural(result.copies, "copy", "copies")}, ${plural(result.characters, "character")}`;
 
   return (

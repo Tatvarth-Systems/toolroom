@@ -22,6 +22,7 @@ import { fifteenDays, GRATUITY_CAP } from "../_kit/gratuity";
 import {
   findGratuity,
   gratuityWages,
+  isProRata,
   serviceBetween,
   type Ending,
   type Service,
@@ -30,7 +31,8 @@ import {
 const ENDINGS = [
   { value: "leaving", label: "Resigned, retired or laid off" },
   { value: "fixed-term", label: "Fixed-term contract" },
-  { value: "death", label: "Death or disablement" },
+  { value: "death", label: "Death" },
+  { value: "disablement", label: "Disablement" },
 ];
 
 const MOST = { max: 1e9 };
@@ -113,11 +115,14 @@ const GratuityCalculator = () => {
               } as const,
             ]
           : []),
-        ...(ending === "death"
+        ...(isProRata(ending)
           ? [
               {
                 level: "advice",
-                text: "Service is counted to the month here. No minimum service is needed.",
+                text:
+                  ending === "death"
+                    ? "Service is counted to the month here. No minimum service is needed."
+                    : "The Code pays fixed-term staff pro rata, so service is counted to the month. Some employers round more than six months up to a full year.",
               } as const,
             ]
           : []),
@@ -244,10 +249,9 @@ const GratuityCalculator = () => {
                 result: formatRupees(fifteenDays(wages)),
               },
               {
-                label:
-                  ending === "death"
-                    ? "Service in years, part years included"
-                    : "Full years; more than six months count as one more",
+                label: isProRata(ending)
+                  ? "Service in years, part years included"
+                  : "Full years; more than six months count as one more",
                 sum: serviceText(answer.service),
                 result: formatNumber(answer.years),
               },

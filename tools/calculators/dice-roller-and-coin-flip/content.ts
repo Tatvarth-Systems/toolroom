@@ -43,7 +43,7 @@ export const content = defineContent({
     {
       heading: "No six for ten turns",
       paragraphs: [
-        "Every Ludo player knows the feeling. The chance of not rolling a six in ten turns is about 16%, or roughly one game in six for some player at the table. It feels unfair, but a die that never did it would be the odd one.",
+        "Every Ludo player knows the feeling. The chance that you don't roll a six in ten turns is about 16%, or roughly one game in six. With four players, it happens to someone in about half of all games. It feels unfair, but a die that never did it would be the odd one.",
       ],
     },
     {

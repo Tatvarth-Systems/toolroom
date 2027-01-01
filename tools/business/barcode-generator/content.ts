@@ -45,8 +45,8 @@ export const content = defineContent({
         "The thirteenth digit of an EAN is worked out from the first twelve, so a scanner notices a misread. From the left, multiply the digits by 1 and 3 in turn and add them up. The check digit takes the sum to the next multiple of 10. Leave it off and the tool adds it. Type it and the tool checks it.",
       ],
       formula: [
-        "950110153000 → 9 + 15 + 0 + 3 + 1 + 0 + 1 + 15 + 3 + 0 + 0 + 0 = 47",
-        "Check digit = 50 − 47 = 3",
+        "952123450001 → 9 + 15 + 2 + 3 + 2 + 9 + 4 + 15 + 0 + 0 + 0 + 3 = 62",
+        "Check digit = 70 − 62 = 8",
       ],
     },
     {

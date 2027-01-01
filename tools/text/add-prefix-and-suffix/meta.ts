@@ -32,6 +32,6 @@ export const meta = defineTool({
   icon: TextCursorInput,
   related: ["list-converter", "find-and-replace", "sort-lines"],
   addedAt: "2026-12-22",
-  updatedAt: "2026-12-22",
+  updatedAt: "2026-12-30",
   status: "stable",
 });

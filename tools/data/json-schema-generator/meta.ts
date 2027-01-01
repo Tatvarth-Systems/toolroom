@@ -24,6 +24,6 @@ export const meta = defineTool({
   icon: FileJson,
   related: ["json-tree-viewer", "json-formatter", "jsonpath-tester"],
   addedAt: "2026-12-22",
-  updatedAt: "2026-12-22",
+  updatedAt: "2026-12-30",
   status: "stable",
 });

@@ -35,6 +35,11 @@ export const content = defineContent({
             "An unclosed quote swallows the rest of the file",
           ],
           [
+            'Quote in an unquoted value (5" pipe)',
+            "Warning",
+            "Strict programs refuse the row",
+          ],
+          [
             "Missing or duplicate header",
             "Error",
             "Columns can't be matched by name",

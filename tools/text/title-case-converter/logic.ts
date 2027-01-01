@@ -4,6 +4,8 @@ export type TitleStyle = "chicago" | "apa" | "ap" | "mla";
 
 const ARTICLES = new Set(["a", "an", "the"]);
 const CONJUNCTIONS = new Set(["and", "but", "for", "nor", "or", "so", "yet"]);
+/** APA's own list of short conjunctions also names "if". */
+const APA_MINOR = new Set(["if"]);
 /** Chicago lowercases only these five conjunctions; "so" and "yet" are capitalised. */
 const CHICAGO_CONJUNCTIONS = new Set(["and", "but", "for", "nor", "or"]);
 const PREPOSITIONS = new Set(
@@ -18,15 +20,20 @@ export const isMinorWord = (word: string, style: TitleStyle): boolean => {
   if (ARTICLES.has(lower)) return true;
   switch (style) {
     case "chicago":
-      return CHICAGO_CONJUNCTIONS.has(lower) || PREPOSITIONS.has(lower);
+      // Since the 18th edition (2024), prepositions of five letters or more are capitalised.
+      return (
+        CHICAGO_CONJUNCTIONS.has(lower) ||
+        (lower.length <= 4 && PREPOSITIONS.has(lower))
+      );
     case "mla":
       return CONJUNCTIONS.has(lower) || PREPOSITIONS.has(lower);
     case "apa":
     case "ap":
       // Both lowercase only short words: conjunctions and prepositions of up to three letters.
       return (
-        lower.length <= 3 &&
-        (CONJUNCTIONS.has(lower) || PREPOSITIONS.has(lower))
+        (style === "apa" && APA_MINOR.has(lower)) ||
+        (lower.length <= 3 &&
+          (CONJUNCTIONS.has(lower) || PREPOSITIONS.has(lower)))
       );
   }
 };
@@ -42,7 +49,7 @@ export const capitalise = (word: string): string => {
 };
 
 /** Splits a line into words and the text between them; words are at odd positions. */
-const WORD = /([\p{L}\p{N}]+(?:['’][\p{L}\p{N}]+)*)/u;
+const WORD = /([\p{L}\p{N}][\p{L}\p{M}\p{N}]*(?:['’][\p{L}\p{M}\p{N}]+)*)/u;
 
 /** After any of these, a new title part starts, as in a subtitle. */
 const PART_BREAK = /[:—–?!.]\s*$/u;
@@ -56,7 +63,8 @@ const titleLine = (line: string, style: TitleStyle, keep: boolean): string => {
     .map((_, index) => index)
     .filter((index) => index % 2 === 1);
   const first = wordPositions[0];
-  const last = wordPositions.at(-1);
+  // APA names the first word and the one after a colon, but not the last.
+  const last = style === "apa" ? undefined : wordPositions.at(-1);
 
   return pieces
     .map((piece, index) => {

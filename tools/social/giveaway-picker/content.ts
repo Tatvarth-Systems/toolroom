@@ -13,7 +13,7 @@ export const content = defineContent({
       heading: "Getting the comments in here",
       paragraphs: [
         "This page never connects to an account, so you bring the list yourself. The simplest form is one line for each comment, starting with the name. Many programs that export comments give you a CSV file, which works as it is when its columns have headings.",
-        "You can also mark comments on a page and paste them. The picker looks for a name followed by a time, such as 3 days ago, and drops buttons like Reply. Websites change, so look through the lists before you draw. Pages load comments bit by bit: scroll to the end first, or late entries will be missing.",
+        "You can also mark comments on a page and paste them. The picker looks for a name with a time below it, such as 3 days ago, or for a name, a comment and then the time, and drops buttons like Reply. Websites change, so look through the lists before you draw. Pages load comments bit by bit: scroll to the end first, or late entries will be missing.",
       ],
       table: {
         caption: "Forms that are understood",

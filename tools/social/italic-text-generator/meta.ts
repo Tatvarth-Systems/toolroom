@@ -30,6 +30,6 @@ export const meta = defineTool({
     "title-case-converter",
   ],
   addedAt: "2026-12-24",
-  updatedAt: "2026-12-24",
+  updatedAt: "2026-12-30",
   status: "stable",
 });

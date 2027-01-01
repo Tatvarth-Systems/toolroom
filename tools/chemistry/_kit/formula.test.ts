@@ -126,3 +126,27 @@ describe("element and chemical lists", () => {
     expect(findByCase("naoh")).toBe("NaOH");
   });
 });
+
+it("reads the charge behind a square bracket", () => {
+  const { formula } = parseFormula("[Fe(CN)6]3-");
+  expect(formula).toMatchObject({ charge: -3 });
+  expect(molarMass(formula!.counts)).toBeCloseTo(211.95, 1);
+  expect(parseFormula("[Cu(NH3)4]2+").formula).toMatchObject({ charge: 2 });
+});
+
+it("takes a space before water as the dot", () => {
+  for (const text of ["CuSO4 5H2O", "CuSO4 5 H2O"])
+    expect(molarMass(parseFormula(text).formula!.counts)).toBeCloseTo(
+      249.68,
+      1,
+    );
+  expect(
+    molarMass(parseFormula("K2SO4*2CaSO4*2H2O").formula!.counts),
+  ).toBeCloseTo(482.5, 0);
+});
+
+it("tells dry salts from hydrates by name", () => {
+  expect(findByName("sodium thiosulphate")?.formula).toBe("Na2S2O3");
+  expect(findByName("washing soda")?.formula).toBe("Na2CO3·10H2O");
+  expect(findByName("liquid chlorine")).toBeUndefined();
+});

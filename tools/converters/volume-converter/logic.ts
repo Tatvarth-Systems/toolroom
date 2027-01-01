@@ -9,6 +9,7 @@ export const VOLUME_UNITS: readonly Unit[] = [
     plural: "Millilitres",
     symbol: "ml",
     aliases: ["milliliter", "milliliters", "cc", "cm³"],
+    exactAliases: ["mL"],
     factor: 0.001,
     system: "Metric",
   },

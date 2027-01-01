@@ -70,6 +70,10 @@ export const readEml = async (file: Blob, source: string): Promise<Mail> => {
     notes.push(
       "This message is encrypted. Only a mail program that has the recipient's certificate can open it.",
     );
+  if (/application\/(x-)?pkcs7-mime/i.test(type) && /signed-data/i.test(type))
+    notes.push(
+      "The text of this message is packed inside its signature, the file smime.p7m. Outlook, Apple Mail or Thunderbird can show it.",
+    );
   if (
     /multipart\/encrypted/i.test(type) ||
     /^-----BEGIN PGP MESSAGE-----/m.test(email.text ?? "")

@@ -56,6 +56,7 @@ describe("readBytes", () => {
   it("explains wrong digits, odd lengths and large values", () => {
     expect(read("01002", "binary")).toContain('"2"');
     expect(read("010010000", "binary")).toContain("9 digits");
+    expect(read("01001000 1101001", "binary")).toContain("7 digits");
     expect(read("300", "decimal")).toContain("more than 255");
     expect(read("777", "octal")).toContain("more than 255");
   });

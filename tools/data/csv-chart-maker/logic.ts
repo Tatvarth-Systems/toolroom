@@ -36,6 +36,8 @@ export type ScatterData = {
   xName: string;
   series: { name: string; points: { x: number; y: number; row: number }[] }[];
   skipped: number;
+  /** Points left out because a series already has the most it can show. */
+  cut: number;
 };
 
 export type ChartData = CategoryData | ScatterData;
@@ -80,6 +82,7 @@ export const buildChartData = (
   options: ChartOptions,
 ): ChartData => {
   let skipped = 0;
+  let cut = 0;
   if (options.kind === "scatter") {
     const ys = options.ys.slice(0, MAX_SCATTER_SERIES);
     const series = ys.map((column) => ({
@@ -97,6 +100,7 @@ export const buildChartData = (
         }
         if (series[position].points.length < MAX_POINTS)
           series[position].points.push({ x, y, row: index + 1 });
+        else cut += 1;
       });
     });
     return {
@@ -104,6 +108,7 @@ export const buildChartData = (
       xName: columnName(table.headers, options.x),
       series,
       skipped,
+      cut,
     };
   }
 
@@ -119,7 +124,7 @@ export const buildChartData = (
   let values: (number | null)[][] = names.map(() => []);
   if (options.aggregate === "none" && !counting) {
     // Plot each row as it is, so repeated labels stay separate points.
-    for (const row of table.rows.slice(0, MAX_CATEGORIES * 5)) {
+    for (const row of table.rows) {
       categories.push((row[options.x] ?? "").trim() || "(blank)");
       ys.forEach((column, position) => {
         const cell = (row[column] ?? "").trim();
@@ -270,10 +275,12 @@ export const rangeTicks = (min: number, max: number, target = 5): number[] => {
   return ticks;
 };
 
-/** Formats an axis tick: in full below 10,000, compact above it (12K, 3.5M). */
+/** Formats an axis tick exactly: in full below 10,000, compact above it (12K, 1.25M). */
 export const formatTick = (value: number, compact: boolean): string => {
   if (!compact)
-    return value.toLocaleString(numberLocale(), { maximumFractionDigits: 2 });
+    return value.toLocaleString(numberLocale(), {
+      maximumSignificantDigits: 8,
+    });
   const abs = Math.abs(value);
   const [divisor, suffix] =
     abs >= 1e9
@@ -283,8 +290,14 @@ export const formatTick = (value: number, compact: boolean): string => {
         : abs >= 1e3
           ? [1e3, "K"]
           : [1, ""];
-  return `${Number((value / divisor).toFixed(1))}${suffix}`;
+  return `${Number((value / divisor).toPrecision(8))}${suffix}`;
 };
+
+/** Formats a value drawn on the chart itself: large ones short, to three digits. */
+export const formatLabel = (value: number): string =>
+  Math.abs(value) >= 100_000
+    ? formatTick(Number(value.toPrecision(3)), true)
+    : formatValue(value);
 
 const MONTHS = [
   "Jan",
@@ -326,7 +339,13 @@ export const axisLabels = (categories: readonly string[]): string[] => {
 export const formatValue = (value: number | null): string =>
   value === null
     ? "–"
-    : value.toLocaleString(numberLocale(), { maximumFractionDigits: 2 });
+    : value.toLocaleString(
+        numberLocale(),
+        // Two decimals would turn 0.004 into 0.
+        Math.abs(value) < 1
+          ? { maximumSignificantDigits: 3 }
+          : { maximumFractionDigits: 2 },
+      );
 
 /** Suggests a chart: a text column with a handful of values for labels, and an amount-like number column to plot. */
 export const suggestChart = (table: Table): { x: number; ys: number[] } => {

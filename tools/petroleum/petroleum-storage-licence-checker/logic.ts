@@ -149,7 +149,7 @@ export const checkStorage = (
       );
     if (total.C > REPORT)
       duties.push(
-        "Class C above 5,000 litres: send the plans to PESO before storage begins (rule 140).",
+        "Class C above 5,000 litres: send the plans to PESO and get its approval before storage begins (rule 140).",
       );
   }
   return { reasons, duties };

@@ -79,6 +79,19 @@ const RATES = [
   0.35, 0.5, 0.75, 1, 2, 4, 8, 16, 64, 256, 1024, 1e4, 1e6,
 ];
 
+/** The same span in steps of half a percent, so that two answers close together aren't stepped over. */
+const FINE_RATES = [
+  ...Array.from({ length: 4155 }, (_, step) => 0.001 * 1.005 ** step - 1),
+  ...RATES,
+].toSorted((a, b) => a - b);
+
+/** Counts how often money changes direction; with one change there can be only one answer. */
+const turnsIn = (flows: readonly Flow[]): number =>
+  flows.filter(
+    ({ amount }, index) =>
+      index > 0 && Math.sign(amount) !== Math.sign(flows[index - 1].amount),
+  ).length;
+
 /** Narrows down the rate between two rates where the value changes its sign. */
 const narrow = (flows: readonly Flow[], from: number, to: number): number => {
   let [low, high] = [from, to];
@@ -109,14 +122,17 @@ export const findXirr = (unsorted: readonly Flow[]): Xirr => {
       error: "All dates are the same day, so there is no time to grow.",
     };
 
-  const values = RATES.map((rate) => presentValue(flows, rate));
-  const answers = RATES.flatMap((rate, index) => {
-    if (values[index] === 0) return [rate];
-    const next = values[index + 1];
-    return next && Math.sign(next) !== Math.sign(values[index])
-      ? [narrow(flows, rate, RATES[index + 1])]
-      : [];
-  }).toSorted((a, b) => Math.abs(a) - Math.abs(b));
+  const rates = turnsIn(flows) > 1 ? FINE_RATES : RATES;
+  const values = rates.map((rate) => presentValue(flows, rate));
+  const answers = rates
+    .flatMap((rate, index) => {
+      if (values[index] === 0) return [rate];
+      const next = values[index + 1];
+      return next && Math.sign(next) !== Math.sign(values[index])
+        ? [narrow(flows, rate, rates[index + 1])]
+        : [];
+    })
+    .toSorted((a, b) => Math.abs(a) - Math.abs(b));
   return answers.length
     ? { rate: answers[0], hasOther: answers.length > 1 }
     : {

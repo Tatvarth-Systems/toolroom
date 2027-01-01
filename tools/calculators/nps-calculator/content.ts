@@ -11,15 +11,18 @@ export const content = defineContent({
     {
       heading: "What changed at the end of 2025",
       paragraphs: [
-        "For a long time, at least 40% of the savings had to buy a pension at 60. For subscribers outside government this fell to 20% in December 2025, so up to 80% can be taken as money. Government employees stay at 40%. You can also stay invested up to the age of 85.",
-        "These rules come from summaries of the changed regulation, checked on 28 December 2026. For small balances, reports differ in the details, so confirm with your NPS office before you decide.",
+        "For a long time, at least 40% of the savings had to buy a pension at 60. For subscribers outside government this fell to 20% in December 2025, so up to 80% can be taken as money. If you joined on your own, that exit is now open after 15 years or at 60, whichever comes first. Government employees stay at 40%. You can also stay invested up to the age of 85.",
+        "The rules are from the pension regulator PFRDA and the NPS Trust, checked on 30 December 2026. In the middle band you can also use the usual split. People who joined after 60 may take everything up to ₹12 lakh.",
       ],
       table: {
-        caption: "Normal exit from the age of 60",
+        caption: "Normal exit, if you joined before 60",
         head: ["Your savings", "Outside government"],
         rows: [
           ["Up to ₹8 lakh", "All of it as money, if you wish"],
-          ["₹8 lakh to ₹12 lakh", "Reported limit of ₹6 lakh as money"],
+          [
+            "₹8 lakh to ₹12 lakh",
+            "₹6 lakh as money and the rest over 6 years or as a pension, or up to 80% as money",
+          ],
           ["Above ₹12 lakh", "Up to 80% as money, the rest buys a pension"],
         ],
       },
@@ -79,12 +82,12 @@ export const content = defineContent({
     {
       question: "What if I leave before 60?",
       answer:
-        "The rule for an early exit is stricter: most of the savings, usually 80%, have to buy a pension. With small savings you can take everything. This page covers the normal exit from 60.",
+        "If you joined on your own and have been in NPS for 15 years, you can leave under the normal rules at any age. Some schemes ask for longer. An exit before that is stricter: 80% has to buy a pension, unless the savings are ₹5 lakh or less. In a company's NPS, the normal exit comes with retirement.",
     },
     {
       question: "Can I claim NPS in the new tax regime?",
       answer:
-        "Only what your employer pays in for you, up to 14% of basic pay. Your own payments bring a deduction in the old regime only.",
+        "Only what your employer pays in for you, up to 14% of basic pay and, if your terms count it, dearness allowance. Your own payments bring a deduction in the old regime only.",
     },
   ],
 });

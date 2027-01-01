@@ -51,7 +51,7 @@ export const content = defineContent({
       heading: "Android's two layers",
       paragraphs: [
         "Since Android 8, an icon has a background and a foreground, which can move slightly against each other. Each layer measures 108 dp, of which at most the inner 72 are visible, and only the middle 66 are safe on every phone. The files take this into account, so your logo looks as large on Android as in the preview.",
-        "The background is a plain color here and stands in a small XML file, where you can change it later. If your project already has icons named `ic_launcher`, they will be replaced. Android Studio's templates also contain an `ic_launcher_background.xml` in the drawable folder, which you can delete.",
+        "The background is a plain color here and stands in a small XML file, where you can change it later. Before you copy the files, delete the old `ic_launcher` files from all mipmap folders. New projects from Android Studio contain them as WebP, and the build stops when a WebP and a PNG share a name. After that, the `ic_launcher_background.xml` and `ic_launcher_foreground.xml` in the drawable folder can go too.",
       ],
     },
     {

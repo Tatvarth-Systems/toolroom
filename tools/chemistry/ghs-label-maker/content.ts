@@ -48,8 +48,8 @@ export const content = defineContent({
     {
       heading: "Why a sign can be missing",
       paragraphs: [
-        "Strong signs push weaker ones out, so the label stays clear. If one statement asks for “Danger”, the word “Warning” isn't used. The skull replaces the exclamation mark for harmful substances. The corrosion sign replaces it for skin and eye irritation. The health hazard sign does so for skin allergy and irritation, if it is there because of allergy by breathing. The page applies these rules for you.",
-        "Codes such as H228 or H272 cover more than one category with different signal words. The page then asks which one your data sheet names.",
+        "Strong signs push weaker ones out, so the label stays clear. If one statement asks for “Danger”, the word “Warning” isn't used. The skull replaces the exclamation mark under the UN and EU rules. In the US it does so only for acute toxicity, and the page tells you when a US label needs both. The corrosion sign replaces it for skin and eye irritation. The health hazard sign does so for skin allergy and irritation, if it is there because of allergy by breathing. The page applies these rules for you.",
+        "Codes such as H228, H242 or H272 cover more than one category with different signal words. The page then asks which one your data sheet names.",
       ],
     },
     {

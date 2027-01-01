@@ -12,7 +12,7 @@ export const content = defineContent({
       heading: "Splitting text to fit a character limit",
       paragraphs: [
         "Posts, messages and form fields have limits: 280 characters for an X post, 300 for Bluesky, 500 for Threads and 160 for a plain SMS. When your text is longer, it has to go out in parts, and cutting it by hand means counting and recounting. Choose Characters, pick the limit under Fit to, and the text is split into the fewest parts that each fit. Don't break words makes every cut at a space, so no word is split across two parts; only a single word longer than the whole limit, such as a very long link, is ever cut.",
-        "Characters are counted the way people see them, so an emoji with a skin tone, a flag or an accented letter counts as one, as it does on most platforms. Spaces at the start and end of each part are trimmed, so a part never begins with a stray space.",
+        "Each place counts in its own way, and the parts follow it: X counts an emoji or a Hindi letter as two and any link as 23, Threads counts emoji by their size, and an SMS with Hindi or emoji holds 70 characters instead of 160. With Custom length, characters are counted the way people see them, so an emoji with a skin tone, a flag or an accented letter is one. Spaces at the start and end of each part are trimmed, so a part never begins with a stray space.",
       ],
     },
     {

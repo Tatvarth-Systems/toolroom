@@ -45,7 +45,7 @@ export const content = defineContent({
       heading: "Regular expressions and shell commands",
       paragraphs: [
         "To search for text exactly as written, characters such as `.`, `*`, `?`, `(` and `[` need a backslash, otherwise `1.5` also matches `125`. The regex option escapes everything with a special meaning, including `/`, so the pattern can go between slashes in JavaScript.",
-        "For Bash the whole value goes in single quotes, where nothing is expanded: no variables, no `$(command)` and no backticks. That makes it the safest way to paste a password or JSON body into a command. PowerShell's single quotes work in a similar way, with an inner quote doubled.",
+        "For Bash the whole value goes in single quotes, where nothing is expanded: no variables, no `$(command)` and no backticks. That makes it the safest way to paste a password or JSON body into a command. PowerShell's single quotes work in a similar way, with an inner quote doubled. Curly quotes count there too, so they are doubled as well.",
       ],
     },
   ],

@@ -7,6 +7,7 @@ describe("turnsFor", () => {
     expect(turnsFor(2, 0)).toBe(1);
     expect(turnsFor(2, 3)).toBe(2);
     expect(turnsFor(1.5, 3)).toBe(2);
+    expect(turnsFor(0.1, 60)).toBe(600);
     expect(turnsFor(0.05, 60)).toBe(MOST_TURNS);
   });
 });

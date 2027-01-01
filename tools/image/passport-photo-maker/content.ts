@@ -12,7 +12,7 @@ export const content = defineContent({
     {
       heading: "Getting the head size right",
       paragraphs: [
-        "Most rejected photos fail on the size of the head. Offices measure from the chin to the crown, which is the top of the skull and not the top of the hair. The guide shows both ends of the official range: with the chin on the lowest line, the crown has to lie between the two lines above it.",
+        "Most rejected photos fail on the size of the head. Offices measure from the chin to the crown, which is the top of the skull and not the top of the hair. Visas for the United States are an exception, where the hair counts. The guide shows both ends of the official range: with the chin on the lowest line, the crown has to lie between the two lines above it.",
         "If the head is too large even with the widest crop, the photo was taken too close. Take it again from about one and a half meters away and leave room above the hair. A crop can always be tighter, but it can't add what the camera didn't see.",
       ],
       table: {
@@ -71,7 +71,7 @@ export const content = defineContent({
     {
       question: "Is my photo sent to a server?",
       answer:
-        "No. It is cut in your browser and stays on your device. You can switch off the internet once the page has loaded.",
+        "No. It is cut in your browser and stays on your device. You can see in the network tools of your browser that no picture is sent.",
     },
   ],
 });

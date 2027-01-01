@@ -31,6 +31,8 @@ describe("dateFromName", () => {
     ["IMG-20240309-WA0001.jpg", [2024, 2, 9]],
     ["WhatsApp Image 2024-03-09 at 17.45.10.jpeg", [2024, 2, 9, 17, 45, 10]],
     ["Screenshot 2024-03-09 at 17.45.10.png", [2024, 2, 9, 17, 45, 10]],
+    ["Screenshot 2024-03-09 at 8.15.00\u202fPM.png", [2024, 2, 9, 20, 15, 0]],
+    ["Screenshot 2024-03-09 at 12.15.00 AM.png", [2024, 2, 9, 0, 15, 0]],
     ["VID_20240309.mp4", [2024, 2, 9]],
   ] as const)("reads %s", (name, [year, month, day, ...time]) => {
     expect(dateFromName(name)).toBe(

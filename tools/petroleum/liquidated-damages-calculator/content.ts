@@ -39,7 +39,7 @@ export const content = defineContent({
       heading: "Which rate and which cap?",
       paragraphs: [
         "Your contract decides. Many people quote 10% as the rule. The Manual for Procurement of Works of the Ministry of Finance, second edition of 2025, says something else: 0.5% a week, at most 5% of the contract value. For repair works up to ₹20 lakh the rate is 1% a week.",
-        "The 10% is meant for inordinate delay, which the manual sees when the contractor's own delay passes a quarter of the time allowed. In a contract of 12 months that is more than three months. The value there includes variations, taxes and duties. PSUs have their own manuals and may differ, and contracts for goods are often written with other figures.",
+        "The 10% is meant for inordinate delay, which the manual sees when the contractor's own delay passes a quarter of the time allowed. In a contract of 12 months that is more than three months. The value there includes variations, taxes and duties. PSUs have their own manuals and may differ. The manual for goods has the same percentages, but it takes them on the price of the delayed goods and counts part of a week as a whole one.",
       ],
     },
     {

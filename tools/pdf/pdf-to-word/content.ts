@@ -85,7 +85,7 @@ export const content = defineContent({
     {
       question: "Does it work with Hindi?",
       answer:
-        "Mostly. If the PDF holds Hindi as Unicode, the text arrives in Word, but some PDFs don't say what their joined letters stand for, so check words with half letters. Old fonts such as Kruti Dev store English letters instead, and the tool tells you when it finds that.",
+        "Mostly. If the PDF holds Hindi as Unicode, most of the text arrives in Word, but some PDFs, among them those saved by Chrome, don't say in the usual way what their joined letters stand for. Letters can then be missing, so check words with half letters and the sign ि. Old fonts such as Kruti Dev store English letters instead, and the tool tells you when it finds that.",
     },
     {
       question: "Can I convert only some pages?",

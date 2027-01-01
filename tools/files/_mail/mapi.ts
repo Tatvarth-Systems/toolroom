@@ -208,7 +208,16 @@ const readDetails = (
     for (const [id, label] of CONTACT) add(label, textOf(bag, id, page));
   if (/^ipm\.task/i.test(messageClass)) {
     const due = numberOf(bag, "8105");
-    add("Due", due === undefined ? undefined : timeText(due));
+    // A day without a time zone, so it is shown as it is written.
+    add(
+      "Due",
+      due === undefined
+        ? undefined
+        : new Date(due).toLocaleDateString("en-GB", {
+            dateStyle: "full",
+            timeZone: "UTC",
+          }),
+    );
   }
   const importance = numberOf(bag, ID.importance);
   if (importance === 2) add("Importance", "High");
@@ -318,7 +327,7 @@ export const mailFromBags = ({
   }
   if (/^ipm\.note\.smime($|\.(?!multipart))/i.test(messageClass))
     notes.push(
-      "This message is encrypted. Only a mail program that has the recipient's certificate can open it.",
+      "This message is encrypted, or packed inside its signature. Only a mail program such as Outlook can open it, and for an encrypted one it needs the recipient's certificate.",
     );
 
   return fillFromHeaders({

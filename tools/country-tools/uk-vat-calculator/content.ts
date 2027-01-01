@@ -32,12 +32,18 @@ export const content = defineContent({
           ["20% standard", "Most goods and services", "One-sixth"],
           [
             "5% reduced",
-            "Some things, such as home energy and children's car seats",
+            "Some things, such as gas for the home and children's car seats",
             "One twenty-first",
           ],
           ["0% zero-rated", "Most food and children's clothes", "None"],
         ],
       },
+    },
+    {
+      heading: "Electricity at home is 0% for now",
+      paragraphs: [
+        "Home electricity normally carries 5%. In England, Scotland and Wales it is 0% from 1 October 2026 until July 2027, as extended in the Budget of 2026. Gas and heating oil stay at 5%. Northern Ireland was still charging 5% on electricity when we checked in December 2026.",
+      ],
     },
     {
       heading: "Zero-rated isn't the same as exempt",
@@ -75,7 +81,7 @@ export const content = defineContent({
     {
       question: "Is VAT 20% across the whole UK?",
       answer:
-        "Yes. England, Scotland, Wales and Northern Ireland use the same rates. Northern Ireland has extra rules for trade in goods with the EU.",
+        "Yes. England, Scotland, Wales and Northern Ireland use the same three rates, though a temporary cut can differ, as it does for home electricity. Northern Ireland has extra rules for trade in goods with the EU.",
     },
     {
       question: "Should I show prices with or without VAT?",

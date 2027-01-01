@@ -183,7 +183,7 @@ const FontPreviewer = () => {
       />
       {failed.length > 0 && (
         <p role="alert" className="text-sm text-danger">
-          {`Couldn’t open ${failed.join(", ")}. Collections (.ttc) and damaged files don’t work in browsers.`}
+          {`Couldn’t open ${failed.join(", ")}. Collections (.ttc) and damaged files don’t work here.`}
         </p>
       )}
       <div className="space-y-3">

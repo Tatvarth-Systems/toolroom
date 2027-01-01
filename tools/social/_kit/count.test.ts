@@ -27,6 +27,26 @@ describe("countFor on X", () => {
     expect(countFor("me@example.com", "x")).toBe(14);
   });
 
+  it("knows every ending that a domain can have", () => {
+    for (const link of [
+      "youtu.be/a",
+      "amzn.to/a",
+      "forms.gle/x",
+      "example.co.jp",
+      "example.com.br",
+      "example.cloud",
+    ])
+      expect(countFor(link, "x"), link).toBe(23);
+    // Not an ending, so X leaves it as text.
+    expect(countFor("read.me.now.txt", "x")).toBe(15);
+  });
+
+  it("ends a link before a letter that can't be in it", () => {
+    expect(countFor("https://example.com/a、次", "x")).toBe(27);
+    expect(countFor("https://example.com次", "x")).toBe(25);
+    expect(countFor("https://münchen.de/straße", "x")).toBe(23);
+  });
+
   it("counts an accent made of two code points once", () => {
     expect(countFor("cafe\u0301", "x")).toBe(4);
   });

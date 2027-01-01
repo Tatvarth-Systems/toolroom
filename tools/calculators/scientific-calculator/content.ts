@@ -38,7 +38,7 @@ export const content = defineContent({
     {
       heading: "What you can type",
       paragraphs: [
-        "Everything on the keypad has a typed form, which is quicker on a computer. Capital letters don't matter, and neither do spaces. If a sum can't be worked out, the display says what is wrong, such as a division by zero or a bracket too many.",
+        "Everything on the keypad has a typed form, which is quicker on a computer. Capital letters don't matter, and neither do spaces around signs and numbers. Don't put a space inside a number. If a sum can't be worked out, the display says what is wrong, such as a division by zero or a bracket too many.",
       ],
       table: {
         caption: "Functions and how to type them",
@@ -65,7 +65,7 @@ export const content = defineContent({
     {
       heading: "Accuracy",
       paragraphs: [
-        "Answers are shown to 12 significant digits. Tiny leftovers from computer arithmetic are cleaned up, so 0.1 + 0.2 gives 0.3 and sin(180) gives 0. For exact fractions, use the [fraction calculator](/tools/fraction-calculator).",
+        "Answers are shown to 12 significant digits, and whole numbers of up to 15 digits in full. Tiny leftovers from computer arithmetic are cleaned up, so 0.1 + 0.2 gives 0.3 and sin(180) gives 0. For exact fractions, use the [fraction calculator](/tools/fraction-calculator).",
       ],
     },
   ],

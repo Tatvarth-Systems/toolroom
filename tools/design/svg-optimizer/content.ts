@@ -23,7 +23,10 @@ export const content = defineContent({
             "The file is only a picture, which is nearly always",
           ],
           ["Keep the title", "The code goes straight into a web page"],
-          ["Keep IDs and classes", "Your CSS or JavaScript refers to them"],
+          [
+            "Keep IDs and classes",
+            "Your CSS or JavaScript refers to them. Hidden and empty parts stay too",
+          ],
           ["Drop width and height", "CSS decides how large the picture is"],
           ["Readable code", "You want to edit the code by hand"],
         ],
@@ -40,7 +43,7 @@ export const content = defineContent({
       heading: "What it can't fix",
       paragraphs: [
         "If a photo is embedded in the SVG, the file stays large. The page tells you when that is the case. Real text needs its font on the device of every visitor, so turn text into paths in your drawing program before you export a logo.",
-        "Files with animations or with styles for dark mode deserve a careful look. The comparison only sees one still picture. For a React project, take the finished code to [SVG to JSX](/tools/svg-to-jsx). For programs that don't open SVG, there is [SVG to PNG](/tools/svg-to-png).",
+        "Files with animations or with styles for dark mode deserve a careful look. The comparison only sees one still picture. For a React project, take the finished code to [SVG to JSX](/tools/svg-to-jsx). A file with many icons as symbols keeps all of them, together with their IDs. For programs that don't open SVG, there is [SVG to PNG](/tools/svg-to-png).",
       ],
     },
   ],
@@ -64,7 +67,7 @@ export const content = defineContent({
     {
       question: "Is it safe to use an SVG from the internet?",
       answer:
-        "An SVG can contain scripts, which matters when its code is pasted into a page. This tool removes scripts, but it isn't a security check. Use files from sources you trust, and show others with an img tag, where scripts don't run.",
+        "An SVG can contain scripts, which matters when its code is pasted into a page. This tool removes script tags, event handlers and javascript links, but it isn't a security check. Use files from sources you trust, and show others with an img tag, where scripts don't run.",
     },
     {
       question: "Why are there two file sizes?",

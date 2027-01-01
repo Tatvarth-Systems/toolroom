@@ -74,7 +74,26 @@ describe("parseAgent", () => {
     expect(read(text)).toBe(expected);
   });
 
+  it("doesn't take CUBOT phones for bots", () => {
+    expect(
+      parseAgent(
+        `Mozilla/5.0 (Linux; Android 9; CUBOT X20) AppleWebKit/537.36 ${CHROME} Mobile Safari/537.36`,
+      ).bot,
+    ).toBeUndefined();
+    expect(
+      parseAgent(
+        "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+      ).engine,
+    ).toEqual({ name: "Blink", version: "159.0.0.0" });
+    expect(parseAgent("ExampleBot/1.0").bot?.name).toBe("ExampleBot");
+  });
+
   it("explains fixed values", () => {
+    expect(
+      parseAgent(
+        "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1",
+      ).notes.join(),
+    ).toContain("iOS 26 or newer");
     expect(
       parseAgent(
         `Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 ${CHROME} Mobile Safari/537.36`,

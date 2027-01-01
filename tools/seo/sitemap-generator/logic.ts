@@ -47,7 +47,10 @@ export const planSitemap = (text: string, base = ""): SitemapPlan => {
   const entries = new Map<string, SitemapEntry>();
   const hosts = new Map<string, number>();
   let repeats = 0;
-  for (const { line, url, rest } of urls) {
+  for (const { line, url, rest: columns } of urls) {
+    // A table may have further columns, such as the priority, which Google ignores.
+    const first = columns.split(/[,;\t]/, 1)[0].trim();
+    const rest = isSitemapDate(first) ? first : columns;
     const isDate = isSitemapDate(rest);
     if (rest && !isDate)
       issues.push({

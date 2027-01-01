@@ -359,7 +359,7 @@ const IrregularHoliday = () => {
             hint={
               left > 0
                 ? `Left out ${left === 1 ? "1 entry" : `${left} entries`} that can't be hours in a pay period`
-                : "One week or month on each line, the way you are paid"
+                : "One week or month on each line. For England, Scotland and Wales"
             }
           />
           <FigureActions onClear={() => setList("")} />
@@ -399,7 +399,7 @@ const IrregularHoliday = () => {
               show(exact, 3),
               amount(holiday, "hour"),
             ])}
-            note="Half an hour or more counts as a full hour. A year's legal holiday stops at 5.6 weeks."
+            note="For England, Scotland and Wales; Northern Ireland works it out differently. Half an hour or more counts as a full hour. A year's legal holiday stops at 5.6 weeks."
           />
         )
       }

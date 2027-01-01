@@ -69,7 +69,7 @@ export const EXAMS: readonly FormRule[] = [
       url: "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_chsl_2026.pdf",
     },
     notice:
-      "SSC takes your photo with the camera while you fill in the form. A photo of a photo is rejected, so there is only the signature to prepare.",
+      "SSC takes your photo with the camera while you fill in the form. A photo of a photo is rejected, so there is only the signature to prepare. Take off glasses and cap before you start.",
     files: [
       {
         kind: "signature",
@@ -99,10 +99,10 @@ export const EXAMS: readonly FormRule[] = [
         kind: "photo",
         width: 700,
         height: 900,
-        isStated: true,
+        isStated: false,
         least: 20,
         most: 200,
-        face: [0.7, 0.82],
+        face: [0.75, 0.85],
         asks: [
           "Your face covers at least three quarters of the photo.",
           "Plain white background, both ears visible.",
@@ -194,6 +194,7 @@ export const EXAMS: readonly FormRule[] = [
       label: "NEET (UG) 2026 information bulletin",
       url: "https://cdnbbsr.s3waas.gov.in/s37bc1ec1d9c3426357e69acd5bf320061/uploads/2026/02/202602081576322299.pdf",
     },
+    notice: `${LIVE_TOO} Scans of the fingers and thumbs of both hands are needed as well: one JPG, 10 to 200 KB.`,
     files: [NTA_PHOTO, ntaSignature(100)],
   },
   {
@@ -315,6 +316,7 @@ export const PASSPORTS: readonly PassportRule[] = [
     background: "White or off-white",
     notes: [
       "The file fits the visa form (up to 240 KB) and online passport renewal (from 54 KB).",
+      "For a visa, the head is measured up to the top of the hair.",
       UNEDITED,
     ],
     source: {
@@ -331,6 +333,7 @@ export const PASSPORTS: readonly PassportRule[] = [
     background: "Cream or light gray",
     notes: [
       "For an online application, upload the photo without cropping it. HM Passport Office does that.",
+      "Prints have to be made to a professional standard, and not cut down from a larger picture. So use the page to check a photo, and a booth or a shop for the prints.",
       UNEDITED,
     ],
     source: {
@@ -359,8 +362,9 @@ export const PASSPORTS: readonly PassportRule[] = [
     print: { width: 35, height: 45 },
     head: [32 / 45, 36 / 45],
     digital: { width: 826, height: 1062 },
-    background: "Plain and light",
+    background: "Plain white or light gray",
     notes: [
+      "Prints from an inkjet printer aren't accepted. The passport office recommends a professional photographer or shop and advises against online photo services.",
       "Widths of 35 to 40 mm and heights of 45 to 50 mm are accepted.",
       UNEDITED,
     ],

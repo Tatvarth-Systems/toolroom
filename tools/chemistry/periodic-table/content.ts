@@ -11,7 +11,7 @@ export const content = defineContent({
     {
       heading: "How to read the table",
       paragraphs: [
-        "Elements stand in order of their atomic number, the number of protons. Each row is a period and each column is a group. Elements in a group have the same number of outer electrons, so they react alike: lithium, sodium and potassium all fizz in water, and helium, neon and argon hardly react at all.",
+        "Elements stand in order of their atomic number, the number of protons. Each row is a period and each column is a group. Elements in a group have a similar arrangement of outer electrons, so they react alike: lithium, sodium and potassium all fizz in water, and helium, neon and argon hardly react at all.",
         "Metals fill the left and the middle, nonmetals sit at the upper right, and the metalloids lie on the steps between them. The two rows at the bottom belong into periods 6 and 7. They are moved down only to keep the table narrow.",
       ],
     },

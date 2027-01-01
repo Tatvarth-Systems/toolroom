@@ -8,6 +8,37 @@ const convert = (html: string, change: Partial<MarkdownStyle> = {}) =>
   htmlToMarkdown(html, { ...DEFAULT_MARKDOWN_STYLE, ...change });
 
 describe("htmlToMarkdown", () => {
+  it("keeps line breaks and the spacing of code", () => {
+    expect(convert("<p>line one<br>line two </p><p>x</p>")).toBe(
+      "line one  \nline two\n\nx",
+    );
+    expect(convert("<pre><code>a  \n\n\n\nb</code></pre>")).toBe(
+      "```\na  \n\n\n\nb\n```",
+    );
+  });
+
+  it("numbers links across a table, and keeps them short in cells", () => {
+    expect(
+      convert(
+        '<p><a href="/a">A</a></p><table><tr><th><a href="/b">B</a></th></tr></table><p><a href="/c">C</a></p>',
+        { links: "referenced" },
+      ),
+    ).toBe(
+      "[A][1]\n\n| [B](/b) |\n| --- |\n\n[C][3]\n\n[1]: /a\n[2]: /b\n[3]: /c",
+    );
+  });
+
+  it("lines up cells under a rowspan and keeps the caption and list start", () => {
+    expect(
+      convert(
+        "<table><caption>Marks</caption><tr><th>1</th><th>2</th><th>3</th></tr><tr><td rowspan=2>a</td><td>3</td><td>4</td></tr><tr><td>5</td><td>6</td></tr></table>",
+      ),
+    ).toBe(
+      "Marks\n\n| 1 | 2 | 3 |\n| --- | --- | --- |\n| a | 3 | 4 |\n|  | 5 | 6 |",
+    );
+    expect(convert("<ol start=0><li>a</li><li>b</li></ol>")).toBe("0. a\n1. b");
+  });
+
   it("converts headings, emphasis, links, lists and code", () => {
     expect(
       convert(

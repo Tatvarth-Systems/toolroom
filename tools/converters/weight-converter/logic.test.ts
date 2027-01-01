@@ -60,3 +60,13 @@ describe("weights in two units", () => {
     ).toBeCloseTo(2.5, 12);
   });
 });
+
+it.each([
+  ["1 Mg", "t"],
+  ["1 mg", "mg"],
+  ["5 μg", "ug"],
+])("reads the unit in %s", (text, id) =>
+  expect(
+    readMeasure(text, WEIGHT_UNITS, WEIGHT_UNITS[0]).measure?.unit.id,
+  ).toBe(id),
+);

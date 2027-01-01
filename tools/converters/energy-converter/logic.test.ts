@@ -48,3 +48,15 @@ describe("typed energy", () => {
     ).toBe(id),
   );
 });
+
+it.each([
+  ["250 Cal", "kcal"],
+  ["250 cal", "cal"],
+  ["100 watt-hours", "wh"],
+  ["1 foot-pound", "ftlb"],
+  ["1 kilocalorie", "kcal"],
+])("reads the unit in %s", (text, id) =>
+  expect(
+    readMeasure(text, ENERGY_UNITS, ENERGY_UNITS[0]).measure?.unit.id,
+  ).toBe(id),
+);

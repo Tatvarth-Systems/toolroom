@@ -29,6 +29,10 @@ const table = {
 };
 
 describe("splitColumn", () => {
+  it("leaves out what groups in the pattern catch", () => {
+    expect(splitOn("a,b;c", /(,|;)/gu, "all")).toEqual(["a", "b", "c"]);
+  });
+
   it("splits on a separator into as many columns as the longest value needs", () => {
     expect(splitColumn(table, options)).toEqual({
       table: {

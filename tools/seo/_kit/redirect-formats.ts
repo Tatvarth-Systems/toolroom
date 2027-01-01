@@ -132,6 +132,36 @@ const collect = (
   return { lines, left };
 };
 
+/** Puts redirects with a query first where the bare path is in the list too, or its rule would answer for them. */
+const queriesFirst = (redirects: readonly Redirect[]): Redirect[] => {
+  const bare = new Set(
+    redirects
+      .filter(({ from }) => !from.search)
+      .map(({ from }) => from.pathname.replace(/\/+$/, "")),
+  );
+  /** Tells whether a redirect has to go to the front. */
+  const isFirst = ({ from }: Redirect) =>
+    Boolean(from.search) && bare.has(from.pathname.replace(/\/+$/, ""));
+  return [
+    ...redirects.filter(isFirst),
+    ...redirects.filter((redirect) => !isFirst(redirect)),
+  ];
+};
+
+/** Remembers the old paths of a format that can't tell domains apart, and names a second redirect for one of them. */
+const repeatFinder = () => {
+  const seen = new Set<string>();
+  return (paths: readonly string[]): { reason: string } | undefined => {
+    if (paths.some((path) => seen.has(path)))
+      return {
+        reason:
+          "Another redirect in this file has the same old path, and the file can't tell the domains apart.",
+      };
+    paths.forEach((path) => seen.add(path));
+    return undefined;
+  };
+};
+
 const ODD = {
   reason: "The old path has characters that this file can't hold.",
 };
@@ -139,7 +169,7 @@ const ODD = {
 /** Writes rules for mod_rewrite, which can look at the host and at what follows the question mark. */
 const writeApache = (redirects: readonly Redirect[], code: Code): Written => {
   const needsHost = hostChecker(redirects);
-  const { lines, left } = collect(redirects, (redirect) => {
+  const { lines, left } = collect(queriesFirst(redirects), (redirect) => {
     const { from, to } = redirect;
     const path = readablePath(from);
     if (path === undefined) return ODD;
@@ -226,20 +256,31 @@ const writeRedirectsFile = (
   code: Code,
 ): Written => {
   const needsHost = hostChecker(redirects);
+  const findRepeat = repeatFinder();
   const { lines, left } = collect(redirects, (redirect) => {
-    if (redirect.from.search) return NO_QUERY;
+    if (redirect.from.search)
+      return {
+        reason:
+          "Cloudflare Pages can't look at what follows the ? in the old address. Netlify can, with a rule of its own kind that you write by hand.",
+      };
     if (needsHost(redirect) && redirect.to.pathname === redirect.from.pathname)
       return {
         reason:
-          "The path stays the same and this format can't look at the domain. Use Cloudflare Bulk Redirects instead.",
+          "The path stays the same, and Cloudflare Pages can't look at the domain here. Use Cloudflare Bulk Redirects instead. On Netlify, write the rule by hand with the whole old address.",
       };
     // A star or a colon would stand for any text.
     const path = redirect.from.pathname
       .replaceAll("*", "%2A")
       .replaceAll(":", "%3A");
-    return bothSlashes(redirect, path)
-      .map((place) => `${place} ${targetOf(redirect)} ${redirect.code ?? code}`)
-      .join("\n");
+    const places = bothSlashes(redirect, path);
+    return (
+      findRepeat(places) ??
+      places
+        .map(
+          (place) => `${place} ${targetOf(redirect)} ${redirect.code ?? code}`,
+        )
+        .join("\n")
+    );
   });
   return { text: lines.length ? `${lines.join("\n")}\n` : "", left };
 };
@@ -255,6 +296,8 @@ const writeBulk = (redirects: readonly Redirect[], code: Code): Written => {
     if (from.origin === NO_SITE)
       return { reason: "Needs whole addresses. Fill in Your site." };
     if (from.search) return NO_QUERY;
+    if (from.port)
+      return { reason: "Cloudflare can't look at a port in the old address." };
     return bothSlashes(redirect, from.pathname)
       .map((path) =>
         [
@@ -281,7 +324,7 @@ const wrapNext = (rules: readonly string[]): string =>
 /** Writes the redirects function for next.config.js. */
 const writeNext = (redirects: readonly Redirect[], code: Code): Written => {
   const needsHost = hostChecker(redirects);
-  const { lines, left } = collect(redirects, (redirect) => {
+  const { lines, left } = collect(queriesFirst(redirects), (redirect) => {
     const { from, to } = redirect;
     if (
       from.origin === to.origin &&
@@ -296,7 +339,7 @@ const writeNext = (redirects: readonly Redirect[], code: Code): Written => {
       };
     const has = [
       ...(needsHost(redirect)
-        ? [`{ type: "host", value: ${js(escapePattern(from.host))} }`]
+        ? [`{ type: "host", value: ${js(escapePattern(from.hostname))} }`]
         : []),
       ...[...from.searchParams].map(
         ([key, value]) =>
@@ -333,6 +376,7 @@ const writeNext = (redirects: readonly Redirect[], code: Code): Written => {
 
 /** Writes the CSV that Shopify imports. */
 const writeShopify = (redirects: readonly Redirect[]): Written => {
+  const findRepeat = repeatFinder();
   const { lines, left } = collect(redirects, (redirect) => {
     const { from } = redirect;
     if (from.search) return NO_QUERY;
@@ -342,7 +386,10 @@ const writeShopify = (redirects: readonly Redirect[]): Written => {
       )
     )
       return { reason: "Shopify doesn't redirect this address." };
-    return `${csvCell(from.pathname)},${csvCell(targetOf(redirect))}`;
+    return (
+      findRepeat([from.pathname]) ??
+      `${csvCell(from.pathname)},${csvCell(targetOf(redirect))}`
+    );
   });
   return {
     text: lines.length

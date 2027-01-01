@@ -1,8 +1,14 @@
-import { isJsonObject, toJsonPath, type Segment } from "../_table/json-path";
+import { ExactNumber, writeExact } from "../_table/exact-json";
+import {
+  isJsonObject,
+  quotePath,
+  toJsonPath,
+  type Segment,
+} from "../_table/json-path";
 
 /** A step in a diff path: a key, an index, or an array item found by a key field's value. */
 export type DiffStep =
-  Segment | { field: string; value: string | number | boolean };
+  Segment | { field: string; value: string | number | boolean | ExactNumber };
 
 export type ChangeKind = "added" | "removed" | "changed";
 
@@ -33,13 +39,30 @@ const KEY_CANDIDATES = [
   "name",
 ];
 
-/** Writes a value with object keys sorted, so equal values give equal strings whatever their key order. */
-export const canonical = (value: unknown): string => {
-  if (Array.isArray(value)) return `[${value.map(canonical).join(",")}]`;
+/** Writes a number so that equal amounts look the same: 1, 1.0 and 10e-1 all become 1e0. */
+const numberKey = (value: number | ExactNumber): string => {
+  const [mantissa, exponent = "0"] = String(value).toLowerCase().split("e");
+  const sign = mantissa.startsWith("-") ? "-" : "";
+  const [whole, fraction = ""] = mantissa.replace("-", "").split(".");
+  const digits = `${whole}${fraction}`.replace(/^0+/, "");
+  const trimmed = digits.replace(/0+$/, "");
+  return trimmed
+    ? `${sign}${trimmed}e${Number(exponent) - fraction.length + digits.length - trimmed.length}`
+    : "0";
+};
+
+/** Writes a value with object keys sorted, so equal values give equal strings whatever their key order, and the order of lists if asked. */
+export const canonical = (value: unknown, anyOrder = false): string => {
+  if (Array.isArray(value)) {
+    const items = value.map((item) => canonical(item, anyOrder));
+    return `[${(anyOrder ? items.sort() : items).join(",")}]`;
+  }
+  if (value instanceof ExactNumber || typeof value === "number")
+    return numberKey(value);
   if (isJsonObject(value)) {
     return `{${Object.keys(value)
       .sort()
-      .map((key) => `${JSON.stringify(key)}:${canonical(value[key])}`)
+      .map((key) => `${JSON.stringify(key)}:${canonical(value[key], anyOrder)}`)
       .join(",")}}`;
   }
   return JSON.stringify(value);
@@ -48,6 +71,12 @@ export const canonical = (value: unknown): string => {
 /** True when two JSON values are equal, ignoring object key order. */
 export const jsonEqual = (a: unknown, b: unknown): boolean => {
   if (a === b) return true;
+  if (a instanceof ExactNumber || b instanceof ExactNumber)
+    return (
+      (a instanceof ExactNumber || typeof a === "number") &&
+      (b instanceof ExactNumber || typeof b === "number") &&
+      numberKey(a) === numberKey(b)
+    );
   if (Array.isArray(a) && Array.isArray(b))
     return (
       a.length === b.length &&
@@ -69,11 +98,9 @@ export const diffPath = (path: readonly DiffStep[]): string =>
     if (typeof step !== "object") return text + toJsonPath([step]).slice(1);
     const value =
       typeof step.value === "string"
-        ? `'${step.value.replace(/\\/g, "\\\\").replace(/'/g, "\\'")}'`
+        ? quotePath(step.value)
         : String(step.value);
-    const field = /^[A-Za-z_$][\w$]*$/.test(step.field)
-      ? `.${step.field}`
-      : `['${step.field}']`;
+    const field = toJsonPath([step.field]).slice(1);
     return `${text}[?(@${field}==${value})]`;
   }, "$");
 
@@ -86,13 +113,21 @@ const indexByKey = (
   for (const item of items) {
     if (!isJsonObject(item)) return null;
     const value = item[field];
-    if (!["string", "number", "boolean"].includes(typeof value)) return null;
-    const id = JSON.stringify(value);
+    if (
+      !["string", "number", "boolean"].includes(typeof value) &&
+      !(value instanceof ExactNumber)
+    )
+      return null;
+    const id = typeof value === "string" ? `"${value}` : canonical(value);
     if (map.has(id)) return null;
     map.set(id, item);
   }
   return map;
 };
+
+/** Reads the value that identifies a list item. */
+const keyOf = (item: unknown, field: string) =>
+  (item as Record<string, string | number | boolean | ExactNumber>)[field];
 
 /** Lists every difference between two JSON values; object key order never counts as a change. */
 export const diffJson = (
@@ -104,7 +139,12 @@ export const diffJson = (
 
   /** Compares two values at a path, recursing into objects and arrays of the same kind. */
   const walk = (a: unknown, b: unknown, path: DiffStep[]) => {
-    if (jsonEqual(a, b)) return;
+    if (
+      options.arrays === "unordered"
+        ? canonical(a, true) === canonical(b, true)
+        : jsonEqual(a, b)
+    )
+      return;
     if (isJsonObject(a) && isJsonObject(b)) {
       for (const key of Object.keys(a)) {
         if (!Object.hasOwn(b, key))
@@ -137,7 +177,7 @@ export const diffJson = (
       for (const [id, item] of byKeyA) {
         const step = {
           field: key,
-          value: JSON.parse(id) as string | number | boolean,
+          value: keyOf(item, key),
         };
         if (!byKeyB.has(id))
           changes.push({
@@ -151,7 +191,7 @@ export const diffJson = (
         if (!byKeyA.has(id)) {
           changes.push({
             kind: "added",
-            path: [...path, { field: key, value: JSON.parse(id) }],
+            path: [...path, { field: key, value: keyOf(item, key) }],
             after: item,
           });
         }
@@ -161,12 +201,12 @@ export const diffJson = (
     if (options.arrays === "unordered") {
       const unmatched = new Map<string, number[]>();
       a.forEach((item, index) => {
-        const id = canonical(item);
+        const id = canonical(item, true);
         unmatched.set(id, [...(unmatched.get(id) ?? []), index]);
       });
       const added: number[] = [];
       b.forEach((item, index) => {
-        const indexes = unmatched.get(canonical(item));
+        const indexes = unmatched.get(canonical(item, true));
         if (indexes?.length) indexes.shift();
         else added.push(index);
       });
@@ -238,13 +278,12 @@ export const countChanges = (
 
 /** Writes the changes as a JSON report with readable paths. */
 export const changeReport = (changes: readonly Change[]): string =>
-  JSON.stringify(
+  writeExact(
     changes.map((change) => ({
       change: change.kind,
       path: diffPath(change.path),
       ...(change.kind !== "added" && { before: change.before }),
       ...(change.kind !== "removed" && { after: change.after }),
     })),
-    null,
     2,
   );

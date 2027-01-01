@@ -3,7 +3,7 @@
  *
  * Read from section 393 of the Income-tax Act, 2025, as passed by Parliament and amended by the
  * Finance Act, 2026, and from Part II of the First Schedule to the Finance Act for "rates in force".
- * Checked on 17 December 2026.
+ * Checked on 30 December 2026 on incometaxindia.gov.in.
  */
 export const TDS_TAX_YEAR = "2026-27";
 
@@ -119,7 +119,7 @@ export const TDS_RULES: readonly TdsRule[] = [
   },
   {
     id: "individual-payer",
-    name: "Contractor or professional, paid by an individual or HUF",
+    name: "Contract, professional fee or commission, paid by an individual or HUF",
     group: "Services",
     section: "393(1), Sl. No. 6(ii)",
     oldSection: "194M",

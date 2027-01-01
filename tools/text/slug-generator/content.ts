@@ -42,7 +42,7 @@ export const content = defineContent({
       heading: "Many titles at once",
       paragraphs: [
         "Paste a whole column of titles from a spreadsheet and you get a column of slugs in the same order, with blank lines kept so the rows still line up when you paste them back. Number repeats adds `-2`, `-3` and so on when two titles give the same slug, the way WordPress and most CMSs do, so a bulk import never fails on a duplicate address.",
-        "Leave out a, the, and, of… removes short filler words to keep slugs shorter, as many SEO plugins do; if a title is made only of such words, they are kept. Longest cuts a slug at the last whole word that fits, so it never ends in half a word. Hyphens are the right choice for web pages; underscores and dots suit file names, IDs and some systems' keys. To tidy messy titles before converting them, use the [Text Cleaner](/tools/text-cleaner), and for camelCase or snake_case names in code, use the [Case Converter](/tools/case-converter).",
+        "Leave out a, the, and, of… removes short filler words to keep slugs shorter, as many SEO plugins do; if a title is made only of such words, they are kept. Longest cuts a slug at the last whole word that fits; only a single word longer than the limit is cut itself. Hyphens are the right choice for web pages; underscores and dots suit file names, IDs and some systems' keys. To tidy messy titles before converting them, use the [Text Cleaner](/tools/text-cleaner), and for camelCase or snake_case names in code, use the [Case Converter](/tools/case-converter).",
       ],
     },
   ],

@@ -46,6 +46,7 @@ const ImageCompressor = () => {
   const results = useResults(pictures.entries, () => ({
     format,
     quality,
+    fewColors: true,
     keepSmaller: true,
     ...(longest && {
       resize: {

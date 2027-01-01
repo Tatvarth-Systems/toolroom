@@ -36,7 +36,7 @@ export const content = defineContent({
           ],
           [
             "Ignore order",
-            "Identical items, wherever they are",
+            "Identical items, wherever they are, also in lists inside them",
             "Tags, permissions and other sets",
           ],
         ],

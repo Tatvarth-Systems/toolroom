@@ -52,7 +52,7 @@ export const content = defineContent({
     {
       question: "Can I animate the shape?",
       answer:
-        "Yes, as long as both shapes are polygons with the same number of corners. Start from one, move its corners here, and use the two results in a transition.",
+        "Yes, as long as both shapes are of the same kind: two circles, two ellipses, or two polygons with the same number of corners. Start from one, move its corners here, and use the two results in a transition.",
     },
     {
       question: "How large is the saved PNG?",

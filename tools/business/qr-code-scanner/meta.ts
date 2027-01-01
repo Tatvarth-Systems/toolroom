@@ -25,6 +25,6 @@ export const meta = defineTool({
   icon: ScanQrCode,
   related: ["qr-code-generator", "upi-qr-code-generator", "url-parser"],
   addedAt: "2026-12-22",
-  updatedAt: "2026-12-22",
+  updatedAt: "2026-12-30",
   status: "stable",
 });

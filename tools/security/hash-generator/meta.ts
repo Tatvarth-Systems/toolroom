@@ -27,6 +27,6 @@ export const meta = defineTool({
   icon: Hash,
   related: ["file-checksum", "random-string-generator", "base64-encoder"],
   addedAt: "2026-12-22",
-  updatedAt: "2026-12-22",
+  updatedAt: "2026-12-30",
   status: "stable",
 });

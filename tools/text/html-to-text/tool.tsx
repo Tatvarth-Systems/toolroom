@@ -37,8 +37,10 @@ const SAMPLE = `<article>
 /** Asks the browser about HTML5 entity names the built-in list lacks; the name is letters and digits only, so no markup is parsed. */
 const browserLookup = (name: string): string | null => {
   const entity = `&${name};`;
-  const text = new DOMParser().parseFromString(entity, "text/html").body
-    .textContent;
+  // The letter in front keeps the parser from dropping &Tab; and &NewLine; as empty space.
+  const text = new DOMParser()
+    .parseFromString(`x${entity}`, "text/html")
+    .body.textContent.slice(1);
   return text === entity ? null : text;
 };
 

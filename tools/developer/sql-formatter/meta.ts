@@ -26,6 +26,6 @@ export const meta = defineTool({
   icon: DatabaseZap,
   related: ["csv-to-sql", "json-formatter", "string-escaper"],
   addedAt: "2026-12-22",
-  updatedAt: "2026-12-22",
+  updatedAt: "2026-12-30",
   status: "stable",
 });

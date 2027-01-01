@@ -31,6 +31,6 @@ export const meta = defineTool({
     "url-parser",
   ],
   addedAt: "2026-12-28",
-  updatedAt: "2026-12-28",
+  updatedAt: "2026-12-30",
   status: "stable",
 });

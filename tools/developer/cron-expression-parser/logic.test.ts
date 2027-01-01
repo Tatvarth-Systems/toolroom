@@ -125,6 +125,16 @@ describe("nextRuns", () => {
     ]);
   });
 
+  it("runs daily when a full day field without a star stands beside another", () => {
+    expect(runs("0 0 1-31 * 1", undefined, "UTC", 3)).toEqual([
+      "03-02T00:00",
+      "03-03T00:00",
+      "03-04T00:00",
+    ]);
+    expect(say("0 0 1-31 * 1")).toBe(say("0 0 * * *"));
+    expect(say("0 0 1 * 0-6")).toBe(say("0 0 * * *"));
+  });
+
   it("handles leap days, impossible dates and special days", () => {
     expect(runs("0 0 29 2 *", undefined, "UTC", 1)).toEqual(["02-29T00:00"]);
     expect(runs("0 0 31 2 *")).toEqual([]);
@@ -167,6 +177,12 @@ describe("nextRuns", () => {
       "11-01T06:00",
       "11-01T06:30",
       "11-01T07:00",
+    ]);
+    expect(runs("*/30 1 * * *", "2026-11-01T04:30:00Z", zone, 4)).toEqual([
+      "11-01T05:00",
+      "11-01T05:30",
+      "11-01T06:00",
+      "11-01T06:30",
     ]);
   });
 

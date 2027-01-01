@@ -17,12 +17,14 @@ export type Destination = {
   taxRate: string;
   /** Whether freight and insurance are part of what the tax is on. */
   taxOnFreight: boolean;
+  /** Whether broker, port and delivery costs in the country are part of it too. */
+  taxOnLocal: boolean;
   /** Says in a sentence or two what duty and tax are on. */
   hint: string;
 };
 
 /**
- * Checked on 29 December 2026. US: 19 USC 1401a(b)(4), value without international freight and
+ * Checked on 29 December 2026, the VAT value of the UK and the EU again on 30 December. US: 19 USC 1401a(b)(4), value without international freight and
  * insurance. UK: GOV.UK, delivery costs to include in the customs value, and working out the VAT value
  * of imported goods. EU: Union Customs Code, article 71(1)(e), and the Commission's VAT page. Canada:
  * CBSA Memorandum D13-3-3, and GST on the value with duty. Australia: Australian Border Force, customs
@@ -36,6 +38,7 @@ export const DESTINATIONS: readonly Destination[] = [
     taxName: "",
     taxRate: "",
     taxOnFreight: false,
+    taxOnLocal: false,
     hint: "Duty is on the price of the goods, without international freight. There is no VAT at the border.",
   },
   {
@@ -45,7 +48,8 @@ export const DESTINATIONS: readonly Destination[] = [
     taxName: "Import VAT",
     taxRate: "20",
     taxOnFreight: true,
-    hint: "Duty is on goods, freight and insurance. VAT is on all of that and the duty.",
+    taxOnLocal: true,
+    hint: "Duty is on goods, freight and insurance. VAT is on all of that, the duty, and broker, port and delivery costs up to the first address in the UK.",
   },
   {
     value: "eu",
@@ -54,7 +58,8 @@ export const DESTINATIONS: readonly Destination[] = [
     taxName: "Import VAT",
     taxRate: "",
     taxOnFreight: true,
-    hint: "Duty is on goods, freight and insurance. VAT is on all of that and the duty, at the rate of the country.",
+    taxOnLocal: true,
+    hint: "Duty is on goods, freight and insurance. VAT is on all of that, the duty, and broker, port and delivery costs up to the first address in the EU, at the rate of the country.",
   },
   {
     value: "ca",
@@ -63,6 +68,7 @@ export const DESTINATIONS: readonly Destination[] = [
     taxName: "GST",
     taxRate: "5",
     taxOnFreight: false,
+    taxOnLocal: false,
     hint: "Duty is on the price of the goods, without freight to Canada. GST is on goods and duty.",
   },
   {
@@ -72,6 +78,7 @@ export const DESTINATIONS: readonly Destination[] = [
     taxName: "GST",
     taxRate: "10",
     taxOnFreight: true,
+    taxOnLocal: false,
     hint: "Duty is on the price of the goods, without freight. GST is on goods, freight, insurance and duty.",
   },
   {
@@ -81,6 +88,7 @@ export const DESTINATIONS: readonly Destination[] = [
     taxName: "Import tax",
     taxRate: "",
     taxOnFreight: true,
+    taxOnLocal: false,
     hint: "Most countries work out duty on goods, freight and insurance together. Check yours.",
   },
 ];
@@ -110,6 +118,7 @@ export type Import = {
   dutyBase: DutyBase;
   taxRate: number;
   taxOnFreight: boolean;
+  taxOnLocal: boolean;
   /** Import tax is claimed back, so it isn't a cost. */
   reclaimTax: boolean;
   usFees: "none" | "air" | "sea";
@@ -158,7 +167,11 @@ export const landImport = (input: Import) => {
   const harbor =
     input.usFees === "sea" ? (goods * US_FEES.harborRate) / 100 : 0;
   const dutyValue = goods + (input.dutyBase === "delivered" ? carriage : 0);
-  const taxValue = goods + (input.taxOnFreight ? carriage : 0) + duty;
+  const taxValue =
+    goods +
+    (input.taxOnFreight ? carriage : 0) +
+    (input.taxOnLocal ? input.local : 0) +
+    duty;
   const tax = (taxValue * input.taxRate) / 100;
   const shared =
     carriage + processing + harbor + input.local + (input.reclaimTax ? 0 : tax);
